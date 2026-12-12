@@ -207,67 +207,58 @@ function initOptions() {
             input.value = value;
         }
     });
-    renderDifficulty(settings.difficulty);
-    renderTexture(settings.textureStyle);
+    CUSTOM_SELECTS.forEach(name => renderCustomSelect(name, settings[name]));
     applySettings(settings);
 }
 
+// eigene Dropdowns im Optionsmenü, Name = Einstellung (IDs im HTML: <name>Label, <name>List)
+const CUSTOM_SELECTS = ['difficulty', 'textureStyle', 'renderScale'];
+
 /**
- * Zeigt die gewählte Schwierigkeit im eigenen Dropdown an (Text und Markierung in der Liste).
- * @param {string} difficulty - easy | normal | hard
+ * Zeigt den gewählten Wert im Dropdown an (Text und Markierung in der Liste).
+ * Übersetzte Einträge (data-i18n) geben ihren Schlüssel ans Label weiter, damit es beim Sprachwechsel mitwechselt.
+ * @param {string} name - Einstellung, z. B. difficulty
+ * @param {string|number} value - gespeicherter Wert
  */
-function renderDifficulty(difficulty) {
-    let label = document.getElementById('difficultyLabel');
-    label.dataset.i18n = difficulty;
-    label.textContent = t(difficulty);
-    document.querySelectorAll('#difficultyList li').forEach(item => {
-        item.classList.toggle('selected', item.dataset.value == difficulty);
+function renderCustomSelect(name, value) {
+    let label = document.getElementById(`${name}Label`);
+    let items = document.querySelectorAll(`#${name}List li`);
+    items.forEach(item => {
+        let isSelected = item.dataset.value == String(value);
+        item.classList.toggle('selected', isSelected);
+        if (!isSelected) return;
+        label.textContent = item.textContent;
+        if (item.dataset.i18n) label.dataset.i18n = item.dataset.i18n;
+        else delete label.dataset.i18n;
     });
 }
 
 // öffnet bzw. schließt die Liste; der Klick soll nicht gleich das Schließen per Klick daneben auslösen
-function toggleDifficultyList(event) {
+function toggleCustomSelect(event, name) {
     event.stopPropagation();
-    document.getElementById('difficultyList').classList.toggle('d-none');
+    CUSTOM_SELECTS.filter(other => other != name).forEach(closeCustomSelect);
+    document.getElementById(`${name}List`).classList.toggle('d-none');
 }
 
-function selectDifficulty(difficulty) {
-    saveSetting('difficulty', difficulty);
-    renderDifficulty(difficulty);
-    document.getElementById('difficultyList').classList.add('d-none');
+function closeCustomSelect(name) {
+    document.getElementById(`${name}List`).classList.add('d-none');
 }
 
 /**
- * Zeigt den gewählten Grafikstil im Dropdown an.
- * @param {string} style - pixart | cartoon
+ * Speichert den gewählten Wert und wendet ihn sofort an.
+ * @param {string} name - Einstellung
+ * @param {string} value - Wert aus data-value
  */
-function renderTexture(style) {
-    let label = document.getElementById('textureLabel');
-    label.dataset.i18n = style;
-    label.textContent = t(style);
-    document.querySelectorAll('#textureList li').forEach(item => {
-        item.classList.toggle('selected', item.dataset.value == style);
-    });
-}
-
-function toggleTextureList(event) {
-    event.stopPropagation();
-    document.getElementById('textureList').classList.toggle('d-none');
-}
-
-// Menübilder wechseln sofort, das Spiel ab dem nächsten Levelstart
-function selectTexture(style) {
-    saveSetting('textureStyle', style);
-    renderTexture(style);
-    applyTextureStyle(style);
-    document.getElementById('textureList').classList.add('d-none');
+function selectCustomOption(name, value) {
+    let storedValue = name == 'renderScale' ? Number(value) : value;
+    saveSetting(name, storedValue);
+    renderCustomSelect(name, storedValue);
+    closeCustomSelect(name);
+    applySettings(loadSettings());
 }
 
 // Klick irgendwo anders schließt die Listen
-document.addEventListener('click', () => {
-    document.getElementById('difficultyList').classList.add('d-none');
-    document.getElementById('textureList').classList.add('d-none');
-});
+document.addEventListener('click', () => CUSTOM_SELECTS.forEach(closeCustomSelect));
 
 /**
  * Speichert eine geänderte Einstellung und wendet sie sofort an.
@@ -281,7 +272,8 @@ function changeSetting(input) {
 
 function applySettings(settings) {
     DEBUG_HITBOXES = settings.showHitboxes;
-    applyTextureStyle(settings.textureStyle);
+    applyTextureStyle(settings.textureStyle);   // Menübilder sofort, das Spiel ab dem nächsten Levelstart
+    setRenderScale(settings.renderScale);       // Canvas-Auflösung sofort, auch im laufenden Spiel
     document.getElementById('fpsCounter').classList.toggle('d-none', !settings.showFps);
 }
 

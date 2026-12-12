@@ -273,7 +273,10 @@ class World {
     }
 
     draw(){
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);   // Option "Auflösung": ab hier wird in Spiel-Pixeln gezeichnet
+        this.ctx.imageSmoothingEnabled = currentTextureStyle != 'pixart' || renderScale == 1;   // Pixel-Art beim Vergrößern scharf lassen
+        this.ctx.imageSmoothingQuality = 'high';
+        this.ctx.clearRect(0, 0, getGameCanvasWidth(this.canvas), GAME_HEIGHT);
 
         this.ctx.translate(this.camera_x, 0);
 
@@ -312,7 +315,7 @@ class World {
         let endboss = this.level.enemies.find(enemy => enemy instanceof Endboss);
         if (!endboss || !endboss.isFighting()) return;
         this.endbossBar.setPercentage(endboss.getHealthPercentage());
-        this.endbossBar.alignRight(this.canvas.width);
+        this.endbossBar.alignRight(getGameCanvasWidth(this.canvas));
         this.addToMap(this.endbossBar);
     }
 

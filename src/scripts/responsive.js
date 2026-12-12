@@ -7,6 +7,26 @@ const MAX_GAME_SCALE = 2;      // auf großen Bildschirmen höchstens doppelt so
 const SCREEN_PADDING = 16;     // Mindestabstand zum Fensterrand
 const MAX_GAME_WIDTH = 1080;    // breitester Canvas auf Touch-Geräten (2,25 : 1), man sieht dann mehr vom Level
 const TOUCH_BAR_HEIGHT = 88;   // Leiste mit Touch-Buttons unter dem Canvas (nur Touch-Geräte, siehe style.css)
+const RENDER_SCALES = [1, 2, 3, 4];   // Option "Auflösung": so viele echte Pixel pro Spiel-Pixel zeichnet der Canvas
+
+let renderScale = 2;           // die Spiellogik bleibt in Spiel-Pixeln (720 x 480), nur die Zeichenfläche wird größer
+
+/**
+ * Stellt die Auflösung der Zeichenfläche um (wirkt sofort, auch im laufenden Spiel).
+ * @param {number} scale - Eintrag aus RENDER_SCALES
+ */
+function setRenderScale(scale) {
+    renderScale = RENDER_SCALES.includes(Number(scale)) ? Number(scale) : 2;
+    fitGameToScreen();
+}
+
+/**
+ * @param {HTMLCanvasElement} canvasElement
+ * @returns {number} Breite des Canvas in Spiel-Pixeln (ohne Auflösungsfaktor)
+ */
+function getGameCanvasWidth(canvasElement) {
+    return canvasElement.width / renderScale;
+}
 
 /**
  * Prüft, ob das Gerät per Touch bedient wird (gleiche Bedingung wie die Media Query in style.css).
@@ -67,10 +87,13 @@ function getGameWidth(freeWidth) {
  */
 function setGameWidth(width) {
     let canvasElement = document.getElementById('canvas');
-    if (canvasElement.width != width) {
-        canvasElement.width = width;   // nur bei Änderung setzen, weil das den Canvas leert
+    let bufferWidth = width * renderScale;
+    let bufferHeight = GAME_HEIGHT * renderScale;
+    if (canvasElement.width != bufferWidth || canvasElement.height != bufferHeight) {
+        canvasElement.width = bufferWidth;   // nur bei Änderung setzen, weil das den Canvas leert
+        canvasElement.height = bufferHeight;
     }
-    canvasElement.style.width = `${width}px`;
+    canvasElement.style.width = `${width}px`;   // angezeigt wird weiter in Spiel-Pixeln, das Skalieren macht gameContainer
     document.getElementById('gameContainer').style.width = `${width}px`;
 }
 

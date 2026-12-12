@@ -7,7 +7,7 @@
 //   equippedItems:   { character: "rosa", weapon: "chili" },
 //   chapterBonuses:  { "chapter1": 50 },
 //   language:        "en",
-//   settings:        { difficulty: "normal", textureStyle: "pixart", showFps: false, showHitboxes: false }
+//   settings:        { difficulty: "normal", textureStyle: "pixart", renderScale: 2, showFps: false, showHitboxes: false }
 // }
 const STORAGE_KEY = 'pepe-and-the-chicken-chaos';
 
@@ -123,7 +123,7 @@ function saveLanguage(language) {
 }
 
 // Einstellungen aus dem Optionsmenü
-const DEFAULT_SETTINGS = { difficulty: 'normal', textureStyle: 'pixart', showFps: false, showHitboxes: false };
+const DEFAULT_SETTINGS = { difficulty: 'normal', textureStyle: 'pixart', renderScale: 2, showFps: false, showHitboxes: false };
 
 // fehlende Einstellungen (z. B. nach einem Update) bekommen ihren Standardwert
 function loadSettings() {
