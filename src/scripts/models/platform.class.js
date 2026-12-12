@@ -10,6 +10,12 @@ const PLATFORM_LINK_GAP_MIN = 140;                      // Lücke, über die Pep
 const PLATFORM_LINK_GAP_MAX = 200;
 const PLATFORM_MAX_LINKS = 2;                           // höchstens so oft pro Level direkt von Plattform zu Plattform
 const PLATFORM_SPLIT_GAPS = [450, 450, 600];            // alle anderen Lücken sind zu breit zum Rüberspringen (pro Kapitel; Mond: weitere Sprünge)
+const PLATFORM_MAX_TILES_BY_CHAPTER = [5, 6, 5];        // Hügel: breitere Plattformen, daraus werden Treppen
+const PLATFORM_STAIRS_SHARE = [0, 0.7, 0];              // so viele Plattformen (ab PLATFORM_STAIRS_MIN_TILES) werden zur Treppe, pro Kapitel
+const PLATFORM_STAIRS_MIN_TILES = 4;                    // eine Treppe: untere Stufe mind. 2 Kacheln, obere mind. 3 (1 Kachel überlappt)
+const PLATFORM_STEP_LOW_Y = [300, 308];                 // untere Stufe: 139 - 147 px über dem Boden, vom Boden aus erreichbar
+const PLATFORM_STEP_HIGH_Y = [240, 244];                // obere Stufe: 203 - 207 px, nur über die untere Stufe erreichbar (Sprung max. 195);
+                                                        // höher geht nicht, sonst steht Pepe hinter der Anzeige oben links
 
 class Platform extends DrawableObject {
     tiles = [];
@@ -61,11 +67,12 @@ class Platform extends DrawableObject {
      * @param {number} maxX - späteste rechte Kante
      * @param {string} style - Optik des Kapitels
      * @param {number} splitGap - Mindestbreite der Lücken, über die man nicht springen kann
+     * @param {number} [maxTiles] - breiteste Plattform in Kacheln
      * @returns {Platform[]}
      */
-    static spawnRandom(amount, minX, maxX, style, splitGap = PLATFORM_SPLIT_GAPS[0]) {
+    static spawnRandom(amount, minX, maxX, style, splitGap = PLATFORM_SPLIT_GAPS[0], maxTiles = PLATFORM_MAX_TILES) {
         let range = maxX - minX;
-        let tiles = Array.from({ length: amount }, () => Platform.randomInt(PLATFORM_MIN_TILES, PLATFORM_MAX_TILES));
+        let tiles = Array.from({ length: amount }, () => Platform.randomInt(PLATFORM_MIN_TILES, maxTiles));
         while (tiles.length > 0 && Platform.neededSpace(tiles, splitGap) > range) {
             Platform.shrink(tiles);
         }
@@ -74,11 +81,45 @@ class Platform extends DrawableObject {
         let platforms = [];
         let x = minX + slack;
         tiles.forEach((tileCount, i) => {
-            let y = Platform.randomInt(PLATFORM_MIN_Y / 4, PLATFORM_MAX_Y / 4) * 4;   // im 4-px-Raster
+            let y = Platform.randomY([PLATFORM_MIN_Y, PLATFORM_MAX_Y]);
             platforms.push(new Platform(Math.round(x), y, tileCount, style));
             x += tileCount * PLATFORM_TILE_SIZE + (gaps[i] || 0);
         });
         return platforms;
+    }
+
+    /**
+     * Macht aus breiten Plattformen Treppen: eine niedrige Stufe und eine hohe, die eine Kachel überlappen.
+     * Die Treppe bleibt auf der Fläche der alten Plattform, so gelten die Lücken-Regeln weiter.
+     * @param {Platform[]} platforms - aus spawnRandom
+     * @param {number} share - Anteil der breiten Plattformen, die zur Treppe werden (aufgerundet)
+     * @param {string} style - Optik des Kapitels
+     * @returns {Platform[]} nach x sortiert
+     */
+    static buildStairs(platforms, share, style) {
+        let wide = platforms.filter(platform => platform.width >= PLATFORM_STAIRS_MIN_TILES * PLATFORM_TILE_SIZE);
+        let chosen = wide.sort(() => Math.random() - 0.5).slice(0, Math.ceil(wide.length * share));
+        return platforms.flatMap(platform => {
+            let tiles = platform.width / PLATFORM_TILE_SIZE;
+            if (!chosen.includes(platform)) return [platform];
+            let lowTiles = Platform.randomInt(2, tiles - 2);
+            let highTiles = tiles - lowTiles + 1;
+            let isAscending = Math.random() < 0.5;   // aufwärts nach rechts oder nach links
+            let lowX = isAscending ? platform.positionX : platform.positionX + (highTiles - 1) * PLATFORM_TILE_SIZE;
+            let highX = isAscending ? platform.positionX + (lowTiles - 1) * PLATFORM_TILE_SIZE : platform.positionX;
+            return [
+                new Platform(lowX, Platform.randomY(PLATFORM_STEP_LOW_Y), lowTiles, style),
+                new Platform(highX, Platform.randomY(PLATFORM_STEP_HIGH_Y), highTiles, style)
+            ].sort((a, b) => a.positionX - b.positionX);
+        });
+    }
+
+    /**
+     * @param {number[]} range - [kleinstes, größtes] y
+     * @returns {number} zufällige Höhe im 4-px-Raster
+     */
+    static randomY(range) {
+        return Platform.randomInt(range[0] / 4, range[1] / 4) * 4;
     }
 
     /**

@@ -17,6 +17,7 @@ const DEFAULT_CHILIS_PER_CHICKEN = 4 / 3;                       // Boden-Chilis:
 const DEFAULT_ENEMY_SPEED = 1;                                  // Faktor auf das Grundtempo von Chickens und Küken
 const DEFAULT_PLATFORMS_PER_SEGMENT = 1;                        // Plattformen (zweite Ebene) pro Abschnitt
 const PLATFORM_BOSS_DISTANCE = 400;                             // vor dem Endboss bleibt der Boden frei von Plattformen
+const HUNTER_MIN_PLATFORM_WIDTH = 192;                          // Jäger nur auf Plattformen ab 3 Kacheln (schmale Treppenstufen sind zu eng)
 const PLATFORM_HUNTERS_PER_LEVEL = 3;                           // so viele HunterChickens patrouillieren pro Level auf Plattformen (höchstens 1 pro Plattform)
 const VULTURES_PER_CHAPTER = [1, 2, 2];                        // Geier pro Level je Kapitel
 const VULTURE_SPAWN_MIN_X = 900;                                // erster Geier erst ein Stück nach dem Start
@@ -117,7 +118,9 @@ function createLevel(config, chapterIndex, isFinale = false) {
     let layers = BACKGROUND_LAYER_FILES.map(file => `${config.backgroundFolder}/${file}`);
     let clouds = CLOUD_FILES.map(file => `${config.backgroundFolder}/${file}`);
     let missingCoins = LEVEL_COINS - loadSavedCoins(config.id);   // bereits gesicherte Coins werden nicht neu gespawnt
-    let platforms = Platform.spawnRandom(rules.platforms, ENEMY_SPAWN_MIN_X, rules.endX - PLATFORM_BOSS_DISTANCE, PLATFORM_STYLES[chapterIndex], PLATFORM_SPLIT_GAPS[chapterIndex]);
+    let platforms = Platform.spawnRandom(rules.platforms, ENEMY_SPAWN_MIN_X, rules.endX - PLATFORM_BOSS_DISTANCE, PLATFORM_STYLES[chapterIndex],
+        PLATFORM_SPLIT_GAPS[chapterIndex], PLATFORM_MAX_TILES_BY_CHAPTER[chapterIndex]);
+    platforms = Platform.buildStairs(platforms, PLATFORM_STAIRS_SHARE[chapterIndex], PLATFORM_STYLES[chapterIndex]);   // Hügel: Treppen nach oben
     let cacti = Cactus.spawnRandom(rules.cacti, CACTUS_SPAWN_MIN_X, rules.endX - CACTUS_BOSS_DISTANCE);
     let coins = createCoins(missingCoins, platforms, spawnMaxX);
     let groundEnemies = [
@@ -130,7 +133,7 @@ function createLevel(config, chapterIndex, isFinale = false) {
     let level = new Level(
         [
             ...groundEnemies,
-            ...HunterChicken.spawnOnPlatforms(platforms, rules.platformChickens, rules.speed),
+            ...HunterChicken.spawnOnPlatforms(platforms.filter(p => p.width >= HUNTER_MIN_PLATFORM_WIDTH), rules.platformChickens, rules.speed),
             ...Vulture.spawnRandom(rules.vultures, VULTURE_SPAWN_MIN_X, rules.endX - VULTURE_BOSS_DISTANCE, rules.speed),
             new Endboss(rules.endX + 1, chapterIndex, isFinale)
         ],
