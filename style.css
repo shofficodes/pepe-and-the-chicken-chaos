@@ -2434,3 +2434,131 @@ html[data-texture="cartoon"] .reset-dialog-box .retry-btn:focus-visible {
         transition: none;
     }
 }
+
+/* ---------- Cartoon-Ingame-Fenster: Pause, Gewonnen, Game Over (Vorlage: assets/cartoon/imgs/ui/ingame/menu.css) ---------- */
+
+html[data-texture="cartoon"] .end-screen {
+    container-type: size;
+    gap: 0;
+    background-color: #31183085;
+    backdrop-filter: blur(1.5px);
+    font-family: 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+    font-weight: bold;
+    letter-spacing: normal;
+}
+
+html[data-texture="cartoon"] .end-screen.you-win {
+    background-color: #ffe48625;
+    backdrop-filter: none;
+}
+
+html[data-texture="cartoon"] .end-screen h2 {
+    display: flex;
+    align-items: center;
+    margin: 0 0 4cqw;
+    font: bold italic 12cqw / 1 'SignPainter', 'Brush Script MT', cursive;
+    text-transform: none;
+    letter-spacing: normal;
+    color: #d8340d;
+    text-shadow: none;
+    -webkit-text-stroke: 1.35cqw #fff1cd;
+    paint-order: stroke;
+    filter: drop-shadow(0 0.55cqw #d67532) drop-shadow(0 0.55cqw 0.45cqw #54203b77);
+}
+
+/* Gewonnen: Stern-Coins links und rechts vom Titel */
+html[data-texture="cartoon"] .you-win h2::before,
+html[data-texture="cartoon"] .you-win h2::after {
+    content: '';
+    width: 7cqw;
+    height: 7cqw;
+    margin: 0 2cqw;
+    background: url('assets/cartoon/imgs/ui/ingame/art/star_coin.png') center / contain no-repeat;
+    transform: rotate(-15deg);
+}
+
+html[data-texture="cartoon"] .you-win h2::after {
+    transform: rotate(15deg);
+}
+
+html[data-texture="cartoon"] .end-screen-buttons {
+    width: auto;
+    grid-template-columns: repeat(2, 25cqw);
+    gap: 2.2cqw;
+}
+
+html[data-texture="cartoon"] .pause-buttons {
+    width: 34cqw;
+    gap: 2.2cqw;
+}
+
+html[data-texture="cartoon"] .end-screen .retry-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1cqw;
+    width: 100%;
+    height: 7cqw;
+    padding: 0;
+    font: inherit;
+    font-size: 3cqw;
+    text-transform: none;
+    letter-spacing: normal;
+    text-shadow: none;
+    color: #853318;
+    background: linear-gradient(#fff6dd, #ffd499);
+    border: 0.4cqw solid #fff3d4;
+    border-radius: 5cqw;
+    box-shadow: 0 0.55cqw #c66a36, 0 1cqw 0.7cqw #52243166;
+    transition: transform 0.16s, filter 0.16s;
+}
+
+html[data-texture="cartoon"] .end-screen .retry-btn::before {
+    content: '↻';
+    font: bold 3.5cqw Arial, sans-serif;
+    color: #d23b15;
+}
+
+html[data-texture="cartoon"] .end-screen .retry-btn[data-icon="menu"]::before {
+    content: '⌂';
+}
+
+html[data-texture="cartoon"] .end-screen .retry-btn[data-icon="quit"]::before {
+    content: '↩';
+}
+
+/* Weiter / Nächstes Level: grün und über die volle Breite */
+html[data-texture="cartoon"] .end-screen .next-btn {
+    grid-column: 1 / -1;
+    color: #fff;
+    background: linear-gradient(#acd642, #60951c);
+    border-color: #e7f69a;
+    text-shadow: 0 0.2cqw #416c12;
+    box-shadow: 0 0.55cqw #477619, 0 1cqw 0.7cqw #52243166;
+}
+
+html[data-texture="cartoon"] .end-screen .next-btn::before {
+    content: '▶';
+    font-size: 2.7cqw;
+    color: #fff;
+}
+
+html[data-texture="cartoon"] .end-screen .retry-btn:is(:hover, :focus-visible) {
+    transform: translateY(-3%) scale(1.045);
+    filter: brightness(1.08);
+}
+
+html[data-texture="cartoon"] .end-screen .retry-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 0.2cqw #c66a36;
+}
+
+html[data-texture="cartoon"] .end-screen .next-btn:active {
+    box-shadow: 0 0.2cqw #477619;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-texture="cartoon"] .end-screen .retry-btn {
+        transition: none;
+    }
+}

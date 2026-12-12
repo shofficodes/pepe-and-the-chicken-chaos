@@ -1,0 +1,30 @@
+body{margin:0;background:#372638;display:grid;place-content:center;min-height:100dvh;font:bold 16px 'Chalkboard SE','Trebuchet MS',sans-serif}
+main{width:min(100vw,calc(150dvh - 72px));aspect-ratio:3/2;position:relative;container-type:inline-size;overflow:hidden}
+.scene{position:absolute;inset:0;background:url(art/hills.png) center/cover}
+.scene>img{position:absolute;bottom:6%;height:18%;left:13%;filter:drop-shadow(0 .4cqw .25cqw #612a2c66)}
+.scene .hen{left:76%;height:12%}.scene .pepper{height:8%;left:65%}
+.win .hen,.win .pepper,.scene section{display:none}
+main.scene{background:none}.win .hero{bottom:13%}
+aside{position:absolute;top:3%;left:3%;font-size:3cqw;color:white;text-shadow:0 .2cqw .4cqw #512835}
+aside div{display:flex;align-items:center;gap:1cqw;height:5cqw}
+aside div:first-child{color:#eb3922;font-size:5cqw}
+aside img{width:4cqw;height:4cqw;object-fit:contain}
+i{border:.46cqw solid #fff1cd;border-radius:4cqw;width:15cqw;height:2.4cqw;background:#e84229}
+aside div:nth-child(2) i{background:linear-gradient(90deg,#ff9829 60%,#bc8365 60%)}
+.over i{background:#bc8365}
+section{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:#31183085;backdrop-filter:blur(1.5px)}
+.win section{background:#ffe48625;backdrop-filter:none}
+h1{font:bold italic 12cqw/1 'SignPainter','Brush Script MT',cursive;color:#d8340d;-webkit-text-stroke:1.35cqw #fff1cd;paint-order:stroke;filter:drop-shadow(0 .55cqw #d67532) drop-shadow(0 .55cqw .45cqw #54203b77);margin:0 0 4cqw}
+.win h1:before,.win h1:after{content:'';display:inline-block;background:url(art/star_coin.png) center/contain no-repeat;width:7cqw;height:7cqw;margin:0 2cqw;transform:rotate(-15deg)}
+.win h1:after{transform:rotate(15deg)}
+nav{display:grid;grid-template-columns:repeat(2,25cqw);gap:2.2cqw}
+button,a{cursor:pointer;font:inherit;border:0;transition:transform .16s,filter .16s}
+nav button{font-size:3cqw;border-radius:5cqw;border:.4cqw solid #fff3d4;color:#853318;background:linear-gradient(#fff6dd,#ffd499);box-shadow:0 .55cqw #c66a36,0 1cqw .7cqw #52243166;height:7cqw;display:flex;align-items:center;justify-content:center;gap:1cqw}
+nav button:before{content:'↻';font:bold 3.5cqw Arial;color:#d23b15}
+nav .menu:before{content:'⌂'}.quit:before{content:'↩'}
+nav :is(.next,.resume){background:linear-gradient(#acd642,#60951c);color:white;border-color:#e7f69a;text-shadow:0 .2cqw #416c12;box-shadow:0 .55cqw #477619,0 1cqw .7cqw #52243166;grid-column:1/-1}
+nav :is(.next,.resume):before{content:'▶';color:white;font-size:2.7cqw}
+.pause nav{grid-template-columns:34cqw}
+button:is(:hover,:focus-visible){transform:translateY(-3%) scale(1.045);filter:brightness(1.08)}
+footer{height:48px;display:flex;align-items:center;justify-content:center;gap:3vw}
+footer>*{color:#fff3dc;text-decoration:none;background:none}footer .on,footer a:hover{color:#ffb152}

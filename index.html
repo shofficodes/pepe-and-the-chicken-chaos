@@ -248,26 +248,26 @@
         <div id="pauseScreen" class="end-screen pause-screen d-none">
             <h2 data-i18n="pause">Pause</h2>
             <div class="pause-buttons">
-                <button class="retry-btn pause-btn next-btn" onclick="continueGame()" data-i18n="continue">Weiter</button>
-                <button class="retry-btn pause-btn" onclick="retryFromPause()" data-i18n="retry">Neustart</button>
-                <button class="retry-btn pause-btn" onclick="quitGame()" data-i18n="quit">Beenden</button>
+                <button class="retry-btn pause-btn next-btn" onclick="continueGame()" data-icon="play" data-i18n="continue">Weiter</button>
+                <button class="retry-btn pause-btn" onclick="retryFromPause()" data-icon="retry" data-i18n="retry">Neustart</button>
+                <button class="retry-btn pause-btn" onclick="quitGame()" data-icon="quit" data-i18n="quit">Beenden</button>
             </div>
         </div>
 
         <div id="gameOverScreen" class="end-screen d-none">
             <h2 data-i18n="gameOver">Game Over</h2>
             <div class="end-screen-buttons">
-                <button class="retry-btn" onclick="backToMenu()" data-i18n="menu">Menü</button>
-                <button class="retry-btn" onclick="restartGame()" data-i18n="retry">Neustart</button>
+                <button class="retry-btn" onclick="backToMenu()" data-icon="menu" data-i18n="menu">Menü</button>
+                <button class="retry-btn" onclick="restartGame()" data-icon="retry" data-i18n="retry">Neustart</button>
             </div>
         </div>
 
         <div id="youWinScreen" class="end-screen you-win d-none">
             <h2 data-i18n="youWin">Gewonnen!</h2>
             <div class="end-screen-buttons">
-                <button class="retry-btn" onclick="backToMenu()" data-i18n="menu">Menü</button>
-                <button class="retry-btn" onclick="restartGame()" data-i18n="retry">Neustart</button>
-                <button class="retry-btn next-btn" onclick="nextLevel()" data-i18n="nextLevel">Nächstes Level</button>
+                <button class="retry-btn" onclick="backToMenu()" data-icon="menu" data-i18n="menu">Menü</button>
+                <button class="retry-btn" onclick="restartGame()" data-icon="retry" data-i18n="retry">Neustart</button>
+                <button class="retry-btn next-btn" onclick="nextLevel()" data-icon="play" data-i18n="nextLevel">Nächstes Level</button>
             </div>
         </div>
 
