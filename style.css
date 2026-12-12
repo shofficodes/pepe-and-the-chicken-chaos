@@ -1086,21 +1086,23 @@ html[data-texture="cartoon"] body * {
     image-rendering: auto;
 }
 
-/* --- Cartoon-Hauptmenü: eigenes Layout mit Bildern aus assets/cartoon/imgs/ui/main_menu ---
+/* --- Cartoon-Hauptmenü und Levelauswahl: eigenes Layout mit Bildern aus assets/cartoon/imgs/ui/main_menu ---
    Die Bühne (#mainMenu) ist immer 3:2 und zentriert, alle Positionen in Prozent der Bühne. */
 .cartoon-menu-art,
 .menu-links-divider {
     display: none;
 }
 
-html[data-texture="cartoon"] .menu[data-screen="mainMenu"] {
+html[data-texture="cartoon"] .menu[data-screen="mainMenu"],
+html[data-texture="cartoon"] .menu[data-screen="levelMenu"] {
     --stage-width: min(100cqw, 150cqh);
     --stage-height: min(100cqh, 66.667cqw);
     container-type: size;
     background: #d8b4c8 url('assets/cartoon/imgs/ui/main_menu/art/background.png') center / cover no-repeat;
 }
 
-html[data-texture="cartoon"] #mainMenu {
+html[data-texture="cartoon"] #mainMenu,
+html[data-texture="cartoon"] #levelMenu {
     container-type: size;
     position: relative;
     display: block;
@@ -1109,7 +1111,8 @@ html[data-texture="cartoon"] #mainMenu {
     padding: 0;
 }
 
-html[data-texture="cartoon"] #mainMenu.d-none {
+html[data-texture="cartoon"] #mainMenu.d-none,
+html[data-texture="cartoon"] #levelMenu.d-none {
     display: none;
 }
 
@@ -1343,7 +1346,7 @@ html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .language-switch {
     z-index: 1;
 }
 
-html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"]) .flag-btn {
     width: calc(var(--stage-width) * 0.0781);
     height: calc(var(--stage-height) * 0.1172);
     opacity: 0.7;
@@ -1352,20 +1355,209 @@ html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn {
     transition: transform 0.18s, opacity 0.18s;
 }
 
-html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn img {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"]) .flag-btn img {
     display: none;
 }
 
-html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn[data-language="de"] {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"]) .flag-btn[data-language="de"] {
     background-image: url('assets/cartoon/imgs/ui/main_menu/language/de.png');
 }
 
-html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn[data-language="en"] {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"]) .flag-btn[data-language="en"] {
     background-image: url('assets/cartoon/imgs/ui/main_menu/language/en.png');
 }
 
-html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn.active,
-html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn:hover {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"]) .flag-btn.active,
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"]) .flag-btn:hover {
     opacity: 1;
     transform: translateY(-3%) scale(1.05);
+}
+
+/* --- Cartoon-Levelauswahl (assets/cartoon/imgs/ui/level_menu, Vorlage preview.html) ---
+   cqw = Prozent der Bühnenbreite, die Bühne ist wie im Hauptmenü immer 3:2 */
+html[data-texture="cartoon"] .menu[data-screen="levelMenu"] .language-switch {
+    top: calc((100cqh - var(--stage-height)) / 2 + var(--stage-height) * 0.03);
+    right: calc((100cqw - var(--stage-width)) / 2 + var(--stage-width) * 0.04);
+    gap: calc(var(--stage-width) * 0.01);
+    z-index: 1;
+}
+
+html[data-texture="cartoon"] .menu[data-screen="levelMenu"] .flag-btn {
+    width: calc(var(--stage-width) * 0.06);
+    height: calc(var(--stage-width) * 0.06);
+}
+
+html[data-texture="cartoon"] #levelMenu {
+    font-family: 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+    font-weight: bold;
+    letter-spacing: normal;
+    color: #82361d;
+}
+
+html[data-texture="cartoon"] #levelMenu * {
+    box-sizing: border-box;
+}
+
+/* Überschrift steckt im Bild, Text bleibt für Screenreader */
+html[data-texture="cartoon"] #levelMenu .menu-subtitle {
+    width: 30%;
+    height: 10cqw;
+    margin: 0.9cqw auto 1.4cqw;
+    font-size: 1px;
+    color: transparent;
+    text-shadow: none;
+    background: url('assets/cartoon/imgs/ui/level_menu/art/title.png') center / contain no-repeat;
+    filter: drop-shadow(0 0.35cqw 0.3cqw #76312c55);
+}
+
+html[data-texture="cartoon"] #levelMenu .chapter-list {
+    flex-direction: row;
+    justify-content: center;
+    gap: 2.2cqw;
+}
+
+html[data-texture="cartoon"] #levelMenu .chapter {
+    position: relative;
+    width: 29%;
+    padding-bottom: 1.55cqw;
+    text-align: center;
+    background: linear-gradient(#fff5d8, #ffdaa7);
+    border: 0.56cqw solid #fff1d3;
+    border-radius: 3cqw;
+    box-shadow: 0 0.55cqw #ce7549, 0 1.2cqw 1cqw #75342f66;
+}
+
+html[data-texture="cartoon"] #levelMenu .chapter-art {
+    display: block;
+    width: 100%;
+    border-radius: 2.4cqw 2.4cqw 0 0;
+}
+
+html[data-texture="cartoon"] #levelMenu .chapter-badge {
+    position: absolute;
+    top: 13.6cqw;
+    left: 25%;
+    width: 50%;
+    font: 700 1.38cqw / 2.5cqw 'Arial Rounded MT Bold', sans-serif;
+    letter-spacing: 0.1cqw;
+    text-transform: uppercase;
+    color: white;
+    background-color: #ad4925;
+    border-radius: 2cqw;
+    box-shadow: 0 0.18cqw 0.3cqw #70312444;
+}
+
+html[data-texture="cartoon"] #levelMenu .chapter:nth-child(2) .chapter-badge {
+    background-color: #436234;
+}
+
+html[data-texture="cartoon"] #levelMenu .chapter:nth-child(3) .chapter-badge {
+    background-color: #624182;
+}
+
+html[data-texture="cartoon"] #levelMenu .chapter-title {
+    margin: 0.45cqw 0 1.1cqw;
+    font-size: 3.05cqw;
+    font-weight: bold;
+    line-height: 1.15;
+    letter-spacing: -0.08cqw;
+    color: inherit;
+    text-shadow: none;
+}
+
+html[data-texture="cartoon"] #levelMenu .chapter-levels {
+    display: grid;
+    grid-template-columns: repeat(2, 9.3cqw);
+    gap: 1.15cqw 2.1cqw;
+    justify-content: center;
+}
+
+html[data-texture="cartoon"] #levelMenu .level-btn {
+    width: 100%;
+    height: 8.6cqw;
+    padding: 0 0 0.65cqw;
+    font-size: 4.65cqw;
+    line-height: 1;
+    color: #a23a14;
+    text-shadow: 0 0.18cqw #fff6cf;
+    background: url('assets/cartoon/imgs/ui/level_menu/buttons/open.png') center / 100% 100% no-repeat;
+    border: none;
+    box-shadow: none;
+    transition: transform 0.16s, filter 0.16s;
+}
+
+html[data-texture="cartoon"] #levelMenu .level-btn.current {
+    background-image: url('assets/cartoon/imgs/ui/level_menu/buttons/current.png');
+}
+
+html[data-texture="cartoon"] #levelMenu .level-btn.locked {
+    color: #775b77;
+    text-shadow: none;
+    background-image: url('assets/cartoon/imgs/ui/level_menu/buttons/locked.png');
+    cursor: default;
+}
+
+html[data-texture="cartoon"] #levelMenu .level-btn:not(.locked):is(:hover, :focus-visible),
+html[data-texture="cartoon"] #levelMenu .back-btn:is(:hover, :focus-visible) {
+    transform: translateY(-4%) scale(1.055);
+    filter: brightness(1.08) drop-shadow(0 0.4cqw 0.25cqw #73262255);
+}
+
+html[data-texture="cartoon"] #levelMenu .level-btn:not(.locked):active,
+html[data-texture="cartoon"] #levelMenu .back-btn:active {
+    transform: scale(0.95);
+}
+
+html[data-texture="cartoon"] #levelMenu .level-master-coin,
+html[data-texture="cartoon"] #levelMenu .level-check,
+html[data-texture="cartoon"] #levelMenu .level-lock {
+    position: absolute;
+    inset: auto;
+    margin: 0;
+    opacity: 1;
+    filter: drop-shadow(0 0.18cqw 0.15cqw #672d2277);
+    pointer-events: none;
+}
+
+html[data-texture="cartoon"] #levelMenu .level-master-coin {
+    top: -0.65cqw;
+    right: -0.78cqw;
+    width: 3.1cqw;
+}
+
+html[data-texture="cartoon"] #levelMenu .level-check {
+    bottom: -0.38cqw;
+    left: -0.53cqw;
+    width: 2.9cqw;
+}
+
+html[data-texture="cartoon"] #levelMenu .level-lock {
+    top: -0.24cqw;
+    right: -0.22cqw;
+    width: 2.25cqw;
+}
+
+html[data-texture="cartoon"] #levelMenu .back-btn {
+    position: absolute;
+    bottom: 2.5%;
+    left: 37%;
+    width: 26%;
+    height: 10%;
+    padding: 0 0 0.5cqw 3cqw;
+    font-size: 3.2cqw;
+    letter-spacing: normal;
+    text-transform: none;
+    text-shadow: none;
+    color: inherit;
+    background: url('assets/cartoon/imgs/ui/level_menu/buttons/back.png') center / 100% 100% no-repeat;
+    border: none;
+    box-shadow: none;
+    transition: transform 0.16s, filter 0.16s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-texture="cartoon"] #levelMenu .level-btn,
+    html[data-texture="cartoon"] #levelMenu .back-btn {
+        transition: none;
+    }
 }

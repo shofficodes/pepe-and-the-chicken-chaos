@@ -1,0 +1,41 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pepe · Level</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#392338;display:grid;place-items:center;min-height:100dvh}main{width:min(100vw,150dvh);aspect-ratio:3/2;container-type:inline-size;background:url(../main_menu/art/background.png) center/cover;position:relative;overflow:hidden;color:#82361d;font-family:'Chalkboard SE','Arial Rounded MT Bold',sans-serif;font-weight:bold}
+button{color:inherit;border:0;background:none;padding:0;cursor:pointer;font:inherit;transition:transform .16s,filter .16s}button:enabled:is(:hover,:focus-visible){transform:translateY(-4%) scale(1.055);filter:brightness(1.08) drop-shadow(0 .4cqw .25cqw #73262255)}button:active{scale:.95}button:disabled{cursor:default}
+.title{display:block;width:30%;margin:.9% auto 1.4%;filter:drop-shadow(0 .35cqw .3cqw #76312c55)}
+nav{position:absolute;right:4%;top:3%;display:flex;gap:1cqw}nav img{display:block;width:6cqw}nav button{opacity:.68}nav [aria-pressed=true]{opacity:1;border-radius:100%;box-shadow:0 0 0 .25cqw gold}
+section{display:flex;justify-content:center;gap:2.2cqw}article{width:29%;position:relative;border:.56cqw solid #fff1d3;background:linear-gradient(#fff5d8,#ffdaa7);border-radius:3cqw;box-shadow:0 .55cqw #ce7549,0 1.2cqw 1cqw #75342f66;text-align:center;padding-bottom:1.55cqw}
+.land{width:100%;display:block;border-radius:2.4cqw 2.4cqw 0 0}
+h2{font-size:3.05cqw;line-height:1.15;margin:.45cqw 0 1.1cqw;letter-spacing:-.08cqw}
+small{display:block;position:absolute;top:13.6cqw;left:25%;width:50%;font:700 1.38cqw/2.5cqw 'Arial Rounded MT Bold',sans-serif;color:white;background:#ad4925;letter-spacing:.1cqw;border-radius:2cqw;box-shadow:0 .18cqw .3cqw #70312444}article:nth-child(2) small{background:#436234}article:nth-child(3) small{background:#624182}
+.grid{display:grid;grid-template-columns:repeat(2,9.3cqw);gap:1.15cqw 2.1cqw;justify-content:center}
+.cell{height:8.6cqw;position:relative;background:url(buttons/open.png) center/100% 100%;font-size:4.65cqw;line-height:1;padding-bottom:.65cqw;color:#a23a14;text-shadow:0 .18cqw #fff6cf}
+.cell:disabled{background-image:url(buttons/locked.png);color:#775b77;text-shadow:none}
+.cell.current{background-image:url(buttons/current.png)}
+.cell img{position:absolute;right:-.78cqw;width:3.1cqw;top:-.65cqw;filter:drop-shadow(0 .18cqw .15cqw #672d2277)}
+.cell img.check{left:-.53cqw;bottom:-.38cqw;top:auto;width:2.9cqw}
+.cell img.lock{width:2.25cqw;top:-.24cqw;right:-.22cqw}
+#back{position:absolute;bottom:2.5%;left:37%;background:url(buttons/back.png) center/100% 100%;width:26%;height:10%;padding:0 0 .5cqw 3cqw;font-size:3.2cqw}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main><img class="title" src="art/title.png" alt="Level"><nav><button aria-pressed="true"><img src="../main_menu/language/de.png" alt="Deutsch"></button><button aria-pressed="false"><img src="../main_menu/language/en.png" alt="English"></button></nav><section></section><button id="back">Zurück</button></main>
+<script>
+const section=document.querySelector('section'),languages=document.querySelectorAll('nav button')
+function render(en){
+document.documentElement.lang=en?'en':'de'
+languages.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===en)))
+section.replaceChildren()
+for(let c=0;c<3;c++){
+let a=document.createElement('article'),name=(en?['The Desert','The Hills','The Moon']:['Die Wüste','Die Hügel','Der Mond'])[c]
+a.innerHTML='<img class="land" alt="" src="art/'+['desert','hills','moon'][c]+'.png"><small>'+(en?'CHAPTER ':'KAPITEL ')+(c+1)+'</small><h2>'+name+'</h2><div class="grid"></div>'
+for(let i=1;i<=4;i++){
+let n=c*4+i,b=document.createElement('button')
+b.className='cell'+(n===5?' current':'');b.disabled=n>5
+b.setAttribute('aria-label',name+' · Level '+i)
+b.innerHTML=i+(n<5?'<img class="check" alt="✓" src="badges/check.png">':'')+([1,3].includes(n)?'<img alt="★" src="badges/star_coin.png">':'')+(n>5?'<img class="lock" alt="" src="badges/lock.png">':'')
+a.lastChild.append(b)
+}section.append(a)}
+document.querySelector('#back').textContent=en?'Back':'Zurück'}
+languages.forEach((b,i)=>b.onclick=()=>render(i));render(0)
+document.querySelector('#back').onclick=()=>location.href='../main_menu/hover-preview.html'
+</script></html>

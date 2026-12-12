@@ -1,11 +1,28 @@
+const LEVEL_MENU_ASSETS = 'assets/cartoon/imgs/ui/level_menu/';   // nur im Grafikstil Cartoon, kein Pixart-Gegenstück
+const CHAPTER_ARTS = ['desert', 'hills', 'moon'];
+
 function chapterTemplate(chapter, chapterIndex) {
     let buttons = '';
     for (let level = 1; level <= chapter.levels; level++) {
         buttons += levelButtonTemplate(chapterIndex + 1, level);
     }
+    if (currentTextureStyle == 'cartoon') {
+        return cartoonChapterTemplate(chapter, chapterIndex, buttons);
+    }
     return `
         <div class="chapter">
             <h3 class="chapter-title">${t('chapter')} ${chapterIndex + 1}: ${t(chapter.titleKey)}</h3>
+            <div class="chapter-levels">${buttons}</div>
+        </div>`;
+}
+
+// Karte mit Landschaftsbild, Kapitel-Schild und Name, darunter die Level im 2x2-Raster
+function cartoonChapterTemplate(chapter, chapterIndex, buttons) {
+    return `
+        <div class="chapter">
+            <img class="chapter-art" data-cartoon-only src="${LEVEL_MENU_ASSETS}art/${CHAPTER_ARTS[chapterIndex]}.png" alt="">
+            <span class="chapter-badge">${t('chapter')} ${chapterIndex + 1}</span>
+            <h3 class="chapter-title">${t(chapter.titleKey)}</h3>
             <div class="chapter-levels">${buttons}</div>
         </div>`;
 }
@@ -15,25 +32,40 @@ function levelButtonTemplate(chapterNumber, level) {
     let levelNumber = getLevelNumber(chapterNumber, level);
     let levelId = getLevelId(chapterNumber, level);
     if (hasLevel(levelNumber) && isLevelUnlocked(levelNumber)) {
+        let current = isCurrentLevel(levelNumber, levelId) ? ' current' : '';
         return `
-            <button class="level-btn" onclick="startGame(${levelNumber})">
+            <button class="level-btn${current}" onclick="startGame(${levelNumber})">
                 ${level}
                 ${levelProgressTemplate(levelId)}
             </button>`;
     }
-    return `<button class="level-btn locked">${level}</button>`;
+    return `<button class="level-btn locked">${level}${levelLockTemplate()}</button>`;
+}
+
+// das nächste zu spielende Level: höchstes freigeschaltetes, solange es noch nicht geschafft ist
+function isCurrentLevel(levelNumber, levelId) {
+    return levelNumber == getHighestUnlockedLevel() && !isLevelCompleted(levelId);
 }
 
 // Haken für abgeschlossen, MasterCoin oben rechts, wenn er gesammelt ist
 function levelProgressTemplate(levelId) {
+    let isCartoon = currentTextureStyle == 'cartoon';
     let html = '';
     if (isLevelCompleted(levelId)) {
-        html += `<img class="level-check" src="${styledAsset('assets/pixart/imgs/ui/icons/check.png')}" alt="">`;
+        let src = isCartoon ? `${LEVEL_MENU_ASSETS}badges/check.png` : styledAsset('assets/pixart/imgs/ui/icons/check.png');
+        html += `<img class="level-check" ${isCartoon ? 'data-cartoon-only' : ''} src="${src}" alt="">`;
     }
     if (hasSavedMasterCoin(levelId)) {
-        html += `<img class="level-master-coin" src="${styledAsset('assets/pixart/imgs/coin_complete/spin/coin_1.png')}" alt="">`;
+        let src = isCartoon ? `${LEVEL_MENU_ASSETS}badges/star_coin.png` : styledAsset('assets/pixart/imgs/coin_complete/spin/coin_1.png');
+        html += `<img class="level-master-coin" ${isCartoon ? 'data-cartoon-only' : ''} src="${src}" alt="">`;
     }
     return html;
+}
+
+// Schloss gibt es nur im Cartoon-Stil, Pixart zeigt gesperrte Level nur grau
+function levelLockTemplate() {
+    if (currentTextureStyle != 'cartoon') return '';
+    return `<img class="level-lock" data-cartoon-only src="${LEVEL_MENU_ASSETS}badges/lock.png" alt="">`;
 }
 
 function shopItemTemplate(item) {

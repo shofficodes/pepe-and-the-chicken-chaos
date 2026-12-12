@@ -22,7 +22,7 @@ function styledAsset(path) {
 function applyTextureStyle(style) {
     currentTextureStyle = TEXTURE_STYLES.includes(style) ? style : DEFAULT_TEXTURE_STYLE;
     document.documentElement.dataset.texture = currentTextureStyle;   // CSS: Hintergründe und Schärfe je Stil
-    document.querySelectorAll('img').forEach(img => {
+    document.querySelectorAll('img:not([data-cartoon-only])').forEach(img => {   // Cartoon-only-Bilder (Levelauswahl) haben kein Pixart-Gegenstück
         let original = toPixartPath(img.getAttribute('src'));
         if (original) img.src = styledAsset(original);
     });
