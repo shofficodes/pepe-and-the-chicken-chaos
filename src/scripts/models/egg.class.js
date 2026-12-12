@@ -19,18 +19,18 @@ class Egg extends MovableObjects {
     };
 
     rotationImages = [
-        'assets/imgs/enemies/endboss/egg/rotation/1.png',
-        'assets/imgs/enemies/endboss/egg/rotation/2.png',
-        'assets/imgs/enemies/endboss/egg/rotation/3.png',
-        'assets/imgs/enemies/endboss/egg/rotation/4.png'
+        'assets/pixart/imgs/enemies/endboss/egg/rotation/1.png',
+        'assets/pixart/imgs/enemies/endboss/egg/rotation/2.png',
+        'assets/pixart/imgs/enemies/endboss/egg/rotation/3.png',
+        'assets/pixart/imgs/enemies/endboss/egg/rotation/4.png'
     ];
 
     splashImages = [
-        'assets/imgs/enemies/endboss/egg/splash/1.png',
-        'assets/imgs/enemies/endboss/egg/splash/2.png',
-        'assets/imgs/enemies/endboss/egg/splash/3.png',
-        'assets/imgs/enemies/endboss/egg/splash/4.png',
-        'assets/imgs/enemies/endboss/egg/splash/5.png'
+        'assets/pixart/imgs/enemies/endboss/egg/splash/1.png',
+        'assets/pixart/imgs/enemies/endboss/egg/splash/2.png',
+        'assets/pixart/imgs/enemies/endboss/egg/splash/3.png',
+        'assets/pixart/imgs/enemies/endboss/egg/splash/4.png',
+        'assets/pixart/imgs/enemies/endboss/egg/splash/5.png'
     ];
 
     isFlying = true;
@@ -50,7 +50,7 @@ class Egg extends MovableObjects {
      * @param {number} speedY - Startgeschwindigkeit nach oben (0 = fallen lassen, z. B. vom Geier)
      */
     constructor(x, y, targetX, damage, size = EGG_DEFAULT_SIZE, speedY = EGG_SPEED_Y) {
-        super().loadImage('assets/imgs/enemies/endboss/egg/rotation/1.png');
+        super().loadImage('assets/pixart/imgs/enemies/endboss/egg/rotation/1.png');
         this.loadImages(this.rotationImages);
         this.loadImages(this.splashImages);
         this.setSize(size);

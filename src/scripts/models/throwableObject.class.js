@@ -21,19 +21,19 @@ class ThrowableObject extends MovableObjects {
     splashOffset = 15;     // Hitbox-Rand des Splashs
 
     rotationImages = [
-        'assets/imgs/throwable/rotation/rotation_1.png',
-        'assets/imgs/throwable/rotation/rotation_2.png',
-        'assets/imgs/throwable/rotation/rotation_3.png',
-        'assets/imgs/throwable/rotation/rotation_4.png'
+        'assets/pixart/imgs/throwable/rotation/rotation_1.png',
+        'assets/pixart/imgs/throwable/rotation/rotation_2.png',
+        'assets/pixart/imgs/throwable/rotation/rotation_3.png',
+        'assets/pixart/imgs/throwable/rotation/rotation_4.png'
     ];
 
     splashImages = [
-        'assets/imgs/throwable/splash/splash_1.png',
-        'assets/imgs/throwable/splash/splash_2.png',
-        'assets/imgs/throwable/splash/splash_3.png',
-        'assets/imgs/throwable/splash/splash_4.png',
-        'assets/imgs/throwable/splash/splash_5.png',
-        'assets/imgs/throwable/splash/splash_6.png'
+        'assets/pixart/imgs/throwable/splash/splash_1.png',
+        'assets/pixart/imgs/throwable/splash/splash_2.png',
+        'assets/pixart/imgs/throwable/splash/splash_3.png',
+        'assets/pixart/imgs/throwable/splash/splash_4.png',
+        'assets/pixart/imgs/throwable/splash/splash_5.png',
+        'assets/pixart/imgs/throwable/splash/splash_6.png'
     ];
 
     isFlying = false;
@@ -45,7 +45,7 @@ class ThrowableObject extends MovableObjects {
     animationIntervalId;
 
     constructor(x, y = 390) {
-        super().loadImage('assets/imgs/throwable/ground/ground.png');
+        super().loadImage('assets/pixart/imgs/throwable/ground/ground.png');
 
         this.positionX = x;
         this.positionY = y;

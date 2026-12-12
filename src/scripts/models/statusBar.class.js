@@ -5,7 +5,7 @@ class StatusBar extends DrawableObject {
 
     constructor(type = 'health', positionY = 20, percentage = 100) {
         super();
-        this.IMAGES = [0, 20, 40, 60, 80, 100].map(p => `assets/imgs/statusbar/${type}/${p}.png`);
+        this.IMAGES = [0, 20, 40, 60, 80, 100].map(p => `assets/pixart/imgs/statusbar/${type}/${p}.png`);
         this.loadImages(this.IMAGES);
         this.setPercentage(percentage);
         this.positionX = 20;

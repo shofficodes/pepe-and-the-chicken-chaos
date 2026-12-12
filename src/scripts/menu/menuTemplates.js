@@ -28,10 +28,10 @@ function levelButtonTemplate(chapterNumber, level) {
 function levelProgressTemplate(levelId) {
     let html = '';
     if (isLevelCompleted(levelId)) {
-        html += `<img class="level-check" src="assets/imgs/ui/icons/check.png" alt="">`;
+        html += `<img class="level-check" src="assets/pixart/imgs/ui/icons/check.png" alt="">`;
     }
     if (hasSavedMasterCoin(levelId)) {
-        html += `<img class="level-master-coin" src="assets/imgs/coin_complete/spin/coin_1.png" alt="">`;
+        html += `<img class="level-master-coin" src="assets/pixart/imgs/coin_complete/spin/coin_1.png" alt="">`;
     }
     return html;
 }
@@ -64,7 +64,7 @@ function shopActionTemplate(item) {
     let disabledClass = canAfford(item) ? '' : 'disabled';
     return `
         <button class="shop-buy-btn ${disabledClass}" onclick="unlockItem('${item.id}')">
-            <img src="assets/imgs/coin/spin/coin_1.png" alt="">${item.price}
+            <img src="assets/pixart/imgs/coin/spin/coin_1.png" alt="">${item.price}
         </button>`;
 }
 
@@ -74,6 +74,6 @@ function shopLockedTemplate(item) {
     return `
         <span class="shop-locked">
             ${collected}/${item.requiredMasterCoins}
-            <img src="assets/imgs/coin_complete/spin/coin_1.png" alt="">
+            <img src="assets/pixart/imgs/coin_complete/spin/coin_1.png" alt="">
         </span>`;
 }

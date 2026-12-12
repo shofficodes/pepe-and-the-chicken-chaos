@@ -5,9 +5,9 @@ const CACTUS_MIN_GAP = 450;         // Mindestabstand zwischen zwei Kakteen (lin
 const CACTUS_ITEM_CLEARANCE = 80;   // Coins, Chilis und Gegner, die beim Spawn im Kaktus stecken, rücken so weit hinter ihn (Hühner springen von dort ab)
 const CACTUS_TYPES = [
     // Saguaro mit Armen: Hitbox ohne die äußeren Armspitzen, oben ab der Blüte
-    { path: 'assets/imgs/obstacles/cactus/saguaro.png', width: 92, height: 112, offset: { top: 8, left: 14, right: 16, bottom: 0 }, share: 0.6 },
+    { path: 'assets/pixart/imgs/obstacles/cactus/saguaro.png', width: 92, height: 112, offset: { top: 8, left: 14, right: 16, bottom: 0 }, share: 0.6 },
     // zwei kleine Kugelkakteen: flach, leichter zu überspringen
-    { path: 'assets/imgs/obstacles/cactus/barrel.png', width: 80, height: 60, offset: { top: 12, left: 6, right: 8, bottom: 0 }, share: 0.4 }
+    { path: 'assets/pixart/imgs/obstacles/cactus/barrel.png', width: 80, height: 60, offset: { top: 12, left: 6, right: 8, bottom: 0 }, share: 0.4 }
 ];
 
 class Cactus extends DrawableObject {

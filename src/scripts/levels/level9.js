@@ -2,7 +2,7 @@
 // Standardregeln stehen in levelFactory.js; hier optional überschreibbar: segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures
 const LEVEL9_CONFIG = {
     id: 'level9',                                              // Schlüssel für gespeicherte Coins und Fortschritt
-    backgroundFolder: 'assets/imgs/backgrounds/level9',
+    backgroundFolder: 'assets/pixart/imgs/backgrounds/level9',
     segments: 6,                                               // Levellänge in Hintergrund-Abschnitten
     chickens: 20,
     chicks: 6,

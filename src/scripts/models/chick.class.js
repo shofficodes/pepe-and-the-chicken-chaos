@@ -11,21 +11,21 @@ const CHICK_NO_HOP_DISTANCE = 150;    // so kurz vor einem Kaktus hüpft es nich
 
 class Chick extends MovableObjects {
     walkImages = [
-        'assets/imgs/enemies/chick/walk/1.png',
-        'assets/imgs/enemies/chick/walk/2.png',
-        'assets/imgs/enemies/chick/walk/3.png',
-        'assets/imgs/enemies/chick/walk/4.png',
-        'assets/imgs/enemies/chick/walk/5.png',
-        'assets/imgs/enemies/chick/walk/6.png'
+        'assets/pixart/imgs/enemies/chick/walk/1.png',
+        'assets/pixart/imgs/enemies/chick/walk/2.png',
+        'assets/pixart/imgs/enemies/chick/walk/3.png',
+        'assets/pixart/imgs/enemies/chick/walk/4.png',
+        'assets/pixart/imgs/enemies/chick/walk/5.png',
+        'assets/pixart/imgs/enemies/chick/walk/6.png'
     ];
-    deadImage = 'assets/imgs/enemies/chick/dead/1.png';
+    deadImage = 'assets/pixart/imgs/enemies/chick/dead/1.png';
     explodeImages = [
-        'assets/imgs/enemies/chick/explode/1.png',
-        'assets/imgs/enemies/chick/explode/2.png',
-        'assets/imgs/enemies/chick/explode/3.png',
-        'assets/imgs/enemies/chick/explode/4.png',
-        'assets/imgs/enemies/chick/explode/5.png',
-        'assets/imgs/enemies/chick/explode/6.png'
+        'assets/pixart/imgs/enemies/chick/explode/1.png',
+        'assets/pixart/imgs/enemies/chick/explode/2.png',
+        'assets/pixart/imgs/enemies/chick/explode/3.png',
+        'assets/pixart/imgs/enemies/chick/explode/4.png',
+        'assets/pixart/imgs/enemies/chick/explode/5.png',
+        'assets/pixart/imgs/enemies/chick/explode/6.png'
     ];
 
     hp = 1;
@@ -49,7 +49,7 @@ class Chick extends MovableObjects {
      * @param {number} speedFactor - Tempo-Faktor des Levels (1 = Grundtempo)
      */
     constructor(x, speedFactor = 1) {
-        super().loadImage('assets/imgs/enemies/chick/walk/1.png');
+        super().loadImage('assets/pixart/imgs/enemies/chick/walk/1.png');
         this.positionX = x;
         this.loadImages(this.walkImages);
         this.loadImages([this.deadImage]);

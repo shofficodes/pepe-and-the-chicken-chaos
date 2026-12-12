@@ -24,7 +24,7 @@ class Platform extends DrawableObject {
      * @param {number} x - linke Kante
      * @param {number} y - begehbare Oberkante
      * @param {number} tileCount - Breite in Kacheln (mindestens 2: links + rechts)
-     * @param {string} style - Ordner unter assets/imgs/platforms (desert, hills, moon)
+     * @param {string} style - Ordner unter assets/pixart/imgs/platforms (desert, hills, moon)
      */
     constructor(x, y, tileCount, style) {
         super();
@@ -36,7 +36,7 @@ class Platform extends DrawableObject {
     }
 
     createTiles(tileCount, style) {
-        let folder = `assets/imgs/platforms/${style}`;
+        let folder = `assets/pixart/imgs/platforms/${style}`;
         let left = this.createImage(`${folder}/left.png`);
         let middle = this.createImage(`${folder}/middle.png`);
         let right = this.createImage(`${folder}/right.png`);

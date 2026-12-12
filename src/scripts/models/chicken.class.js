@@ -22,31 +22,31 @@ const CHICKEN_CACTUS_LEAP_GAP = 75;     // so viel Luft halten Hühner zum Kaktu
 
 class Chicken extends MovableObjects {
     chickenImages = [
-        'assets/imgs/enemies/chicken/chicken_normal/1.png',
-        'assets/imgs/enemies/chicken/chicken_normal/2.png',
-        'assets/imgs/enemies/chicken/chicken_normal/3.png',
-        'assets/imgs/enemies/chicken/chicken_normal/4.png',
-        'assets/imgs/enemies/chicken/chicken_normal/5.png',
-        'assets/imgs/enemies/chicken/chicken_normal/6.png'
+        'assets/pixart/imgs/enemies/chicken/chicken_normal/1.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_normal/2.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_normal/3.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_normal/4.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_normal/5.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_normal/6.png'
     ];
     hurtImages = [
-        'assets/imgs/enemies/chicken/chicken_hurt/1.png',
-        'assets/imgs/enemies/chicken/chicken_hurt/2.png',
-        'assets/imgs/enemies/chicken/chicken_hurt/3.png'
+        'assets/pixart/imgs/enemies/chicken/chicken_hurt/1.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_hurt/2.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_hurt/3.png'
     ];
     explodeImages = [
-        'assets/imgs/enemies/chicken/chicken_explode/1.png',
-        'assets/imgs/enemies/chicken/chicken_explode/2.png',
-        'assets/imgs/enemies/chicken/chicken_explode/3.png',
-        'assets/imgs/enemies/chicken/chicken_explode/4.png',
-        'assets/imgs/enemies/chicken/chicken_explode/5.png',
-        'assets/imgs/enemies/chicken/chicken_explode/6.png'
+        'assets/pixart/imgs/enemies/chicken/chicken_explode/1.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_explode/2.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_explode/3.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_explode/4.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_explode/5.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_explode/6.png'
     ];
     deadImages = [
-        'assets/imgs/enemies/chicken/chicken_dead/1.png',
-        'assets/imgs/enemies/chicken/chicken_dead/2.png',
-        'assets/imgs/enemies/chicken/chicken_dead/3.png',
-        'assets/imgs/enemies/chicken/chicken_dead/4.png'
+        'assets/pixart/imgs/enemies/chicken/chicken_dead/1.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_dead/2.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_dead/3.png',
+        'assets/pixart/imgs/enemies/chicken/chicken_dead/4.png'
     ];
 
     hp = 1;
@@ -56,7 +56,7 @@ class Chicken extends MovableObjects {
     isExploding = false;     // Explosions-Animation läuft (nach Chili-Treffer)
     isRemoveScheduled = false;
     platform = null;         // Plattform, auf der das Huhn patrouilliert (null = läuft am Boden nach links)
-    alertImage = 'assets/imgs/enemies/chicken/alert.png';
+    alertImage = 'assets/pixart/imgs/enemies/chicken/alert.png';
     canCharge = false;       // nur ein Teil der Boden-Hühner stürmt los (siehe spawnRandom)
     chargeState = 'none';    // none | alert | charge
     chargeStartX = 0;
@@ -85,7 +85,7 @@ class Chicken extends MovableObjects {
      * @param {number} speedFactor - Tempo-Faktor des Levels (1 = Grundtempo)
      */
     constructor(x, speedFactor = 1) {
-        super().loadImage('assets/imgs/enemies/chicken/chicken_normal/1.png');
+        super().loadImage('assets/pixart/imgs/enemies/chicken/chicken_normal/1.png');
 
         this.positionX = x;
 

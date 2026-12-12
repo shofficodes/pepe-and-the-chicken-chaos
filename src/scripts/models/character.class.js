@@ -19,83 +19,83 @@ const PLATFORM_JUMP_WINDOW = 60;         // nach dem Durchspringen von unten: so
 
 class Character extends MovableObjects {
     characterImgs = [
-        'assets/imgs/character/walk/walk_1.png',
-        'assets/imgs/character/walk/walk_2.png',
-        'assets/imgs/character/walk/walk_3.png',
-        'assets/imgs/character/walk/walk_4.png',
-        'assets/imgs/character/walk/walk_5.png',
-        'assets/imgs/character/walk/walk_6.png'
+        'assets/pixart/imgs/character/walk/walk_1.png',
+        'assets/pixart/imgs/character/walk/walk_2.png',
+        'assets/pixart/imgs/character/walk/walk_3.png',
+        'assets/pixart/imgs/character/walk/walk_4.png',
+        'assets/pixart/imgs/character/walk/walk_5.png',
+        'assets/pixart/imgs/character/walk/walk_6.png'
     ];
 
     characterImgsJump = [
-        'assets/imgs/character/jump/jump_1.png',
-        'assets/imgs/character/jump/jump_2.png',
-        'assets/imgs/character/jump/jump_3.png',
-        'assets/imgs/character/jump/jump_4.png',
-        'assets/imgs/character/jump/jump_5.png',
-        'assets/imgs/character/jump/jump_6.png'
+        'assets/pixart/imgs/character/jump/jump_1.png',
+        'assets/pixart/imgs/character/jump/jump_2.png',
+        'assets/pixart/imgs/character/jump/jump_3.png',
+        'assets/pixart/imgs/character/jump/jump_4.png',
+        'assets/pixart/imgs/character/jump/jump_5.png',
+        'assets/pixart/imgs/character/jump/jump_6.png'
     ];
 
     // Frames doppelt, damit das Stehen ruhiger wirkt als das Laufen: atmen, blinzeln, umschauen
     characterImgsIdle = [
-        'assets/imgs/character/idle/idle_1.png',
-        'assets/imgs/character/idle/idle_1.png',
-        'assets/imgs/character/idle/idle_2.png',
-        'assets/imgs/character/idle/idle_2.png',
-        'assets/imgs/character/idle/idle_3.png',
-        'assets/imgs/character/idle/idle_3.png',
-        'assets/imgs/character/idle/idle_4.png',
-        'assets/imgs/character/idle/idle_3.png',
-        'assets/imgs/character/idle/idle_1.png',
-        'assets/imgs/character/idle/idle_1.png',
-        'assets/imgs/character/idle/idle_2.png',
-        'assets/imgs/character/idle/idle_2.png',
-        'assets/imgs/character/idle/idle_5.png',
-        'assets/imgs/character/idle/idle_5.png',
-        'assets/imgs/character/idle/idle_6.png',
-        'assets/imgs/character/idle/idle_6.png'
+        'assets/pixart/imgs/character/idle/idle_1.png',
+        'assets/pixart/imgs/character/idle/idle_1.png',
+        'assets/pixart/imgs/character/idle/idle_2.png',
+        'assets/pixart/imgs/character/idle/idle_2.png',
+        'assets/pixart/imgs/character/idle/idle_3.png',
+        'assets/pixart/imgs/character/idle/idle_3.png',
+        'assets/pixart/imgs/character/idle/idle_4.png',
+        'assets/pixart/imgs/character/idle/idle_3.png',
+        'assets/pixart/imgs/character/idle/idle_1.png',
+        'assets/pixart/imgs/character/idle/idle_1.png',
+        'assets/pixart/imgs/character/idle/idle_2.png',
+        'assets/pixart/imgs/character/idle/idle_2.png',
+        'assets/pixart/imgs/character/idle/idle_5.png',
+        'assets/pixart/imgs/character/idle/idle_5.png',
+        'assets/pixart/imgs/character/idle/idle_6.png',
+        'assets/pixart/imgs/character/idle/idle_6.png'
     ];
 
     characterImgsFallAsleep = [            // gähnen, Augen zu, Kopf sackt ab (jeder Frame doppelt = langsamer)
-        'assets/imgs/character/sleep/fall_asleep_1.png',
-        'assets/imgs/character/sleep/fall_asleep_1.png',
-        'assets/imgs/character/sleep/fall_asleep_2.png',
-        'assets/imgs/character/sleep/fall_asleep_2.png',
-        'assets/imgs/character/sleep/fall_asleep_3.png',
-        'assets/imgs/character/sleep/fall_asleep_3.png'
+        'assets/pixart/imgs/character/sleep/fall_asleep_1.png',
+        'assets/pixart/imgs/character/sleep/fall_asleep_1.png',
+        'assets/pixart/imgs/character/sleep/fall_asleep_2.png',
+        'assets/pixart/imgs/character/sleep/fall_asleep_2.png',
+        'assets/pixart/imgs/character/sleep/fall_asleep_3.png',
+        'assets/pixart/imgs/character/sleep/fall_asleep_3.png'
     ];
 
     characterImgsSleep = [                 // schlafen mit aufsteigenden Zs (jeder Frame dreifach = ruhiges Atmen)
-        'assets/imgs/character/sleep/sleep_1.png',
-        'assets/imgs/character/sleep/sleep_1.png',
-        'assets/imgs/character/sleep/sleep_1.png',
-        'assets/imgs/character/sleep/sleep_2.png',
-        'assets/imgs/character/sleep/sleep_2.png',
-        'assets/imgs/character/sleep/sleep_2.png',
-        'assets/imgs/character/sleep/sleep_3.png',
-        'assets/imgs/character/sleep/sleep_3.png',
-        'assets/imgs/character/sleep/sleep_3.png',
-        'assets/imgs/character/sleep/sleep_4.png',
-        'assets/imgs/character/sleep/sleep_4.png',
-        'assets/imgs/character/sleep/sleep_4.png'
+        'assets/pixart/imgs/character/sleep/sleep_1.png',
+        'assets/pixart/imgs/character/sleep/sleep_1.png',
+        'assets/pixart/imgs/character/sleep/sleep_1.png',
+        'assets/pixart/imgs/character/sleep/sleep_2.png',
+        'assets/pixart/imgs/character/sleep/sleep_2.png',
+        'assets/pixart/imgs/character/sleep/sleep_2.png',
+        'assets/pixart/imgs/character/sleep/sleep_3.png',
+        'assets/pixart/imgs/character/sleep/sleep_3.png',
+        'assets/pixart/imgs/character/sleep/sleep_3.png',
+        'assets/pixart/imgs/character/sleep/sleep_4.png',
+        'assets/pixart/imgs/character/sleep/sleep_4.png',
+        'assets/pixart/imgs/character/sleep/sleep_4.png'
     ];
 
     characterImgsHurt = [
-        'assets/imgs/character/hurt/hurt_1.png',
-        'assets/imgs/character/hurt/hurt_2.png',
-        'assets/imgs/character/hurt/hurt_3.png'
+        'assets/pixart/imgs/character/hurt/hurt_1.png',
+        'assets/pixart/imgs/character/hurt/hurt_2.png',
+        'assets/pixart/imgs/character/hurt/hurt_3.png'
     ];
 
     characterImgsDead = [
-        'assets/imgs/character/dead/dead_1.png',
-        'assets/imgs/character/dead/dead_2.png',
-        'assets/imgs/character/dead/dead_3.png',
-        'assets/imgs/character/dead/dead_4.png',
-        'assets/imgs/character/dead/dead_5.png'
+        'assets/pixart/imgs/character/dead/dead_1.png',
+        'assets/pixart/imgs/character/dead/dead_2.png',
+        'assets/pixart/imgs/character/dead/dead_3.png',
+        'assets/pixart/imgs/character/dead/dead_4.png',
+        'assets/pixart/imgs/character/dead/dead_5.png'
     ];
 
     constructor() {
-        super().loadImage('assets/imgs/character/walk/walk_1.png');
+        super().loadImage('assets/pixart/imgs/character/walk/walk_1.png');
         this.loadImages(this.characterImgs);
         this.loadImages(this.characterImgsJump);
         this.loadImages(this.characterImgsIdle);

@@ -18,20 +18,20 @@ class MasterCoin extends MovableObjects {
     static PLATFORM_GAP = 14;              // auf einer Plattform: so weit schwebt er über der Oberkante
 
     spinImages = [
-        'assets/imgs/coin_complete/spin/coin_1.png',
-        'assets/imgs/coin_complete/spin/coin_2.png',
-        'assets/imgs/coin_complete/spin/coin_3.png',
-        'assets/imgs/coin_complete/spin/coin_4.png',
-        'assets/imgs/coin_complete/spin/coin_5.png',
-        'assets/imgs/coin_complete/spin/coin_6.png'
+        'assets/pixart/imgs/coin_complete/spin/coin_1.png',
+        'assets/pixart/imgs/coin_complete/spin/coin_2.png',
+        'assets/pixart/imgs/coin_complete/spin/coin_3.png',
+        'assets/pixart/imgs/coin_complete/spin/coin_4.png',
+        'assets/pixart/imgs/coin_complete/spin/coin_5.png',
+        'assets/pixart/imgs/coin_complete/spin/coin_6.png'
     ];
 
     collectImages = [
-        'assets/imgs/coin/collect/collect_1.png',
-        'assets/imgs/coin/collect/collect_2.png',
-        'assets/imgs/coin/collect/collect_3.png',
-        'assets/imgs/coin/collect/collect_4.png',
-        'assets/imgs/coin/collect/collect_5.png'
+        'assets/pixart/imgs/coin/collect/collect_1.png',
+        'assets/pixart/imgs/coin/collect/collect_2.png',
+        'assets/pixart/imgs/coin/collect/collect_3.png',
+        'assets/pixart/imgs/coin/collect/collect_4.png',
+        'assets/pixart/imgs/coin/collect/collect_5.png'
     ];
 
     popTime = 0;

@@ -1,16 +1,16 @@
 @font-face {
     font-family: 'Silkscreen';
-    src: url('assets/fonts/Silkscreen-Regular.ttf') format('truetype');
+    src: url('assets/pixart/fonts/Silkscreen-Regular.ttf') format('truetype');
 }
 
 @font-face {
     font-family: 'Bungee';
-    src: url('assets/fonts/Bungee-Regular.ttf') format('truetype');
+    src: url('assets/pixart/fonts/Bungee-Regular.ttf') format('truetype');
 }
 
 @font-face {
     font-family: 'Jersey 10';
-    src: url('assets/fonts/Jersey10-Regular.ttf') format('truetype');
+    src: url('assets/pixart/fonts/Jersey10-Regular.ttf') format('truetype');
 }
 
 body{
@@ -23,7 +23,7 @@ body{
     margin: 0;
     overflow: hidden;
 
-    background: #2e3354 url('assets/imgs/ui/page_bg_canyon.png') center / cover no-repeat fixed;
+    background: #2e3354 url('assets/pixart/imgs/ui/page_bg_canyon.png') center / cover no-repeat fixed;
     image-rendering: pixelated;
 }
 
@@ -170,11 +170,11 @@ canvas{
     color: #fff4d6;
     background-image:
         linear-gradient(rgba(40, 20, 10, 0.55), rgba(40, 20, 10, 0.55)),
-        url('assets/imgs/backgrounds/level1/layers/5_ground.png'),
-        url('assets/imgs/backgrounds/level1/layers/4_dunes_near.png'),
-        url('assets/imgs/backgrounds/level1/layers/3_mesas_mid.png'),
-        url('assets/imgs/backgrounds/level1/layers/2_mountains_far.png'),
-        url('assets/imgs/backgrounds/level1/layers/1_sky.png');
+        url('assets/pixart/imgs/backgrounds/level1/layers/5_ground.png'),
+        url('assets/pixart/imgs/backgrounds/level1/layers/4_dunes_near.png'),
+        url('assets/pixart/imgs/backgrounds/level1/layers/3_mesas_mid.png'),
+        url('assets/pixart/imgs/backgrounds/level1/layers/2_mountains_far.png'),
+        url('assets/pixart/imgs/backgrounds/level1/layers/1_sky.png');
     background-size: auto 100%;   /* Abschnitte nebeneinander, falls das Spiel auf Touch-Geräten breiter ist */
     background-repeat: repeat-x;
     image-rendering: pixelated;

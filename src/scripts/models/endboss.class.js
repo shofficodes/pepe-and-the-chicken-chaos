@@ -50,83 +50,83 @@ class Endboss extends MovableObjects {
     };
 
     walkImages = [
-        'assets/imgs/enemies/endboss/walk/1.png',
-        'assets/imgs/enemies/endboss/walk/2.png',
-        'assets/imgs/enemies/endboss/walk/3.png',
-        'assets/imgs/enemies/endboss/walk/4.png',
-        'assets/imgs/enemies/endboss/walk/5.png',
-        'assets/imgs/enemies/endboss/walk/6.png'
+        'assets/pixart/imgs/enemies/endboss/walk/1.png',
+        'assets/pixart/imgs/enemies/endboss/walk/2.png',
+        'assets/pixart/imgs/enemies/endboss/walk/3.png',
+        'assets/pixart/imgs/enemies/endboss/walk/4.png',
+        'assets/pixart/imgs/enemies/endboss/walk/5.png',
+        'assets/pixart/imgs/enemies/endboss/walk/6.png'
     ];
 
     // wütender Blick: einmal komplett, danach Rotwerden und Dampf (Frames 2-4) noch einmal
     alertImages = [
-        'assets/imgs/enemies/endboss/alert/1.png',
-        'assets/imgs/enemies/endboss/alert/2.png',
-        'assets/imgs/enemies/endboss/alert/3.png',
-        'assets/imgs/enemies/endboss/alert/4.png',
-        'assets/imgs/enemies/endboss/alert/2.png',
-        'assets/imgs/enemies/endboss/alert/3.png',
-        'assets/imgs/enemies/endboss/alert/4.png'
+        'assets/pixart/imgs/enemies/endboss/alert/1.png',
+        'assets/pixart/imgs/enemies/endboss/alert/2.png',
+        'assets/pixart/imgs/enemies/endboss/alert/3.png',
+        'assets/pixart/imgs/enemies/endboss/alert/4.png',
+        'assets/pixart/imgs/enemies/endboss/alert/2.png',
+        'assets/pixart/imgs/enemies/endboss/alert/3.png',
+        'assets/pixart/imgs/enemies/endboss/alert/4.png'
     ];
 
     // zweimal hintereinander: so lange (ca. 0,7 s) ist er nach einem Treffer unverwundbar
     hurtImages = [
-        'assets/imgs/enemies/endboss/hurt/1.png',
-        'assets/imgs/enemies/endboss/hurt/2.png',
-        'assets/imgs/enemies/endboss/hurt/3.png',
-        'assets/imgs/enemies/endboss/hurt/1.png',
-        'assets/imgs/enemies/endboss/hurt/2.png',
-        'assets/imgs/enemies/endboss/hurt/3.png'
+        'assets/pixart/imgs/enemies/endboss/hurt/1.png',
+        'assets/pixart/imgs/enemies/endboss/hurt/2.png',
+        'assets/pixart/imgs/enemies/endboss/hurt/3.png',
+        'assets/pixart/imgs/enemies/endboss/hurt/1.png',
+        'assets/pixart/imgs/enemies/endboss/hurt/2.png',
+        'assets/pixart/imgs/enemies/endboss/hurt/3.png'
     ];
 
     deadImages = [
-        'assets/imgs/enemies/endboss/dead/1.png',
-        'assets/imgs/enemies/endboss/dead/2.png',
-        'assets/imgs/enemies/endboss/dead/3.png',
-        'assets/imgs/enemies/endboss/dead/4.png',
-        'assets/imgs/enemies/endboss/dead/5.png'
+        'assets/pixart/imgs/enemies/endboss/dead/1.png',
+        'assets/pixart/imgs/enemies/endboss/dead/2.png',
+        'assets/pixart/imgs/enemies/endboss/dead/3.png',
+        'assets/pixart/imgs/enemies/endboss/dead/4.png',
+        'assets/pixart/imgs/enemies/endboss/dead/5.png'
     ];
     isRemoveScheduled = false;
 
     // ausholen (1-2), losstürmen (3), hacken (4-5), aufrichten (6)
     attackImages = [
-        'assets/imgs/enemies/endboss/attack/1.png',
-        'assets/imgs/enemies/endboss/attack/2.png',
-        'assets/imgs/enemies/endboss/attack/3.png',
-        'assets/imgs/enemies/endboss/attack/4.png',
-        'assets/imgs/enemies/endboss/attack/5.png',
-        'assets/imgs/enemies/endboss/attack/6.png'
+        'assets/pixart/imgs/enemies/endboss/attack/1.png',
+        'assets/pixart/imgs/enemies/endboss/attack/2.png',
+        'assets/pixart/imgs/enemies/endboss/attack/3.png',
+        'assets/pixart/imgs/enemies/endboss/attack/4.png',
+        'assets/pixart/imgs/enemies/endboss/attack/5.png',
+        'assets/pixart/imgs/enemies/endboss/attack/6.png'
     ];
     lastAttackTime = 0;
     hasPecked = false;    // pro Angriff trifft der Hacker höchstens einmal
 
     // aufplustern (1), zurücklehnen (2-3), Ei rausschleudern (4-5), aufrichten (6)
     throwImages = [
-        'assets/imgs/enemies/endboss/throw/1.png',
-        'assets/imgs/enemies/endboss/throw/2.png',
-        'assets/imgs/enemies/endboss/throw/3.png',
-        'assets/imgs/enemies/endboss/throw/4.png',
-        'assets/imgs/enemies/endboss/throw/5.png',
-        'assets/imgs/enemies/endboss/throw/6.png'
+        'assets/pixart/imgs/enemies/endboss/throw/1.png',
+        'assets/pixart/imgs/enemies/endboss/throw/2.png',
+        'assets/pixart/imgs/enemies/endboss/throw/3.png',
+        'assets/pixart/imgs/enemies/endboss/throw/4.png',
+        'assets/pixart/imgs/enemies/endboss/throw/5.png',
+        'assets/pixart/imgs/enemies/endboss/throw/6.png'
     ];
     lastThrowTime = 0;
     hasThrownEgg = false;
 
     jumpCrouchImages = [                    // in die Knie gehen: Vorwarnung vor dem Sprungangriff
-        'assets/imgs/enemies/endboss/jump/1.png',
-        'assets/imgs/enemies/endboss/jump/2.png'
+        'assets/pixart/imgs/enemies/endboss/jump/1.png',
+        'assets/pixart/imgs/enemies/endboss/jump/2.png'
     ];
     dodgeCrouchImages = [                   // beim Ausweichen nur kurz, sonst ist die Chili schon da
-        'assets/imgs/enemies/endboss/jump/2.png'
+        'assets/pixart/imgs/enemies/endboss/jump/2.png'
     ];
     jumpAirImages = [                       // steigen, oben mit angezogenen Krallen, fallen
-        'assets/imgs/enemies/endboss/jump/3.png',
-        'assets/imgs/enemies/endboss/jump/4.png',
-        'assets/imgs/enemies/endboss/jump/5.png'
+        'assets/pixart/imgs/enemies/endboss/jump/3.png',
+        'assets/pixart/imgs/enemies/endboss/jump/4.png',
+        'assets/pixart/imgs/enemies/endboss/jump/5.png'
     ];
     jumpLandImages = [                      // Landung mit Staubwolke
-        'assets/imgs/enemies/endboss/jump/6.png',
-        'assets/imgs/enemies/endboss/jump/6.png'
+        'assets/pixart/imgs/enemies/endboss/jump/6.png',
+        'assets/pixart/imgs/enemies/endboss/jump/6.png'
     ];
     jumpPhase = 'crouch';                   // crouch | air | land
     jumpType = 'attack';                    // attack (auf den Character) | dodge (nach hinten weg)

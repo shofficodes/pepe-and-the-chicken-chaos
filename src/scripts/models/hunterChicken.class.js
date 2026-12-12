@@ -11,39 +11,39 @@ const HUNTER_EGG_DAMAGE = 10;
  */
 class HunterChicken extends Chicken {
     chickenImages = [
-        'assets/imgs/enemies/hunter_chicken/walk/1.png',
-        'assets/imgs/enemies/hunter_chicken/walk/2.png',
-        'assets/imgs/enemies/hunter_chicken/walk/3.png',
-        'assets/imgs/enemies/hunter_chicken/walk/4.png',
-        'assets/imgs/enemies/hunter_chicken/walk/5.png',
-        'assets/imgs/enemies/hunter_chicken/walk/6.png'
+        'assets/pixart/imgs/enemies/hunter_chicken/walk/1.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/walk/2.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/walk/3.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/walk/4.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/walk/5.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/walk/6.png'
     ];
     throwImages = [
-        'assets/imgs/enemies/hunter_chicken/throw/1.png',
-        'assets/imgs/enemies/hunter_chicken/throw/2.png',
-        'assets/imgs/enemies/hunter_chicken/throw/3.png',
-        'assets/imgs/enemies/hunter_chicken/throw/4.png',
-        'assets/imgs/enemies/hunter_chicken/throw/5.png',
-        'assets/imgs/enemies/hunter_chicken/throw/6.png'
+        'assets/pixart/imgs/enemies/hunter_chicken/throw/1.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/throw/2.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/throw/3.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/throw/4.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/throw/5.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/throw/6.png'
     ];
     hurtImages = [
-        'assets/imgs/enemies/hunter_chicken/hurt/1.png',
-        'assets/imgs/enemies/hunter_chicken/hurt/2.png',
-        'assets/imgs/enemies/hunter_chicken/hurt/3.png'
+        'assets/pixart/imgs/enemies/hunter_chicken/hurt/1.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/hurt/2.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/hurt/3.png'
     ];
     explodeImages = [
-        'assets/imgs/enemies/hunter_chicken/explode/1.png',
-        'assets/imgs/enemies/hunter_chicken/explode/2.png',
-        'assets/imgs/enemies/hunter_chicken/explode/3.png',
-        'assets/imgs/enemies/hunter_chicken/explode/4.png',
-        'assets/imgs/enemies/hunter_chicken/explode/5.png',
-        'assets/imgs/enemies/hunter_chicken/explode/6.png'
+        'assets/pixart/imgs/enemies/hunter_chicken/explode/1.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/explode/2.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/explode/3.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/explode/4.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/explode/5.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/explode/6.png'
     ];
     deadImages = [
-        'assets/imgs/enemies/hunter_chicken/dead/1.png',
-        'assets/imgs/enemies/hunter_chicken/dead/2.png',
-        'assets/imgs/enemies/hunter_chicken/dead/3.png',
-        'assets/imgs/enemies/hunter_chicken/dead/4.png'
+        'assets/pixart/imgs/enemies/hunter_chicken/dead/1.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/dead/2.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/dead/3.png',
+        'assets/pixart/imgs/enemies/hunter_chicken/dead/4.png'
     ];
 
     isThrowing = false;

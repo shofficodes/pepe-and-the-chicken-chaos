@@ -21,37 +21,37 @@ class Vulture extends MovableObjects {
     height = 100;
 
     flyImages = [
-        'assets/imgs/enemies/vulture/fly/1.png',
-        'assets/imgs/enemies/vulture/fly/2.png',
-        'assets/imgs/enemies/vulture/fly/3.png',
-        'assets/imgs/enemies/vulture/fly/4.png',
-        'assets/imgs/enemies/vulture/fly/5.png',
-        'assets/imgs/enemies/vulture/fly/6.png'
+        'assets/pixart/imgs/enemies/vulture/fly/1.png',
+        'assets/pixart/imgs/enemies/vulture/fly/2.png',
+        'assets/pixart/imgs/enemies/vulture/fly/3.png',
+        'assets/pixart/imgs/enemies/vulture/fly/4.png',
+        'assets/pixart/imgs/enemies/vulture/fly/5.png',
+        'assets/pixart/imgs/enemies/vulture/fly/6.png'
     ];
     dropImages = [
-        'assets/imgs/enemies/vulture/drop/1.png',
-        'assets/imgs/enemies/vulture/drop/2.png',
-        'assets/imgs/enemies/vulture/drop/3.png',
-        'assets/imgs/enemies/vulture/drop/4.png'
+        'assets/pixart/imgs/enemies/vulture/drop/1.png',
+        'assets/pixart/imgs/enemies/vulture/drop/2.png',
+        'assets/pixart/imgs/enemies/vulture/drop/3.png',
+        'assets/pixart/imgs/enemies/vulture/drop/4.png'
     ];
     hurtImages = [
-        'assets/imgs/enemies/vulture/hurt/1.png',
-        'assets/imgs/enemies/vulture/hurt/2.png',
-        'assets/imgs/enemies/vulture/hurt/3.png'
+        'assets/pixart/imgs/enemies/vulture/hurt/1.png',
+        'assets/pixart/imgs/enemies/vulture/hurt/2.png',
+        'assets/pixart/imgs/enemies/vulture/hurt/3.png'
     ];
     deadImages = [
-        'assets/imgs/enemies/vulture/dead/1.png',
-        'assets/imgs/enemies/vulture/dead/2.png',
-        'assets/imgs/enemies/vulture/dead/3.png',
-        'assets/imgs/enemies/vulture/dead/4.png'
+        'assets/pixart/imgs/enemies/vulture/dead/1.png',
+        'assets/pixart/imgs/enemies/vulture/dead/2.png',
+        'assets/pixart/imgs/enemies/vulture/dead/3.png',
+        'assets/pixart/imgs/enemies/vulture/dead/4.png'
     ];
     explodeImages = [
-        'assets/imgs/enemies/vulture/explode/1.png',
-        'assets/imgs/enemies/vulture/explode/2.png',
-        'assets/imgs/enemies/vulture/explode/3.png',
-        'assets/imgs/enemies/vulture/explode/4.png',
-        'assets/imgs/enemies/vulture/explode/5.png',
-        'assets/imgs/enemies/vulture/explode/6.png'
+        'assets/pixart/imgs/enemies/vulture/explode/1.png',
+        'assets/pixart/imgs/enemies/vulture/explode/2.png',
+        'assets/pixart/imgs/enemies/vulture/explode/3.png',
+        'assets/pixart/imgs/enemies/vulture/explode/4.png',
+        'assets/pixart/imgs/enemies/vulture/explode/5.png',
+        'assets/pixart/imgs/enemies/vulture/explode/6.png'
     ];
 
     // Hitbox nur um Körper und Kopf, die Flügel zählen nicht
@@ -78,7 +78,7 @@ class Vulture extends MovableObjects {
      * @param {number} speedFactor - Tempo-Faktor des Levels (fliegt schneller und wirft öfter)
      */
     constructor(x, speedFactor = 1) {
-        super().loadImage('assets/imgs/enemies/vulture/fly/1.png');
+        super().loadImage('assets/pixart/imgs/enemies/vulture/fly/1.png');
         this.loadImages(this.flyImages);
         this.loadImages(this.dropImages);
         this.loadImages(this.hurtImages);
