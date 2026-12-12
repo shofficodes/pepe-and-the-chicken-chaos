@@ -1,0 +1,14 @@
+body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#291c38;font:bold 17px 'Chalkboard SE',sans-serif}
+main{width:min(100vw,calc(150dvh - 72px));aspect-ratio:3/2;container-type:inline-size;display:grid;place-items:center;background:center/cover;position:relative}
+main:before{content:'';position:absolute;inset:0;background:#20123780}
+article{position:relative;text-align:center;background:linear-gradient(#fff5dc,#ffdfb4);border:.6cqw solid #fff3d4;border-radius:4cqw;box-shadow:0 .7cqw #c76b37,0 1.5cqw 2cqw #38152866;width:68cqw;padding:0 2cqw 3cqw;color:#80351c;font-size:3.3cqw;margin-top:5cqw}
+h1{font:bold italic 12cqw/1 'SignPainter','Brush Script MT',cursive;color:#d8340d;-webkit-text-stroke:1.3cqw #fff7da;paint-order:stroke;filter:drop-shadow(0 .55cqw #dc853e);margin:-7cqw 0 0}
+p{margin:3.5cqw 0 1.5cqw}
+div{display:flex;align-items:center;justify-content:center;gap:1cqw;font-size:7cqw;color:#aa4311}
+img{width:10cqw;filter:drop-shadow(0 .4cqw .25cqw #d06c3844)}
+div:before,div:after{content:'✦';color:#ffac14;font-size:4cqw;margin:0 1cqw}
+button{font:inherit;cursor:pointer;border:none;background:none;color:white;transition:transform .15s}
+article button{margin-top:2cqw;border-radius:5cqw;width:36cqw;height:7.5cqw;background:linear-gradient(#acd642,#60951c);border:.4cqw solid #e7f69a;text-shadow:0 .2cqw #416c12;box-shadow:0 .55cqw #477619,0 1cqw .7cqw #52243144}
+article button:before{content:'▶ ';font-size:.8em}
+button:hover{transform:scale(1.06)}
+footer{height:48px;display:flex;justify-content:center;gap:1em}

@@ -1,0 +1,24 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pepe · Kapitelabschluss</title><link rel="stylesheet" href="chapter.css">
+<main><article><h1></h1><p></p><div><img src="coin.png" alt="Coins"><strong></strong></div><button></button></article></main>
+<footer><button>1</button><button>2</button><button>3</button><button>EN</button></footer>
+<script>
+const $=s=>document.querySelector(s)
+let n=1,en=0,timer
+function show(i){
+ n=i
+ document.documentElement.lang=en?'en':'de'
+ $('main').style.backgroundImage='url(../level_menu/art/'+['desert','hills','moon'][n]+'.png)'
+ $('article').hidden=false
+ $('h1').textContent=en?'Hooray!':'Hurra!'
+ $('p').textContent=(en?'Chapter ':'Kapitel ')+(n+1)+': '+(en?['The Desert','The Hills','The Moon']:['Die Wüste','Die Hügel','Der Mond'])[n]+(en?' complete!':' abgeschlossen!')
+ $('article button').textContent=en?'Continue':'Weiter'
+ $('footer button:last-child').textContent=en?'DE':'EN'
+ clearInterval(timer)
+ let count=matchMedia('(prefers-reduced-motion: reduce)').matches?50:0
+ $('strong').textContent='+'+count
+ if(!count)timer=setInterval(()=>{$('strong').textContent='+'+(++count);if(count===50)clearInterval(timer)},24)
+}
+document.querySelectorAll('footer button').forEach((b,i)=>b.onclick=()=>{if(i===3)en=1-en;show(i===3?n:i)})
+$('article button').onclick=()=>{$('article').hidden=true;clearInterval(timer)}
+show(1)
+</script></html>
