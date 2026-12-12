@@ -383,7 +383,13 @@ canvas{
     text-shadow: 2px 2px 0 #3b1f0e;
 }
 
-.shop-balance span + img {
+.shop-balance-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.shop-balance-item + .shop-balance-item {
     margin-left: 12px;
 }
 
@@ -1102,7 +1108,8 @@ html[data-texture="cartoon"] body * {
 
 html[data-texture="cartoon"] .menu[data-screen="mainMenu"],
 html[data-texture="cartoon"] .menu[data-screen="levelMenu"],
-html[data-texture="cartoon"] .menu[data-screen="optionsMenu"] {
+html[data-texture="cartoon"] .menu[data-screen="optionsMenu"],
+html[data-texture="cartoon"] .menu[data-screen="shopMenu"] {
     --stage-width: min(100cqw, 150cqh);
     --stage-height: min(100cqh, 66.667cqw);
     container-type: size;
@@ -1111,7 +1118,8 @@ html[data-texture="cartoon"] .menu[data-screen="optionsMenu"] {
 
 html[data-texture="cartoon"] #mainMenu,
 html[data-texture="cartoon"] #levelMenu,
-html[data-texture="cartoon"] #optionsMenu {
+html[data-texture="cartoon"] #optionsMenu,
+html[data-texture="cartoon"] #shopMenu {
     container-type: size;
     position: relative;
     display: block;
@@ -1122,7 +1130,8 @@ html[data-texture="cartoon"] #optionsMenu {
 
 html[data-texture="cartoon"] #mainMenu.d-none,
 html[data-texture="cartoon"] #levelMenu.d-none,
-html[data-texture="cartoon"] #optionsMenu.d-none {
+html[data-texture="cartoon"] #optionsMenu.d-none,
+html[data-texture="cartoon"] #shopMenu.d-none {
     display: none;
 }
 
@@ -1356,7 +1365,7 @@ html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .language-switch {
     z-index: 1;
 }
 
-html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"], [data-screen="shopMenu"]) .flag-btn {
     width: calc(var(--stage-width) * 0.0781);
     height: calc(var(--stage-height) * 0.1172);
     opacity: 0.7;
@@ -1365,40 +1374,41 @@ html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="le
     transition: transform 0.18s, opacity 0.18s;
 }
 
-html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn img {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"], [data-screen="shopMenu"]) .flag-btn img {
     display: none;
 }
 
-html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn[data-language="de"] {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"], [data-screen="shopMenu"]) .flag-btn[data-language="de"] {
     background-image: url('assets/cartoon/imgs/ui/main_menu/language/de.png');
 }
 
-html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn[data-language="en"] {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"], [data-screen="shopMenu"]) .flag-btn[data-language="en"] {
     background-image: url('assets/cartoon/imgs/ui/main_menu/language/en.png');
 }
 
-html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn.active,
-html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn:hover {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"], [data-screen="shopMenu"]) .flag-btn.active,
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"], [data-screen="shopMenu"]) .flag-btn:hover {
     opacity: 1;
     transform: translateY(-3%) scale(1.05);
 }
 
 /* --- Cartoon-Levelauswahl (assets/cartoon/imgs/ui/level_menu, Vorlage preview.html) ---
    cqw = Prozent der Bühnenbreite, die Bühne ist wie im Hauptmenü immer 3:2 */
-html[data-texture="cartoon"] .menu:is([data-screen="levelMenu"], [data-screen="optionsMenu"]) .language-switch {
+html[data-texture="cartoon"] .menu:is([data-screen="levelMenu"], [data-screen="optionsMenu"], [data-screen="shopMenu"]) .language-switch {
     top: calc((100cqh - var(--stage-height)) / 2 + var(--stage-height) * 0.03);
     right: calc((100cqw - var(--stage-width)) / 2 + var(--stage-width) * 0.04);
     gap: calc(var(--stage-width) * 0.01);
     z-index: 1;
 }
 
-html[data-texture="cartoon"] .menu:is([data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn {
+html[data-texture="cartoon"] .menu:is([data-screen="levelMenu"], [data-screen="optionsMenu"], [data-screen="shopMenu"]) .flag-btn {
     width: calc(var(--stage-width) * 0.06);
     height: calc(var(--stage-width) * 0.06);
 }
 
 html[data-texture="cartoon"] #levelMenu,
-html[data-texture="cartoon"] #optionsMenu {
+html[data-texture="cartoon"] #optionsMenu,
+html[data-texture="cartoon"] #shopMenu {
     font-family: 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
     font-weight: bold;
     letter-spacing: normal;
@@ -1406,7 +1416,8 @@ html[data-texture="cartoon"] #optionsMenu {
 }
 
 html[data-texture="cartoon"] #levelMenu *,
-html[data-texture="cartoon"] #optionsMenu * {
+html[data-texture="cartoon"] #optionsMenu *,
+html[data-texture="cartoon"] #shopMenu * {
     box-sizing: border-box;
 }
 
@@ -1511,14 +1522,16 @@ html[data-texture="cartoon"] #levelMenu .level-btn.locked {
 
 html[data-texture="cartoon"] #levelMenu .level-btn:not(.locked):is(:hover, :focus-visible),
 html[data-texture="cartoon"] #levelMenu .back-btn:is(:hover, :focus-visible),
-html[data-texture="cartoon"] #optionsMenu .back-btn:is(:hover, :focus-visible) {
+html[data-texture="cartoon"] #optionsMenu .back-btn:is(:hover, :focus-visible),
+html[data-texture="cartoon"] #shopMenu .back-btn:is(:hover, :focus-visible) {
     transform: translateY(-4%) scale(1.055);
     filter: brightness(1.08) drop-shadow(0 0.4cqw 0.25cqw #73262255);
 }
 
 html[data-texture="cartoon"] #levelMenu .level-btn:not(.locked):active,
 html[data-texture="cartoon"] #levelMenu .back-btn:active,
-html[data-texture="cartoon"] #optionsMenu .back-btn:active {
+html[data-texture="cartoon"] #optionsMenu .back-btn:active,
+html[data-texture="cartoon"] #shopMenu .back-btn:active {
     transform: scale(0.95);
 }
 
@@ -1552,7 +1565,8 @@ html[data-texture="cartoon"] #levelMenu .level-lock {
 }
 
 html[data-texture="cartoon"] #levelMenu .back-btn,
-html[data-texture="cartoon"] #optionsMenu .back-btn {
+html[data-texture="cartoon"] #optionsMenu .back-btn,
+html[data-texture="cartoon"] #shopMenu .back-btn {
     position: absolute;
     bottom: 2.5%;
     left: 37%;
@@ -1573,7 +1587,8 @@ html[data-texture="cartoon"] #optionsMenu .back-btn {
 @media (prefers-reduced-motion: reduce) {
     html[data-texture="cartoon"] #levelMenu .level-btn,
     html[data-texture="cartoon"] #levelMenu .back-btn,
-    html[data-texture="cartoon"] #optionsMenu .back-btn {
+    html[data-texture="cartoon"] #optionsMenu .back-btn,
+    html[data-texture="cartoon"] #shopMenu .back-btn {
         transition: none;
     }
 }
@@ -1767,4 +1782,253 @@ html[data-texture="cartoon"] #optionsMenu .back-btn {
 /* FPS-Anzeige oben rechts: runde Flaggen rutschen darunter */
 html[data-texture="cartoon"] .fps-counter:not(.d-none) ~ .menu[data-screen] .language-switch {
     margin-top: 28px;
+}
+
+/* --- Cartoon-Shop (assets/cartoon/imgs/ui/shop_menu, Vorlage preview.html) ---
+   Die Button-Bilder haben Rand und Schatten: Hintergrund größer als die Box und verschoben,
+   damit die Box genau der sichtbaren Fläche entspricht */
+html[data-texture="cartoon"] #shopMenu .menu-subtitle {
+    width: 18cqw;
+    height: 12.2cqw;
+    margin: 0.4cqw auto 0;
+    font-size: 1px;
+    color: transparent;
+    text-shadow: none;
+    background: url('assets/cartoon/imgs/ui/shop_menu/art/title.png') center / contain no-repeat;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-header {
+    display: flex;
+    align-items: center;
+    gap: 1.6cqw;
+    width: 91%;
+    height: 6cqw;
+    margin: 0.6cqw auto 1.6cqw;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-tabs {
+    gap: 1.6cqw;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-tab,
+html[data-texture="cartoon"] #shopMenu .shop-balance-item {
+    height: 5.2cqw;
+    padding: 0 0 0.3cqw;
+    font-size: 2.35cqw;
+    text-transform: none;
+    color: inherit;
+    background: url('assets/cartoon/imgs/ui/shop_menu/buttons/idle.png') -1.18cqw -1.47cqw / 22.36cqw 7.08cqw no-repeat;
+    border: none;
+    box-shadow: none;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-tab {
+    width: 20cqw;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-tab.active {
+    color: white;
+    text-shadow: 0 0.2cqw #ad3710;
+    background-image: url('assets/cartoon/imgs/ui/shop_menu/buttons/selected.png');
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-tab:not(.active):is(:hover, :focus-visible) {
+    transform: scale(1.05);
+    filter: brightness(1.06);
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-balance {
+    gap: 1.6cqw;
+    margin-left: auto;
+    font-size: inherit;
+    text-shadow: none;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-balance-item {
+    justify-content: center;
+    gap: 0.65cqw;
+    width: 12cqw;
+    margin: 0;
+    background-image: url('assets/cartoon/imgs/ui/shop_menu/buttons/balance.png');
+    background-position: -1.13cqw -1.47cqw;
+    background-size: 14.22cqw 7.08cqw;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-balance-item img {
+    display: none;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-balance-item::before {
+    content: '';
+    width: 3.6cqw;
+    height: 3.6cqw;
+    background: url('assets/cartoon/imgs/ui/shop_menu/art/coin.png') center / contain no-repeat;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-balance-item[data-icon="masterCoin"]::before {
+    background-image: url('assets/cartoon/imgs/ui/level_menu/badges/star_coin.png');
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-items {
+    justify-content: center;
+    gap: 1.67cqw;
+}
+
+/* Karte: Markise und Wüste stecken im Bild card_base.png */
+html[data-texture="cartoon"] #shopMenu .shop-item {
+    justify-content: flex-start;
+    gap: 0;
+    width: 21.6cqw;
+    height: 32.4cqw;
+    padding: 0;
+    text-align: center;
+    background: url('assets/cartoon/imgs/ui/shop_menu/art/card_base.png') -0.6cqw -1.6cqw / 22.78cqw 34cqw no-repeat;
+    border: none;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-item-scene {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 20cqw;
+    padding-bottom: 0.6cqw;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-item-img {
+    width: 17cqw;
+    height: 15cqw;
+    object-fit: contain;
+    filter: drop-shadow(0 0.48cqw 0.2cqw #64321c60);
+    transition: transform 0.22s;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-item:hover .shop-item-img {
+    transform: translateY(-0.55cqw) rotate(-4deg);
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-item-name {
+    margin: 1.2cqw 0 1cqw;
+    font-size: 2.8cqw;
+}
+
+/* Zustand unten auf der Karte: Ausgerüstet (grün), gesperrt (lila), Kaufen/Auswählen (hell) */
+html[data-texture="cartoon"] #shopMenu .shop-owned,
+html[data-texture="cartoon"] #shopMenu .shop-locked,
+html[data-texture="cartoon"] #shopMenu .shop-buy-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6cqw;
+    width: 17.5cqw;
+    height: 5cqw;
+    padding: 0 0 0.2cqw;
+    font-size: 2cqw;
+    color: #684566;
+    background: url('assets/cartoon/imgs/ui/shop_menu/buttons/locked.png') -2.01cqw -1.82cqw / 21.51cqw 8.32cqw no-repeat;
+    border: none;
+    box-shadow: none;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-owned {
+    color: white;
+    text-shadow: 0 0.15cqw #43610c;
+    background-image: url('assets/cartoon/imgs/ui/shop_menu/buttons/equipped.png');
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-locked {
+    cursor: default;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-buy-btn {
+    color: inherit;
+    background-image: url('assets/cartoon/imgs/ui/shop_menu/buttons/idle.png');
+    background-position: -1.03cqw -1.42cqw;
+    background-size: 19.56cqw 6.8cqw;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-buy-btn:not(.disabled):is(:hover, :focus-visible) {
+    transform: scale(1.06);
+    filter: brightness(1.06);
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-buy-btn.disabled {
+    opacity: 0.6;
+    filter: grayscale(0.7);
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-icon,
+html[data-texture="cartoon"] #shopMenu .shop-buy-btn img,
+html[data-texture="cartoon"] #shopMenu .shop-locked img {
+    width: 3.6cqw;
+    height: 3.6cqw;
+    object-fit: contain;
+    filter: none;
+}
+
+html[data-texture="cartoon"] #shopMenu .back-btn {
+    bottom: 1.4cqw;
+    height: 6.4cqw;
+    font-size: 2.8cqw;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-texture="cartoon"] #shopMenu .shop-tab,
+    html[data-texture="cartoon"] #shopMenu .shop-item-img,
+    html[data-texture="cartoon"] #shopMenu .shop-buy-btn {
+        transition: none;
+    }
+}
+
+/* Buttons erben die Schriftstärke nicht automatisch */
+html[data-texture="cartoon"] :is(#levelMenu, #optionsMenu, #shopMenu) button {
+    font-weight: bold;
+}
+
+/* Shop: feste Zeilenhöhen, damit Chalkboard (Mac) nicht nach unten rutscht:
+   Text mittig auf der Button-Fläche (über dem dunklen Rand), Name und Zustand direkt unter dem Bild */
+html[data-texture="cartoon"] #shopMenu :is(.shop-tab, .shop-balance-item, .shop-owned, .shop-locked, .shop-buy-btn) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0 0 0.6cqw;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-item-scene {
+    flex-shrink: 0;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-item-name {
+    margin: 0.7cqw 0 0.7cqw;
+    line-height: 1.1;
+}
+
+/* Mitte der hellen Button-Fläche (gemessen in idle.png/balance.png bzw. equipped.png/locked.png),
+   der dunkle Rand unten zählt nicht mit. Symbole kleiner als die Fläche, damit nichts übersteht */
+html[data-texture="cartoon"] #shopMenu :is(.shop-tab, .shop-balance-item, .shop-buy-btn) {
+    padding-bottom: 1.25cqw;
+}
+
+html[data-texture="cartoon"] #shopMenu :is(.shop-owned, .shop-locked) {
+    padding-bottom: 0.45cqw;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-balance-item {
+    justify-content: flex-start;
+    gap: 1cqw;
+    padding-left: 1.4cqw;
+}
+
+html[data-texture="cartoon"] #shopMenu .shop-balance-item::before,
+html[data-texture="cartoon"] #shopMenu .shop-buy-btn img {
+    width: 3cqw;
+    height: 3cqw;
+}
+
+html[data-texture="cartoon"] #shopMenu :is(.shop-owned, .shop-locked) img {
+    width: 3.3cqw;
+    height: 3.3cqw;
 }

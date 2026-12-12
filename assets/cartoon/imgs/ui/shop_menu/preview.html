@@ -1,0 +1,36 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pepe · Shop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100dvh;background:#342339}
+main{width:min(100vw,150dvh);aspect-ratio:3/2;container-type:inline-size;background:url(../main_menu/art/background.png) center/cover;position:relative;color:#80351c;font:bold 16px 'Chalkboard SE','Arial Rounded MT Bold',sans-serif}
+button,a,input{cursor:pointer;transition:transform .15s,filter .15s}button{border:none;background:none;padding:0;display:grid;place-items:center}button:enabled:is(:hover,:focus-visible),a:hover{transform:scale(1.07);filter:brightness(1.08)}button:disabled{opacity:.42;filter:grayscale(1);cursor:default}button:active{scale:.95}
+header{height:11cqw;display:grid;place-items:center}header img{height:9cqw;filter:drop-shadow(0 .3cqw .22cqw #73222c44)}
+nav{position:absolute;right:3.5%;top:3%;display:flex;gap:1cqw}nav img{width:6cqw}nav button{opacity:.65}nav [aria-pressed=true]{opacity:1;border-radius:100%;box-shadow:0 0 0 .25cqw gold}
+header{height:13cqw}header strong{font: bold italic 10cqw/1 'SignPainter','Brush Script MT',cursive;color:#d8340d;-webkit-text-stroke:1.2cqw #fff1cd;paint-order:stroke;filter:drop-shadow(0 .45cqw #d67532) drop-shadow(0 .3cqw .3cqw #80253666);padding-right:1cqw}
+section,aside{display:flex;width:91%;margin:auto;align-items:center;gap:1.5cqw;justify-content:center}
+aside{margin-bottom:2cqw;height:6cqw}button,span,a{font:inherit;color:inherit}
+.tab,.money,.state{font-size:2.35cqw;background:linear-gradient(#fff6d8,#ffdaa2);box-shadow:0 .4cqw #b75a31,0 .7cqw .6cqw #6f233644;border:.32cqw solid #fff2ce;border-radius:4cqw;height:5.2cqw;width:20cqw}
+.tab[aria-pressed=true]{background:linear-gradient(#ff922f,#de4517);color:white;border-color:#ffc269;text-shadow:0 .2cqw #ad3710}
+.money{display:flex;align-items:center;justify-content:center;gap:.65cqw;width:12cqw}.money:first-of-type{margin-left:auto}
+img{object-fit:contain}.money img,.state img{width:3.6cqw;height:3.6cqw}
+article{width:21.6cqw;border:.48cqw solid #fff3d4;border-radius:2.7cqw;background:linear-gradient(#fff5d8,#ffdbad);box-shadow:0 .55cqw #c86c37,0 1.1cqw 1cqw #75342f55;text-align:center;padding-bottom:1.5cqw;overflow:hidden}
+figure{margin:0;position:relative;background:linear-gradient(#ffeacf66,#ffbf7877),url(../level_menu/art/desert.png) center/cover;height:21cqw;display:grid;place-items:end center}
+figure:before{content:'';position:absolute;inset:0 0 auto;height:3.2cqw;background:repeating-linear-gradient(90deg,#df4524 0 2.96cqw,#fff1ce 2.96cqw 5.92cqw);mask:radial-gradient(ellipse 50% 100% at top,black 98%,transparent 100%) 0 0/2.96cqw 100%;filter:brightness(1.1)}
+.item{height:17cqw;width:18cqw;filter:drop-shadow(0 .48cqw .2cqw #64321c60);transition:transform .22s}
+article:hover .item{transform:translateY(-.55cqw) rotate(-4deg)}
+h2{font-size:2.8cqw;margin:.75cqw 0}
+.state{display:flex;align-items:center;justify-content:center;gap:.6cqw;width:17.5cqw;margin:auto;font-size:2cqw;background:linear-gradient(#ebe0ed,#ccb3cb);border-color:#f5e6ed;color:#684566;box-shadow:0 .33cqw #97718a}
+.active{color:white;background:linear-gradient(#9bbc36,#66901b);border-color:#d6e47d;box-shadow:0 .33cqw #527419;text-shadow:0 .15cqw #43610c}
+a{position:absolute;bottom:1.4cqw;left:37%;width:26%;height:6.4cqw;background:url(../level_menu/buttons/back.png) center/100% 100%;display:grid;place-items:center;padding-left:4cqw;font-size:2.8cqw;text-decoration:none}
+</style><main><header><strong>Shop</strong></header><nav><button aria-label="Deutsch"><img src="../main_menu/language/de.png"></button><button aria-label="English"><img src="../main_menu/language/en.png"></button></nav>
+<aside><button class="tab"></button><button class="tab"></button><span class="money"><img src="art/coin.png">87</span><span class="money"><img src="../level_menu/badges/star_coin.png">2</span></aside><section></section><a href="../main_menu/hover-preview.html"></a></main>
+<script>
+let en=0,t=0
+const items=[[['Pepe','pepe'],['Rosa','pepe','hue-rotate(120deg)'],['El Bandido','pepe','grayscale(1) brightness(.8)'],['Abuelo','pepe','sepia(1) saturate(2)']],[['Chili','chili'],['Jalapeño','chili','hue-rotate(100deg)'],['Kaktus','cactus']]]
+function render(){
+document.documentElement.lang=en?'en':'de'
+document.querySelectorAll('nav button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===en);b.onclick=()=>{en=i;render()}})
+document.querySelectorAll('.tab').forEach((b,i)=>{b.textContent=(en?['Characters','Weapons']:['Charaktere','Waffen'])[i];b.setAttribute('aria-pressed',i===t);b.onclick=()=>{t=i;render()}})
+document.querySelector('a').textContent=en?'Back':'Zurück'
+document.querySelector('section').innerHTML=items[t].map(([name,img,f],i)=>'<article><figure><img class="item" style="filter:'+ (f||'brightness(1)')+' drop-shadow(0 .4cqw .22cqw #65332f55)" src="art/'+img+'.png"></figure><h2>'+(en&&img==='cactus'?'Cactus':name)+'</h2>'+(i?'<div class="state"><img alt="" src="../level_menu/badges/lock.png">2 / '+[0,3,6,12][i]+'<img alt="MasterCoins" src="../level_menu/badges/star_coin.png"></div>':'<div class="state active"><img src="../level_menu/badges/check.png">'+(en?'Equipped':'Ausgerüstet')+'</div>')+'</article>').join('')
+}render()
+</script></html>

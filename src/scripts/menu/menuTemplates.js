@@ -68,24 +68,43 @@ function levelLockTemplate() {
     return `<img class="level-lock" data-cartoon-only src="${LEVEL_MENU_ASSETS}badges/lock.png" alt="">`;
 }
 
+const SHOP_MENU_ASSETS = 'assets/cartoon/imgs/ui/shop_menu/';   // nur im Grafikstil Cartoon
+
 function shopItemTemplate(item) {
     let name = getItemName(item);
     return `
         <div class="shop-item">
-            <img class="shop-item-img" src="${styledAsset(item.img)}" style="filter: ${item.filter}" alt="${name}">
+            ${shopItemImageTemplate(item, name)}
             <span class="shop-item-name">${name}</span>
             ${shopActionTemplate(item)}
         </div>`;
+}
+
+// Cartoon: eigenes Bild vor der Wüsten-Kulisse der Karte, Pixart: Spielgrafik mit Farbfilter
+function shopItemImageTemplate(item, name) {
+    if (currentTextureStyle == 'cartoon') {
+        return `
+            <div class="shop-item-scene">
+                <img class="shop-item-img" data-cartoon-only src="${SHOP_MENU_ASSETS}art/${item.cartoonArt}.png" alt="${name}">
+            </div>`;
+    }
+    return `<img class="shop-item-img" src="${styledAsset(item.img)}" style="filter: ${item.filter}" alt="${name}">`;
+}
+
+// kleines Symbol auf den Shop-Buttons, nur im Cartoon-Stil (Pixart zeigt dort nur Text)
+function shopIconTemplate(path) {
+    if (currentTextureStyle != 'cartoon') return '';
+    return `<img class="shop-icon" data-cartoon-only src="assets/cartoon/imgs/ui/${path}" alt="">`;
 }
 
 // ausgewählt: Ausgerüstet, gerade gekauft: kurz Freigeschaltet, freigeschaltet: Auswählen-Button,
 // zu wenig MasterCoins: Fortschritt statt Preis, sonst Kauf-Button (grau, wenn zu teuer)
 function shopActionTemplate(item) {
     if (isItemEquipped(item)) {
-        return `<span class="shop-owned">${t('equipped')}</span>`;
+        return `<span class="shop-owned">${shopIconTemplate('level_menu/badges/check.png')}${t('equipped')}</span>`;
     }
     if (isItemOwned(item) && item.id == justUnlockedItemId) {
-        return `<span class="shop-owned shop-unlocked">${t('unlocked')}</span>`;
+        return `<span class="shop-owned shop-unlocked">${shopIconTemplate('level_menu/badges/check.png')}${t('unlocked')}</span>`;
     }
     if (isItemOwned(item)) {
         return `<button class="shop-buy-btn shop-select-btn" onclick="equipItem('${item.id}')">${t('select')}</button>`;
@@ -96,13 +115,28 @@ function shopActionTemplate(item) {
     let disabledClass = canAfford(item) ? '' : 'disabled';
     return `
         <button class="shop-buy-btn ${disabledClass}" onclick="unlockItem('${item.id}')">
-            <img src="${styledAsset('assets/pixart/imgs/coin/spin/coin_1.png')}" alt="">${item.price}
+            <img ${shopCoinImageAttributes()} alt="">${item.price}
         </button>`;
 }
 
-// noch gesperrt: zeigt gesammelte/benötigte MasterCoins statt des Preises
+function shopCoinImageAttributes() {
+    if (currentTextureStyle == 'cartoon') {
+        return `class="shop-icon" data-cartoon-only src="${SHOP_MENU_ASSETS}art/coin.png"`;
+    }
+    return `src="${styledAsset('assets/pixart/imgs/coin/spin/coin_1.png')}"`;
+}
+
+// noch gesperrt: zeigt gesammelte/benötigte MasterCoins statt des Preises (Cartoon mit Schloss davor)
 function shopLockedTemplate(item) {
     let collected = Math.min(getMasterCoinCount(), item.requiredMasterCoins);
+    if (currentTextureStyle == 'cartoon') {
+        return `
+            <span class="shop-locked">
+                ${shopIconTemplate('level_menu/badges/lock.png')}
+                ${collected} / ${item.requiredMasterCoins}
+                ${shopIconTemplate('level_menu/badges/star_coin.png')}
+            </span>`;
+    }
     return `
         <span class="shop-locked">
             ${collected}/${item.requiredMasterCoins}

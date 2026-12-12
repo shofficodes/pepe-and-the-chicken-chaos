@@ -117,10 +117,14 @@
                         <button class="shop-tab" data-tab="weapons" onclick="showShopTab('weapons')" data-i18n="weapons">Waffen</button>
                     </div>
                     <div class="shop-balance">
-                        <img src="assets/pixart/imgs/coin/spin/coin_1.png" alt="Coins">
-                        <span id="shopCoinBalance">0</span>
-                        <img src="assets/pixart/imgs/coin_complete/spin/coin_1.png" alt="MasterCoins">
-                        <span id="shopMasterCoinCount">0</span>
+                        <span class="shop-balance-item" data-icon="coin">
+                            <img src="assets/pixart/imgs/coin/spin/coin_1.png" alt="Coins">
+                            <span id="shopCoinBalance">0</span>
+                        </span>
+                        <span class="shop-balance-item" data-icon="masterCoin">
+                            <img src="assets/pixart/imgs/coin_complete/spin/coin_1.png" alt="MasterCoins">
+                            <span id="shopMasterCoinCount">0</span>
+                        </span>
                     </div>
                 </div>
                 <div id="shopItems" class="shop-items"></div>
