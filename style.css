@@ -2204,3 +2204,126 @@ html[data-texture="cartoon"] .imprint-back:is(:hover, :focus-visible) {
         transition: none;
     }
 }
+
+/* ---------- Cartoon-Anleitung (Vorlage: assets/cartoon/imgs/ui/instructions/guide.css) ---------- */
+
+html[data-texture="cartoon"] #guideDialog {
+    --u: calc(var(--stage-width, 100cqw) / 100);
+    background-color: #35182e85;
+    backdrop-filter: blur(2px);
+    font: bold calc(2.4 * var(--u)) / 1.25 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+    letter-spacing: normal;
+    color: #78341d;
+}
+
+html[data-texture="cartoon"] #guideDialog * {
+    box-sizing: border-box;
+}
+
+html[data-texture="cartoon"] .guide-dialog-box {
+    display: block;
+    width: calc(79 * var(--u));
+    max-width: none;
+    padding: 0.7em 1.65em 0.8em;
+    background: linear-gradient(#fff5dc, #ffdfb4);
+    border: 0.22em solid #fff3d4;
+    border-radius: 1.35em;
+    box-shadow: 0 0.25em #c76b37, 0 0.6em 0.7em #38152866;
+}
+
+html[data-texture="cartoon"] .guide-dialog-box h2 {
+    margin: -0.88em 0 0.28em;
+    text-align: center;
+    text-transform: none;
+    font: bold italic 3.25em / 1 'SignPainter', 'Brush Script MT', cursive;
+    color: #d8340d;
+    text-shadow: none;
+    -webkit-text-stroke: 0.11em #fff7da;
+    paint-order: stroke;
+    filter: drop-shadow(0 0.05em #dc853e);
+}
+
+html[data-texture="cartoon"] .guide-dialog-box .dialog-close-btn {
+    top: 0.42em;
+    right: 0.44em;
+    width: 1.82em;
+    height: 1.82em;
+    padding: 0;
+    font: bold 1em / 1 Arial, sans-serif;
+    color: #fff7d9;
+    background: linear-gradient(#ff743d, #cc2615);
+    border: 0.12em solid #ffefbf;
+    border-radius: 50%;
+    box-shadow: 0 0.14em #a73a1e;
+    transition: transform 0.18s, filter 0.18s;
+}
+
+html[data-texture="cartoon"] .guide-dialog-box .dialog-close-btn:is(:hover, :focus-visible) {
+    transform: scale(1.08);
+    filter: brightness(1.07);
+}
+
+html[data-texture="cartoon"] .guide-controls {
+    grid-template-columns: 52% auto;
+    gap: 0.56em 1.4em;
+    font-size: 1.13em;
+    color: inherit;
+}
+
+html[data-texture="cartoon"] .guide-keys {
+    gap: 0.45em;
+}
+
+html[data-texture="cartoon"] .guide-dialog-box kbd {
+    display: grid;
+    place-items: center;
+    min-width: 2.6em;
+    height: 1.65em;
+    padding: 0 0.45em;
+    font: inherit;
+    font-size: 0.86em;
+    color: #9e3415;
+    background: linear-gradient(#fffdf1, #ffd393);
+    border: 0.09em solid #eda550;
+    border-radius: 0.52em;
+    box-shadow: inset 0 0 0 0.08em #fff3d6, 0 0.15em #ce7035, 0 0.23em 0.18em #ad57293d;
+}
+
+html[data-texture="cartoon"] .guide-tips {
+    margin: 1em 0 0;
+    padding: 0.52em 0 0;
+    border-top: 1px solid #e8a56a;
+    font-size: 0.82em;
+    line-height: 1.25;
+    color: inherit;
+    text-align: left;
+}
+
+html[data-texture="cartoon"] .guide-tips li {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    min-height: 2.34em;
+}
+
+html[data-texture="cartoon"] .guide-tips li::before {
+    content: '';
+    flex: none;
+    width: 2.4em;
+    height: 2.15em;
+    background: center / contain no-repeat url('assets/cartoon/imgs/ui/instructions/art/chicken.png');
+}
+
+html[data-texture="cartoon"] .guide-tips li:nth-child(2)::before {
+    background-image: url('assets/cartoon/imgs/ui/instructions/art/chili.png');
+}
+
+html[data-texture="cartoon"] .guide-tips li:last-child::before {
+    background-image: url('assets/cartoon/imgs/ui/instructions/art/coin.png');
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-texture="cartoon"] .guide-dialog-box .dialog-close-btn {
+        transition: none;
+    }
+}

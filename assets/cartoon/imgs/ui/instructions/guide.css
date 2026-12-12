@@ -1,0 +1,14 @@
+dialog{--u:min(1vw,1.5dvh);background:none;border:none;padding:0;width:calc(79 * var(--u));overflow:visible;color:#78341d;font:bold calc(2.4 * var(--u))/1.25 'Chalkboard SE','Arial Rounded MT Bold',sans-serif}
+dialog::backdrop{background:#35182e85;backdrop-filter:blur(2px)}
+#guideDialog{position:relative;background:linear-gradient(#fff5dc,#ffdfb4);border:.22em solid #fff3d4;border-radius:1.35em;box-shadow:0 .25em #c76b37,0 .6em .7em #38152866;padding:.7em 1.65em .8em}
+#guideDialog h2{text-align:center;font:bold italic 3.25em/1 'SignPainter','Brush Script MT',cursive;color:#d8340d;-webkit-text-stroke:.11em #fff7da;paint-order:stroke;filter:drop-shadow(0 .05em #dc853e);margin:-.88em 0 .28em}
+#guideDialog button{font:inherit;font-family:Arial,sans-serif;position:absolute;right:.44em;top:.42em;width:1.82em;height:1.82em;background:linear-gradient(#ff743d,#cc2615);border:.12em solid #ffefbf;border-radius:50%;color:#fff7d9;box-shadow:0 .14em #a73a1e;cursor:pointer}
+.guide-controls{display:grid;grid-template-columns:52% auto;gap:.56em 1.4em;align-items:center;font-size:1.13em}
+.guide-keys{display:flex;justify-content:end;gap:.45em}
+.guide-keys kbd{font:inherit;font-size:.86em;display:grid;place-items:center;min-width:2.6em;height:1.65em;padding:0 .45em;color:#9e3415;background:linear-gradient(#fffdf1,#ffd393);border:.09em solid #eda550;border-radius:.52em;box-shadow:inset 0 0 0 .08em #fff3d6,0 .15em #ce7035,0 .23em .18em #ad57293d}
+.guide-tips{margin:1em 0 0;padding:.52em 0 0;border-top:1px solid #e8a56a;list-style:none;font-size:.82em}
+.guide-tips li{display:flex;align-items:center;gap:.8em;min-height:2.34em}
+.guide-tips li:before{content:'';flex:none;width:2.4em;height:2.15em;background:center/contain no-repeat url(art/chicken.png)}
+.guide-tips li:nth-child(2):before{background-image:url(art/chili.png)}
+.guide-tips li:last-child:before{background-image:url(art/coin.png)}
+@media(max-aspect-ratio:1/1){dialog{width:93vw;font-size:3.65vw}#guideDialog{padding:1em .74em}.guide-controls{font-size:1em;column-gap:.7em;grid-template-columns:55% auto}.guide-tips{font-size:1em}.guide-tips li{margin:.65em 0}#guideDialog h2{font-size:2.7em;margin-bottom:.6em}}
