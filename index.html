@@ -135,44 +135,26 @@
                     </label>
                     <div class="option-row">
                         <span data-i18n="difficulty">Schwierigkeit</span>
-                        <div id="difficultySelect" class="custom-select">
-                            <button class="option-btn custom-select-btn" onclick="toggleCustomSelect(event, 'difficulty')">
-                                <span id="difficultyLabel" data-i18n="normal">Normal</span>
-                                <span class="custom-select-arrow">&#9662;</span>
-                            </button>
-                            <ul id="difficultyList" class="custom-select-list d-none">
-                                <li data-value="easy" data-i18n="easy" onclick="selectCustomOption('difficulty', 'easy')">Leicht</li>
-                                <li data-value="normal" data-i18n="normal" onclick="selectCustomOption('difficulty', 'normal')">Normal</li>
-                                <li data-value="hard" data-i18n="hard" onclick="selectCustomOption('difficulty', 'hard')">Schwer</li>
-                            </ul>
+                        <div class="option-stepper">
+                            <button id="difficultyPrev" class="option-btn stepper-btn" onclick="stepOption('difficulty', -1)" aria-label="zurück">&#9664;</button>
+                            <span id="difficultyLabel" class="stepper-value" data-i18n="normal">Normal</span>
+                            <button id="difficultyNext" class="option-btn stepper-btn" onclick="stepOption('difficulty', 1)" aria-label="weiter">&#9654;</button>
                         </div>
                     </div>
                     <div class="option-row">
                         <span data-i18n="textureStyle">Grafikstil</span>
-                        <div id="textureStyleSelect" class="custom-select">
-                            <button class="option-btn custom-select-btn" onclick="toggleCustomSelect(event, 'textureStyle')">
-                                <span id="textureStyleLabel" data-i18n="pixart">Pixel-Art</span>
-                                <span class="custom-select-arrow">&#9662;</span>
-                            </button>
-                            <ul id="textureStyleList" class="custom-select-list d-none">
-                                <li data-value="pixart" data-i18n="pixart" onclick="selectCustomOption('textureStyle', 'pixart')">Pixel-Art</li>
-                                <li data-value="cartoon" data-i18n="cartoon" onclick="selectCustomOption('textureStyle', 'cartoon')">Cartoon</li>
-                            </ul>
+                        <div class="option-stepper">
+                            <button id="textureStylePrev" class="option-btn stepper-btn" onclick="stepOption('textureStyle', -1)" aria-label="zurück">&#9664;</button>
+                            <span id="textureStyleLabel" class="stepper-value" data-i18n="pixart">Pixel-Art</span>
+                            <button id="textureStyleNext" class="option-btn stepper-btn" onclick="stepOption('textureStyle', 1)" aria-label="weiter">&#9654;</button>
                         </div>
                     </div>
                     <div class="option-row">
                         <span data-i18n="renderScale">Auflösung</span>
-                        <div id="renderScaleSelect" class="custom-select">
-                            <button class="option-btn custom-select-btn" onclick="toggleCustomSelect(event, 'renderScale')">
-                                <span id="renderScaleLabel">1440 x 960</span>
-                                <span class="custom-select-arrow">&#9662;</span>
-                            </button>
-                            <ul id="renderScaleList" class="custom-select-list d-none">
-                                <li data-value="1" onclick="selectCustomOption('renderScale', '1')">720 x 480</li>
-                                <li data-value="2" onclick="selectCustomOption('renderScale', '2')">1440 x 960</li>
-                                <li data-value="3" onclick="selectCustomOption('renderScale', '3')">2160 x 1440</li>
-                                <li data-value="4" onclick="selectCustomOption('renderScale', '4')">2880 x 1920</li>
-                            </ul>
+                        <div class="option-stepper">
+                            <button id="renderScalePrev" class="option-btn stepper-btn" onclick="stepOption('renderScale', -1)" aria-label="zurück">&#9664;</button>
+                            <span id="renderScaleLabel" class="stepper-value">1440 x 960</span>
+                            <button id="renderScaleNext" class="option-btn stepper-btn" onclick="stepOption('renderScale', 1)" aria-label="weiter">&#9654;</button>
                         </div>
                     </div>
                     <label class="option-row">

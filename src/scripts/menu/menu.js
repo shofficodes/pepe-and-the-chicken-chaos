@@ -207,58 +207,58 @@ function initOptions() {
             input.value = value;
         }
     });
-    CUSTOM_SELECTS.forEach(name => renderCustomSelect(name, settings[name]));
+    Object.keys(OPTION_STEPS).forEach(name => renderOptionStep(name, settings[name]));
     applySettings(settings);
 }
 
-// eigene Dropdowns im Optionsmenü, Name = Einstellung (IDs im HTML: <name>Label, <name>List)
-const CUSTOM_SELECTS = ['difficulty', 'textureStyle', 'renderScale'];
+// Auswahl mit Pfeilen im Optionsmenü, Name = Einstellung (IDs im HTML: <name>Label, <name>Prev, <name>Next)
+// i18n: Übersetzungsschlüssel, label: fester Text (Zahlen)
+const OPTION_STEPS = {
+    difficulty: [{ value: 'easy', i18n: 'easy' }, { value: 'normal', i18n: 'normal' }, { value: 'hard', i18n: 'hard' }],
+    textureStyle: [{ value: 'pixart', i18n: 'pixart' }, { value: 'cartoon', i18n: 'cartoon' }],
+    renderScale: [
+        { value: 1, label: '720 x 480' },
+        { value: 2, label: '1440 x 960' },
+        { value: 3, label: '2160 x 1440' },
+        { value: 4, label: '2880 x 1920' }
+    ]
+};
 
 /**
- * Zeigt den gewählten Wert im Dropdown an (Text und Markierung in der Liste).
- * Übersetzte Einträge (data-i18n) geben ihren Schlüssel ans Label weiter, damit es beim Sprachwechsel mitwechselt.
+ * Zeigt den gewählten Wert an und sperrt den Pfeil am Anfang bzw. Ende der Liste.
+ * Übersetzte Werte bekommen data-i18n, damit sie beim Sprachwechsel mitwechseln.
  * @param {string} name - Einstellung, z. B. difficulty
  * @param {string|number} value - gespeicherter Wert
  */
-function renderCustomSelect(name, value) {
+function renderOptionStep(name, value) {
+    let steps = OPTION_STEPS[name];
+    let index = Math.max(steps.findIndex(step => step.value == value), 0);
+    let step = steps[index];
     let label = document.getElementById(`${name}Label`);
-    let items = document.querySelectorAll(`#${name}List li`);
-    items.forEach(item => {
-        let isSelected = item.dataset.value == String(value);
-        item.classList.toggle('selected', isSelected);
-        if (!isSelected) return;
-        label.textContent = item.textContent;
-        if (item.dataset.i18n) label.dataset.i18n = item.dataset.i18n;
-        else delete label.dataset.i18n;
-    });
-}
-
-// öffnet bzw. schließt die Liste; der Klick soll nicht gleich das Schließen per Klick daneben auslösen
-function toggleCustomSelect(event, name) {
-    event.stopPropagation();
-    CUSTOM_SELECTS.filter(other => other != name).forEach(closeCustomSelect);
-    document.getElementById(`${name}List`).classList.toggle('d-none');
-}
-
-function closeCustomSelect(name) {
-    document.getElementById(`${name}List`).classList.add('d-none');
+    if (step.i18n) {
+        label.dataset.i18n = step.i18n;
+        label.textContent = t(step.i18n);
+    } else {
+        delete label.dataset.i18n;
+        label.textContent = step.label;
+    }
+    document.getElementById(`${name}Prev`).disabled = index == 0;
+    document.getElementById(`${name}Next`).disabled = index == steps.length - 1;
 }
 
 /**
- * Speichert den gewählten Wert und wendet ihn sofort an.
+ * Geht in der Liste einen Wert weiter oder zurück, speichert ihn und wendet ihn sofort an.
  * @param {string} name - Einstellung
- * @param {string} value - Wert aus data-value
+ * @param {number} direction - -1 zurück, 1 weiter
  */
-function selectCustomOption(name, value) {
-    let storedValue = name == 'renderScale' ? Number(value) : value;
-    saveSetting(name, storedValue);
-    renderCustomSelect(name, storedValue);
-    closeCustomSelect(name);
+function stepOption(name, direction) {
+    let steps = OPTION_STEPS[name];
+    let index = steps.findIndex(step => step.value == loadSettings()[name]);
+    let next = steps[Math.min(Math.max(index + direction, 0), steps.length - 1)];
+    saveSetting(name, next.value);
+    renderOptionStep(name, next.value);
     applySettings(loadSettings());
 }
-
-// Klick irgendwo anders schließt die Listen
-document.addEventListener('click', () => CUSTOM_SELECTS.forEach(closeCustomSelect));
 
 /**
  * Speichert eine geänderte Einstellung und wendet sie sofort an.

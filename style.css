@@ -859,55 +859,30 @@ canvas{
     top: 36px;
 }
 
-/* ---------- eigenes Dropdown (Schwierigkeit) ---------- */
+/* ---------- Auswahl mit Pfeilen (Schwierigkeit, Grafikstil, Auflösung) ---------- */
 
-.custom-select {
-    position: relative;
-}
-
-.custom-select-btn {
+.option-stepper {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
+}
+
+.stepper-btn {
+    width: 30px;
+    padding: 2px 0;
+    color: #ffd23f;
+}
+
+.stepper-btn:disabled {
+    color: #6b6b78;
+    cursor: default;
+}
+
+.stepper-value {
     min-width: 110px;
-    justify-content: space-between;
-}
-
-.custom-select-arrow {
-    color: #ffd23f;
-}
-
-.custom-select-list {
-    position: absolute;
-    top: calc(100% + 4px);
-    right: 0;
-    z-index: 5;
-    min-width: 100%;
-    margin: 0;
-    padding: 4px 0;
-    list-style: none;
-    background-color: #3b1f0e;
-    border: 3px solid #ffd23f;
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
-}
-
-.custom-select-list li {
-    padding: 2px 14px;
     font-size: 18px;
-    color: #fff4d6;
-    cursor: pointer;
-}
-
-.custom-select-list li:hover {
-    background-color: #e07b39;
-}
-
-.custom-select-list li.selected {
-    color: #ffd23f;
-}
-
-.custom-select-list li.selected::before {
-    content: '\25B8  ';
+    text-align: center;
+    white-space: nowrap;
 }
 
 /* ---------- Touch-Steuerung ---------- */
