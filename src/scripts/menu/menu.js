@@ -332,6 +332,7 @@ function confirmReset() {
 // Texte über data-i18n setzen, damit sie auch beim Sprachwechsel stimmen
 function renderResetDialog() {
     let isFinalStep = resetStep == 2;
+    document.getElementById('resetDialog').classList.toggle('final-step', isFinalStep);
     setI18nText('resetDialogTitle', isFinalStep ? 'resetFinalTitle' : 'resetTitle');
     setI18nText('resetDialogText', isFinalStep ? 'resetFinalInfo' : 'resetInfo');
     setI18nText('resetConfirmBtn', isFinalStep ? 'deleteForever' : 'continue');

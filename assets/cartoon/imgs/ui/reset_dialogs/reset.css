@@ -1,0 +1,13 @@
+dialog{--u:min(1vw,1.5dvh);background:none;border:none;padding:0;width:calc(79 * var(--u));overflow:visible;color:#78341d;font:bold calc(2.4 * var(--u))/1.25 'Chalkboard SE','Arial Rounded MT Bold',sans-serif}
+dialog::backdrop{background:#35182e85;backdrop-filter:blur(2px)}
+article{position:relative;background:linear-gradient(#fff5dc,#ffdfb4);border:.22em solid #fff3d4;border-radius:1.35em;box-shadow:0 .25em #c76b37,0 .6em .7em #38152866;padding:.7em 1.65em .8em}
+article h2{text-align:center;font:bold italic 2.5em/1 'SignPainter','Brush Script MT',cursive;color:#d8340d;-webkit-text-stroke:.11em #fff7da;paint-order:stroke;filter:drop-shadow(0 .05em #dc853e);margin:-.88em 0 .28em}
+article{text-align:center}
+p{line-height:1.55;font-size:.95em;text-wrap:balance;margin:1.5em auto 1em}
+footer{display:flex;justify-content:center;gap:1em;padding:.35em 0 .75em}
+dialog button{position:static;font:inherit;width:46%;height:2.55em;background:linear-gradient(#fff9e6,#ffd295);border:.12em solid #fff9dc;color:#873417;box-shadow:0 .2em #c67034,0 .36em .4em #88341144}
+dialog button+button{background:linear-gradient(#ffab35,#ee681d);color:#611e09;border-color:#ffc664}
+.final button+button{background:linear-gradient(#e54425,#b51a0c);border-color:#ff8c58;color:white;box-shadow:0 .2em #8e2718}
+.final p{font-size:1.04em}
+dialog button:focus-visible{outline:.11em solid #733519;outline-offset:.14em}
+@media(max-aspect-ratio:1/1){dialog{width:93vw;font-size:4vw}article{padding:1em}article h2{font-size:2em}footer{flex-direction:column;align-items:center}dialog button{width:90%}}
