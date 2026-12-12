@@ -561,6 +561,13 @@ canvas{
     background-color: #b03030;
 }
 
+/* nur im Cartoon-Optionsmenü sichtbar (Icons, Prozentanzeige) */
+.option-icon,
+.range-value {
+    display: none;
+}
+
+
 /* ---------- Pause ---------- */
 
 .pause-screen {
@@ -1094,7 +1101,8 @@ html[data-texture="cartoon"] body * {
 }
 
 html[data-texture="cartoon"] .menu[data-screen="mainMenu"],
-html[data-texture="cartoon"] .menu[data-screen="levelMenu"] {
+html[data-texture="cartoon"] .menu[data-screen="levelMenu"],
+html[data-texture="cartoon"] .menu[data-screen="optionsMenu"] {
     --stage-width: min(100cqw, 150cqh);
     --stage-height: min(100cqh, 66.667cqw);
     container-type: size;
@@ -1102,7 +1110,8 @@ html[data-texture="cartoon"] .menu[data-screen="levelMenu"] {
 }
 
 html[data-texture="cartoon"] #mainMenu,
-html[data-texture="cartoon"] #levelMenu {
+html[data-texture="cartoon"] #levelMenu,
+html[data-texture="cartoon"] #optionsMenu {
     container-type: size;
     position: relative;
     display: block;
@@ -1112,7 +1121,8 @@ html[data-texture="cartoon"] #levelMenu {
 }
 
 html[data-texture="cartoon"] #mainMenu.d-none,
-html[data-texture="cartoon"] #levelMenu.d-none {
+html[data-texture="cartoon"] #levelMenu.d-none,
+html[data-texture="cartoon"] #optionsMenu.d-none {
     display: none;
 }
 
@@ -1346,7 +1356,7 @@ html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .language-switch {
     z-index: 1;
 }
 
-html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"]) .flag-btn {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn {
     width: calc(var(--stage-width) * 0.0781);
     height: calc(var(--stage-height) * 0.1172);
     opacity: 0.7;
@@ -1355,46 +1365,48 @@ html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="le
     transition: transform 0.18s, opacity 0.18s;
 }
 
-html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"]) .flag-btn img {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn img {
     display: none;
 }
 
-html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"]) .flag-btn[data-language="de"] {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn[data-language="de"] {
     background-image: url('assets/cartoon/imgs/ui/main_menu/language/de.png');
 }
 
-html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"]) .flag-btn[data-language="en"] {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn[data-language="en"] {
     background-image: url('assets/cartoon/imgs/ui/main_menu/language/en.png');
 }
 
-html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"]) .flag-btn.active,
-html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"]) .flag-btn:hover {
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn.active,
+html[data-texture="cartoon"] .menu:is([data-screen="mainMenu"], [data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn:hover {
     opacity: 1;
     transform: translateY(-3%) scale(1.05);
 }
 
 /* --- Cartoon-Levelauswahl (assets/cartoon/imgs/ui/level_menu, Vorlage preview.html) ---
    cqw = Prozent der Bühnenbreite, die Bühne ist wie im Hauptmenü immer 3:2 */
-html[data-texture="cartoon"] .menu[data-screen="levelMenu"] .language-switch {
+html[data-texture="cartoon"] .menu:is([data-screen="levelMenu"], [data-screen="optionsMenu"]) .language-switch {
     top: calc((100cqh - var(--stage-height)) / 2 + var(--stage-height) * 0.03);
     right: calc((100cqw - var(--stage-width)) / 2 + var(--stage-width) * 0.04);
     gap: calc(var(--stage-width) * 0.01);
     z-index: 1;
 }
 
-html[data-texture="cartoon"] .menu[data-screen="levelMenu"] .flag-btn {
+html[data-texture="cartoon"] .menu:is([data-screen="levelMenu"], [data-screen="optionsMenu"]) .flag-btn {
     width: calc(var(--stage-width) * 0.06);
     height: calc(var(--stage-width) * 0.06);
 }
 
-html[data-texture="cartoon"] #levelMenu {
+html[data-texture="cartoon"] #levelMenu,
+html[data-texture="cartoon"] #optionsMenu {
     font-family: 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
     font-weight: bold;
     letter-spacing: normal;
     color: #82361d;
 }
 
-html[data-texture="cartoon"] #levelMenu * {
+html[data-texture="cartoon"] #levelMenu *,
+html[data-texture="cartoon"] #optionsMenu * {
     box-sizing: border-box;
 }
 
@@ -1498,13 +1510,15 @@ html[data-texture="cartoon"] #levelMenu .level-btn.locked {
 }
 
 html[data-texture="cartoon"] #levelMenu .level-btn:not(.locked):is(:hover, :focus-visible),
-html[data-texture="cartoon"] #levelMenu .back-btn:is(:hover, :focus-visible) {
+html[data-texture="cartoon"] #levelMenu .back-btn:is(:hover, :focus-visible),
+html[data-texture="cartoon"] #optionsMenu .back-btn:is(:hover, :focus-visible) {
     transform: translateY(-4%) scale(1.055);
     filter: brightness(1.08) drop-shadow(0 0.4cqw 0.25cqw #73262255);
 }
 
 html[data-texture="cartoon"] #levelMenu .level-btn:not(.locked):active,
-html[data-texture="cartoon"] #levelMenu .back-btn:active {
+html[data-texture="cartoon"] #levelMenu .back-btn:active,
+html[data-texture="cartoon"] #optionsMenu .back-btn:active {
     transform: scale(0.95);
 }
 
@@ -1537,7 +1551,8 @@ html[data-texture="cartoon"] #levelMenu .level-lock {
     width: 2.25cqw;
 }
 
-html[data-texture="cartoon"] #levelMenu .back-btn {
+html[data-texture="cartoon"] #levelMenu .back-btn,
+html[data-texture="cartoon"] #optionsMenu .back-btn {
     position: absolute;
     bottom: 2.5%;
     left: 37%;
@@ -1557,7 +1572,199 @@ html[data-texture="cartoon"] #levelMenu .back-btn {
 
 @media (prefers-reduced-motion: reduce) {
     html[data-texture="cartoon"] #levelMenu .level-btn,
-    html[data-texture="cartoon"] #levelMenu .back-btn {
+    html[data-texture="cartoon"] #levelMenu .back-btn,
+    html[data-texture="cartoon"] #optionsMenu .back-btn {
         transition: none;
     }
+}
+
+/* --- Cartoon-Optionen (assets/cartoon/imgs/ui/options_menu, Vorlage preview.html) --- */
+html[data-texture="cartoon"] #optionsMenu .menu-subtitle {
+    width: 40%;
+    height: 9cqw;
+    margin: 1cqw auto 1cqw;
+    font-size: 1px;
+    color: transparent;
+    text-shadow: none;
+    background: url('assets/cartoon/imgs/ui/options_menu/art/title_de.png') center / contain no-repeat;
+    filter: drop-shadow(0 0.3cqw 0.22cqw #73222c44);
+}
+
+html[lang="en"][data-texture="cartoon"] #optionsMenu .menu-subtitle {
+    background-image: url('assets/cartoon/imgs/ui/options_menu/art/title_en.png');
+}
+
+html[data-texture="cartoon"] #optionsMenu .options-list {
+    display: block;
+    width: 74%;
+    max-height: none;
+    margin: 0 auto;
+    padding: 1cqw 3cqw;
+    overflow: visible;
+    background: linear-gradient(#fff3d9, #ffdfb5);
+    border: 0.6cqw solid #fff3d4;
+    border-radius: 3cqw;
+    box-shadow: 0 0.55cqw #c86c37, 0 1.1cqw 1cqw #75342f55;
+}
+
+html[data-texture="cartoon"] #optionsMenu .option-row {
+    justify-content: flex-start;
+    gap: 1.55cqw;
+    height: 4.85cqw;
+    min-height: 0;
+    font-size: 2.4cqw;
+}
+
+/* Trennlinien vor Schwierigkeit und Vollbild */
+html[data-texture="cartoon"] #optionsMenu .option-row.option-group {
+    margin-top: 0.23cqw;
+    padding-top: 0.28cqw;
+    border-top: 0.18cqw solid #da874d66;
+}
+
+/* Steuerung und Spielstand gibt es im Cartoon-Hauptmenü schon (Anleitung, Fußzeile) */
+html[data-texture="cartoon"] #optionsMenu .option-row.option-extra {
+    display: none;
+}
+
+html[data-texture="cartoon"] #optionsMenu .option-icon {
+    display: block;
+    flex-shrink: 0;
+    width: 3.45cqw;
+    height: 3.45cqw;
+    background: center / contain no-repeat;
+}
+
+html[data-texture="cartoon"] #optionsMenu .option-icon[data-icon="music"] { background-image: url('assets/cartoon/imgs/ui/options_menu/icons/music.png'); }
+html[data-texture="cartoon"] #optionsMenu .option-icon[data-icon="sounds"] { background-image: url('assets/cartoon/imgs/ui/options_menu/icons/sounds.png'); }
+html[data-texture="cartoon"] #optionsMenu .option-icon[data-icon="mute"] { background-image: url('assets/cartoon/imgs/ui/options_menu/icons/mute.png'); }
+html[data-texture="cartoon"] #optionsMenu .option-icon[data-icon="difficulty"] { background-image: url('assets/cartoon/imgs/ui/options_menu/icons/difficulty.png'); }
+html[data-texture="cartoon"] #optionsMenu .option-icon[data-icon="graphics"] { background-image: url('assets/cartoon/imgs/ui/options_menu/icons/graphics.png'); }
+html[data-texture="cartoon"] #optionsMenu .option-icon[data-icon="resolution"] { background-image: url('assets/cartoon/imgs/ui/options_menu/icons/resolution.png'); }
+html[data-texture="cartoon"] #optionsMenu .option-icon[data-icon="fullscreen"] { background-image: url('assets/cartoon/imgs/ui/options_menu/icons/fullscreen.png'); }
+html[data-texture="cartoon"] #optionsMenu .option-icon[data-icon="fps"] { background-image: url('assets/cartoon/imgs/ui/options_menu/icons/fps.png'); }
+html[data-texture="cartoon"] #optionsMenu .option-icon[data-icon="hitboxes"] { background-image: url('assets/cartoon/imgs/ui/options_menu/icons/hitboxes.png'); }
+
+/* rechte Spalte: Regler, Pfeil-Schalter und Schalter stehen bündig rechts */
+html[data-texture="cartoon"] #optionsMenu .option-control,
+html[data-texture="cartoon"] #optionsMenu .option-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8cqw;
+    width: 30cqw;
+    margin-left: auto;
+    font-size: 2.14cqw;
+    color: #9e3f21;
+    white-space: nowrap;
+}
+
+html[data-texture="cartoon"] #optionsMenu .range-value {
+    display: block;
+    width: 6.5cqw;
+    text-align: right;
+}
+
+html[data-texture="cartoon"] #optionsMenu input[type="range"] {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    height: 1.65cqw;
+    margin: 0;
+    background: linear-gradient(to right, #ed7224, #ffb422 var(--value, 50%), #cba6a4 var(--value, 50%));
+    border: 0.18cqw solid #fff6db;
+    border-radius: 2cqw;
+    box-shadow: inset 0 0.18cqw 0.3cqw #74301555, 0 0.14cqw 0.2cqw #ad622e66;
+}
+
+html[data-texture="cartoon"] #optionsMenu input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 3cqw;
+    height: 3cqw;
+    background: url('assets/cartoon/imgs/ui/options_menu/controls/knob.png') center / cover;
+    border: 0.23cqw solid #e9782c;
+    border-radius: 50%;
+    box-shadow: 0 0.16cqw 0.18cqw #82370a66;
+}
+
+html[data-texture="cartoon"] #optionsMenu input[type="range"]::-moz-range-thumb {
+    width: 2.65cqw;
+    height: 2.65cqw;
+    background: url('assets/cartoon/imgs/ui/options_menu/controls/knob.png') center / cover;
+    border: 0.23cqw solid #e9782c;
+    border-radius: 50%;
+}
+
+html[data-texture="cartoon"] #optionsMenu input[type="range"]:disabled {
+    opacity: 0.55;
+    filter: grayscale(0.8);
+    cursor: default;
+}
+
+html[data-texture="cartoon"] #optionsMenu .stepper-btn {
+    flex-shrink: 0;
+    width: 4cqw;
+    height: 4.15cqw;
+    padding: 0;
+    font-size: 0;
+    color: transparent;
+    background: url('assets/cartoon/imgs/ui/options_menu/controls/next.png') center / contain no-repeat;
+    border: none;
+    box-shadow: none;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+html[data-texture="cartoon"] #optionsMenu .stepper-btn[id$="Prev"] {
+    background-image: url('assets/cartoon/imgs/ui/options_menu/controls/prev.png');
+}
+
+html[data-texture="cartoon"] #optionsMenu .stepper-btn:disabled {
+    opacity: 0.42;
+    filter: grayscale(1);
+}
+
+html[data-texture="cartoon"] #optionsMenu .stepper-btn:enabled:is(:hover, :focus-visible),
+html[data-texture="cartoon"] #optionsMenu .toggle:is(:hover, :focus-visible) {
+    transform: scale(1.07);
+    filter: brightness(1.08);
+}
+
+html[data-texture="cartoon"] #optionsMenu .stepper-value {
+    flex: 1;
+    min-width: 0;
+    font-size: inherit;
+}
+
+html[data-texture="cartoon"] #optionsMenu .toggle {
+    appearance: none;
+    flex-shrink: 0;
+    width: 7.1cqw;
+    height: 4cqw;
+    margin: 0 0 0 auto;
+    background: url('assets/cartoon/imgs/ui/options_menu/controls/off.png') center / 100% 100% no-repeat;
+    border: none;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+html[data-texture="cartoon"] #optionsMenu .toggle:checked {
+    background-image: url('assets/cartoon/imgs/ui/options_menu/controls/on.png');
+}
+
+html[data-texture="cartoon"] #optionsMenu .back-btn {
+    bottom: 2.2%;
+    height: 9.6%;
+    font-size: 3.1cqw;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-texture="cartoon"] #optionsMenu .stepper-btn,
+    html[data-texture="cartoon"] #optionsMenu .toggle {
+        transition: none;
+    }
+}
+
+/* FPS-Anzeige oben rechts: runde Flaggen rutschen darunter */
+html[data-texture="cartoon"] .fps-counter:not(.d-none) ~ .menu[data-screen] .language-switch {
+    margin-top: 28px;
 }

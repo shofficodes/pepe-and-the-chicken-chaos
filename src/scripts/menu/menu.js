@@ -209,7 +209,23 @@ function initOptions() {
         }
     });
     Object.keys(OPTION_STEPS).forEach(name => renderOptionStep(name, settings[name]));
+    document.querySelectorAll('.option-control input[type="range"]').forEach(updateRangeValue);
     applySettings(settings);
+}
+
+/**
+ * Zeigt den Wert eines Lautstärke-Reglers in Prozent an und füllt den Balken bis zum Regler (CSS --value).
+ * @param {HTMLInputElement} input - Regler im Optionsmenü
+ */
+function updateRangeValue(input) {
+    input.style.setProperty('--value', `${input.value}%`);
+    input.nextElementSibling.textContent = `${input.value}%`;
+}
+
+// Stummschalten sperrt die Lautstärke-Regler (Sounds kommen später)
+function updateVolumeSliders() {
+    let muted = document.getElementById('muteToggle').checked;
+    document.querySelectorAll('.option-control input[type="range"]').forEach(input => input.disabled = muted);
 }
 
 // Auswahl mit Pfeilen im Optionsmenü, Name = Einstellung (IDs im HTML: <name>Label, <name>Prev, <name>Next)

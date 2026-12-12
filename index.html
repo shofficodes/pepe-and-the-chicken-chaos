@@ -131,18 +131,28 @@
                 <h2 class="menu-subtitle" data-i18n="options">Optionen</h2>
                 <div class="options-list">
                     <label class="option-row">
+                        <span class="option-icon" data-icon="music"></span>
                         <span data-i18n="music">Musik</span>
-                        <input type="range" min="0" max="100" value="70">
+                        <div class="option-control">
+                            <input type="range" min="0" max="100" value="70" oninput="updateRangeValue(this)">
+                            <output class="range-value">70%</output>
+                        </div>
                     </label>
                     <label class="option-row">
+                        <span class="option-icon" data-icon="sounds"></span>
                         <span data-i18n="sounds">Soundeffekte</span>
-                        <input type="range" min="0" max="100" value="80">
+                        <div class="option-control">
+                            <input type="range" min="0" max="100" value="80" oninput="updateRangeValue(this)">
+                            <output class="range-value">80%</output>
+                        </div>
                     </label>
                     <label class="option-row">
+                        <span class="option-icon" data-icon="mute"></span>
                         <span data-i18n="mute">Stummschalten</span>
-                        <input type="checkbox" class="toggle">
+                        <input type="checkbox" class="toggle" id="muteToggle" onchange="updateVolumeSliders()">
                     </label>
-                    <div class="option-row">
+                    <div class="option-row option-group">
+                        <span class="option-icon" data-icon="difficulty"></span>
                         <span data-i18n="difficulty">Schwierigkeit</span>
                         <div class="option-stepper">
                             <button id="difficultyPrev" class="option-btn stepper-btn" onclick="stepOption('difficulty', -1)" aria-label="zurück">&#9664;</button>
@@ -151,6 +161,7 @@
                         </div>
                     </div>
                     <div class="option-row">
+                        <span class="option-icon" data-icon="graphics"></span>
                         <span data-i18n="textureStyle">Grafikstil</span>
                         <div class="option-stepper">
                             <button id="textureStylePrev" class="option-btn stepper-btn" onclick="stepOption('textureStyle', -1)" aria-label="zurück">&#9664;</button>
@@ -159,6 +170,7 @@
                         </div>
                     </div>
                     <div class="option-row">
+                        <span class="option-icon" data-icon="resolution"></span>
                         <span data-i18n="renderScale">Auflösung</span>
                         <div class="option-stepper">
                             <button id="renderScalePrev" class="option-btn stepper-btn" onclick="stepOption('renderScale', -1)" aria-label="zurück">&#9664;</button>
@@ -166,23 +178,26 @@
                             <button id="renderScaleNext" class="option-btn stepper-btn" onclick="stepOption('renderScale', 1)" aria-label="weiter">&#9654;</button>
                         </div>
                     </div>
-                    <label class="option-row">
+                    <label class="option-row option-group">
+                        <span class="option-icon" data-icon="fullscreen"></span>
                         <span data-i18n="fullscreen">Vollbild</span>
                         <input type="checkbox" class="toggle" id="fullscreenToggle" onchange="setFullscreen(this.checked)">
                     </label>
                     <label class="option-row">
+                        <span class="option-icon" data-icon="fps"></span>
                         <span data-i18n="showFps">FPS anzeigen</span>
                         <input type="checkbox" class="toggle" data-setting="showFps" onchange="changeSetting(this)">
                     </label>
                     <label class="option-row">
+                        <span class="option-icon" data-icon="hitboxes"></span>
                         <span data-i18n="showHitboxes">Hitboxen anzeigen</span>
                         <input type="checkbox" class="toggle" data-setting="showHitboxes" onchange="changeSetting(this)">
                     </label>
-                    <div class="option-row">
+                    <div class="option-row option-extra">
                         <span data-i18n="controls">Steuerung</span>
                         <button class="option-btn" onclick="openGuideDialog()" data-i18n="show">Anzeigen</button>
                     </div>
-                    <div class="option-row">
+                    <div class="option-row option-extra">
                         <span data-i18n="resetProgress">Spielstand</span>
                         <button class="option-btn danger" onclick="openResetDialog()" data-i18n="reset">Zurücksetzen</button>
                     </div>

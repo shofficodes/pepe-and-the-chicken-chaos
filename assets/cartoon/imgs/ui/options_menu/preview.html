@@ -1,0 +1,55 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pepe · Optionen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100dvh;background:#342339}
+main{width:min(100vw,150dvh);aspect-ratio:3/2;container-type:inline-size;background:url(../main_menu/art/background.png) center/cover;position:relative;color:#80351c;font:bold 16px 'Chalkboard SE','Arial Rounded MT Bold',sans-serif}
+button,a,input{cursor:pointer;transition:transform .15s,filter .15s}button{border:none;background:none;padding:0;display:grid;place-items:center}button:enabled:is(:hover,:focus-visible),a:hover{transform:scale(1.07);filter:brightness(1.08)}button:disabled{opacity:.42;filter:grayscale(1);cursor:default}button:active{scale:.95}
+header{height:11cqw;display:grid;place-items:center}header img{height:9cqw;filter:drop-shadow(0 .3cqw .22cqw #73222c44)}
+nav{position:absolute;right:3.5%;top:3%;display:flex;gap:1cqw}nav img{width:6cqw}nav button{opacity:.65}nav [aria-pressed=true]{opacity:1;border-radius:100%;box-shadow:0 0 0 .25cqw gold}
+section{margin:auto;width:74%;padding:1cqw 3cqw;border:.6cqw solid #fff3d4;border-radius:3cqw;background:linear-gradient(#fff3d9,#ffdfb5);box-shadow:0 .55cqw #c86c37,0 1.1cqw 1cqw #75342f55}
+.row{height:4.85cqw;display:flex;align-items:center;font-size:2.4cqw;gap:1.55cqw}
+.row:nth-child(4),.row:nth-child(7){border-top:.18cqw solid #da874d66;margin-top:.23cqw;padding-top:.28cqw}
+.icon{width:3.45cqw;height:3.45cqw;object-fit:contain}
+.control{margin-left:auto;display:flex;align-items:center;justify-content:space-between;width:30cqw;gap:.8cqw;font-size:2.14cqw;color:#9e3f21;white-space:nowrap}
+.control button img{width:4cqw;display:block}.control .toggle{margin-left:auto}.control .toggle img{width:7.1cqw}
+output{width:6.5cqw;text-align:right}
+input{appearance:none;min-width:0;flex:1;margin:0;height:1.65cqw;border:.18cqw solid #fff6db;border-radius:2cqw;background:linear-gradient(to right,#ed7224,#ffb422 var(--value),#cba6a4 var(--value));box-shadow:inset 0 .18cqw .3cqw #74301555,0 .14cqw .2cqw #ad622e66}
+input::-webkit-slider-thumb{appearance:none;width:3cqw;height:3cqw;border-radius:50%;border:.23cqw solid #e9782c;background:url(controls/knob.png) center/cover;box-shadow:0 .16cqw .18cqw #82370a66}
+input::-moz-range-thumb{width:2.65cqw;height:2.65cqw;border-radius:50%;border:.23cqw solid #e9782c;background:url(controls/knob.png) center/cover}
+input:disabled{opacity:.55;cursor:default;filter:grayscale(.8)}
+a{display:grid;place-items:center;position:absolute;bottom:2.2%;left:37%;background:url(../level_menu/buttons/back.png) center/100% 100%;width:26%;height:9.6%;padding:0 0 .5cqw 3cqw;font-size:3.1cqw;color:inherit;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+</style>
+<main><header><img id="title"></header><nav><button><img src="../main_menu/language/de.png" alt="Deutsch"></button><button><img src="../main_menu/language/en.png" alt="English"></button></nav><section></section><a href="../main_menu/hover-preview.html">Zurück</a></main>
+<script>
+const ids='music sounds mute difficulty graphics resolution fullscreen fps hitboxes'.split(' '),labels=[['Musik','Soundeffekte','Stummschalten','Schwierigkeit','Grafikstil','Auflösung','Vollbild','FPS anzeigen','Hitboxen anzeigen'],['Music','Sound effects','Mute','Difficulty','Graphics','Resolution','Fullscreen','Show FPS','Show hitboxes']],values=[70,80,false,1,1,2,false,false,false]
+const nav=document.querySelectorAll('nav button'),panel=document.querySelector('section')
+function render(e){
+let choices=[e?['Easy','Normal','Hard']:['Leicht','Normal','Schwer'],[e?'Pixel art':'Pixel-Art','Cartoon'],['720 × 480','1440 × 960','2160 × 1440','2880 × 1920']]
+document.documentElement.lang=e?'en':'de'
+let title=document.querySelector('#title');title.src='art/title_'+document.documentElement.lang+'.png';title.alt=e?'Options':'Optionen'
+document.querySelector('a').textContent=e?'Back':'Zurück'
+nav.forEach((b,j)=>b.setAttribute('aria-pressed',j===e))
+panel.replaceChildren()
+ids.forEach((id,i)=>{
+let row=document.createElement('div'),label=labels[e][i];row.className='row'
+row.innerHTML='<img class="icon" alt="" src="icons/'+id+'.png"><span>'+label+'</span><div class="control"></div>'
+let box=row.lastChild;panel.append(row)
+if(i<2){
+box.innerHTML='<input type="range" min="0" max="100" aria-label="'+label+'"><output></output>'
+let r=box.firstChild;r.value=values[i];r.disabled=values[2]
+r.oninput=()=>{values[i]=+r.value;r.style.setProperty('--value',r.value+'%');box.lastChild.textContent=r.value+'%'};r.oninput()
+}else if(i===2||i>5){
+box.innerHTML='<button role="switch" class="toggle" aria-label="'+label+'"><img alt=""></button>'
+let b=box.firstChild
+function update(){b.setAttribute('aria-checked',values[i]);b.firstChild.src='controls/'+(values[i]?'on':'off')+'.png';if(i===2)panel.querySelectorAll('input').forEach(r=>r.disabled=values[i])}
+b.onclick=()=>{values[i]=!values[i];update()};update()
+}else{
+let list=choices[i-3]
+box.innerHTML='<button><img src="controls/prev.png" alt=""></button><span aria-live="polite"></span><button><img src="controls/next.png" alt=""></button>'
+function step(n){values[i]+=n;box.firstChild.disabled=values[i]===0;box.lastChild.disabled=values[i]===list.length-1;box.children[1].textContent=list[values[i]]}
+box.firstChild.setAttribute('aria-label',label+' −');box.lastChild.setAttribute('aria-label',label+' +')
+box.firstChild.onclick=()=>step(-1);box.lastChild.onclick=()=>step(1);step(0)
+}
+})}
+nav.forEach((b,i)=>b.onclick=()=>render(i));render(0)
+</script></html>
