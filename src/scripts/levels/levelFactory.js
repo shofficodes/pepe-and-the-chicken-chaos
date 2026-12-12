@@ -14,6 +14,7 @@ const DEFAULT_LEVEL_SEGMENTS = 6;                               // Levellänge i
 const DEFAULT_CHICKENS_PER_SEGMENT = 3;                         // 3 Chickens pro Abschnitt
 const DEFAULT_CHICKS_PER_SEGMENT = 1.2;                         // ca. 1,2 Küken pro Abschnitt (schnell, durch Draufspringen oder Chili besiegbar)
 const DEFAULT_CHILIS_PER_CHICKEN = 4 / 3;                       // Boden-Chilis: 4 Munition pro 3 Chickens
+const DIFFICULTY_SPEED_FACTORS = { easy: 0.8, normal: 1, hard: 1.2 };   // Gegnertempo je nach Option "Schwierigkeit" (Schaden: world.class.js)
 const DEFAULT_ENEMY_SPEED = 1;                                  // Faktor auf das Grundtempo von Chickens und Küken
 const DEFAULT_PLATFORMS_PER_SEGMENT = 1;                        // Plattformen (zweite Ebene) pro Abschnitt
 const PLATFORM_BOSS_DISTANCE = 400;                             // vor dem Endboss bleibt der Boden frei von Plattformen
@@ -114,6 +115,8 @@ function resolveLevelRules(config, chapterIndex = 0) {
 
 function createLevel(config, chapterIndex, isFinale = false) {
     let rules = resolveLevelRules(config, chapterIndex);
+    let difficultySpeed = DIFFICULTY_SPEED_FACTORS[loadSettings().difficulty] ?? 1;
+    rules.speed *= difficultySpeed;   // alle Gegner: Leicht langsamer, Schwer schneller
     let spawnMaxX = rules.endX - 19;
     let layers = BACKGROUND_LAYER_FILES.map(file => `${config.backgroundFolder}/${file}`);
     let clouds = CLOUD_FILES.map(file => `${config.backgroundFolder}/${file}`);
@@ -135,7 +138,7 @@ function createLevel(config, chapterIndex, isFinale = false) {
             ...groundEnemies,
             ...HunterChicken.spawnOnPlatforms(platforms.filter(p => p.width >= HUNTER_MIN_PLATFORM_WIDTH), rules.platformChickens, rules.speed),
             ...Vulture.spawnRandom(rules.vultures, VULTURE_SPAWN_MIN_X, rules.endX - VULTURE_BOSS_DISTANCE, rules.speed),
-            new Endboss(rules.endX + 1, chapterIndex, isFinale)
+            new Endboss(rules.endX + 1, chapterIndex, isFinale, difficultySpeed)
         ],
         Clouds.spawnRandom(clouds, -BACKGROUND_WIDTH, rules.endX + BACKGROUND_WIDTH, LEVEL_CLOUDS_PER_SCREEN),
         createBackgroundObjects(layers, -1, rules.segments + 1),   // +1 Abschnitt, damit breite Touch-Bildschirme am Levelende keine Lücke zeigen

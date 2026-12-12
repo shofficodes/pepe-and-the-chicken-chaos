@@ -157,14 +157,32 @@ class Endboss extends MovableObjects {
     }
 
     /**
+     * Passt Lauftempo und Pausen an die Schwierigkeit an (Schaden regelt World über den Schadensfaktor).
+     * @param {Object} settings - Kapitelwerte, ggf. schon fürs Finale verstärkt
+     * @param {number} speedFactor - Tempo-Faktor der Schwierigkeit (1 = Normal)
+     * @returns {Object} neue Werte (das Original bleibt unverändert)
+     */
+    static scaleForDifficulty(settings, speedFactor) {
+        return {
+            ...settings,
+            walkSpeed: settings.walkSpeed * speedFactor,
+            attackCooldown: Math.round(settings.attackCooldown / speedFactor),
+            throwCooldown: Math.round(settings.throwCooldown / speedFactor),
+            jumpCooldown: Math.round(settings.jumpCooldown / speedFactor)
+        };
+    }
+
+    /**
      * @param {number} x - Startposition (linke Kante der Hitbox)
      * @param {number} chapterIndex - Kapitel ab 0, bestimmt Tempo, Pausen und Schaden
      * @param {boolean} isFinale - letztes Level des Kapitels: Boss wird verstärkt
+     * @param {number} [speedFactor] - Tempo-Faktor der Schwierigkeit (1 = Normal)
      */
-    constructor(x, chapterIndex = 0, isFinale = false) {
+    constructor(x, chapterIndex = 0, isFinale = false, speedFactor = 1) {
         super().loadImage(this.walkImages[0]);
         let chapterSettings = ENDBOSS_CHAPTER_SETTINGS[chapterIndex];
-        this.settings = isFinale ? Endboss.boostForFinale(chapterSettings) : chapterSettings;
+        let settings = isFinale ? Endboss.boostForFinale(chapterSettings) : chapterSettings;
+        this.settings = Endboss.scaleForDifficulty(settings, speedFactor);
         this.positionX = x - ENDBOSS_FRAME_PADDING;
         this.homeX = this.getBodyLeft();
         this.loadImages(this.walkImages);
