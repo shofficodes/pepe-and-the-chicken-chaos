@@ -29,6 +29,7 @@ function quitToArcade() {
 function showMenuScreen(screenId) {
     document.querySelectorAll('.menu-screen').forEach(screen => screen.classList.add('d-none'));
     document.getElementById(screenId).classList.remove('d-none');
+    document.getElementById('menu').dataset.screen = screenId;   // CSS: Cartoon-Hauptmenü nur auf dem Hauptbildschirm
     if (screenId == 'levelMenu') {
         renderLevelMenu();   // neu zeichnen, damit Haken und MasterCoins aktuell sind
     }

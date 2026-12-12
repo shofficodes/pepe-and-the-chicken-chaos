@@ -79,6 +79,14 @@
             </div>
 
             <section id="mainMenu" class="menu-screen">
+                <!-- nur im Grafikstil Cartoon sichtbar, Bilder kommen per CSS -->
+                <div class="cartoon-menu-art" aria-hidden="true">
+                    <div class="cartoon-menu-logo"></div>
+                    <div class="cartoon-menu-dust-pepe"></div>
+                    <div class="cartoon-menu-pepe"></div>
+                    <div class="cartoon-menu-dust-chicken"></div>
+                    <div class="cartoon-menu-chicken"></div>
+                </div>
                 <h2 class="menu-title">Pepe &amp; the Chicken Chaos</h2>
                 <div class="menu-buttons">
                     <button class="retry-btn menu-btn" onclick="startGame(getHighestUnlockedLevel())" data-i18n="start">Start</button>
@@ -90,6 +98,7 @@
                 </div>
                 <div class="menu-links">
                     <button class="reset-progress-btn" onclick="openResetDialog()" data-i18n="resetSaveGame">Spielstand zurücksetzen</button>
+                    <span class="menu-links-divider" aria-hidden="true"></span>
                     <a class="imprint-link" href="imprint.html" data-i18n="imprint">Impressum</a>
                 </div>
             </section>

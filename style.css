@@ -1085,3 +1085,287 @@ html[data-texture="cartoon"] body,
 html[data-texture="cartoon"] body * {
     image-rendering: auto;
 }
+
+/* --- Cartoon-Hauptmenü: eigenes Layout mit Bildern aus assets/cartoon/imgs/ui/main_menu ---
+   Die Bühne (#mainMenu) ist immer 3:2 und zentriert, alle Positionen in Prozent der Bühne. */
+.cartoon-menu-art,
+.menu-links-divider {
+    display: none;
+}
+
+html[data-texture="cartoon"] .menu[data-screen="mainMenu"] {
+    --stage-width: min(100cqw, 150cqh);
+    --stage-height: min(100cqh, 66.667cqw);
+    container-type: size;
+    background: #d8b4c8 url('assets/cartoon/imgs/ui/main_menu/art/background.png') center / cover no-repeat;
+}
+
+html[data-texture="cartoon"] #mainMenu {
+    container-type: size;
+    position: relative;
+    display: block;
+    width: var(--stage-width);
+    height: var(--stage-height);
+    padding: 0;
+}
+
+html[data-texture="cartoon"] #mainMenu.d-none {
+    display: none;
+}
+
+html[data-texture="cartoon"] .cartoon-menu-art {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;   /* nichts ragt über den Spielbereich hinaus */
+    pointer-events: none;
+}
+
+html[data-texture="cartoon"] .cartoon-menu-art > div {
+    position: absolute;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+html[data-texture="cartoon"] .cartoon-menu-logo {
+    left: 10.09%;
+    top: 1.76%;
+    width: 48.31%;
+    height: 44.14%;
+    background-image: url('assets/cartoon/imgs/ui/main_menu/art/logo.png');
+}
+
+html[data-texture="cartoon"] .cartoon-menu-pepe {
+    left: 8.92%;
+    top: 42.97%;
+    width: 24.74%;
+    height: 43.46%;
+    background-image: url('assets/cartoon/imgs/ui/main_menu/art/pepe.png');
+}
+
+html[data-texture="cartoon"] .cartoon-menu-chicken {
+    left: 34.38%;
+    top: 59.86%;
+    width: 20.83%;
+    height: 26.37%;
+    background-image: url('assets/cartoon/imgs/ui/main_menu/art/chicken.png');
+}
+
+/* Staubwolken hinter den Füßen (assets/cartoon/imgs/effects/dust): Pepe läuft nach rechts, das Huhn nach links.
+   Standbild mit der größten Wolke (Bild 4 der Animation) */
+html[data-texture="cartoon"] .cartoon-menu-dust-pepe {
+    left: 0;
+    bottom: 12.88%;
+    width: 18.5%;
+    height: 13.9%;
+    background-image: url('assets/cartoon/imgs/effects/dust/right/4.png');
+}
+
+html[data-texture="cartoon"] .cartoon-menu-dust-chicken {
+    left: 46.87%;
+    bottom: 13.08%;
+    width: 15.27%;
+    height: 11.45%;
+    background-image: url('assets/cartoon/imgs/effects/dust/left/4.png');
+}
+
+/* Titel steckt im Logo-Bild, bleibt aber für Screenreader im HTML */
+html[data-texture="cartoon"] #mainMenu .menu-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* Button-Leiste und Fußzeile decken die Bühne ab, nur die Buttons selbst sind klickbar */
+html[data-texture="cartoon"] #mainMenu .menu-buttons,
+html[data-texture="cartoon"] #mainMenu .menu-links {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+}
+
+html[data-texture="cartoon"] #mainMenu .menu-btn {
+    position: absolute;
+    left: 59.05%;
+    width: 33.59%;
+    height: 12.89%;
+    box-sizing: border-box;
+    padding: 0 2cqw 0 9.5cqw;   /* links Platz für das Icon (Prozent würde sich auf die ganze Bühne beziehen) */
+    margin: 0;
+    font-size: 6.5cqh;
+    white-space: nowrap;
+    letter-spacing: 1px;
+    text-transform: none;
+    color: #b3261e;
+    text-shadow: none;
+    background: center / 100% 100% no-repeat;
+    border: none;
+    border-radius: 100px;
+    box-shadow: none;
+    filter: drop-shadow(0 4px 3px #7f303844);
+    pointer-events: auto;
+    transition: transform 0.18s, filter 0.18s;
+}
+
+html[data-texture="cartoon"] #mainMenu .menu-btn:is(:hover, :focus-visible) {
+    transform: translateY(-3%) scale(1.05);
+    filter: brightness(1.07) drop-shadow(0 6px 5px #7f303877);
+}
+
+html[data-texture="cartoon"] #mainMenu .menu-btn:active {
+    transform: scale(0.97);
+}
+
+html[data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="start"] {
+    top: 15.92%;
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/blank/start.png');
+}
+
+html[data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="level"] {
+    top: 29.98%;
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/blank/level.png');
+}
+
+html[data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="shop"] {
+    top: 44.04%;
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/blank/shop.png');
+}
+
+html[data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="options"] {
+    top: 58.11%;
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/blank/options.png');
+}
+
+html[data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="guide"] {
+    top: 72.17%;
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/blank/instructions.png');
+}
+
+/* Deutsch: Beschriftung ist ins Bild gemalt, HTML-Text bleibt unsichtbar (Screenreader) */
+html[lang="de"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="start"] {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/de/start.png');
+}
+
+html[lang="de"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="level"] {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/de/level.png');
+}
+
+html[lang="de"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="shop"] {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/de/shop.png');
+}
+
+html[lang="de"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="options"] {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/de/options.png');
+}
+
+html[lang="de"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="guide"] {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/de/instructions.png');
+}
+
+html[lang="de"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n],
+html[lang="de"][data-texture="cartoon"] #mainMenu .reset-progress-btn,
+html[lang="de"][data-texture="cartoon"] #mainMenu .imprint-link {
+    color: transparent;
+}
+
+/* Beenden (nur aus dem Arcade-Automaten) hat kein Bild: kleiner Button unten rechts */
+html[data-texture="cartoon"] #mainMenu #quitBtn {
+    left: 80%;
+    top: 88.5%;
+    width: 16%;
+    height: 9%;
+    padding: 0;
+    font-size: 5cqh;
+    color: #fff4d6;
+    background: #b3261e;
+}
+
+/* Fußzeile: Spielstand zurücksetzen ◆ Impressum */
+html[data-texture="cartoon"] #mainMenu .reset-progress-btn,
+html[data-texture="cartoon"] #mainMenu .imprint-link,
+html[data-texture="cartoon"] #mainMenu .menu-links-divider {
+    position: absolute;
+    top: 90.23%;
+    height: 5.66%;
+    box-sizing: border-box;
+    margin: 0;
+    white-space: nowrap;
+    padding: 0;
+    font-size: 4.6cqh;
+    line-height: 5.66cqh;
+    letter-spacing: 1px;
+    text-align: center;
+    text-decoration: underline;
+    color: #7a2e12;
+    background: center / 100% 100% no-repeat;
+    pointer-events: auto;
+}
+
+html[data-texture="cartoon"] #mainMenu .reset-progress-btn {
+    left: 24.48%;
+    width: 31.25%;
+}
+
+html[data-texture="cartoon"] #mainMenu .menu-links-divider {
+    display: block;
+    left: 57.55%;
+    width: 1.89%;
+    background-image: url('assets/cartoon/imgs/ui/main_menu/footer/divider.png');
+}
+
+html[data-texture="cartoon"] #mainMenu .imprint-link {
+    left: 61.52%;
+    width: 14.39%;
+}
+
+html[lang="de"][data-texture="cartoon"] #mainMenu .reset-progress-btn {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/footer/reset.png');
+}
+
+html[lang="de"][data-texture="cartoon"] #mainMenu .imprint-link {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/footer/imprint.png');
+}
+
+html[data-texture="cartoon"] #mainMenu .reset-progress-btn:hover,
+html[data-texture="cartoon"] #mainMenu .imprint-link:hover {
+    filter: brightness(1.25);
+}
+
+/* runde Sprach-Buttons oben rechts auf der Bühne */
+html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .language-switch {
+    top: calc((100cqh - var(--stage-height)) / 2 + var(--stage-height) * 0.0117);
+    right: calc((100cqw - var(--stage-width)) / 2 + var(--stage-width) * 0.1361);
+    gap: calc(var(--stage-width) * 0.0098);
+    z-index: 1;
+}
+
+html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn {
+    width: calc(var(--stage-width) * 0.0781);
+    height: calc(var(--stage-height) * 0.1172);
+    opacity: 0.7;
+    background: center / contain no-repeat;
+    border-radius: 50%;
+    transition: transform 0.18s, opacity 0.18s;
+}
+
+html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn img {
+    display: none;
+}
+
+html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn[data-language="de"] {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/language/de.png');
+}
+
+html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn[data-language="en"] {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/language/en.png');
+}
+
+html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn.active,
+html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .flag-btn:hover {
+    opacity: 1;
+    transform: translateY(-3%) scale(1.05);
+}
