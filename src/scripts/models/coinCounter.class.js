@@ -20,7 +20,7 @@ class CoinCounter extends DrawableObject {
         this.width = 50;
         this.height = 50;
         this.masterCoinImg = new Image();
-        this.masterCoinImg.src = 'assets/pixart/imgs/coin_complete/spin/coin_1.png';
+        this.masterCoinImg.src = styledAsset('assets/pixart/imgs/coin_complete/spin/coin_1.png');
         document.fonts.load(`${this.fontSize}px ${this.fontFamily}`);   // Schrift vorladen, sonst zeichnet das Canvas die Ersatzschrift
     }
 

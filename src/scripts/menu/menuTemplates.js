@@ -28,10 +28,10 @@ function levelButtonTemplate(chapterNumber, level) {
 function levelProgressTemplate(levelId) {
     let html = '';
     if (isLevelCompleted(levelId)) {
-        html += `<img class="level-check" src="assets/pixart/imgs/ui/icons/check.png" alt="">`;
+        html += `<img class="level-check" src="${styledAsset('assets/pixart/imgs/ui/icons/check.png')}" alt="">`;
     }
     if (hasSavedMasterCoin(levelId)) {
-        html += `<img class="level-master-coin" src="assets/pixart/imgs/coin_complete/spin/coin_1.png" alt="">`;
+        html += `<img class="level-master-coin" src="${styledAsset('assets/pixart/imgs/coin_complete/spin/coin_1.png')}" alt="">`;
     }
     return html;
 }
@@ -40,7 +40,7 @@ function shopItemTemplate(item) {
     let name = getItemName(item);
     return `
         <div class="shop-item">
-            <img class="shop-item-img" src="${item.img}" style="filter: ${item.filter}" alt="${name}">
+            <img class="shop-item-img" src="${styledAsset(item.img)}" style="filter: ${item.filter}" alt="${name}">
             <span class="shop-item-name">${name}</span>
             ${shopActionTemplate(item)}
         </div>`;
@@ -64,7 +64,7 @@ function shopActionTemplate(item) {
     let disabledClass = canAfford(item) ? '' : 'disabled';
     return `
         <button class="shop-buy-btn ${disabledClass}" onclick="unlockItem('${item.id}')">
-            <img src="assets/pixart/imgs/coin/spin/coin_1.png" alt="">${item.price}
+            <img src="${styledAsset('assets/pixart/imgs/coin/spin/coin_1.png')}" alt="">${item.price}
         </button>`;
 }
 
@@ -74,6 +74,6 @@ function shopLockedTemplate(item) {
     return `
         <span class="shop-locked">
             ${collected}/${item.requiredMasterCoins}
-            <img src="assets/pixart/imgs/coin_complete/spin/coin_1.png" alt="">
+            <img src="${styledAsset('assets/pixart/imgs/coin_complete/spin/coin_1.png')}" alt="">
         </span>`;
 }

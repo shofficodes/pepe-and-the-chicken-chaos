@@ -48,7 +48,7 @@ class Platform extends DrawableObject {
 
     createImage(path) {
         let img = new Image();
-        img.src = path;
+        img.src = styledAsset(path);
         return img;
     }
 

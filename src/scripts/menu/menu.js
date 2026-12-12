@@ -208,6 +208,7 @@ function initOptions() {
         }
     });
     renderDifficulty(settings.difficulty);
+    renderTexture(settings.textureStyle);
     applySettings(settings);
 }
 
@@ -236,9 +237,36 @@ function selectDifficulty(difficulty) {
     document.getElementById('difficultyList').classList.add('d-none');
 }
 
-// Klick irgendwo anders schließt die Liste
+/**
+ * Zeigt den gewählten Grafikstil im Dropdown an.
+ * @param {string} style - pixart | cartoon
+ */
+function renderTexture(style) {
+    let label = document.getElementById('textureLabel');
+    label.dataset.i18n = style;
+    label.textContent = t(style);
+    document.querySelectorAll('#textureList li').forEach(item => {
+        item.classList.toggle('selected', item.dataset.value == style);
+    });
+}
+
+function toggleTextureList(event) {
+    event.stopPropagation();
+    document.getElementById('textureList').classList.toggle('d-none');
+}
+
+// Menübilder wechseln sofort, das Spiel ab dem nächsten Levelstart
+function selectTexture(style) {
+    saveSetting('textureStyle', style);
+    renderTexture(style);
+    applyTextureStyle(style);
+    document.getElementById('textureList').classList.add('d-none');
+}
+
+// Klick irgendwo anders schließt die Listen
 document.addEventListener('click', () => {
     document.getElementById('difficultyList').classList.add('d-none');
+    document.getElementById('textureList').classList.add('d-none');
 });
 
 /**
@@ -253,6 +281,7 @@ function changeSetting(input) {
 
 function applySettings(settings) {
     DEBUG_HITBOXES = settings.showHitboxes;
+    applyTextureStyle(settings.textureStyle);
     document.getElementById('fpsCounter').classList.toggle('d-none', !settings.showFps);
 }
 

@@ -1089,3 +1089,24 @@ canvas{
     margin: 28px auto 0;
     text-decoration: none;
 }
+
+/* --- Grafikstil Cartoon (Option "Grafikstil", textureStyle.js setzt data-texture am html-Element) --- */
+html[data-texture="cartoon"] body {
+    background-image: url('assets/cartoon/imgs/ui/page_bg_canyon.png');
+}
+
+html[data-texture="cartoon"] .menu {
+    background-image:
+        linear-gradient(rgba(40, 20, 10, 0.55), rgba(40, 20, 10, 0.55)),
+        url('assets/cartoon/imgs/backgrounds/level1/layers/5_ground.png'),
+        url('assets/cartoon/imgs/backgrounds/level1/layers/4_dunes_near.png'),
+        url('assets/cartoon/imgs/backgrounds/level1/layers/3_mesas_mid.png'),
+        url('assets/cartoon/imgs/backgrounds/level1/layers/2_mountains_far.png'),
+        url('assets/cartoon/imgs/backgrounds/level1/layers/1_sky.png');
+}
+
+/* Cartoon-Bilder sind hoch aufgelöst: glatt skalieren statt Pixel-Kanten */
+html[data-texture="cartoon"] body,
+html[data-texture="cartoon"] body * {
+    image-rendering: auto;
+}

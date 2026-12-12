@@ -12,7 +12,7 @@ class ChiliStatusBar extends StatusBar {
         this.weapon = getEquippedItem('weapon');
         if (this.weapon.throwImg) {
             this.weaponIcon = new Image();
-            this.weaponIcon.src = this.weapon.throwImg;
+            this.weaponIcon.src = styledAsset(this.weapon.throwImg);
         }
     }
 
@@ -22,17 +22,19 @@ class ChiliStatusBar extends StatusBar {
 
     // zeichnet Leiste und Icon getrennt, damit nur das Icon die ausgewählte Waffe zeigt
     draw(ctx) {
+        if (!this.img.complete || !this.img.naturalWidth) return;
         let scale = this.width / ChiliStatusBar.SOURCE_WIDTH;
         let iconWidth = ChiliStatusBar.ICON_SOURCE_WIDTH * scale;
+        let source = this.img.naturalWidth / ChiliStatusBar.SOURCE_WIDTH;   // Cartoon-Bilder sind größer aufgelöst
         ctx.drawImage(this.img,
-            ChiliStatusBar.ICON_SOURCE_WIDTH, 0, ChiliStatusBar.SOURCE_WIDTH - ChiliStatusBar.ICON_SOURCE_WIDTH, ChiliStatusBar.SOURCE_HEIGHT,
+            ChiliStatusBar.ICON_SOURCE_WIDTH * source, 0, (ChiliStatusBar.SOURCE_WIDTH - ChiliStatusBar.ICON_SOURCE_WIDTH) * source, ChiliStatusBar.SOURCE_HEIGHT * source,
             this.positionX + iconWidth, this.positionY, this.width - iconWidth, this.height);
         ctx.filter = this.weapon.filter;
         if (this.weaponIcon) {
             this.drawWeaponIcon(ctx, iconWidth);
         } else {
             ctx.drawImage(this.img,
-                0, 0, ChiliStatusBar.ICON_SOURCE_WIDTH, ChiliStatusBar.SOURCE_HEIGHT,
+                0, 0, ChiliStatusBar.ICON_SOURCE_WIDTH * source, ChiliStatusBar.SOURCE_HEIGHT * source,
                 this.positionX, this.positionY, iconWidth, this.height);
         }
         ctx.filter = 'none';

@@ -33,6 +33,7 @@
     <script src="src/scripts/models/platform.class.js"></script>
     <script src="src/scripts/models/cactus.class.js"></script>
     <script src="src/scripts/coinStorage.js"></script>
+    <script src="src/scripts/textureStyle.js"></script>
     <script src="src/scripts/levels/level1.js"></script>
     <script src="src/scripts/levels/level2.js"></script>
     <script src="src/scripts/levels/level3.js"></script>
@@ -143,6 +144,19 @@
                                 <li data-value="easy" data-i18n="easy" onclick="selectDifficulty('easy')">Leicht</li>
                                 <li data-value="normal" data-i18n="normal" onclick="selectDifficulty('normal')">Normal</li>
                                 <li data-value="hard" data-i18n="hard" onclick="selectDifficulty('hard')">Schwer</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="option-row">
+                        <span data-i18n="textureStyle">Grafikstil</span>
+                        <div id="textureSelect" class="custom-select">
+                            <button class="option-btn custom-select-btn" onclick="toggleTextureList(event)">
+                                <span id="textureLabel" data-i18n="pixart">Pixel-Art</span>
+                                <span class="custom-select-arrow">&#9662;</span>
+                            </button>
+                            <ul id="textureList" class="custom-select-list d-none">
+                                <li data-value="pixart" data-i18n="pixart" onclick="selectTexture('pixart')">Pixel-Art</li>
+                                <li data-value="cartoon" data-i18n="cartoon" onclick="selectTexture('cartoon')">Cartoon</li>
                             </ul>
                         </div>
                     </div>

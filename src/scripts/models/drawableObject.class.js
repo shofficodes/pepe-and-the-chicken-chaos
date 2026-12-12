@@ -10,14 +10,14 @@ class DrawableObject {
 
     loadImage(path) {
         this.img = new Image();
-        this.img.src = path;
+        this.img.src = styledAsset(path);   // gewählter Grafikstil
     }
 
     loadImages(arr) {
         arr.forEach(path => {
             let img = new Image();
-            img.src = path;
-            this.imageCache[path] = img;
+            img.src = styledAsset(path);
+            this.imageCache[path] = img;   // Schlüssel bleibt der Pfad aus dem Code
         });
     }
 
