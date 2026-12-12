@@ -1,3 +1,8 @@
+/* sanfter Übergang zwischen Spiel und Impressum (Chrome, Edge, Safari; andere Browser wechseln wie bisher) */
+@view-transition {
+    navigation: auto;
+}
+
 @font-face {
     font-family: 'Silkscreen';
     src: url('assets/pixart/fonts/Silkscreen-Regular.ttf') format('truetype');

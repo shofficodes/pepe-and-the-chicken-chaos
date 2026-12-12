@@ -37,3 +37,16 @@ function toPixartPath(path) {
     if (!match || !TEXTURE_STYLES.includes(match[1])) return null;
     return TEXTURE_PATH_PREFIX + match[2];
 }
+
+/**
+ * Setzt Grafikstil und Sprache aus dem Speicher sofort beim Laden der Seite am html-Element,
+ * noch bevor etwas gezeichnet wird. Sonst zeigt die Seite kurz das Pixart-Menü (dunkler Hintergrund),
+ * bis initMenu() bzw. initImprint() nach dem Laden aller Bilder läuft.
+ */
+function applyStoredStyleEarly() {
+    let style = loadSettings().textureStyle;
+    document.documentElement.dataset.texture = TEXTURE_STYLES.includes(style) ? style : DEFAULT_TEXTURE_STYLE;
+    document.documentElement.lang = loadLanguage() || 'de';
+}
+
+applyStoredStyleEarly();
