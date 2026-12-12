@@ -1,7 +1,7 @@
 // Grafikstil (Option "Grafikstil"): jeder Stil hat unter assets/<stil>/ dieselben Dateinamen.
 // Im Code stehen alle Pfade als assets/pixart/..., beim Laden wird der Ordner gegen den gewählten Stil getauscht.
 const TEXTURE_STYLES = ['pixart', 'cartoon'];
-const DEFAULT_TEXTURE_STYLE = 'pixart';
+const DEFAULT_TEXTURE_STYLE = 'cartoon';
 const TEXTURE_PATH_PREFIX = 'assets/pixart/';
 
 let currentTextureStyle = DEFAULT_TEXTURE_STYLE;

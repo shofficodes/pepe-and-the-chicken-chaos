@@ -9,14 +9,14 @@ const MAX_GAME_WIDTH = 1080;    // breitester Canvas auf Touch-Geräten (2,25 : 
 const TOUCH_BAR_HEIGHT = 88;   // Leiste mit Touch-Buttons unter dem Canvas (nur Touch-Geräte, siehe style.css)
 const RENDER_SCALES = [1, 2, 3, 4];   // Option "Auflösung": so viele echte Pixel pro Spiel-Pixel zeichnet der Canvas
 
-let renderScale = 2;           // die Spiellogik bleibt in Spiel-Pixeln (720 x 480), nur die Zeichenfläche wird größer
+let renderScale = 3;           // die Spiellogik bleibt in Spiel-Pixeln (720 x 480), nur die Zeichenfläche wird größer
 
 /**
  * Stellt die Auflösung der Zeichenfläche um (wirkt sofort, auch im laufenden Spiel).
  * @param {number} scale - Eintrag aus RENDER_SCALES
  */
 function setRenderScale(scale) {
-    renderScale = RENDER_SCALES.includes(Number(scale)) ? Number(scale) : 2;
+    renderScale = RENDER_SCALES.includes(Number(scale)) ? Number(scale) : 3;
     fitGameToScreen();
 }
 
