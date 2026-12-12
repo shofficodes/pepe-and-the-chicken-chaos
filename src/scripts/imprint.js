@@ -3,6 +3,7 @@
 function initImprint() {
     let language = loadLanguage() || 'de';
     document.documentElement.lang = language;
+    applyTextureStyle(loadSettings().textureStyle);   // gleicher Grafikstil wie im Spiel (html[data-texture])
     document.querySelectorAll('[data-i18n]').forEach(element => {
         element.textContent = TRANSLATIONS[language][element.dataset.i18n];
     });

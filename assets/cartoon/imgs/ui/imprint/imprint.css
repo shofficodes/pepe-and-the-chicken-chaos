@@ -1,0 +1,44 @@
+body.imprint-page {
+ margin:0; min-height:100svh; display:grid;place-items:center;
+ background:#edb8a6 url(../main_menu/art/background.png) center/cover fixed;
+ color:#623222;font: 17px/1.48 'Chalkboard SE','Trebuchet MS',sans-serif;
+}
+.imprint-box {
+ width:min(940px,92%); margin:24px auto;display:grid;grid-template-columns: 43fr 57fr;
+ padding:0;gap:0;position:relative;isolation:isolate;
+}
+.imprint-box:before {
+ content:'';position:absolute;inset:113px 0 86px;z-index:-1;
+ background:linear-gradient(#fff4d9,#ffe0b6);border:6px solid #fff4d9;
+ border-radius:32px;box-shadow:0 6px #cc713d,0 13px 15px #79363a55;
+}
+.imprint-box h1 {
+ grid-column:1/-1;text-align:center;margin:0;height:113px;
+ font:bold italic clamp(55px,9vw,88px)/1 'SignPainter','Brush Script MT',cursive;
+ color:#d8340d;-webkit-text-stroke:.115em #fff1cd;paint-order:stroke;
+ filter:drop-shadow(0 4px #d67532) drop-shadow(0 4px 3px #80253655);
+}
+.imprint-box section{margin:0 34px;padding:17px 0;overflow-wrap:anywhere}
+.imprint-box section:nth-of-type(-n+3){grid-column:1}
+.imprint-box section:nth-of-type(4){grid-area:2/2}
+.imprint-box section:nth-of-type(5){grid-area:3/2}
+.imprint-box section:nth-of-type(6){grid-area:4/2}
+.imprint-box section:nth-of-type(3n+1){padding-top:30px}
+.imprint-box section:nth-of-type(3n){padding-bottom:30px}
+.imprint-box section:not(:nth-of-type(3n)){border-bottom:1px solid #e6a56d}
+.imprint-box h2 {margin:0 0 6px;color:#a23a18;font:bold 22px/1.25 'Chalkboard SE','Trebuchet MS',sans-serif}
+.imprint-box p{margin:0}
+.imprint-back {grid-column:1/-1;justify-self:center;display:grid;place-items:center;
+ width:200px;padding-left:40px;height:60px;margin-top:26px;
+ background:url(../level_menu/buttons/back.png) center/100% 100%;
+ color:#80351c;text-decoration:none;font:bold 26px 'Chalkboard SE',sans-serif;transition:transform .16s}
+.imprint-back:is(:hover,:focus-visible){transform:scale(1.06);filter:brightness(1.06)}
+@media(max-width:890px){
+ .imprint-box{display:block;max-width:560px;margin:12px auto}
+ .imprint-box h1{height:92px}
+ .imprint-box:before{top:92px}
+ .imprint-box section:nth-of-type(n){margin:0 6%;padding:16px 0}
+ .imprint-box section:nth-of-type(3){border-bottom:1px solid #e6a56d}
+ .imprint-back{margin-inline:auto}
+}
+@media(max-width:890px){body.imprint-page{background-attachment:scroll}}

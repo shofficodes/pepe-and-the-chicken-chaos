@@ -2032,3 +2032,170 @@ html[data-texture="cartoon"] #shopMenu :is(.shop-owned, .shop-locked) img {
     width: 3.3cqw;
     height: 3.3cqw;
 }
+
+/* --- Cartoon-Impressum (Vorlage assets/cartoon/imgs/ui/imprint/imprint.css) ---
+   zwei Spalten auf einer Karte, unter 890 px eine Spalte (Handy) */
+html[data-texture="cartoon"] body.imprint-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);   /* eine Spalte über die volle Breite, sonst sitzt die Karte links */
+    place-content: center;
+    place-items: center;
+    padding: 0;
+    color: #623222;
+    font: 17px / 1.48 'Chalkboard SE', 'Trebuchet MS', sans-serif;
+    background: #edb8a6 url('assets/cartoon/imgs/ui/main_menu/art/background.png') center / cover fixed;
+}
+
+html[data-texture="cartoon"] .imprint-box {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 43fr 57fr;
+    gap: 0;
+    width: min(940px, 92%);
+    max-width: none;
+    margin: 24px auto;
+    padding: 0;
+    font: inherit;
+    letter-spacing: normal;
+    color: inherit;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* helle Karte hinter den Abschnitten, Titel und Zurück-Button liegen außerhalb */
+html[data-texture="cartoon"] .imprint-box::before {
+    content: '';
+    position: absolute;
+    inset: 113px 0 86px;
+    z-index: -1;
+    background: linear-gradient(#fff4d9, #ffe0b6);
+    border: 6px solid #fff4d9;
+    border-radius: 32px;
+    box-shadow: 0 6px #cc713d, 0 13px 15px #79363a55;
+}
+
+html[data-texture="cartoon"] .imprint-box .menu-title {
+    grid-column: 1 / -1;
+    height: 113px;
+    margin: 0;
+    font: bold italic clamp(55px, 9vw, 88px) / 1 'SignPainter', 'Brush Script MT', cursive;
+    letter-spacing: normal;
+    text-align: center;
+    color: #d8340d;
+    text-shadow: none;
+    -webkit-text-stroke: 0.115em #fff1cd;
+    paint-order: stroke;
+    filter: drop-shadow(0 4px #d67532) drop-shadow(0 4px 3px #80253655);
+}
+
+html[data-texture="cartoon"] .imprint-box section {
+    margin: 0 34px;
+    padding: 17px 0;
+    overflow-wrap: anywhere;
+}
+
+html[data-texture="cartoon"] .imprint-box section:nth-of-type(-n+3) {
+    grid-column: 1;
+}
+
+html[data-texture="cartoon"] .imprint-box section:nth-of-type(4) {
+    grid-area: 2 / 2;
+}
+
+html[data-texture="cartoon"] .imprint-box section:nth-of-type(5) {
+    grid-area: 3 / 2;
+}
+
+html[data-texture="cartoon"] .imprint-box section:nth-of-type(6) {
+    grid-area: 4 / 2;
+}
+
+html[data-texture="cartoon"] .imprint-box section:nth-of-type(3n+1) {
+    padding-top: 30px;
+}
+
+html[data-texture="cartoon"] .imprint-box section:nth-of-type(3n) {
+    padding-bottom: 30px;
+}
+
+html[data-texture="cartoon"] .imprint-box section:not(:nth-of-type(3n)) {
+    border-bottom: 1px solid #e6a56d;
+}
+
+html[data-texture="cartoon"] .imprint-box h2 {
+    margin: 0 0 6px;
+    font: bold 22px / 1.25 'Chalkboard SE', 'Trebuchet MS', sans-serif;
+    color: #a23a18;
+}
+
+html[data-texture="cartoon"] .imprint-box p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+html[data-texture="cartoon"] .imprint-back {
+    grid-column: 1 / -1;
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    width: 200px;
+    height: 60px;
+    margin-top: 26px;
+    padding: 0 0 0 40px;
+    font: bold 26px 'Chalkboard SE', sans-serif;
+    text-transform: none;
+    text-decoration: none;
+    text-shadow: none;
+    color: #80351c;
+    background: url('assets/cartoon/imgs/ui/level_menu/buttons/back.png') center / 100% 100% no-repeat;
+    border: none;
+    box-shadow: none;
+    transition: transform 0.16s;
+}
+
+html[data-texture="cartoon"] .imprint-back:is(:hover, :focus-visible) {
+    transform: scale(1.06);
+    filter: brightness(1.06);
+}
+
+@media (max-width: 890px) {
+    html[data-texture="cartoon"] body.imprint-page {
+        background-attachment: scroll;
+    }
+
+    html[data-texture="cartoon"] .imprint-box {
+        display: block;
+        max-width: 560px;
+        margin: 12px auto;
+    }
+
+    html[data-texture="cartoon"] .imprint-box .menu-title {
+        height: 92px;
+    }
+
+    html[data-texture="cartoon"] .imprint-box::before {
+        top: 92px;
+    }
+
+    html[data-texture="cartoon"] .imprint-box section:nth-of-type(n) {
+        margin: 0 6%;
+        padding: 16px 0;
+    }
+
+    html[data-texture="cartoon"] .imprint-box section:nth-of-type(3) {
+        border-bottom: 1px solid #e6a56d;
+    }
+
+    html[data-texture="cartoon"] .imprint-back {
+        margin-inline: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-texture="cartoon"] .imprint-back {
+        transition: none;
+    }
+}
