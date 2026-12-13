@@ -1272,30 +1272,53 @@ html[data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="guide"] {
     background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/blank/instructions.png');
 }
 
-/* Deutsch: Beschriftung ist ins Bild gemalt, HTML-Text bleibt unsichtbar (Screenreader) */
+/* Deutsch und Englisch: Beschriftung ist ins Bild gemalt, HTML-Text bleibt unsichtbar (Screenreader) */
 html[lang="de"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="start"] {
     background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/de/start.png');
+}
+
+html[lang="en"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="start"] {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/en/start.png');
 }
 
 html[lang="de"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="level"] {
     background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/de/level.png');
 }
 
+html[lang="en"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="level"] {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/en/level.png');
+}
+
 html[lang="de"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="shop"] {
     background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/de/shop.png');
+}
+
+html[lang="en"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="shop"] {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/en/shop.png');
 }
 
 html[lang="de"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="options"] {
     background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/de/options.png');
 }
 
+html[lang="en"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="options"] {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/en/options.png');
+}
+
 html[lang="de"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="guide"] {
     background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/de/instructions.png');
 }
 
+html[lang="en"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n="guide"] {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/buttons/en/instructions.png');
+}
+
 html[lang="de"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n],
+html[lang="en"][data-texture="cartoon"] #mainMenu .menu-btn[data-i18n],
 html[lang="de"][data-texture="cartoon"] #mainMenu .reset-progress-btn,
-html[lang="de"][data-texture="cartoon"] #mainMenu .imprint-link {
+html[lang="de"][data-texture="cartoon"] #mainMenu .imprint-link,
+html[lang="en"][data-texture="cartoon"] #mainMenu .reset-progress-btn,
+html[lang="en"][data-texture="cartoon"] #mainMenu .imprint-link {
     color: transparent;
 }
 
@@ -1355,6 +1378,14 @@ html[lang="de"][data-texture="cartoon"] #mainMenu .reset-progress-btn {
 
 html[lang="de"][data-texture="cartoon"] #mainMenu .imprint-link {
     background-image: url('assets/cartoon/imgs/ui/main_menu/footer/imprint.png');
+}
+
+html[lang="en"][data-texture="cartoon"] #mainMenu .reset-progress-btn {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/footer/en/reset.png');
+}
+
+html[lang="en"][data-texture="cartoon"] #mainMenu .imprint-link {
+    background-image: url('assets/cartoon/imgs/ui/main_menu/footer/en/imprint.png');
 }
 
 html[data-texture="cartoon"] #mainMenu .reset-progress-btn:hover,
@@ -2672,4 +2703,12 @@ html[data-texture="cartoon"] #chapterDialog .retry-btn:active {
     html[data-texture="cartoon"] #chapterDialog .retry-btn {
         transition: none;
     }
+}
+
+/* ---------- Cartoon: keine Pixel-Schrift (Jersey 10) in Texten, die nicht über ein Bild laufen ---------- */
+
+html[data-texture="cartoon"] :is(.menu, .rotate-hint, .touch-btn) {
+    font-family: 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+    font-weight: bold;
+    letter-spacing: normal;
 }

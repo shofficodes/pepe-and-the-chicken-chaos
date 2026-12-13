@@ -6,7 +6,9 @@ class CoinCounter extends DrawableObject {
 
     // --- Anzeige-Einstellungen (zum Optimieren) ---
     fontSize = 22;
+    fontWeight = 'normal';
     fontFamily = "'Silkscreen', monospace";   // Pixel-Schrift aus assets/pixart/fonts
+    cartoonFontFamily = "'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif";   // wie die Cartoon-Menüs
     textColor = '#ffffff';
     outlineColor = '#222034';   // gleiche Outline-Farbe wie die Sprites
     textGap = 4;                // Abstand zwischen Coin und Text
@@ -21,7 +23,18 @@ class CoinCounter extends DrawableObject {
         this.height = 50;
         this.masterCoinImg = new Image();
         this.masterCoinImg.src = styledAsset('assets/pixart/imgs/coin_complete/spin/coin_1.png');
-        document.fonts.load(`${this.fontSize}px ${this.fontFamily}`);   // Schrift vorladen, sonst zeichnet das Canvas die Ersatzschrift
+        if (document.documentElement.dataset.texture == 'cartoon') this.useCartoonFont();
+        document.fonts.load(this.getFont());   // Schrift vorladen, sonst zeichnet das Canvas die Ersatzschrift
+    }
+
+    useCartoonFont() {
+        this.fontFamily = this.cartoonFontFamily;
+        this.fontWeight = 'bold';
+        this.fontSize = 24;
+    }
+
+    getFont() {
+        return `${this.fontWeight} ${this.fontSize}px ${this.fontFamily}`;
     }
 
     setCollected(collected) {
@@ -37,7 +50,7 @@ class CoinCounter extends DrawableObject {
         let x = this.positionX + this.width + this.textGap;
         let y = this.positionY + this.height / 2;
         ctx.save();
-        ctx.font = `${this.fontSize}px ${this.fontFamily}`;
+        ctx.font = this.getFont();
         ctx.textBaseline = 'middle';
         ctx.lineWidth = 5;
         ctx.lineJoin = 'miter';
