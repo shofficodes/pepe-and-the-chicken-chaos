@@ -175,7 +175,7 @@ function createBackgroundObjects(layers, firstSegment, lastSegment) {
     let backgroundObjects = [];
     for (let i = firstSegment; i <= lastSegment; i++) {
         layers.forEach(path => {
-            backgroundObjects.push(new BackgroundObject(path, BACKGROUND_WIDTH * i, 0));
+            backgroundObjects.push(new BackgroundObject(styledBackgroundLayer(path, i), BACKGROUND_WIDTH * i, 0));
         });
     }
     return backgroundObjects;

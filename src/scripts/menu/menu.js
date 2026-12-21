@@ -232,7 +232,7 @@ function updateVolumeSliders() {
 // i18n: Übersetzungsschlüssel, label: fester Text (Zahlen)
 const OPTION_STEPS = {
     difficulty: [{ value: 'easy', i18n: 'easy' }, { value: 'normal', i18n: 'normal' }, { value: 'hard', i18n: 'hard' }],
-    textureStyle: [{ value: 'pixart', i18n: 'pixart' }, { value: 'cartoon', i18n: 'cartoon' }],
+    textureStyle: [{ value: 'pixart', i18n: 'pixart' }, { value: 'cartoon', i18n: 'cartoon' }, { value: 'el_pollo_loco', i18n: 'elPolloLoco' }],
     renderScale: [
         { value: 1, label: '720 x 480' },
         { value: 2, label: '1440 x 960' },
