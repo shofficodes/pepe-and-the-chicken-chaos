@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 156">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#36b6d2"/>
+      <stop offset=".72" stop-color="#fff0b9"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H152V156H0Z"/>
+  <circle cx="113" cy="37" r="25" fill="#fff5bb" opacity=".4"/>
+  <circle cx="113" cy="37" r="20" fill="#fff3ac"/>
+  <path fill="#fffbed" opacity=".82" d="M-5 38Q0 28 9 30Q21 14 34 31Q43 30 49 38ZM112 51Q118 44 125 46Q133 34 144 44Q154 41 161 51Z"/>
+  <path fill="#dc8564" d="M0 83L9 82L17 61L35 60L43 84L83 101L152 76V144H0Z"/>
+  <path fill="#b84822" d="M0 98Q39 83 80 103Q121 74 152 87V144H0Z"/>
+  <path fill="#833a1d" d="M135 111V87Q125 86 125 75Q128 69 130 75Q130 81 135 81V66Q138 60 141 66V87Q146 86 146 80Q149 76 151 80Q151 91 141 93V111Z"/>
+  <path fill="#eb8828" d="M0 101Q40 121 105 109T160 106V156H0Z"/>
+  <path fill="#ffcd69" d="M0 117Q70 106 152 122V156H0Z"/>
+  <ellipse cx="76" cy="132" rx="43" ry="6" fill="#bd571e" opacity=".42"/>
+  <path fill="#e79a3c" d="M10 128L22 126L31 129ZM125 140L136 137L147 140ZM25 147L41 144L50 147Z"/>
+</svg>
