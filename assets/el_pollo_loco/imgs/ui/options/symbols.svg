@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="24" viewBox="0 0 216 24">
+  <g stroke="#71300f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#ffb534">
+    <path d="M7 17V6L19 3V15M7 9L19 6"/>
+    <ellipse cx="4.5" cy="18" rx="3" ry="2.5"/>
+    <ellipse cx="16.5" cy="16" rx="3" ry="2.5"/>
+    <path id="speaker" d="M26 9H30L35 4V20L30 15H26Z"/>
+    <path fill="none" d="M39 9Q42 12 39 15M42 6Q48 12 42 18"/>
+    <use href="#speaker" x="24"/>
+    <path stroke="#b12b17" d="M63 9L69 15M69 9L63 15"/>
+    <path d="M74 20L82 4L86 13L90 8L95 20ZM79 10L82 12L84 9"/>
+    <rect x="98" y="4" width="20" height="16" rx="3" fill="#83d8df"/>
+    <circle cx="112" cy="9" r="2" stroke="none"/>
+    <path d="M100 18L105 11L110 16L114 13L117 18Z"/>
+    <rect x="122" y="4" width="20" height="13" rx="2" fill="#83d8df"/>
+    <path d="M132 17V21M127 21H137M126 8H130M126 8V12"/>
+    <path fill="none" stroke-width="3" d="M148 9V4H153M159 4H164V9M148 15V20H153M159 20H164V15"/>
+    <path d="M171 19A10 10 0 1 1 189 19Z"/>
+    <path stroke-width="3" d="M180 16L185 9"/>
+    <rect x="196" y="4" width="16" height="16" rx="1" stroke-dasharray="3 3" fill="none"/>
+    <path d="M204 8V16M200 12H208"/>
+  </g>
+</svg>
