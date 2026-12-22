@@ -14,6 +14,9 @@ const PIXART_FALLBACKS = {
     el_pollo_loco: ['imgs/ui/flags/de.png', 'imgs/ui/flags/us.png', 'imgs/ui/icons/check.png', 'imgs/ui/page_bg_canyon.png']
 };
 
+// Pepe wird im El-Pollo-Loco-Stil größer gezeichnet, die Hitbox wächst mit (Füße bleiben auf der Bodenlinie)
+const CHARACTER_SCALES = { el_pollo_loco: 1.5 };
+
 // Die DA-Wüste passt nur abwechselnd aneinander: jeder zweite Abschnitt nimmt die zweite Hälfte aus layers_2/
 const ALTERNATE_LAYER_FOLDER = 'assets/el_pollo_loco/imgs/backgrounds/desert/layers/';
 const ALTERNATE_LAYER_FILES = ['2_mountains_far.png', '3_mesas_mid.png', '4_dunes_near.png'];
@@ -41,6 +44,13 @@ function toChapterBackground(file) {
         let chapterIndex = Math.floor((level - 1) / LEVELS_PER_CHAPTER);
         return `imgs/backgrounds/${CHAPTER_BACKGROUND_FOLDERS[chapterIndex]}/`;
     });
+}
+
+/**
+ * @returns {number} Größenfaktor für Pepe im gewählten Stil (1 = normal)
+ */
+function getCharacterScale() {
+    return CHARACTER_SCALES[currentTextureStyle] || 1;
 }
 
 /**

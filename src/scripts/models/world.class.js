@@ -203,8 +203,8 @@ class World {
         this.updateChiliBar();
 
         let throwLeft = this.character.otherDirection;
-        let x = this.character.positionX + (throwLeft ? 0 : 50);
-        let y = this.character.positionY + 20;
+        let x = this.character.positionX + (throwLeft ? 0 : this.character.width / 2);   // bei normaler Größe (100) wie bisher 50 / 20
+        let y = this.character.positionY + this.character.height * 0.2;
         let chili = new ThrowableObject(x, y);
         chili.throw(throwLeft);
         this.thrownObjects.push(chili);

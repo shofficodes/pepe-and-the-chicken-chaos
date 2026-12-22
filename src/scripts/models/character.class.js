@@ -104,15 +104,32 @@ class Character extends MovableObjects {
         this.loadImages(this.characterImgsHurt);
         this.loadImages(this.characterImgsDead);
         this.filter = getEquippedItem('character').filter;   // Skin aus dem Shop
+        this.applyStyleScale();
         this.applyGravity();
 
         this.animate();
     }
 
     world;
+    groundY = CHARACTER_GROUND_Y;            // positionY auf dem Boden, bei größerem Pepe entsprechend höher
     jumpSpeed = 30;
     currentPlatform = null;                  // Plattform, auf der er zuletzt gelandet ist
     boostPlatform = null;                    // Plattform, von der aus er schon in der Luft weitergesprungen ist
+
+    /**
+     * Vergrößert Pepe samt Hitbox, wenn der Grafikstil es vorsieht (getCharacterScale).
+     * Die Unterkante bleibt auf der Bodenlinie, darum wandert groundY nach oben.
+     */
+    applyStyleScale() {
+        let scale = getCharacterScale();
+        if (scale == 1) return;
+        let bottomY = this.groundY + this.height;
+        this.width *= scale;
+        this.height *= scale;
+        Object.keys(this.offset).forEach(side => this.offset[side] *= scale);
+        this.groundY = bottomY - this.height;
+        this.positionY = this.groundY;
+    }
 
     /**
      * Übernimmt Schwerkraft und Sprungkraft des Kapitels (siehe CHAPTER_PHYSICS).
@@ -146,8 +163,8 @@ class Character extends MovableObjects {
 
     // von einer Plattform aus passt die Höhe nicht mehr ins 2,5er-Raster der Schwerkraft: nie unter die Bodenlinie fallen
     landOnGround() {
-        if (this.positionY > CHARACTER_GROUND_Y) {
-            this.positionY = CHARACTER_GROUND_Y;
+        if (this.positionY > this.groundY) {
+            this.positionY = this.groundY;
             this.speedY = 0;
         }
     }
@@ -155,7 +172,7 @@ class Character extends MovableObjects {
     // auf dem Boden oder auf einer Plattform: nicht in der Luft
     isAboveGround() {
         if (this.isStandingOnPlatform()) return false;
-        return this.positionY < CHARACTER_GROUND_Y;
+        return this.positionY < this.groundY;
     }
 
     getFeetY() {
