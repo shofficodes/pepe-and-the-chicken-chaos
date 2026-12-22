@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 50">
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#ffbf52"/>
+      <stop offset=".54" stop-color="#f8952e"/>
+      <stop offset="1" stop-color="#df621d"/>
+    </linearGradient>
+    <g id="bolt" stroke="#743313" stroke-width="1.5">
+      <circle r="5" fill="#ffdb7b"/>
+      <circle r="2" fill="#853b1d" stroke="none"/>
+    </g>
+  </defs>
+  <path fill="#94350e" stroke="#53240e" stroke-width="3" stroke-linejoin="round" d="M8 3L230 2L238 10L236 40L229 47L10 48L2 40L3 10Z"/>
+  <path fill="url(#wood)" d="M10 4L229 3L236 10L234 34L228 40L11 41L4 34L5 10Z"/>
+  <path fill="none" stroke="#ffe597" stroke-width="3" d="M6 17L7 11L11 6L228 5L234 11"/>
+  <path fill="#bb5118" opacity=".55" d="M4 13L67 14L4 16ZM5 30L55 28L34 31ZM232 34L175 32L234 31ZM236 12L198 11L236 16ZM26 36Q43 30 88 36Q48 33 26 36Z"/>
+  <use href="#bolt" x="18" y="22"/>
+  <use href="#bolt" x="222" y="22"/>
+</svg>

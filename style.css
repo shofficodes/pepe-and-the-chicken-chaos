@@ -2750,3 +2750,164 @@ html[data-texture="el_pollo_loco"] .menu {
             0 24px 36px 6px rgba(65, 24, 8, .45);
     }
 }
+
+/* El Pollo Loco – Hauptmenü auf der 480 px hohen Spielfläche */
+html[data-texture="el_pollo_loco"] .menu[data-screen="mainMenu"] {
+    background-image: var(--pollo-desert);
+    background-size: 100% 100%;
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu {
+    position: relative;
+    height: 100%;
+    padding: 12px 0 8px;
+    justify-content: space-between;
+    font-family: 'Bungee', sans-serif;
+    letter-spacing: normal;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu::before,
+html[data-texture="el_pollo_loco"] #mainMenu::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: 42px;
+    width: 300px;
+    height: 300px;
+    background: center bottom / contain no-repeat;
+    filter: drop-shadow(0 5px 1px #60230d40);
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu::before {
+    left: calc(20% - 150px);
+    background-image: url('assets/el_pollo_loco/imgs/character/jump/jump_3.png');
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu::after {
+    right: calc(20% - 150px);
+    background-image: url('assets/el_pollo_loco/imgs/enemies/endboss/attack/2.png');
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu .menu-title {
+    width: 510px;
+    margin: 0;
+    height: 112px;
+    padding-top: 2px;
+    box-sizing: border-box;
+    background: url('assets/el_pollo_loco/imgs/ui/main/title-banner.svg') center 40px / 100% auto no-repeat;
+    white-space: normal;
+    text-align: center;
+    font-size: 40px;
+    line-height: 48px;
+    color: #fff3bc;
+    -webkit-text-stroke: 5px #582009;
+    paint-order: stroke fill;
+    text-shadow: 0 4px #582009;
+    transform: rotate(-2deg);
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu .menu-title::first-line {
+    color: #ffcd36;
+    font-size: 47px;
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu .menu-buttons {
+    gap: 5px;
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu .menu-btn {
+    width: 240px;
+    height: 50px;
+    padding-bottom: 5px;
+    border: 0;
+    box-shadow: none;
+    background: url('assets/el_pollo_loco/imgs/ui/main/plank.svg') center / 100% 100% no-repeat;
+    font-size: 22px;
+    letter-spacing: .5px;
+    color: #502009;
+    text-shadow: 0 1.5px #ffd879;
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu .menu-btn:first-child {
+    filter: hue-rotate(15deg) brightness(1.12);
+    font-size: 26px;
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu:has(#quitBtn:not(.d-none)) .menu-btn {
+    height: 44px;
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu .menu-btn:is(:hover, :focus-visible) {
+    filter: brightness(1.18);
+    transform: scale(1.05);
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu .menu-btn:active {
+    transform: translateY(3px);
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu .menu-links {
+    background: #57250f;
+    border: 2px solid #ffbd51;
+    border-radius: 20px;
+    padding: 0 14px;
+    gap: 10px;
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu :is(.imprint-link, .reset-progress-btn) {
+    margin: 0;
+    padding: 6px 0;
+    color: #fff2c7;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: normal;
+    text-decoration: none;
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu .menu-links-divider {
+    display: block;
+    width: 5px;
+    height: 5px;
+    background: #ffbc44;
+    transform: rotate(45deg);
+}
+
+html[data-texture="el_pollo_loco"] #mainMenu .menu-links :is(button, a):is(:hover, :focus-visible) {
+    color: #ffcb45;
+    text-decoration: underline;
+}
+
+/* Sprachauswahl bleibt auch in den Untermenüs verfügbar. */
+html[data-texture="el_pollo_loco"] .language-switch {
+    z-index: 1;
+    gap: 6px;
+}
+
+html[data-texture="el_pollo_loco"] .flag-btn {
+    border: 2px solid #58270f;
+    border-radius: 7px;
+    background: #58270f;
+    overflow: hidden;
+    opacity: .75;
+    box-shadow: 0 2px #58270f;
+}
+
+html[data-texture="el_pollo_loco"] .flag-btn img {
+    width: 36px;
+    height: 24px;
+}
+
+html[data-texture="el_pollo_loco"] [data-language="de"] img {
+    content: url('assets/el_pollo_loco/imgs/ui/main/de.svg');
+}
+
+html[data-texture="el_pollo_loco"] [data-language="en"] img {
+    content: url('assets/el_pollo_loco/imgs/ui/main/us.svg');
+}
+
+html[data-texture="el_pollo_loco"] .flag-btn:is(.active, :hover, :focus-visible) {
+    opacity: 1;
+    box-shadow: 0 0 0 2px #ffcf46, 0 4px #58270f;
+}
