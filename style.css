@@ -3609,7 +3609,7 @@ html[data-texture="el_pollo_loco"] #youWinScreen h2 {
         url('assets/el_pollo_loco/imgs/character/jump/jump_4.png') center top / 220px auto no-repeat,
         url('assets/el_pollo_loco/imgs/ui/results/celebration.svg') center top / contain no-repeat;
     width: 540px;
-    padding-top: 194px;
+    padding: 194px 0 5px;
     line-height: 78px;
     font-size: 64px;
     letter-spacing: 1px;
@@ -3826,4 +3826,49 @@ html[data-texture="el_pollo_loco"] .imprint-back:active {
     html[data-texture="el_pollo_loco"] .imprint-box::before {
         display: none;
     }
+}
+
+/* El Pollo Loco – kompakte Touch-Ansicht im Querformat */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 480px) {
+    html[data-texture="el_pollo_loco"] .language-switch {
+        gap: 10px;
+    }
+
+    html[data-texture="el_pollo_loco"] .flag-btn img {
+        width: 42px;
+        height: 28px;
+    }
+
+    html[data-texture="el_pollo_loco"] #mainMenu :is(.imprint-link, .reset-progress-btn) {
+        font-size: 15px;
+        padding: 8px 4px;
+    }
+
+    html[data-texture="el_pollo_loco"] .dialog-close-btn {
+        width: 46px;
+        height: 46px;
+    }
+
+    html[data-texture="el_pollo_loco"] .stepper-btn {
+        width: 41px;
+    }
+
+    html[data-texture="el_pollo_loco"] .stepper-value {
+        font-size: 14px;
+    }
+
+    html[data-texture="el_pollo_loco"] .touch-pause {
+        width: 68px;
+        height: 62px;
+    }
+}
+
+/* Im Menü bleibt bei sichtbarer FPS-Anzeige Platz zwischen Flaggen und Titel. */
+html[data-texture="el_pollo_loco"] .fps-counter:has(~ .menu:not(.d-none)) {
+    right: auto;
+    left: 8px;
+}
+
+html[data-texture="el_pollo_loco"] .fps-counter:not(.d-none) ~ .menu .language-switch {
+    top: 12px;
 }
