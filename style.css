@@ -3399,3 +3399,180 @@ html[data-texture="el_pollo_loco"] .chapter-bonus {
     font-size: 26px;
     text-shadow: 0 2px #a54314;
 }
+
+/* El Pollo Loco – Spielpause */
+html[data-texture="el_pollo_loco"] #pauseScreen {
+    gap: 0;
+    background: radial-gradient(ellipse, #3c190979, #2a1005d9);
+    font-family: 'Bungee', sans-serif;
+}
+
+html[data-texture="el_pollo_loco"] #pauseScreen h2 {
+    position: relative;
+    z-index: 1;
+    width: 414px;
+    margin-bottom: -25px;
+    background: url('assets/el_pollo_loco/imgs/ui/main/title-banner.svg') center / contain no-repeat;
+    color: #fff3bc;
+    text-align: center;
+    font-size: 34px;
+    line-height: 64px;
+    letter-spacing: 1px;
+    -webkit-text-stroke: 4px #56200a;
+    paint-order: stroke fill;
+    text-shadow: 0 3px #56200a;
+}
+
+html[data-texture="el_pollo_loco"] .pause-buttons {
+    position: relative;
+    padding: 46px 32px 32px 198px;
+    background: linear-gradient(110deg, #ffdb91, #fff1be 48%, #ffdb91);
+    border: 5px solid #61280c;
+    border-radius: 22px;
+    box-shadow: inset 0 0 0 4px #ed9430, inset 0 0 0 7px #fff3bd, 0 6px #461b09;
+}
+
+html[data-texture="el_pollo_loco"] .pause-buttons::before {
+    content: "";
+    position: absolute;
+    left: -38px;
+    bottom: 23px;
+    width: 258px;
+    height: 258px;
+    background:
+        url('assets/el_pollo_loco/imgs/character/sleep/sleep_1.png') center / contain no-repeat,
+        radial-gradient(ellipse 66px 8px at 50% 97%, #af571ca6, transparent);
+    pointer-events: none;
+}
+
+html[data-texture="el_pollo_loco"] #pauseScreen .pause-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 55px;
+    padding: 0 0 5px;
+    border: none;
+    background: url('assets/el_pollo_loco/imgs/ui/main/plank.svg') center / contain no-repeat;
+    box-shadow: none;
+    font-size: 21px;
+    letter-spacing: normal;
+    color: #502009;
+    text-shadow: 0 1px #ffd879;
+}
+
+html[data-texture="el_pollo_loco"] #pauseScreen .pause-btn::before {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: url('assets/el_pollo_loco/imgs/ui/controls/actions.svg') no-repeat;
+}
+
+html[data-texture="el_pollo_loco"] #pauseScreen [data-icon="retry"]::before {
+    background-position-x: -24px;
+}
+
+html[data-texture="el_pollo_loco"] #pauseScreen [data-icon="quit"]::before {
+    background-position-x: -48px;
+}
+
+html[data-texture="el_pollo_loco"] #pauseScreen .next-btn {
+    filter: hue-rotate(15deg) brightness(1.12);
+}
+
+html[data-texture="el_pollo_loco"] #pauseScreen .pause-btn:is(:hover, :focus-visible) {
+    filter: brightness(1.17);
+    transform: scale(1.04);
+}
+
+html[data-texture="el_pollo_loco"] #pauseScreen .pause-btn:active {
+    transform: translateY(3px);
+}
+
+/* Touch-Leiste und FPS-Anzeige */
+html[data-texture="el_pollo_loco"] .touch-controls {
+    background: linear-gradient(#87401a, #532108);
+    border-top-color: #4a1908;
+    box-shadow: inset 0 3px #ffb638;
+}
+
+html[data-texture="el_pollo_loco"] .touch-btn {
+    border: 3px solid #461d09;
+    border-radius: 20px;
+    background: linear-gradient(#ffe481, #ffab2f 65%, #f48a21);
+    box-shadow: inset 0 3px #fff0a4, inset 0 -4px #c75915, 0 3px #401803;
+    font-size: 0;
+}
+
+html[data-texture="el_pollo_loco"] .touch-btn:not([data-key="d"])::before {
+    content: "";
+    width: 38px;
+    height: 38px;
+    background: url('assets/el_pollo_loco/imgs/ui/controls/arrow.svg') center / contain no-repeat;
+}
+
+html[data-texture="el_pollo_loco"] .touch-btn[data-key="left"]::before {
+    transform: rotate(180deg);
+}
+
+html[data-texture="el_pollo_loco"] .touch-btn[data-key="up"]::before {
+    transform: rotate(-90deg);
+}
+
+html[data-texture="el_pollo_loco"] .touch-btn.touch-pause {
+    border-radius: 14px;
+    background: #b23513;
+    box-shadow: inset 0 2px #f87935, 0 3px #401803;
+}
+
+html[data-texture="el_pollo_loco"] .touch-btn[data-key="pause"]::before {
+    background-image: url('assets/el_pollo_loco/imgs/ui/controls/pause.svg');
+}
+
+html[data-texture="el_pollo_loco"] .touch-btn:is(.is-pressed, :active) {
+    transform: translateY(3px);
+    box-shadow: inset 0 4px #83360988;
+    filter: brightness(.87);
+}
+
+html[data-texture="el_pollo_loco"] .fps-counter {
+    top: 4px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: #451908e6;
+    color: #ffdf71;
+    font: 16px/21px 'Bungee', sans-serif;
+    text-shadow: none;
+}
+
+/* Der vorhandene Hochformat-Hinweis wird weiterhin nur auf Touch-Geräten eingeblendet. */
+html[data-texture="el_pollo_loco"] .rotate-hint {
+    background-image: linear-gradient(#30170555, #311304aa), var(--pollo-desert);
+    background-size: cover;
+    background-position: center;
+    font-family: 'Bungee', sans-serif;
+    letter-spacing: normal;
+}
+
+html[data-texture="el_pollo_loco"] .rotate-hint h2 {
+    font-size: clamp(22px, 7vw, 36px);
+    font-weight: normal;
+    text-shadow: 0 3px #56200a;
+    -webkit-text-stroke: 4px #56200a;
+    paint-order: stroke fill;
+    text-wrap: balance;
+}
+
+html[data-texture="el_pollo_loco"] .rotate-hint p {
+    max-width: 340px;
+    font: bold 19px/1.4 Arial, sans-serif;
+    text-wrap: balance;
+    text-shadow: 0 2px 4px #411906;
+}
+
+html[data-texture="el_pollo_loco"] .rotate-phone {
+    background: #57250e;
+    border-color: #ffce4d;
+    border-radius: 12px;
+    box-shadow: 0 0 0 4px #57250e;
+}
