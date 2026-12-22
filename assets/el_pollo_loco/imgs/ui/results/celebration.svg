@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 240">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#fff5a0"/>
+      <stop offset=".52" stop-color="#ffab23" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ff8400" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fffbb5"/>
+      <stop offset=".55" stop-color="#ffce25"/>
+      <stop offset="1" stop-color="#ff8d0b"/>
+    </linearGradient>
+    <path id="star" d="M0-22L6-7L23-6L10 5L14 21L0 12L-14 21L-10 5L-23-6L-6-7Z" stroke-linejoin="round" stroke="#b94a0b" stroke-width="3" fill="url(#gold)"/>
+    <g id="wing">
+      <path fill="#ffb02a" opacity=".8" d="M270 151L54 100L66 74ZM270 151L122 27L148 16ZM270 151L204 7L232 4ZM270 151L37 153L31 182ZM270 151L78 218L110 231Z"/>
+      <use href="#star" transform="translate(104 124) rotate(-17) scale(1.2)"/>
+      <use href="#star" transform="translate(166 70) rotate(12) scale(.8)"/>
+      <use href="#star" transform="translate(157 170) rotate(-15) scale(.65)"/>
+      <path fill="#fff5b4" d="M62 50L65 61L76 64L65 67L62 78L59 67L48 64L59 61ZM85 170L88 181L99 184L88 187L85 198L82 187L71 184L82 181Z"/>
+    </g>
+  </defs>
+  <ellipse cx="270" cy="128" rx="245" ry="126" fill="url(#halo)"/>
+  <use href="#wing"/>
+  <use href="#wing" transform="translate(540) scale(-1 1)"/>
+</svg>

@@ -3576,3 +3576,95 @@ html[data-texture="el_pollo_loco"] .rotate-phone {
     border-radius: 12px;
     box-shadow: 0 0 0 4px #57250e;
 }
+
+/* El Pollo Loco – Niederlage und Sieg */
+html[data-texture="el_pollo_loco"] :is(#gameOverScreen, #youWinScreen) {
+    font-family: 'Bungee', sans-serif;
+    gap: 24px;
+    background: radial-gradient(ellipse, #76240894, #290c05ed);
+}
+
+/* Das vorhandene Motiv enthält bereits den in beiden Sprachen gleichen Titel. */
+html[data-texture="el_pollo_loco"] #gameOverScreen h2 {
+    width: 460px;
+    height: 272px;
+    background: url('assets/el_pollo_loco/img/You won, you lost/Game Over.png') center / contain no-repeat;
+    filter: drop-shadow(0 6px 2px #451805aa);
+    color: transparent;
+    text-shadow: none;
+    font-size: 0;
+}
+
+html[data-texture="el_pollo_loco"] #youWinScreen {
+    gap: 14px;
+    background: radial-gradient(ellipse, #aa531585, #321708e6);
+}
+
+html[data-texture="el_pollo_loco"] #youWinScreen h2 {
+    background:
+        url('assets/el_pollo_loco/imgs/character/jump/jump_4.png') center top / 220px auto no-repeat,
+        url('assets/el_pollo_loco/imgs/ui/results/celebration.svg') center top / contain no-repeat;
+    width: 540px;
+    padding-top: 194px;
+    line-height: 78px;
+    font-size: 64px;
+    letter-spacing: 1px;
+    text-align: center;
+    color: #ffda36;
+    -webkit-text-stroke: 7px #64220a;
+    paint-order: stroke fill;
+    text-shadow: 0 5px #f57a0a, 0 9px #64220a;
+}
+
+html[data-texture="el_pollo_loco"] :is(#gameOverScreen, #youWinScreen) .end-screen-buttons {
+    width: 456px;
+    gap: 12px 16px;
+}
+
+html[data-texture="el_pollo_loco"] :is(#gameOverScreen, #youWinScreen) .retry-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 46px;
+    padding: 0 0 5px;
+    background: url('assets/el_pollo_loco/imgs/ui/main/plank.svg') center / 100% 100% no-repeat;
+    box-shadow: none;
+    border: 0;
+    font-size: 19px;
+    letter-spacing: normal;
+    color: #502009;
+    text-shadow: 0 1px #ffd879;
+}
+
+html[data-texture="el_pollo_loco"] #youWinScreen .next-btn {
+    width: 340px;
+    height: 71px;
+    justify-self: center;
+    font-size: 22px;
+    filter: hue-rotate(15deg) brightness(1.12);
+}
+
+html[data-texture="el_pollo_loco"] :is(#gameOverScreen, #youWinScreen) .retry-btn::before {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: url('assets/el_pollo_loco/imgs/ui/controls/actions.svg') no-repeat;
+}
+
+html[data-texture="el_pollo_loco"] :is(#gameOverScreen, #youWinScreen) [data-icon="menu"]::before {
+    background-image: url('assets/el_pollo_loco/imgs/ui/results/home.svg');
+}
+
+html[data-texture="el_pollo_loco"] :is(#gameOverScreen, #youWinScreen) [data-icon="retry"]::before {
+    background-position-x: -24px;
+}
+
+html[data-texture="el_pollo_loco"] :is(#gameOverScreen, #youWinScreen) .retry-btn:is(:hover, :focus-visible) {
+    transform: scale(1.05);
+    filter: brightness(1.16);
+}
+
+html[data-texture="el_pollo_loco"] :is(#gameOverScreen, #youWinScreen) .retry-btn:active {
+    transform: translateY(3px);
+}
