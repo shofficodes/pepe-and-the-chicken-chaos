@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 104">
+  <defs>
+    <linearGradient id="gold">
+      <stop stop-color="#ec7a13"/>
+      <stop offset=".32" stop-color="#ffe77b"/>
+      <stop offset=".72" stop-color="#ffbf29"/>
+      <stop offset="1" stop-color="#e76109"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#64260e" stroke-width="4" stroke-linejoin="round">
+    <path d="M45 21H18Q18 57 53 56M93 21H120Q120 57 85 56" fill="none" stroke-width="11"/>
+    <path d="M45 21H18Q18 57 53 56M93 21H120Q120 57 85 56" fill="none" stroke="#ffb823" stroke-width="5"/>
+    <path d="M62 59H76Q73 80 89 83V90H49V83Q65 80 62 59Z" fill="url(#gold)"/>
+    <path d="M36 13H102Q102 66 69 66T36 13Z" fill="url(#gold)"/>
+    <rect x="31" y="6" width="76" height="10" rx="4" fill="#ffcb37"/>
+    <rect x="42" y="86" width="54" height="13" rx="4" fill="#bc501e"/>
+    <path d="M69 23L74 33L86 35L77 43L79 54L69 49L59 54L61 43L52 35L64 33Z" fill="#fff6b8" stroke="#b8510d" stroke-width="2.5"/>
+  </g>
+  <path fill="#ed7816" d="M16 65L19 73L27 76L19 79L16 87L13 79L5 76L13 73ZM118 60L121 67L128 70L121 73L118 80L115 73L108 70L115 67Z"/>
+</svg>

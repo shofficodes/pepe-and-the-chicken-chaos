@@ -2913,7 +2913,7 @@ html[data-texture="el_pollo_loco"] .flag-btn:is(.active, :hover, :focus-visible)
 }
 
 /* El Pollo Loco – Optionen und Spielstand zurücksetzen */
-html[data-texture="el_pollo_loco"] :is(#optionsMenu, #resetDialog, #shopMenu) {
+html[data-texture="el_pollo_loco"] :is(#optionsMenu, #resetDialog, #shopMenu, #levelMenu, #chapterDialog) {
     font-family: 'Bungee', sans-serif;
     letter-spacing: normal;
     color: #52220d;
@@ -2924,7 +2924,7 @@ html[data-texture="el_pollo_loco"] #optionsMenu {
     padding: 0;
 }
 
-html[data-texture="el_pollo_loco"] :is(#optionsMenu, #shopMenu) .menu-subtitle {
+html[data-texture="el_pollo_loco"] :is(#optionsMenu, #shopMenu, #levelMenu) .menu-subtitle {
     background: url('assets/el_pollo_loco/imgs/ui/main/title-banner.svg') center / contain no-repeat;
     width: 336px;
     line-height: 50px;
@@ -2936,7 +2936,7 @@ html[data-texture="el_pollo_loco"] :is(#optionsMenu, #shopMenu) .menu-subtitle {
     paint-order: stroke fill;
 }
 
-html[data-texture="el_pollo_loco"] :is(.options-list, .reset-dialog-box) {
+html[data-texture="el_pollo_loco"] :is(.options-list, .reset-dialog-box, #chapterDialog .chapter-dialog-box) {
     background: linear-gradient(100deg, #ffdb91, #fff1be 48%, #ffdb91);
     border: 4px solid #61280c;
     border-radius: 17px;
@@ -3053,7 +3053,7 @@ html[data-texture="el_pollo_loco"] #optionsMenu :is(.option-btn:disabled, .optio
     filter: grayscale(1);
 }
 
-html[data-texture="el_pollo_loco"] :is(#optionsMenu, #resetDialog, #shopMenu) .retry-btn {
+html[data-texture="el_pollo_loco"] :is(#optionsMenu, #resetDialog, #shopMenu, #levelMenu, #chapterDialog) .retry-btn {
     width: 216px;
     height: 45px;
     padding: 0 0 5px;
@@ -3108,11 +3108,11 @@ html[data-texture="el_pollo_loco"] #resetDialog.final-step #resetConfirmBtn {
     font-size: 16px;
 }
 
-html[data-texture="el_pollo_loco"] :is(#optionsMenu, #resetDialog, #shopMenu) button:enabled:not(.disabled):is(:hover, :focus-visible) {
+html[data-texture="el_pollo_loco"] :is(#optionsMenu, #resetDialog, #shopMenu, #levelMenu, #chapterDialog) button:enabled:not(.disabled, .locked):is(:hover, :focus-visible) {
     filter: brightness(1.13);
 }
 
-html[data-texture="el_pollo_loco"] :is(#optionsMenu, #resetDialog, #shopMenu) button:enabled:not(.disabled):active {
+html[data-texture="el_pollo_loco"] :is(#optionsMenu, #resetDialog, #shopMenu, #levelMenu, #chapterDialog) button:enabled:not(.disabled, .locked):active {
     transform: translateY(2px);
 }
 
@@ -3241,4 +3241,161 @@ html[data-texture="el_pollo_loco"] .shop-owned:not(.shop-unlocked)::before {
     width: 17px;
     height: 17px;
     background: url('assets/el_pollo_loco/imgs/ui/shop/check.svg') center / contain no-repeat;
+}
+
+/* El Pollo Loco – Kapitelkarten und Level-Fortschritt */
+html[data-texture="el_pollo_loco"] .chapter-list {
+    flex-direction: row;
+    gap: 14px;
+}
+
+html[data-texture="el_pollo_loco"] .chapter {
+    width: 208px;
+    background: #ffdfa0;
+    border: 4px solid #58230d;
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 3px #ed9137, 0 5px #441c09;
+    overflow: hidden;
+}
+
+html[data-texture="el_pollo_loco"] .chapter::before {
+    content: "";
+    display: block;
+    height: 126px;
+    background: var(--pollo-desert);
+    background-size: 100% 100%;
+}
+
+html[data-texture="el_pollo_loco"] .chapter:nth-child(2)::before {
+    background-image:
+        url('assets/el_pollo_loco/imgs/backgrounds/hills/layers/5_ground.png'),
+        url('assets/el_pollo_loco/imgs/backgrounds/hills/layers/4_dunes_near.png'),
+        url('assets/el_pollo_loco/imgs/backgrounds/hills/layers/3_mesas_mid.png'),
+        url('assets/el_pollo_loco/imgs/backgrounds/hills/layers/2_mountains_far.png'),
+        url('assets/el_pollo_loco/imgs/backgrounds/hills/layers/1_sky.png');
+}
+
+html[data-texture="el_pollo_loco"] .chapter:nth-child(3)::before {
+    background-image:
+        url('assets/el_pollo_loco/imgs/backgrounds/moon/layers/5_ground.png'),
+        url('assets/el_pollo_loco/imgs/backgrounds/moon/layers/4_dunes_near.png'),
+        url('assets/el_pollo_loco/imgs/backgrounds/moon/layers/3_mesas_mid.png'),
+        url('assets/el_pollo_loco/imgs/backgrounds/moon/layers/2_mountains_far.png'),
+        url('assets/el_pollo_loco/imgs/backgrounds/moon/layers/1_sky.png');
+}
+
+html[data-texture="el_pollo_loco"] .chapter-title {
+    margin: 0;
+    background: #68290e;
+    color: #ffeaab;
+    text-align: center;
+    font-size: 15px;
+    line-height: 36px;
+}
+
+html[data-texture="el_pollo_loco"] .chapter-levels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 10px;
+    padding: 14px 12px 17px;
+}
+
+html[data-texture="el_pollo_loco"] .level-btn {
+    width: 100%;
+    height: 55px;
+    padding: 0;
+    border: 3px solid #5b240c;
+    border-radius: 11px;
+    box-shadow: inset 0 0 0 2px #fff3ae, 0 3px #642609;
+    background: linear-gradient(#fff2b0, #ffc35a);
+    font-size: 26px;
+    color: #522009;
+}
+
+html[data-texture="el_pollo_loco"] .level-btn.locked {
+    background: #70503e;
+    color: #ffe4b2;
+    box-shadow: inset 0 0 0 2px #93684d, 0 3px #492010;
+}
+
+html[data-texture="el_pollo_loco"] .level-btn.current {
+    background: linear-gradient(#ffce39, #ff8417);
+}
+
+html[data-texture="el_pollo_loco"] .level-btn:is(.current, .locked) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+html[data-texture="el_pollo_loco"] .level-btn:is(.current, .locked)::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    background: url('assets/el_pollo_loco/imgs/ui/shop/lock.svg') center / contain no-repeat;
+}
+
+html[data-texture="el_pollo_loco"] .level-btn.current::before {
+    background-image: url('assets/el_pollo_loco/imgs/ui/levels/play.svg');
+}
+
+html[data-texture="el_pollo_loco"] .level-btn:has(.level-check) {
+    background: linear-gradient(#38895c, #1a5a38);
+    color: #fff4bf;
+    box-shadow: inset 0 0 0 2px #65ad65, 0 3px #48230e;
+}
+
+html[data-texture="el_pollo_loco"] .level-check {
+    content: url('assets/el_pollo_loco/imgs/ui/shop/check.svg');
+    width: 20px;
+    inset: auto auto 4px 4px;
+    opacity: 1;
+}
+
+html[data-texture="el_pollo_loco"] .level-master-coin {
+    width: 32px;
+    top: -8px;
+    right: -7px;
+    filter: drop-shadow(0 1px 1px #662705);
+}
+
+/* Kapitelabschluss mit einmaligem Münzbonus */
+html[data-texture="el_pollo_loco"] #chapterDialog {
+    background: #311305ab;
+}
+
+html[data-texture="el_pollo_loco"] #chapterDialog .chapter-dialog-box {
+    gap: 10px;
+    width: 438px;
+    padding: 18px 24px;
+}
+
+html[data-texture="el_pollo_loco"] #chapterDialog h2 {
+    color: #a2300d;
+    text-shadow: 0 2px #fff4cd;
+    font-size: 32px;
+}
+
+html[data-texture="el_pollo_loco"] #chapterDialog h2::before {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 90px;
+    margin: 0 auto;
+    background: url('assets/el_pollo_loco/imgs/ui/levels/trophy.svg') center / contain no-repeat;
+}
+
+html[data-texture="el_pollo_loco"] #chapterDialogText {
+    font-size: 20px;
+    color: #52220d;
+    text-wrap: balance;
+}
+
+html[data-texture="el_pollo_loco"] .chapter-bonus {
+    padding: 0 16px 0 8px;
+    background: #54200c;
+    border-radius: 24px;
+    font-size: 26px;
+    text-shadow: 0 2px #a54314;
 }
