@@ -75,7 +75,7 @@ const TRANSLATIONS = {
         imprintProjectTitle: 'Über dieses Projekt',
         imprintProjectText: 'Dieses Spiel ist ein nicht-kommerzielles Lernprojekt, entstanden im Rahmen einer Weiterbildung bei der Developer Akademie.',
         imprintCreditsTitle: 'Grafiken und Schriften',
-        imprintCreditsText: 'Pixel-Art selbst erstellt. Schriften: Bungee, Jersey 10 und Silkscreen (SIL Open Font License), Luckiest Guy (Apache License 2.0).',
+        imprintCreditsText: 'Pixel-Art selbst erstellt. Cartoon-Grafiken mit ChatGPT erstellt. Grafiken der Stile El Pollo Loco und Sharkie: Developer Akademie, ergänzt mit ChatGPT. Schriften: Bungee, Jersey 10 und Silkscreen (SIL Open Font License), Luckiest Guy (Apache License 2.0).',
         imprintLiabilityTitle: 'Haftung für Links',
         imprintLiabilityText: 'Für die Inhalte externer Seiten, auf die verlinkt wird, sind ausschließlich deren Betreiber verantwortlich.'
     },
@@ -154,7 +154,7 @@ const TRANSLATIONS = {
         imprintProjectTitle: 'About this project',
         imprintProjectText: 'This game is a non-commercial learning project, created as part of a training program at the Developer Akademie.',
         imprintCreditsTitle: 'Graphics and fonts',
-        imprintCreditsText: 'Pixel art made by myself. Fonts: Bungee, Jersey 10 and Silkscreen (SIL Open Font License), Luckiest Guy (Apache License 2.0).',
+        imprintCreditsText: 'Pixel art made by myself. Cartoon graphics created with ChatGPT. Graphics of the El Pollo Loco and Sharkie styles: Developer Akademie, extended with ChatGPT. Fonts: Bungee, Jersey 10 and Silkscreen (SIL Open Font License), Luckiest Guy (Apache License 2.0).',
         imprintLiabilityTitle: 'Liability for links',
         imprintLiabilityText: 'The operators of linked external pages are solely responsible for their content.'
     }
