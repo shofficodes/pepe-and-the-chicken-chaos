@@ -1098,11 +1098,13 @@ html[data-texture="cartoon"] .menu {
         url('assets/cartoon/imgs/backgrounds/level1/layers/1_sky.png');
 }
 
-/* Cartoon- und El-Pollo-Loco-Bilder sind hoch aufgelöst: glatt skalieren statt Pixel-Kanten */
+/* Cartoon-, El-Pollo-Loco- und Sharkie-Bilder sind hoch aufgelöst: glatt skalieren statt Pixel-Kanten */
 html[data-texture="cartoon"] body,
 html[data-texture="cartoon"] body *,
 html[data-texture="el_pollo_loco"] body,
-html[data-texture="el_pollo_loco"] body * {
+html[data-texture="el_pollo_loco"] body *,
+html[data-texture="sharkie"] body,
+html[data-texture="sharkie"] body * {
     image-rendering: auto;
 }
 
