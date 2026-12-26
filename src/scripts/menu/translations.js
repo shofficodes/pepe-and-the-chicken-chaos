@@ -75,7 +75,7 @@ const TRANSLATIONS = {
         imprintProjectTitle: 'Über dieses Projekt',
         imprintProjectText: 'Dieses Spiel ist ein nicht-kommerzielles Lernprojekt, entstanden im Rahmen einer Weiterbildung bei der Developer Akademie.',
         imprintCreditsTitle: 'Grafiken und Schriften',
-        imprintCreditsText: 'Pixel-Art selbst erstellt. Schriften: Bungee, Jersey 10 und Silkscreen (SIL Open Font License).',
+        imprintCreditsText: 'Pixel-Art selbst erstellt. Schriften: Bungee, Jersey 10 und Silkscreen (SIL Open Font License), Luckiest Guy (Apache License 2.0).',
         imprintLiabilityTitle: 'Haftung für Links',
         imprintLiabilityText: 'Für die Inhalte externer Seiten, auf die verlinkt wird, sind ausschließlich deren Betreiber verantwortlich.'
     },
@@ -154,7 +154,7 @@ const TRANSLATIONS = {
         imprintProjectTitle: 'About this project',
         imprintProjectText: 'This game is a non-commercial learning project, created as part of a training program at the Developer Akademie.',
         imprintCreditsTitle: 'Graphics and fonts',
-        imprintCreditsText: 'Pixel art made by myself. Fonts: Bungee, Jersey 10 and Silkscreen (SIL Open Font License).',
+        imprintCreditsText: 'Pixel art made by myself. Fonts: Bungee, Jersey 10 and Silkscreen (SIL Open Font License), Luckiest Guy (Apache License 2.0).',
         imprintLiabilityTitle: 'Liability for links',
         imprintLiabilityText: 'The operators of linked external pages are solely responsible for their content.'
     }
