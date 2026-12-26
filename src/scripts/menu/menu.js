@@ -78,20 +78,25 @@ function startGame(levelNumber = 1) {
     init(levelNumber);
 }
 
-// liefert den Text zum Schlüssel in der aktuellen Sprache
+// liefert den Text zum Schlüssel in der aktuellen Sprache, eigene Texte des Grafikstils gehen vor
 function t(key) {
-    return TRANSLATIONS[currentLanguage][key];
+    return STYLE_TRANSLATIONS[currentTextureStyle]?.[currentLanguage][key] ?? TRANSLATIONS[currentLanguage][key];
 }
 
 function setLanguage(language) {
     currentLanguage = language;
     saveLanguage(language);
     document.documentElement.lang = language;
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-        element.textContent = t(element.dataset.i18n);
-    });
     document.querySelectorAll('.flag-btn').forEach(flag => {
         flag.classList.toggle('active', flag.dataset.language == language);
+    });
+    renderTexts();
+}
+
+// schreibt alle Texte neu, nötig nach einem Wechsel von Sprache oder Grafikstil
+function renderTexts() {
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+        element.textContent = t(element.dataset.i18n);
     });
     renderLevelMenu();
     renderShop();
@@ -117,9 +122,9 @@ function getCoinBalance() {
     return getTotalCollectedCoins() + getTotalBonusCoins() - spent;
 }
 
-// übersetzbarer Name (nameKey) oder Eigenname (name)
+// übersetzbarer Name (nameKey), eigener Name des Grafikstils (id) oder Eigenname (name)
 function getItemName(item) {
-    return item.nameKey ? t(item.nameKey) : item.name;
+    return t(item.nameKey || item.id) || item.name;
 }
 
 function isItemOwned(item) {
@@ -290,6 +295,7 @@ function changeSetting(input) {
 function applySettings(settings) {
     DEBUG_HITBOXES = settings.showHitboxes;
     applyTextureStyle(settings.textureStyle);   // Menübilder sofort, das Spiel ab dem nächsten Levelstart
+    renderTexts();                              // manche Texte hängen vom Grafikstil ab
     setRenderScale(settings.renderScale);       // Canvas-Auflösung sofort, auch im laufenden Spiel
     document.getElementById('fpsCounter').classList.toggle('d-none', !settings.showFps);
 }

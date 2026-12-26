@@ -159,3 +159,35 @@ const TRANSLATIONS = {
         imprintLiabilityText: 'The operators of linked external pages are solely responsible for their content.'
     }
 };
+
+// Texte, die in einem Grafikstil anders lauten als in TRANSLATIONS (gleiche Schlüssel, bei Shop-Artikeln ohne nameKey die id)
+const STYLE_TRANSLATIONS = {
+    sharkie: {
+        de: {
+            chapter1: 'Das Riff',
+            chapter2: 'Die Höhle',
+            chapter3: 'Die Tiefsee',
+            pepe: 'Sharkie',
+            chili: 'Blase',
+            jalapeno: 'Giftblase',
+            cactus: 'Seestern',
+            guideWalk: 'Schwimmen',
+            guideThrow: 'Blase werfen',
+            guideTipStomp: 'Spring auf Kugelfische und Quallen, um sie zu besiegen.',
+            guideTipChili: 'Sammle Gift für deine Blasen, nur sie besiegen den Endboss.'
+        },
+        en: {
+            chapter1: 'The Reef',
+            chapter2: 'The Cave',
+            chapter3: 'The Deep Sea',
+            pepe: 'Sharkie',
+            chili: 'Bubble',
+            jalapeno: 'Poison bubble',
+            cactus: 'Starfish',
+            guideWalk: 'Swim',
+            guideThrow: 'Throw bubble',
+            guideTipStomp: 'Jump on pufferfish and jellyfish to defeat them.',
+            guideTipChili: 'Collect poison for your bubbles, only they beat the boss.'
+        }
+    }
+};
