@@ -83,7 +83,7 @@ class HunterChicken extends Chicken {
     }
 
     canStartThrow() {
-        if (!this.world || this.isThrowing || this.world.isWon) return false;
+        if (!this.world || this.isThrowing || this.world.isWon || !this.world.canEnemiesAttack()) return false;
         let character = this.world.character;
         if (character.isDead() || new Date().getTime() < this.nextThrowTime) return false;
         return Math.abs(this.getCharacterCenterX() - this.getCenterX()) <= HUNTER_THROW_RANGE;

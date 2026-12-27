@@ -121,7 +121,7 @@ class Vulture extends MovableObjects {
     }
 
     canStartDrop() {
-        if (!this.world || this.isDropping || this.world.isWon) return false;
+        if (!this.world || this.isDropping || this.world.isWon || !this.world.canEnemiesAttack()) return false;
         let character = this.world.character;
         if (character.isDead() || new Date().getTime() < this.nextDropTime) return false;
         return Math.abs(this.getCharacterCenterX() - this.getCenterX()) <= VULTURE_DROP_RANGE;

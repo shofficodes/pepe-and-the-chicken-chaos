@@ -1,5 +1,6 @@
 const DIFFICULTY_DAMAGE_FACTORS = { easy: 0.5, normal: 1, hard: 1.5 };   // Schaden, den Pepe nimmt, je nach Option "Schwierigkeit"
 const STOMP_BOUNCE = 15;   // Rückstoß nach oben, wenn der Character auf einen Gegner springt
+const SPAWN_GRACE_FRAMES = 90;   // Schonfrist: so viele Frames (60 fps, ca. 1,5 s) nach dem Loslaufen beginnen die Gegner anzugreifen
 
 class World {
     character = new Character();
@@ -20,6 +21,8 @@ class World {
     damageFactor = DIFFICULTY_DAMAGE_FACTORS[loadSettings().difficulty];
     throwKeyWasPressed = false;
     isWon = false;
+    hasStartedRunning = false;               // Pepe ist seit dem Spawn einmal losgelaufen
+    graceFramesLeft = SPAWN_GRACE_FRAMES;    // zählt erst ab dem Loslaufen herunter, in der Pause steht der Zähler
     masterCoin = null;
     masterCoinTriggerX = null;
     endbossX;
@@ -45,6 +48,7 @@ class World {
 
     checkThrowObjects() {
         setStoppableInterval(() => {
+            this.updateSpawnGrace();
             let throwKeyPressed = this.keyboard.d;
             if (throwKeyPressed && !this.throwKeyWasPressed && !this.character.isDead()) {
                 this.throwChili();
@@ -64,6 +68,19 @@ class World {
             this.checkChiliRefill();
             this.checkWin();
         }, 1000 / 60);
+    }
+
+    // Schonfrist nach dem Spawn: läuft erst ab, wenn der Spieler zum ersten Mal nach links oder rechts läuft
+    updateSpawnGrace() {
+        if (this.keyboard.left || this.keyboard.right) this.hasStartedRunning = true;
+        if (this.hasStartedRunning && this.graceFramesLeft > 0) this.graceFramesLeft--;
+    }
+
+    /**
+     * @returns {boolean} false während der Schonfrist: kein Gegner wirft, stürmt oder läuft auf Pepe zu
+     */
+    canEnemiesAttack() {
+        return this.graceFramesLeft <= 0;
     }
 
     // nach dem Sieg liest die Welt nur noch eine leere Tastatur: kein Laufen, Springen oder Werfen mehr,

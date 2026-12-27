@@ -63,6 +63,10 @@ class Chick extends MovableObjects {
     animate() {
         setStoppableInterval(() => {
             if (this.isDefeated()) return;
+            if (this.isWaitingForPlayer()) {
+                this.planNextHop();   // sonst hüpfen nach der Schonfrist alle Küken gleichzeitig
+                return;
+            }
             if (this.isLeaping) {
                 this.updateLeap();
                 return;
@@ -77,8 +81,14 @@ class Chick extends MovableObjects {
         }, 1000 / 60);
         setStoppableInterval(() => {
             if (this.isExploding) this.playOnce(this.explodeImages, () => this.hp = 0);
+            else if (this.isWaitingForPlayer() && !this.isSquashed) this.img = this.imageCache[this.walkImages[0]];
             else if (!this.isSquashed) this.playAnimation(this.walkImages);
         }, 1000 / 15);
+    }
+
+    // Schonfrist nach dem Spawn: Küken bleiben stehen, bis Pepe losgelaufen ist
+    isWaitingForPlayer() {
+        return !this.world.canEnemiesAttack();
     }
 
     // nur vom Boden aus und wenn die zufällige Pause vorbei ist

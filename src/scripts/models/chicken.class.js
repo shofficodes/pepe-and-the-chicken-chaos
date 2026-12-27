@@ -122,6 +122,7 @@ class Chicken extends MovableObjects {
             this.groundPatrol();
             return;
         }
+        if (this.isWaitingForPlayer()) return;
         if (this.chargeState == 'none' && this.shouldStartCharge()) this.startAlert();
         if (this.chargeState == 'charge') {
             this.updateCharge();
@@ -129,6 +130,11 @@ class Chicken extends MovableObjects {
             this.moveLeft();
             this.gapAhead -= this.speed;
         }
+    }
+
+    // Schonfrist nach dem Spawn: Boden-Hühner bleiben stehen, nur Patrouillen laufen weiter in ihrem Revier
+    isWaitingForPlayer() {
+        return !this.platform && !this.isPatrolling && !this.world.canEnemiesAttack();
     }
 
     // Pepe steht am Boden vor dem Huhn (links) und ist nah genug
@@ -257,7 +263,9 @@ class Chicken extends MovableObjects {
             chicken.isQueued = gap - Math.max(chicken.speed, 1) < CHICKEN_FOLLOW_GAP;   // gleiche Grenze, an der es auch stehen bleibt
             let isCactusFirst = cactusGap <= chickenGap;
             let isBehindPatroller = chicken.isQueued && !isCactusFirst && !chicken.isPatrolling && neighbor.isPatrolling && !chicken.isTakingHit;
-            if (isCactusFirst && chicken.isQueued && !chicken.isPatrolling && !chicken.isTakingHit) {
+            if (chicken.isWaitingForPlayer()) {
+                chicken.blockedSince = null;   // während der Schonfrist springt es auch nicht in Pepes Richtung
+            } else if (isCactusFirst && chicken.isQueued && !chicken.isPatrolling && !chicken.isTakingHit) {
                 chicken.leapOverCactus(cactusAhead, walkers, cacti);
             } else if (isBehindPatroller) {
                 chicken.leapOrWait(neighbor, walkers, cacti);
@@ -453,7 +461,7 @@ class Chicken extends MovableObjects {
             this.playOnce(this.deadImages, () => this.scheduleRemove());
         } else if (this.isTakingHit) {
             this.playOnce(this.hurtImages, () => this.isTakingHit = false);
-        } else if (this.chargeState == 'alert') {
+        } else if (this.chargeState == 'alert' || this.isWaitingForPlayer()) {
             this.img = this.imageCache[this.chickenImages[0]];   // bleibt stehen
         } else {
             this.playAnimation(this.chickenImages);
