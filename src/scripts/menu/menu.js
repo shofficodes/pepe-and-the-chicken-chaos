@@ -140,8 +140,10 @@ function canAfford(item) {
     return getCoinBalance() >= item.price;
 }
 
+// Skins ohne Bilder im gewählten Grafikstil fehlen (El Luchador gibt es nur in Pixart)
 function getShopItems(type) {
-    return type == 'character' ? SHOP_CHARACTERS : SHOP_WEAPONS;
+    if (type == 'weapon') return SHOP_WEAPONS;
+    return SHOP_CHARACTERS.filter(item => !item.skins || item.skins[currentTextureStyle]);
 }
 
 function getShopItemType(item) {
@@ -189,7 +191,7 @@ function renderShopBalance() {
 }
 
 function renderShop() {
-    let items = currentShopTab == 'characters' ? SHOP_CHARACTERS : SHOP_WEAPONS;
+    let items = getShopItems(currentShopTab == 'characters' ? 'character' : 'weapon');
     let html = '';
     items.forEach(item => html += shopItemTemplate(item));
     renderShopBalance();

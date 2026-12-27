@@ -95,7 +95,9 @@ class Character extends MovableObjects {
     ];
 
     constructor() {
-        super().loadImage('assets/pixart/imgs/character/walk/walk_1.png');
+        super();
+        this.applySkin(getEquippedItem('character'));
+        this.loadImage(this.characterImgs[0]);
         this.loadImages(this.characterImgs);
         this.loadImages(this.characterImgsJump);
         this.loadImages(this.characterImgsIdle);
@@ -103,7 +105,6 @@ class Character extends MovableObjects {
         this.loadImages(this.characterImgsSleep);
         this.loadImages(this.characterImgsHurt);
         this.loadImages(this.characterImgsDead);
-        this.filter = getEquippedItem('character').filter;   // Skin aus dem Shop
         this.applyStyleScale();
         this.applyGravity();
 
@@ -115,6 +116,21 @@ class Character extends MovableObjects {
     jumpSpeed = 30;
     currentPlatform = null;                  // Plattform, auf der er zuletzt gelandet ist
     boostPlatform = null;                    // Plattform, von der aus er schon in der Luft weitergesprungen ist
+
+    /**
+     * Stellt alle Animationen auf den im Shop ausgewählten Skin um. Muss vor dem Laden der Bilder laufen.
+     * @param {object} character - Eintrag aus SHOP_CHARACTERS
+     */
+    applySkin(character) {
+        let toSkin = path => skinAsset(path, character);
+        this.characterImgs = this.characterImgs.map(toSkin);
+        this.characterImgsJump = this.characterImgsJump.map(toSkin);
+        this.characterImgsIdle = this.characterImgsIdle.map(toSkin);
+        this.characterImgsFallAsleep = this.characterImgsFallAsleep.map(toSkin);
+        this.characterImgsSleep = this.characterImgsSleep.map(toSkin);
+        this.characterImgsHurt = this.characterImgsHurt.map(toSkin);
+        this.characterImgsDead = this.characterImgsDead.map(toSkin);
+    }
 
     /**
      * Vergrößert Pepe samt Hitbox, wenn der Grafikstil es vorsieht (getCharacterScale).

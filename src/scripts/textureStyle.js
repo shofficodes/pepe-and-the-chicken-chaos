@@ -67,6 +67,16 @@ function toPlatformFolder(file) {
 }
 
 /**
+ * @param {string} path - Character-Pfad wie im Code (assets/pixart/imgs/character/walk/walk_1.png)
+ * @param {object} character - Eintrag aus SHOP_CHARACTERS
+ * @returns {string} derselbe Pfad im Ordner des Skins, z. B. .../character/rosa/walk/walk_1.png (Pepe: unverändert)
+ */
+function skinAsset(path, character) {
+    let folder = character.skins?.[currentTextureStyle];
+    return folder ? path.replace('imgs/character/', `imgs/character/${folder}/`) : path;
+}
+
+/**
  * @returns {number} Größenfaktor für Pepe im gewählten Stil (1 = normal)
  */
 function getCharacterScale() {

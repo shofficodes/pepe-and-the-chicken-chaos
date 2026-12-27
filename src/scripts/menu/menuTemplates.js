@@ -80,15 +80,17 @@ function shopItemTemplate(item) {
         </div>`;
 }
 
-// Cartoon: eigenes Bild vor der Wüsten-Kulisse der Karte, Pixart: Spielgrafik mit Farbfilter
+// Cartoon: eigenes Bild (cartoonArt) oder Skin vor der Wüsten-Kulisse der Karte, sonst: Spielgrafik (Skin bzw. Waffe mit Farbfilter)
 function shopItemImageTemplate(item, name) {
+    let skinImg = styledAsset(skinAsset(item.img, item));
     if (currentTextureStyle == 'cartoon') {
+        let src = item.cartoonArt ? `${SHOP_MENU_ASSETS}art/${item.cartoonArt}.png` : skinImg;
         return `
             <div class="shop-item-scene">
-                <img class="shop-item-img" data-cartoon-only src="${SHOP_MENU_ASSETS}art/${item.cartoonArt}.png" alt="${name}">
+                <img class="shop-item-img" data-cartoon-only src="${src}" alt="${name}">
             </div>`;
     }
-    return `<img class="shop-item-img" src="${styledAsset(item.img)}" style="filter: ${item.filter}" alt="${name}">`;
+    return `<img class="shop-item-img" src="${skinImg}" style="filter: ${item.filter || 'none'}" alt="${name}">`;
 }
 
 // kleines Symbol auf den Shop-Buttons, nur im Cartoon-Stil (Pixart zeigt dort nur Text)

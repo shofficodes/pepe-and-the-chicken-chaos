@@ -162,12 +162,27 @@ const TRANSLATIONS = {
 
 // Texte, die in einem Grafikstil anders lauten als in TRANSLATIONS (gleiche Schlüssel, bei Shop-Artikeln ohne nameKey die id)
 const STYLE_TRANSLATIONS = {
+    pixart: {
+        de: {
+            rosa: 'La Catrina',
+            bandido: 'El Charro',
+            abuelo: 'El Jaguar'
+        },
+        en: {
+            rosa: 'La Catrina',
+            bandido: 'El Charro',
+            abuelo: 'El Jaguar'
+        }
+    },
     sharkie: {
         de: {
             chapter1: 'Das Riff',
             chapter2: 'Die Höhle',
             chapter3: 'Die Tiefsee',
             pepe: 'Sharkie',
+            rosa: 'Korallina',
+            bandido: 'Tigerriff',
+            abuelo: 'Abyss',
             chili: 'Blase',
             jalapeno: 'Giftblase',
             cactus: 'Seestern',
@@ -181,6 +196,9 @@ const STYLE_TRANSLATIONS = {
             chapter2: 'The Cave',
             chapter3: 'The Deep Sea',
             pepe: 'Sharkie',
+            rosa: 'Korallina',
+            bandido: 'Tiger Reef',
+            abuelo: 'Abyss',
             chili: 'Bubble',
             jalapeno: 'Poison bubble',
             cactus: 'Starfish',

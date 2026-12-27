@@ -427,6 +427,15 @@ canvas{
     border: 4px solid #3b1f0e;
 }
 
+/* fünf Artikel (Skins in Pixart): etwas schmalere Karten, damit alle in die Spielfläche passen */
+.shop-items:has(.shop-item:nth-child(5)) {
+    gap: 8px;
+}
+
+.shop-items:has(.shop-item:nth-child(5)) .shop-item {
+    width: 128px;
+}
+
 .shop-item-img {
     width: 88px;
     height: 88px;

@@ -332,7 +332,7 @@ class World {
             this.ctx.scale(-1, 1);
             movableObject.positionX = movableObject.positionX * -1;
         }
-        this.ctx.filter = movableObject.filter || 'none';   // Farbe von Skin/Waffe aus dem Shop
+        this.ctx.filter = movableObject.filter || 'none';   // Farbe der Waffe aus dem Shop
         this.ctx.drawImage(movableObject.img, movableObject.positionX, movableObject.positionY, movableObject.width, movableObject.height);
         this.ctx.filter = 'none';
         if (movableObject.otherDirection) {
