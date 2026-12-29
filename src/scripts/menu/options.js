@@ -60,9 +60,26 @@ function updateRangeValue(input) {
   input.nextElementSibling.textContent = `${input.value}%`;
 }
 
-/** Sperrt die Lautstärke-Regler beim Stummschalten (Sounds kommen später). */
-function updateVolumeSliders() {
-  let isMuted = document.getElementById('muteToggle').checked;
+/**
+ * Speichert die Lautstärke und wendet sie sofort an, noch während der Regler gezogen wird.
+ * @param {HTMLInputElement} input - Regler mit data-setting="musicVolume" oder "soundVolume"
+ */
+function changeVolume(input) {
+  updateRangeValue(input);
+  saveSetting(input.dataset.setting, Number(input.value));
+  soundManager.applySettings(loadSettings());
+}
+
+/** Spielt nach dem Loslassen des Effekt-Reglers einen Sound als Hörprobe. */
+function playVolumePreview() {
+  soundManager.play('coin');
+}
+
+/**
+ * Sperrt die Lautstärke-Regler beim Stummschalten.
+ * @param {boolean} isMuted - true, wenn der Ton aus ist
+ */
+function updateVolumeSliders(isMuted) {
   getVolumeSliders().forEach(input => (input.disabled = isMuted));
 }
 
@@ -128,6 +145,8 @@ function changeSetting(input) {
  */
 function applySettings(settings) {
   areHitboxesVisible = settings.showHitboxes;
+  soundManager.applySettings(settings);
+  updateVolumeSliders(settings.isMuted);
   applyTextureStyle(settings.textureStyle);
   renderTexts();
   setRenderScale(settings.renderScale);

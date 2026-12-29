@@ -21,6 +21,8 @@
   <script src="src/scripts/config/platform-config.js"></script>
   <script src="src/scripts/config/cactus-config.js"></script>
   <script src="src/scripts/config/world-config.js"></script>
+  <script src="src/scripts/config/sound-config.js"></script>
+  <script src="src/scripts/models/sound-manager.class.js"></script>
   <script src="src/scripts/models/drawable-object.class.js"></script>
   <script src="src/scripts/models/movable-objects.class.js"></script>
   <script src="src/scripts/models/character-base.class.js"></script>
@@ -164,7 +166,7 @@
               <span class="option-icon" data-icon="music"></span>
               <span data-i18n="music">Musik</span>
               <span class="option-control">
-                <input type="range" min="0" max="100" value="70" oninput="updateRangeValue(this)">
+                <input type="range" min="0" max="100" value="70" data-setting="musicVolume" oninput="changeVolume(this)">
                 <span class="range-value">70%</span>
               </span>
             </label>
@@ -172,14 +174,14 @@
               <span class="option-icon" data-icon="sounds"></span>
               <span data-i18n="sounds">Soundeffekte</span>
               <span class="option-control">
-                <input type="range" min="0" max="100" value="80" oninput="updateRangeValue(this)">
+                <input type="range" min="0" max="100" value="80" data-setting="soundVolume" oninput="changeVolume(this)" onchange="playVolumePreview()">
                 <span class="range-value">80%</span>
               </span>
             </label>
             <label class="option-row">
               <span class="option-icon" data-icon="mute"></span>
               <span data-i18n="mute">Stummschalten</span>
-              <input type="checkbox" class="toggle" id="muteToggle" onchange="updateVolumeSliders()">
+              <input type="checkbox" class="toggle" id="muteToggle" data-setting="isMuted" onchange="changeSetting(this)">
             </label>
             <div class="option-row option-group">
               <span class="option-icon" data-icon="difficulty"></span>

@@ -8,7 +8,8 @@
  * equippedItems:   { character: "rosa", weapon: "chili" },
  * chapterBonuses:  { "chapter1": 50 },
  * language:        "en",
- * settings:        { difficulty: "normal", textureStyle: "cartoon", renderScale: 3, showFps: false, showHitboxes: false }
+ * settings:        { difficulty: "normal", textureStyle: "cartoon", renderScale: 3, showFps: false, showHitboxes: false,
+ *                    musicVolume: 70, soundVolume: 80, isMuted: false }
  * }
  */
 const STORAGE_KEY = 'pepe-and-the-chicken-chaos';
@@ -219,7 +220,10 @@ const DEFAULT_SETTINGS = {
   textureStyle: 'cartoon',
   renderScale: 3,
   showFps: false,
-  showHitboxes: false
+  showHitboxes: false,
+  musicVolume: 70,
+  soundVolume: 80,
+  isMuted: false
 };
 
 /**

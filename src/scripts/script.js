@@ -15,6 +15,7 @@ const PAUSE_KEYS = ['Escape', 'Backspace'];
 let canvas;
 let world;
 let keyboard = new Keyboard();
+let soundManager = new SoundManager();
 let intervalIds = [];
 let isPaused = false;
 /** Option "Hitboxen anzeigen" */
