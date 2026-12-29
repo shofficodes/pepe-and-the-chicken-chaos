@@ -162,8 +162,19 @@ class World extends WorldItems {
     if (this.isWon || this.character.isDead()) return;
     this.character.hit(Math.round(damage * this.damageFactor));
     this.statusBar.setPercentage(this.character.hp);
+    this.playHurtSound();
     if (!this.character.isDead()) {
       this.character.knockBack(source ? this.getHitboxCenterX(source) : undefined);
+    }
+  }
+
+  /** Spielt nach einem Treffer den passenden Sound, beim Tod endet auch das Schnarchen. */
+  playHurtSound() {
+    if (this.character.isDead()) {
+      soundManager.stop('snore');
+      soundManager.play('dead');
+    } else {
+      soundManager.play('hurt');
     }
   }
 

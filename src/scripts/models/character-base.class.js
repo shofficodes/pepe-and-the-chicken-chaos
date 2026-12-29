@@ -156,6 +156,7 @@ class CharacterBase extends MovableObjects {
    */
   wakeUp() {
     this.lastActionTime = new Date().getTime();
+    if (this.hasFallenAsleep) soundManager.stop('snore');
     this.hasFallenAsleep = false;
     this.onceFrame = 0;
   }
@@ -168,7 +169,7 @@ class CharacterBase extends MovableObjects {
     return new Date().getTime() - this.lastActionTime > CHARACTER_SLEEP_DELAY;
   }
 
-  /** Erst einmal einschlafen, danach in der Schlafschleife bleiben. */
+  /** Erst einmal einschlafen, danach in der Schlafschleife bleiben. Nach dem Sieg schläft Pepe ohne Schnarchen. */
   playSleepAnimation() {
     if (this.hasFallenAsleep) {
       this.playAnimation(this.characterImgsSleep);
@@ -176,6 +177,7 @@ class CharacterBase extends MovableObjects {
       this.playOnce(this.characterImgsFallAsleep, () => {
         this.hasFallenAsleep = true;
         this.currentImage = 0;
+        if (!this.world.isWon) soundManager.play('snore');
       });
     }
   }

@@ -47,6 +47,7 @@ class WorldItems extends WorldView {
     if (!this.masterCoin) return;
     if (!this.character.isDead() && this.masterCoin.canBeCollectedBy(this.character)) {
       this.masterCoin.collect();
+      soundManager.play('coin');
       this.character.hasMasterCoin = true;
       this.coinCounter.setMasterCoin(true);
     }
@@ -82,6 +83,7 @@ class WorldItems extends WorldView {
    */
   collectCoin(coin) {
     coin.collect();
+    soundManager.play('coin');
     this.character.coins++;
     this.coinCounter.setCollected(this.character.coins);
     let hasAllCoins = this.character.coins == this.level.coinsTotal;
@@ -95,6 +97,7 @@ class WorldItems extends WorldView {
       if (canCollect && this.character.isColliding(chili)) {
         this.character.chiliAmmo++;
         this.updateChiliBar();
+        soundManager.play('coin');
         return false;
       }
       return true;
@@ -121,6 +124,7 @@ class WorldItems extends WorldView {
     let chili = new ThrowableObject(x, y);
     chili.throw(throwLeft);
     this.thrownObjects.push(chili);
+    soundManager.play('throw');
   }
 
   /** Ist nur noch der Endboss übrig und keine Chili mehr da, erscheinen ein bis drei neue. */

@@ -11,8 +11,12 @@ class Character extends CharacterPhysics {
     this.animate();
   }
 
-  /** Springt mit der Sprungkraft des Kapitels. */
+  /**
+   * Springt mit der Sprungkraft des Kapitels. Bei gehaltener Taste läuft das mehrmals, bis die Schwerkraft greift,
+   * der Sound soll dabei nur einmal starten.
+   */
   jump() {
+    if (this.speedY != this.jumpSpeed) soundManager.play('jump');
     this.speedY = this.jumpSpeed;
   }
 

@@ -110,6 +110,7 @@ class ThrowableObject extends MovableObjects {
   startSplash() {
     this.isFlying = false;
     this.isSplashing = true;
+    soundManager.play('splash');
     clearInterval(this.flightIntervalId);
     let centerX = this.positionX + this.width / 2;
     let bottomY = this.positionY + this.height;
