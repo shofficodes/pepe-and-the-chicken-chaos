@@ -1,0 +1,63 @@
+/* ---------- Sharkie: Anleitung und Impressum ---------- */
+
+html[data-texture="sharkie"] .guide-dialog {
+  font-family: 'Luckiest Guy', var(--font-bungee);
+  background: #0d0f29ab;
+}
+
+html[data-texture="sharkie"] .dialog-close-btn {
+  background: #a72044;
+  border-color: #5c1125;
+  box-shadow: inset 0 2px #dc4970, 0 2px #5c1125;
+}
+
+html[data-texture="sharkie"] .guide-controls {
+  color: var(--color-navy-light);
+}
+
+html[data-texture="sharkie"] .guide-dialog-box kbd {
+  color: var(--color-navy);
+  background: linear-gradient(var(--color-aqua), #4ae1dc);
+  border: 2px solid #1b1f55;
+  box-shadow: 0 3px #262c79;
+}
+
+html[data-texture="sharkie"] .guide-tips {
+  color: #151841;
+  border-top: 2px solid #1fbbb680;
+}
+
+html[data-texture="sharkie"] .guide-tips [data-i18n="guideTipStomp"]::before {
+  background-image: url('../../../assets/sharkie/imgs/enemies/chick/walk/1.png');
+}
+
+html[data-texture="sharkie"] .guide-tips [data-i18n="guideTipChili"]::before {
+  background-image: url('../../../assets/sharkie/imgs/throwable/ground/ground.png');
+}
+
+html[data-texture="sharkie"] .guide-tips [data-i18n="guideTipCoins"]::before {
+  background-image: url('../../../assets/sharkie/imgs/coin/spin/coin_1.png');
+}
+
+html[data-texture="sharkie"] .imprint-box {
+  font-family: 'Luckiest Guy', var(--font-bungee);
+  color: #151841;
+}
+
+html[data-texture="sharkie"] .imprint-box::before {
+  background-image: url('../../../assets/sharkie/imgs/ui/info/reef-stamp.svg');
+}
+
+html[data-texture="sharkie"] .imprint-box section + section {
+  border-top: 1px solid #1fbcb799;
+}
+
+html[data-texture="sharkie"] .imprint-box h2 {
+  color: #262b77;
+}
+
+html[data-texture="sharkie"] .imprint-back {
+  color: var(--color-navy-dark);
+  text-shadow: 0 1px var(--color-aqua);
+  background-image: url('../../../assets/sharkie/imgs/ui/main/plank.svg');
+}

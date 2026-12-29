@@ -1,0 +1,251 @@
+/* ---------- Cartoon: Shop ---------- */
+/* Die Button-Bilder haben Rand und Schatten: Hintergrund größer als die Box und verschoben,
+   damit die Box genau der sichtbaren Fläche entspricht */
+
+html[data-texture="cartoon"] .shop-menu .menu-subtitle {
+  width: 18cqw;
+  height: 12.2cqw;
+  margin: 0.4cqw auto 0;
+  font-size: 1px;
+  color: transparent;
+  text-shadow: none;
+  background: url('../../../assets/cartoon/imgs/ui/shop_menu/art/title.png') center / contain no-repeat;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-header {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  width: 91%;
+  height: 6cqw;
+  margin: 0.6cqw auto 1.6cqw;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-tabs {
+  gap: 1.6cqw;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-tab,
+html[data-texture="cartoon"] .shop-menu .shop-balance-item {
+  height: 5.2cqw;
+  padding: 0 0 0.3cqw;
+  font-size: 2.35cqw;
+  text-transform: none;
+  color: inherit;
+  background: url('../../../assets/cartoon/imgs/ui/shop_menu/buttons/idle.png') -1.18cqw -1.47cqw / 22.36cqw 7.08cqw no-repeat;
+  border: none;
+  box-shadow: none;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-tab {
+  width: 20cqw;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-tab.active {
+  color: white;
+  text-shadow: 0 0.2cqw #ad3710;
+  background-image: url('../../../assets/cartoon/imgs/ui/shop_menu/buttons/selected.png');
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-tab:not(.active):is(:hover, :focus-visible) {
+  filter: brightness(1.06);
+  transform: scale(1.05);
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-balance {
+  gap: 1.6cqw;
+  margin-left: auto;
+  font-size: inherit;
+  text-shadow: none;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-balance-item {
+  justify-content: center;
+  gap: 0.65cqw;
+  width: 12cqw;
+  margin: 0;
+  background-image: url('../../../assets/cartoon/imgs/ui/shop_menu/buttons/balance.png');
+  background-position: -1.13cqw -1.47cqw;
+  background-size: 14.22cqw 7.08cqw;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-balance-item img {
+  display: none;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-balance-item::before {
+  content: '';
+  width: 3.6cqw;
+  height: 3.6cqw;
+  background: url('../../../assets/cartoon/imgs/ui/shop_menu/art/coin.png') center / contain no-repeat;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-balance-item[data-icon="masterCoin"]::before {
+  background-image: url('../../../assets/cartoon/imgs/ui/level_menu/badges/star_coin.png');
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-items {
+  justify-content: center;
+  gap: 1.67cqw;
+}
+
+/* Karte: Markise und Wüste stecken im Bild card_base.png */
+html[data-texture="cartoon"] .shop-menu .shop-item {
+  justify-content: flex-start;
+  gap: 0;
+  width: 21.6cqw;
+  height: 32.4cqw;
+  padding: 0;
+  text-align: center;
+  background: url('../../../assets/cartoon/imgs/ui/shop_menu/art/card_base.png') -0.6cqw -1.6cqw / 22.78cqw 34cqw no-repeat;
+  border: none;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-item-scene {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 20cqw;
+  padding-bottom: 0.6cqw;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-item-img {
+  width: 17cqw;
+  height: 15cqw;
+  object-fit: contain;
+  filter: drop-shadow(0 0.48cqw 0.2cqw #64321c60);
+  transition: transform 0.22s;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-item:hover .shop-item-img {
+  transform: translateY(-0.55cqw) rotate(-4deg);
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-item-name {
+  margin: 1.2cqw 0 1cqw;
+  font-size: 2.8cqw;
+}
+
+/* Zustand unten auf der Karte: Ausgerüstet (grün), gesperrt (lila), Kaufen/Auswählen (hell) */
+html[data-texture="cartoon"] .shop-menu .shop-owned,
+html[data-texture="cartoon"] .shop-menu .shop-locked,
+html[data-texture="cartoon"] .shop-menu .shop-buy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6cqw;
+  width: 17.5cqw;
+  height: 5cqw;
+  padding: 0 0 0.2cqw;
+  font-size: 2cqw;
+  color: #684566;
+  background: url('../../../assets/cartoon/imgs/ui/shop_menu/buttons/locked.png') -2.01cqw -1.82cqw / 21.51cqw 8.32cqw no-repeat;
+  border: none;
+  box-shadow: none;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-owned {
+  color: white;
+  text-shadow: 0 0.15cqw #43610c;
+  background-image: url('../../../assets/cartoon/imgs/ui/shop_menu/buttons/equipped.png');
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-locked {
+  cursor: default;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-buy-btn {
+  color: inherit;
+  background-image: url('../../../assets/cartoon/imgs/ui/shop_menu/buttons/idle.png');
+  background-position: -1.03cqw -1.42cqw;
+  background-size: 19.56cqw 6.8cqw;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-buy-btn:not(.disabled):is(:hover, :focus-visible) {
+  filter: brightness(1.06);
+  transform: scale(1.06);
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-buy-btn.disabled {
+  opacity: 0.6;
+  filter: grayscale(0.7);
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-icon,
+html[data-texture="cartoon"] .shop-menu .shop-buy-btn img,
+html[data-texture="cartoon"] .shop-menu .shop-locked img {
+  width: 3.6cqw;
+  height: 3.6cqw;
+  object-fit: contain;
+  filter: none;
+}
+
+html[data-texture="cartoon"] .shop-menu .back-btn {
+  bottom: 1.4cqw;
+  height: 6.4cqw;
+  font-size: 2.8cqw;
+}
+
+/* Buttons erben die Schriftstärke nicht automatisch */
+html[data-texture="cartoon"] :is(.level-menu, .options-menu, .shop-menu) button {
+  font-weight: bold;
+}
+
+/* Shop: feste Zeilenhöhen, damit Chalkboard (Mac) nicht nach unten rutscht:
+   Text mittig auf der Button-Fläche (über dem dunklen Rand), Name und Zustand direkt unter dem Bild */
+html[data-texture="cartoon"] .shop-menu :is(.shop-tab, .shop-balance-item, .shop-owned, .shop-locked, .shop-buy-btn) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 0.6cqw;
+  line-height: 1;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-item-scene {
+  flex-shrink: 0;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-item-name {
+  margin: 0.7cqw 0 0.7cqw;
+  line-height: 1.1;
+}
+
+/* Mitte der hellen Button-Fläche (gemessen in idle.png/balance.png bzw. equipped.png/locked.png),
+   der dunkle Rand unten zählt nicht mit. Symbole kleiner als die Fläche, damit nichts übersteht */
+html[data-texture="cartoon"] .shop-menu :is(.shop-tab, .shop-balance-item, .shop-buy-btn) {
+  padding-bottom: 1.25cqw;
+}
+
+html[data-texture="cartoon"] .shop-menu :is(.shop-owned, .shop-locked) {
+  padding-bottom: 0.45cqw;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-balance-item {
+  justify-content: flex-start;
+  gap: 1cqw;
+  padding-left: 1.4cqw;
+}
+
+html[data-texture="cartoon"] .shop-menu .shop-balance-item::before,
+html[data-texture="cartoon"] .shop-menu .shop-buy-btn img {
+  width: 3cqw;
+  height: 3cqw;
+}
+
+html[data-texture="cartoon"] .shop-menu :is(.shop-owned, .shop-locked) img {
+  width: 3.3cqw;
+  height: 3.3cqw;
+}
+
+/* ---------- Media Queries ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-texture="cartoon"] .shop-menu .shop-tab,
+  html[data-texture="cartoon"] .shop-menu .shop-item-img,
+  html[data-texture="cartoon"] .shop-menu .shop-buy-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,201 @@
+/* ---------- El Pollo Loco: Hauptmenü ---------- */
+/* --menu-scenery ist die Kulisse hinter den Menüs */
+
+/* El Pollo Loco – gemeinsame Wüstenkulisse für Spielseite, Impressum und Menü */
+html[data-texture="el_pollo_loco"] {
+  --menu-scenery:
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/desert/layers/5_ground.png'),
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/desert/layers/4_dunes_near.png'),
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/desert/layers/3_mesas_mid.png'),
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/desert/layers/2_mountains_far.png'),
+    url('../../../assets/el_pollo_loco/imgs/ui/desert-light.svg'),
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/desert/layers/1_sky.png');
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) body {
+  background-color: #dfab71;
+  background-image:
+    radial-gradient(ellipse at center, transparent 30%, rgba(68, 28, 12, 0.38)),
+    var(--menu-scenery);
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .menu {
+  background-image: linear-gradient(#52220e52, #52220e80), var(--menu-scenery);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* El Pollo Loco – Hauptmenü auf der 480 px hohen Spielfläche */
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .menu[data-screen="mainMenu"] {
+  background-image: var(--menu-scenery);
+  background-size: 100% 100%;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu {
+  position: relative;
+  isolation: isolate;
+  justify-content: space-between;
+  height: 100%;
+  padding: 12px 0 8px;
+  overflow: hidden;
+  font-family: var(--font-bungee);
+  letter-spacing: normal;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu::before,
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu::after {
+  content: "";
+  position: absolute;
+  bottom: 42px;
+  z-index: -1;
+  width: 300px;
+  height: 300px;
+  background: center bottom / contain no-repeat;
+  filter: drop-shadow(0 5px 1px #60230d40);
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu::before {
+  left: calc(20% - 150px);
+  background-image: url('../../../assets/el_pollo_loco/imgs/character/jump/jump_3.png');
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu::after {
+  right: calc(20% - 150px);
+  background-image: url('../../../assets/el_pollo_loco/imgs/enemies/endboss/attack/2.png');
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu .menu-title {
+  box-sizing: border-box;
+  width: 510px;
+  height: 112px;
+  margin: 0;
+  padding-top: 2px;
+  font-size: 40px;
+  line-height: 48px;
+  text-align: center;
+  white-space: normal;
+  color: #fff3bc;
+  -webkit-text-stroke: 5px #582009;
+  paint-order: stroke fill;
+  text-shadow: 0 4px #582009;
+  background: url('../../../assets/el_pollo_loco/imgs/ui/main/title-banner.svg') center 40px / 100% auto no-repeat;
+  transform: rotate(-2deg);
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu .menu-title::first-line {
+  font-size: 47px;
+  color: #ffcd36;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu .menu-buttons {
+  gap: 5px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu .menu-btn {
+  width: 240px;
+  height: 50px;
+  padding-bottom: 5px;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  color: var(--color-brown-dark);
+  text-shadow: 0 1.5px var(--color-sand-light);
+  background: url('../../../assets/el_pollo_loco/imgs/ui/main/plank.svg') center / 100% 100% no-repeat;
+  border: 0;
+  box-shadow: none;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu .menu-btn[data-i18n="start"] {
+  font-size: 26px;
+  filter: hue-rotate(15deg) brightness(1.12);
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu:has(.quit-item:not(.d-none)) .menu-btn {
+  height: 44px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu .menu-btn:is(:hover, :focus-visible) {
+  filter: brightness(1.18);
+  transform: scale(1.05);
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu .menu-btn:active {
+  transform: translateY(3px);
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu .menu-links {
+  gap: 10px;
+  padding: 0 14px;
+  background: #57250f;
+  border: 2px solid #ffbd51;
+  border-radius: 20px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu :is(.imprint-link, .reset-progress-btn) {
+  margin: 0;
+  padding: 6px 0;
+  font-size: 16px;
+  line-height: 18px;
+  letter-spacing: normal;
+  text-decoration: none;
+  color: #fff2c7;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu .menu-links-divider {
+  display: block;
+  width: 5px;
+  height: 5px;
+  background: #ffbc44;
+  transform: rotate(45deg);
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu .menu-links :is(button, a):is(:hover, :focus-visible) {
+  text-decoration: underline;
+  color: #ffcb45;
+}
+
+/* Sprachauswahl bleibt auch in den Untermenüs verfügbar. */
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .language-switch {
+  z-index: 1;
+  gap: 6px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .flag-btn {
+  overflow: hidden;
+  background: var(--color-brown-light);
+  border: 2px solid var(--color-brown-light);
+  border-radius: 7px;
+  box-shadow: 0 2px var(--color-brown-light);
+  opacity: 0.75;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .flag-btn img {
+  width: 36px;
+  height: 24px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) [data-language="de"] img {
+  content: url('../../../assets/el_pollo_loco/imgs/ui/main/de.svg');
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) [data-language="en"] img {
+  content: url('../../../assets/el_pollo_loco/imgs/ui/main/us.svg');
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .flag-btn:is(.active, :hover, :focus-visible) {
+  box-shadow: 0 0 0 2px #ffcf46, 0 4px var(--color-brown-light);
+  opacity: 1;
+}
+
+/* ---------- Media Queries ---------- */
+
+@media (hover: hover), (pointer: fine) {
+  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .game-frame {
+    box-shadow:
+      0 0 0 3px #502510,
+      0 0 0 6px #ffc45a,
+      0 0 0 9px #703116,
+      0 14px 0 4px #461d0e,
+      0 24px 36px 6px rgba(65, 24, 8, 0.45);
+  }
+}

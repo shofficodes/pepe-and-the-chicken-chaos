@@ -1,310 +1,336 @@
 <!DOCTYPE html>
 <html lang="de" translate="no" class="notranslate">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Browser-Übersetzung aus: das Spiel übersetzt sich selbst (DE/EN) -->
-    <meta name="google" content="notranslate">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/pixart/imgs/favicon/favicon-16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/pixart/imgs/favicon/favicon-32.png">
-    <link rel="apple-touch-icon" href="assets/pixart/imgs/favicon/apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css">
-    <script src="src/scripts/models/world.class.js"></script>
-    <script src="src/scripts/models/drawableObject.class.js"></script>
-    <script src="src/scripts/models/movableObjects.class.js"></script>
-    <script src="src/scripts/models/character.class.js"></script>
-    <script src="src/scripts/models/clouds.class.js"></script>
-    <script src="src/scripts/models/backgroundObject.class.js"></script>
-    <script src="src/scripts/models/keyboard.class.js"></script>
-    <script src="src/scripts/models/level.class.js"></script>
-    <script src="src/scripts/models/chicken.class.js"></script>
-    <script src="src/scripts/models/hunterChicken.class.js"></script>
-    <script src="src/scripts/models/chick.class.js"></script>
-    <script src="src/scripts/models/vulture.class.js"></script>
-    <script src="src/scripts/models/endboss.class.js"></script>
-    <script src="src/scripts/models/egg.class.js"></script>
-    <script src="src/scripts/models/statusBar.class.js"></script>
-    <script src="src/scripts/models/chiliStatusBar.class.js"></script>
-    <script src="src/scripts/models/endbossStatusBar.class.js"></script>
-    <script src="src/scripts/models/throwableObject.class.js"></script>
-    <script src="src/scripts/models/coin.class.js"></script>
-    <script src="src/scripts/models/coinCounter.class.js"></script>
-    <script src="src/scripts/models/masterCoin.class.js"></script>
-    <script src="src/scripts/models/platform.class.js"></script>
-    <script src="src/scripts/models/cactus.class.js"></script>
-    <script src="src/scripts/coinStorage.js"></script>
-    <script src="src/scripts/textureStyle.js"></script>
-    <script src="src/scripts/levels/level1.js"></script>
-    <script src="src/scripts/levels/level2.js"></script>
-    <script src="src/scripts/levels/level3.js"></script>
-    <script src="src/scripts/levels/level4.js"></script>
-    <script src="src/scripts/levels/level5.js"></script>
-    <script src="src/scripts/levels/level6.js"></script>
-    <script src="src/scripts/levels/level7.js"></script>
-    <script src="src/scripts/levels/level8.js"></script>
-    <script src="src/scripts/levels/level9.js"></script>
-    <script src="src/scripts/levels/level10.js"></script>
-    <script src="src/scripts/levels/level11.js"></script>
-    <script src="src/scripts/levels/level12.js"></script>
-    <script src="src/scripts/levels/levelFactory.js"></script>
-    <script src="src/scripts/menu/translations.js"></script>
-    <script src="src/scripts/menu/menuData.js"></script>
-    <script src="src/scripts/menu/menuTemplates.js"></script>
-    <script src="src/scripts/menu/menu.js"></script>
-    
-    <script src="src/scripts/game.js"></script>
-    <script src="src/scripts/responsive.js"></script>
-    <script src="src/scripts/touchControls.js"></script>
-    <script src="src/scripts/orientation.js"></script>
-    <script src="src/scripts/fpsCounter.js"></script>
-
-    <title>Pepe &amp; the Chicken Chaos</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pepe &amp; the Chicken Chaos</title>
+  <!-- Browser-Übersetzung aus: das Spiel übersetzt sich selbst (DE/EN) -->
+  <meta name="google" content="notranslate">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/pixart/imgs/favicon/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/pixart/imgs/favicon/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/pixart/imgs/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="src/scripts/config/game-config.js"></script>
+  <script src="src/scripts/config/character-config.js"></script>
+  <script src="src/scripts/config/chicken-config.js"></script>
+  <script src="src/scripts/config/hunter-chicken-config.js"></script>
+  <script src="src/scripts/config/chick-config.js"></script>
+  <script src="src/scripts/config/vulture-config.js"></script>
+  <script src="src/scripts/config/egg-config.js"></script>
+  <script src="src/scripts/config/endboss-config.js"></script>
+  <script src="src/scripts/config/platform-config.js"></script>
+  <script src="src/scripts/config/cactus-config.js"></script>
+  <script src="src/scripts/config/world-config.js"></script>
+  <script src="src/scripts/models/drawable-object.class.js"></script>
+  <script src="src/scripts/models/movable-objects.class.js"></script>
+  <script src="src/scripts/models/character-base.class.js"></script>
+  <script src="src/scripts/models/character-physics.class.js"></script>
+  <script src="src/scripts/models/character.class.js"></script>
+  <script src="src/scripts/models/clouds.class.js"></script>
+  <script src="src/scripts/models/background-object.class.js"></script>
+  <script src="src/scripts/models/keyboard.class.js"></script>
+  <script src="src/scripts/models/level.class.js"></script>
+  <script src="src/scripts/models/chicken-base.class.js"></script>
+  <script src="src/scripts/models/chicken-movement.class.js"></script>
+  <script src="src/scripts/models/chicken-queue.class.js"></script>
+  <script src="src/scripts/models/chicken.class.js"></script>
+  <script src="src/scripts/models/hunter-chicken.class.js"></script>
+  <script src="src/scripts/models/chick.class.js"></script>
+  <script src="src/scripts/models/vulture.class.js"></script>
+  <script src="src/scripts/models/endboss-base.class.js"></script>
+  <script src="src/scripts/models/endboss-jump.class.js"></script>
+  <script src="src/scripts/models/endboss-attack.class.js"></script>
+  <script src="src/scripts/models/endboss.class.js"></script>
+  <script src="src/scripts/models/egg.class.js"></script>
+  <script src="src/scripts/models/status-bar.class.js"></script>
+  <script src="src/scripts/models/chili-status-bar.class.js"></script>
+  <script src="src/scripts/models/endboss-status-bar.class.js"></script>
+  <script src="src/scripts/models/throwable-object.class.js"></script>
+  <script src="src/scripts/models/coin.class.js"></script>
+  <script src="src/scripts/models/coin-counter.class.js"></script>
+  <script src="src/scripts/models/master-coin.class.js"></script>
+  <script src="src/scripts/models/platform.class.js"></script>
+  <script src="src/scripts/models/cactus.class.js"></script>
+  <script src="src/scripts/models/world-view.class.js"></script>
+  <script src="src/scripts/models/world-items.class.js"></script>
+  <script src="src/scripts/models/world.class.js"></script>
+  <script src="src/scripts/coin-storage.js"></script>
+  <script src="src/scripts/texture-style.js"></script>
+  <script src="src/scripts/levels/level-1.js"></script>
+  <script src="src/scripts/levels/level-2.js"></script>
+  <script src="src/scripts/levels/level-3.js"></script>
+  <script src="src/scripts/levels/level-4.js"></script>
+  <script src="src/scripts/levels/level-5.js"></script>
+  <script src="src/scripts/levels/level-6.js"></script>
+  <script src="src/scripts/levels/level-7.js"></script>
+  <script src="src/scripts/levels/level-8.js"></script>
+  <script src="src/scripts/levels/level-9.js"></script>
+  <script src="src/scripts/levels/level-10.js"></script>
+  <script src="src/scripts/levels/level-11.js"></script>
+  <script src="src/scripts/levels/level-12.js"></script>
+  <script src="src/scripts/config/level-config.js"></script>
+  <script src="src/scripts/levels/level-factory.js"></script>
+  <script src="src/scripts/menu/translations.js"></script>
+  <script src="src/scripts/menu/menu-data.js"></script>
+  <script src="src/scripts/templates/level-menu-templates.js"></script>
+  <script src="src/scripts/templates/shop-templates.js"></script>
+  <script src="src/scripts/menu/options.js"></script>
+  <script src="src/scripts/menu/reset-dialog.js"></script>
+  <script src="src/scripts/menu/shop.js"></script>
+  <script src="src/scripts/menu/menu.js"></script>
+  <script src="src/scripts/script.js"></script>
+  <script src="src/scripts/responsive.js"></script>
+  <script src="src/scripts/touch-controls.js"></script>
+  <script src="src/scripts/orientation.js"></script>
+  <script src="src/scripts/fps-counter.js"></script>
 </head>
 <body onload="initMenu()">
-    <div id="gameFrame" class="game-frame">
+  <main id="gameFrame" class="game-frame">
     <div id="gameContainer" class="game-container">
-        <canvas id="canvas" width="720" height="480"></canvas>
+      <canvas id="canvas" width="720" height="480" role="img" aria-label="Spielfeld" data-i18n-label="gameCanvas"></canvas>
 
-        <!-- Option "FPS anzeigen": liegt über allem, auch über Menü und Dialogen -->
-        <div id="fpsCounter" class="fps-counter d-none">0 FPS</div>
+      <!-- Option "FPS anzeigen": liegt über allem, auch über Menü und Dialogen -->
+      <div id="fpsCounter" class="fps-counter d-none">0 FPS</div>
 
-        <div id="menu" class="menu" data-screen="mainMenu">
-            <div class="language-switch">
-                <button class="flag-btn" data-language="de" onclick="setLanguage('de')">
-                    <img src="assets/pixart/imgs/ui/flags/de.png" alt="Deutsch">
-                </button>
-                <button class="flag-btn" data-language="en" onclick="setLanguage('en')">
-                    <img src="assets/pixart/imgs/ui/flags/us.png" alt="English">
-                </button>
-            </div>
-
-            <section id="mainMenu" class="menu-screen">
-                <!-- nur im Grafikstil Cartoon sichtbar, Bilder kommen per CSS -->
-                <div class="cartoon-menu-art" aria-hidden="true">
-                    <div class="cartoon-menu-logo"></div>
-                    <div class="cartoon-menu-dust-pepe"></div>
-                    <div class="cartoon-menu-pepe"></div>
-                    <div class="cartoon-menu-dust-chicken"></div>
-                    <div class="cartoon-menu-chicken"></div>
-                </div>
-                <h2 class="menu-title">Pepe &amp; the Chicken Chaos</h2>
-                <div class="menu-buttons">
-                    <button class="retry-btn menu-btn" onclick="startGame(getHighestUnlockedLevel())" data-i18n="start">Start</button>
-                    <button class="retry-btn menu-btn" onclick="showMenuScreen('levelMenu')" data-i18n="level">Level</button>
-                    <button class="retry-btn menu-btn" onclick="showMenuScreen('shopMenu')" data-i18n="shop">Shop</button>
-                    <button class="retry-btn menu-btn" onclick="showMenuScreen('optionsMenu')" data-i18n="options">Optionen</button>
-                    <button class="retry-btn menu-btn" onclick="openGuideDialog()" data-i18n="guide">Anleitung</button>
-                    <button class="retry-btn menu-btn back-btn d-none" id="quitBtn" onclick="quitToArcade()" data-i18n="quit">Beenden</button>
-                </div>
-                <div class="menu-links">
-                    <button class="reset-progress-btn" onclick="openResetDialog()" data-i18n="resetSaveGame">Spielstand zurücksetzen</button>
-                    <span class="menu-links-divider" aria-hidden="true"></span>
-                    <a class="imprint-link" href="imprint.html" data-i18n="imprint">Impressum</a>
-                </div>
-            </section>
-
-            <section id="levelMenu" class="menu-screen d-none">
-                <h2 class="menu-subtitle" data-i18n="level">Level</h2>
-                <div id="chapterList" class="chapter-list"></div>
-                <button class="retry-btn back-btn" onclick="showMenuScreen('mainMenu')" data-i18n="back">Zurück</button>
-            </section>
-
-            <section id="shopMenu" class="menu-screen d-none">
-                <h2 class="menu-subtitle" data-i18n="shop">Shop</h2>
-                <div class="shop-header">
-                    <div class="shop-tabs">
-                        <button class="shop-tab" data-tab="characters" onclick="showShopTab('characters')" data-i18n="characters">Charaktere</button>
-                        <button class="shop-tab" data-tab="weapons" onclick="showShopTab('weapons')" data-i18n="weapons">Waffen</button>
-                    </div>
-                    <div class="shop-balance">
-                        <span class="shop-balance-item" data-icon="coin">
-                            <img src="assets/pixart/imgs/coin/spin/coin_1.png" alt="Coins">
-                            <span id="shopCoinBalance">0</span>
-                        </span>
-                        <span class="shop-balance-item" data-icon="masterCoin">
-                            <img src="assets/pixart/imgs/coin_complete/spin/coin_1.png" alt="MasterCoins">
-                            <span id="shopMasterCoinCount">0</span>
-                        </span>
-                    </div>
-                </div>
-                <div id="shopItems" class="shop-items"></div>
-                <button class="retry-btn back-btn" onclick="showMenuScreen('mainMenu')" data-i18n="back">Zurück</button>
-            </section>
-
-            <section id="optionsMenu" class="menu-screen d-none">
-                <h2 class="menu-subtitle" data-i18n="options">Optionen</h2>
-                <div class="options-list">
-                    <label class="option-row">
-                        <span class="option-icon" data-icon="music"></span>
-                        <span data-i18n="music">Musik</span>
-                        <div class="option-control">
-                            <input type="range" min="0" max="100" value="70" oninput="updateRangeValue(this)">
-                            <output class="range-value">70%</output>
-                        </div>
-                    </label>
-                    <label class="option-row">
-                        <span class="option-icon" data-icon="sounds"></span>
-                        <span data-i18n="sounds">Soundeffekte</span>
-                        <div class="option-control">
-                            <input type="range" min="0" max="100" value="80" oninput="updateRangeValue(this)">
-                            <output class="range-value">80%</output>
-                        </div>
-                    </label>
-                    <label class="option-row">
-                        <span class="option-icon" data-icon="mute"></span>
-                        <span data-i18n="mute">Stummschalten</span>
-                        <input type="checkbox" class="toggle" id="muteToggle" onchange="updateVolumeSliders()">
-                    </label>
-                    <div class="option-row option-group">
-                        <span class="option-icon" data-icon="difficulty"></span>
-                        <span data-i18n="difficulty">Schwierigkeit</span>
-                        <div class="option-stepper">
-                            <button id="difficultyPrev" class="option-btn stepper-btn" onclick="stepOption('difficulty', -1)" aria-label="zurück">&#9664;</button>
-                            <span id="difficultyLabel" class="stepper-value" data-i18n="normal">Normal</span>
-                            <button id="difficultyNext" class="option-btn stepper-btn" onclick="stepOption('difficulty', 1)" aria-label="weiter">&#9654;</button>
-                        </div>
-                    </div>
-                    <div class="option-row">
-                        <span class="option-icon" data-icon="graphics"></span>
-                        <span data-i18n="textureStyle">Grafikstil</span>
-                        <div class="option-stepper">
-                            <button id="textureStylePrev" class="option-btn stepper-btn" onclick="stepOption('textureStyle', -1)" aria-label="zurück">&#9664;</button>
-                            <span id="textureStyleLabel" class="stepper-value" data-i18n="cartoon">Cartoon</span>
-                            <button id="textureStyleNext" class="option-btn stepper-btn" onclick="stepOption('textureStyle', 1)" aria-label="weiter">&#9654;</button>
-                        </div>
-                    </div>
-                    <div class="option-row">
-                        <span class="option-icon" data-icon="resolution"></span>
-                        <span data-i18n="renderScale">Auflösung</span>
-                        <div class="option-stepper">
-                            <button id="renderScalePrev" class="option-btn stepper-btn" onclick="stepOption('renderScale', -1)" aria-label="zurück">&#9664;</button>
-                            <span id="renderScaleLabel" class="stepper-value">2160 x 1440</span>
-                            <button id="renderScaleNext" class="option-btn stepper-btn" onclick="stepOption('renderScale', 1)" aria-label="weiter">&#9654;</button>
-                        </div>
-                    </div>
-                    <label class="option-row option-group">
-                        <span class="option-icon" data-icon="fullscreen"></span>
-                        <span data-i18n="fullscreen">Vollbild</span>
-                        <input type="checkbox" class="toggle" id="fullscreenToggle" onchange="setFullscreen(this.checked)">
-                    </label>
-                    <label class="option-row">
-                        <span class="option-icon" data-icon="fps"></span>
-                        <span data-i18n="showFps">FPS anzeigen</span>
-                        <input type="checkbox" class="toggle" data-setting="showFps" onchange="changeSetting(this)">
-                    </label>
-                    <label class="option-row">
-                        <span class="option-icon" data-icon="hitboxes"></span>
-                        <span data-i18n="showHitboxes">Hitboxen anzeigen</span>
-                        <input type="checkbox" class="toggle" data-setting="showHitboxes" onchange="changeSetting(this)">
-                    </label>
-                    <div class="option-row option-extra">
-                        <span data-i18n="controls">Steuerung</span>
-                        <button class="option-btn" onclick="openGuideDialog()" data-i18n="show">Anzeigen</button>
-                    </div>
-                    <div class="option-row option-extra">
-                        <span data-i18n="resetProgress">Spielstand</span>
-                        <button class="option-btn danger" onclick="openResetDialog()" data-i18n="reset">Zurücksetzen</button>
-                    </div>
-                </div>
-                <button class="retry-btn back-btn" onclick="showMenuScreen('mainMenu')" data-i18n="back">Zurück</button>
-            </section>
-
-            <!-- Anleitung: schließt per X, Klick neben die Box oder Esc -->
-            <div id="guideDialog" class="chapter-dialog d-none" onclick="closeGuideDialog()">
-                <div class="chapter-dialog-box guide-dialog-box" onclick="event.stopPropagation()">
-                    <button class="dialog-close-btn" onclick="closeGuideDialog()" aria-label="Close">X</button>
-                    <h2 data-i18n="guide">Anleitung</h2>
-                    <div class="guide-controls">
-                        <span class="guide-keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd></span>
-                        <span data-i18n="guideWalk">Laufen</span>
-                        <span class="guide-keys"><kbd>&uarr;</kbd><kbd data-i18n="keySpace">Leertaste</kbd></span>
-                        <span data-i18n="guideJump">Springen</span>
-                        <span class="guide-keys"><kbd>D</kbd></span>
-                        <span data-i18n="guideThrow">Chili werfen</span>
-                        <span class="guide-keys"><kbd>Esc</kbd><kbd>Backspace</kbd></span>
-                        <span data-i18n="guidePause">Pause</span>
-                    </div>
-                    <ul class="guide-tips">
-                        <li data-i18n="guideTipStomp">Spring auf Hühner und Küken, um sie zu besiegen.</li>
-                        <li data-i18n="guideTipChili">Sammle Chilis ein, den Endboss besiegst du nur mit ihnen.</li>
-                        <li data-i18n="guideTipCoins">Sammle Coins und kauf dir im Shop neue Skins und Waffen.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Spielstand zurücksetzen: Schritt 1 erklärt, Schritt 2 fragt endgültig nach -->
-            <div id="resetDialog" class="chapter-dialog d-none">
-                <div class="chapter-dialog-box reset-dialog-box">
-                    <h2 id="resetDialogTitle" data-i18n="resetTitle">Spielstand zurücksetzen?</h2>
-                    <p id="resetDialogText" data-i18n="resetInfo"></p>
-                    <div class="end-screen-buttons">
-                        <button class="retry-btn pause-btn" onclick="closeResetDialog()" data-i18n="cancel">Abbrechen</button>
-                        <button id="resetConfirmBtn" class="retry-btn pause-btn danger-btn" onclick="confirmReset()" data-i18n="continue">Weiter</button>
-                    </div>
-                </div>
-            </div>
+      <div id="menu" class="menu" data-screen="mainMenu">
+        <div class="language-switch">
+          <button class="flag-btn" data-language="de" aria-label="Deutsch" onclick="setLanguage('de')">
+            <img src="assets/pixart/imgs/ui/flags/de.png" alt="">
+          </button>
+          <button class="flag-btn" data-language="en" aria-label="English" onclick="setLanguage('en')">
+            <img src="assets/pixart/imgs/ui/flags/us.png" alt="">
+          </button>
         </div>
 
-        <div id="pauseScreen" class="end-screen pause-screen d-none">
-            <h2 data-i18n="pause">Pause</h2>
-            <div class="pause-buttons">
-                <button class="retry-btn pause-btn next-btn" onclick="continueGame()" data-icon="play" data-i18n="continue">Weiter</button>
-                <button class="retry-btn pause-btn" onclick="retryFromPause()" data-icon="retry" data-i18n="retry">Neustart</button>
-                <button class="retry-btn pause-btn" onclick="quitGame()" data-icon="quit" data-i18n="quit">Beenden</button>
+        <section id="mainMenu" class="menu-screen main-menu">
+          <!-- nur im Grafikstil Cartoon sichtbar, Bilder kommen per CSS -->
+          <div class="cartoon-menu-art" aria-hidden="true">
+            <div class="cartoon-menu-logo"></div>
+            <div class="cartoon-menu-dust-pepe"></div>
+            <div class="cartoon-menu-pepe"></div>
+            <div class="cartoon-menu-dust-chicken"></div>
+            <div class="cartoon-menu-chicken"></div>
+          </div>
+          <h1 class="menu-title">Pepe &amp; the Chicken Chaos</h1>
+          <nav aria-label="Hauptmenü" data-i18n-label="mainMenu">
+            <ul class="menu-buttons">
+              <li><button class="retry-btn menu-btn" onclick="startGame(getHighestUnlockedLevel())" data-i18n="start">Start</button></li>
+              <li><button class="retry-btn menu-btn" onclick="showMenuScreen('levelMenu')" data-i18n="level">Level</button></li>
+              <li><button class="retry-btn menu-btn" onclick="showMenuScreen('shopMenu')" data-i18n="shop">Shop</button></li>
+              <li><button class="retry-btn menu-btn" onclick="showMenuScreen('optionsMenu')" data-i18n="options">Optionen</button></li>
+              <li><button class="retry-btn menu-btn" onclick="openGuideDialog()" data-i18n="guide">Anleitung</button></li>
+              <li id="quitItem" class="quit-item d-none"><button class="retry-btn menu-btn back-btn quit-btn" onclick="quitToArcade()" data-i18n="quit">Beenden</button></li>
+            </ul>
+          </nav>
+          <div class="menu-links">
+            <button class="reset-progress-btn" onclick="openResetDialog()" data-i18n="resetSaveGame">Spielstand zurücksetzen</button>
+            <span class="menu-links-divider" aria-hidden="true"></span>
+            <a class="imprint-link" href="imprint.html" data-i18n="imprint">Impressum</a>
+          </div>
+        </section>
+
+        <section id="levelMenu" class="menu-screen level-menu d-none">
+          <h2 class="menu-subtitle" data-i18n="level">Level</h2>
+          <div id="chapterList" class="chapter-list"></div>
+          <button class="retry-btn back-btn" onclick="showMenuScreen('mainMenu')" data-i18n="back">Zurück</button>
+        </section>
+
+        <section id="shopMenu" class="menu-screen shop-menu d-none">
+          <h2 class="menu-subtitle" data-i18n="shop">Shop</h2>
+          <div class="shop-header">
+            <div class="shop-tabs">
+              <button class="shop-tab" data-tab="characters" onclick="showShopTab('characters')" data-i18n="characters">Charaktere</button>
+              <button class="shop-tab" data-tab="weapons" onclick="showShopTab('weapons')" data-i18n="weapons">Waffen</button>
             </div>
+            <div class="shop-balance">
+              <span class="shop-balance-item" data-icon="coin">
+                <img src="assets/pixart/imgs/coin/spin/coin_1.png" alt="Coins">
+                <span id="shopCoinBalance">0</span>
+              </span>
+              <span class="shop-balance-item" data-icon="masterCoin">
+                <img src="assets/pixart/imgs/coin_complete/spin/coin_1.png" alt="MasterCoins">
+                <span id="shopMasterCoinCount">0</span>
+              </span>
+            </div>
+          </div>
+          <div id="shopItems" class="shop-items"></div>
+          <button class="retry-btn back-btn" onclick="showMenuScreen('mainMenu')" data-i18n="back">Zurück</button>
+        </section>
+
+        <section id="optionsMenu" class="menu-screen options-menu d-none">
+          <h2 class="menu-subtitle" data-i18n="options">Optionen</h2>
+          <div class="options-list">
+            <label class="option-row">
+              <span class="option-icon" data-icon="music"></span>
+              <span data-i18n="music">Musik</span>
+              <span class="option-control">
+                <input type="range" min="0" max="100" value="70" oninput="updateRangeValue(this)">
+                <span class="range-value">70%</span>
+              </span>
+            </label>
+            <label class="option-row">
+              <span class="option-icon" data-icon="sounds"></span>
+              <span data-i18n="sounds">Soundeffekte</span>
+              <span class="option-control">
+                <input type="range" min="0" max="100" value="80" oninput="updateRangeValue(this)">
+                <span class="range-value">80%</span>
+              </span>
+            </label>
+            <label class="option-row">
+              <span class="option-icon" data-icon="mute"></span>
+              <span data-i18n="mute">Stummschalten</span>
+              <input type="checkbox" class="toggle" id="muteToggle" onchange="updateVolumeSliders()">
+            </label>
+            <div class="option-row option-group">
+              <span class="option-icon" data-icon="difficulty"></span>
+              <span id="difficultyName" data-i18n="difficulty">Schwierigkeit</span>
+              <div class="option-stepper" role="group" aria-labelledby="difficultyName">
+                <button id="difficultyPrev" class="option-btn stepper-btn stepper-prev" onclick="stepOption('difficulty', -1)" aria-label="Vorheriger Wert" data-i18n-label="previousValue">&#9664;</button>
+                <span id="difficultyLabel" class="stepper-value" data-i18n="normal">Normal</span>
+                <button id="difficultyNext" class="option-btn stepper-btn" onclick="stepOption('difficulty', 1)" aria-label="Nächster Wert" data-i18n-label="nextValue">&#9654;</button>
+              </div>
+            </div>
+            <div class="option-row">
+              <span class="option-icon" data-icon="graphics"></span>
+              <span id="textureStyleName" data-i18n="textureStyle">Grafikstil</span>
+              <div class="option-stepper" role="group" aria-labelledby="textureStyleName">
+                <button id="textureStylePrev" class="option-btn stepper-btn stepper-prev" onclick="stepOption('textureStyle', -1)" aria-label="Vorheriger Wert" data-i18n-label="previousValue">&#9664;</button>
+                <span id="textureStyleLabel" class="stepper-value" data-i18n="cartoon">Cartoon</span>
+                <button id="textureStyleNext" class="option-btn stepper-btn" onclick="stepOption('textureStyle', 1)" aria-label="Nächster Wert" data-i18n-label="nextValue">&#9654;</button>
+              </div>
+            </div>
+            <div class="option-row">
+              <span class="option-icon" data-icon="resolution"></span>
+              <span id="renderScaleName" data-i18n="renderScale">Auflösung</span>
+              <div class="option-stepper" role="group" aria-labelledby="renderScaleName">
+                <button id="renderScalePrev" class="option-btn stepper-btn stepper-prev" onclick="stepOption('renderScale', -1)" aria-label="Vorheriger Wert" data-i18n-label="previousValue">&#9664;</button>
+                <span id="renderScaleLabel" class="stepper-value">2160 x 1440</span>
+                <button id="renderScaleNext" class="option-btn stepper-btn" onclick="stepOption('renderScale', 1)" aria-label="Nächster Wert" data-i18n-label="nextValue">&#9654;</button>
+              </div>
+            </div>
+            <label class="option-row option-group">
+              <span class="option-icon" data-icon="fullscreen"></span>
+              <span data-i18n="fullscreen">Vollbild</span>
+              <input type="checkbox" class="toggle" id="fullscreenToggle" onchange="setFullscreen(this.checked)">
+            </label>
+            <label class="option-row">
+              <span class="option-icon" data-icon="fps"></span>
+              <span data-i18n="showFps">FPS anzeigen</span>
+              <input type="checkbox" class="toggle" data-setting="showFps" onchange="changeSetting(this)">
+            </label>
+            <label class="option-row">
+              <span class="option-icon" data-icon="hitboxes"></span>
+              <span data-i18n="showHitboxes">Hitboxen anzeigen</span>
+              <input type="checkbox" class="toggle" data-setting="showHitboxes" onchange="changeSetting(this)">
+            </label>
+            <div class="option-row option-extra">
+              <span data-i18n="controls">Steuerung</span>
+              <button class="option-btn" onclick="openGuideDialog()" data-i18n="show">Anzeigen</button>
+            </div>
+            <div class="option-row option-extra">
+              <span data-i18n="resetProgress">Spielstand</span>
+              <button class="option-btn danger" onclick="openResetDialog()" data-i18n="reset">Zurücksetzen</button>
+            </div>
+          </div>
+          <button class="retry-btn back-btn" onclick="showMenuScreen('mainMenu')" data-i18n="back">Zurück</button>
+        </section>
+
+        <!-- Anleitung: schließt per X, Klick neben die Box oder Esc -->
+        <div id="guideDialog" class="chapter-dialog guide-dialog d-none" role="dialog" aria-modal="true" aria-labelledby="guideDialogTitle" onclick="closeGuideDialog()">
+          <div class="chapter-dialog-box guide-dialog-box" onclick="event.stopPropagation()">
+            <button class="dialog-close-btn" onclick="closeGuideDialog()" aria-label="Anleitung schließen" data-i18n-label="closeGuide">X</button>
+            <h2 id="guideDialogTitle" data-i18n="guide">Anleitung</h2>
+            <dl class="guide-controls">
+              <dt class="guide-keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd></dt>
+              <dd data-i18n="guideWalk">Laufen</dd>
+              <dt class="guide-keys"><kbd>&uarr;</kbd><kbd data-i18n="keySpace">Leertaste</kbd></dt>
+              <dd data-i18n="guideJump">Springen</dd>
+              <dt class="guide-keys"><kbd>D</kbd></dt>
+              <dd data-i18n="guideThrow">Chili werfen</dd>
+              <dt class="guide-keys"><kbd>Esc</kbd><kbd>Backspace</kbd></dt>
+              <dd data-i18n="guidePause">Pause</dd>
+            </dl>
+            <ul class="guide-tips">
+              <li data-i18n="guideTipStomp">Spring auf Hühner und Küken, um sie zu besiegen.</li>
+              <li data-i18n="guideTipChili">Sammle Chilis ein, den Endboss besiegst du nur mit ihnen.</li>
+              <li data-i18n="guideTipCoins">Sammle Coins und kauf dir im Shop neue Skins und Waffen.</li>
+            </ul>
+          </div>
         </div>
 
-        <div id="gameOverScreen" class="end-screen d-none">
-            <h2 data-i18n="gameOver">Game Over</h2>
+        <!-- Spielstand zurücksetzen: Schritt 1 erklärt, Schritt 2 fragt endgültig nach -->
+        <div id="resetDialog" class="chapter-dialog reset-dialog d-none" role="dialog" aria-modal="true" aria-labelledby="resetDialogTitle">
+          <div class="chapter-dialog-box reset-dialog-box">
+            <h2 id="resetDialogTitle" class="reset-dialog-title" data-i18n="resetTitle">Spielstand zurücksetzen?</h2>
+            <p id="resetDialogText" class="reset-dialog-text" data-i18n="resetInfo"></p>
             <div class="end-screen-buttons">
-                <button class="retry-btn" onclick="backToMenu()" data-icon="menu" data-i18n="menu">Menü</button>
-                <button class="retry-btn" onclick="restartGame()" data-icon="retry" data-i18n="retry">Neustart</button>
+              <button class="retry-btn pause-btn" onclick="closeResetDialog()" data-i18n="cancel">Abbrechen</button>
+              <button id="resetConfirmBtn" class="reset-confirm-btn retry-btn pause-btn danger-btn" onclick="confirmReset()" data-i18n="continue">Weiter</button>
             </div>
+          </div>
         </div>
+      </div>
 
-        <div id="youWinScreen" class="end-screen you-win d-none">
-            <h2 data-i18n="youWin">Gewonnen!</h2>
-            <div class="end-screen-buttons">
-                <button class="retry-btn" onclick="backToMenu()" data-icon="menu" data-i18n="menu">Menü</button>
-                <button class="retry-btn" onclick="restartGame()" data-icon="retry" data-i18n="retry">Neustart</button>
-                <button class="retry-btn next-btn" onclick="nextLevel()" data-icon="play" data-i18n="nextLevel">Nächstes Level</button>
-            </div>
+      <section id="pauseScreen" class="end-screen pause-screen d-none">
+        <h2 data-i18n="pause">Pause</h2>
+        <div class="pause-buttons">
+          <button class="retry-btn pause-btn next-btn" onclick="continueGame()" data-icon="play" data-i18n="continue">Weiter</button>
+          <button class="retry-btn pause-btn" onclick="retryFromPause()" data-icon="retry" data-i18n="retry">Neustart</button>
+          <button class="retry-btn pause-btn" onclick="quitGame()" data-icon="quit" data-i18n="quit">Beenden</button>
         </div>
+      </section>
 
-        <!-- Touch-Steuerung: Leiste unter dem Spielfeld, nur auf Touch-Geräten (style.css, Media Query) -->
-        <div id="touchControls" class="touch-controls">
-            <div class="touch-group">
-                <button class="touch-btn" data-key="left" aria-label="Left">&#9664;</button>
-                <button class="touch-btn" data-key="right" aria-label="Right">&#9654;</button>
-            </div>
-            <button class="touch-btn touch-pause" data-key="pause" aria-label="Pause">II</button>
-            <div class="touch-group">
-                <button class="touch-btn" data-key="d" aria-label="Throw">
-                    <img src="assets/pixart/imgs/throwable/ground/ground.png" alt="">
-                </button>
-                <button class="touch-btn" data-key="up" aria-label="Jump">&#9650;</button>
-            </div>
+      <section id="gameOverScreen" class="end-screen game-over d-none">
+        <h2 data-i18n="gameOver">Game Over</h2>
+        <div class="end-screen-buttons">
+          <button class="retry-btn" onclick="backToMenu()" data-icon="menu" data-i18n="menu">Menü</button>
+          <button class="retry-btn" onclick="restartGame()" data-icon="retry" data-i18n="retry">Neustart</button>
         </div>
+      </section>
 
-        <div id="chapterDialog" class="chapter-dialog d-none">
-            <div class="chapter-dialog-box">
-                <h2 data-i18n="hooray">Hurra!</h2>
-                <p id="chapterDialogText"></p>
-                <div id="chapterBonus" class="chapter-bonus d-none">
-                    <img src="assets/pixart/imgs/coin/spin/coin_1.png" alt="">
-                    <span id="chapterBonusCount">+0</span>
-                </div>
-                <button class="retry-btn pause-btn next-btn" onclick="closeChapterDialog()" data-i18n="continue">Weiter</button>
-            </div>
+      <section id="youWinScreen" class="end-screen you-win d-none">
+        <h2 data-i18n="youWin">Gewonnen!</h2>
+        <div class="end-screen-buttons">
+          <button class="retry-btn" onclick="backToMenu()" data-icon="menu" data-i18n="menu">Menü</button>
+          <button class="retry-btn" onclick="restartGame()" data-icon="retry" data-i18n="retry">Neustart</button>
+          <button class="retry-btn next-btn" onclick="nextLevel()" data-icon="play" data-i18n="nextLevel">Nächstes Level</button>
         </div>
+      </section>
+
+      <!-- Touch-Steuerung: Leiste unter dem Spielfeld, nur auf Touch-Geräten (Media Query in src/styles/controls.css) -->
+      <div id="touchControls" class="touch-controls" role="group" aria-label="Steuerung" data-i18n-label="controls">
+        <div class="touch-group">
+          <button class="touch-btn" data-key="left" aria-label="Nach links laufen" data-i18n-label="walkLeft">&#9664;</button>
+          <button class="touch-btn" data-key="right" aria-label="Nach rechts laufen" data-i18n-label="walkRight">&#9654;</button>
+        </div>
+        <button class="touch-btn touch-pause" data-key="pause" aria-label="Pause" data-i18n-label="pause">II</button>
+        <div class="touch-group">
+          <button class="touch-btn" data-key="d" aria-label="Chili werfen" data-i18n-label="guideThrow">
+            <img src="assets/pixart/imgs/throwable/ground/ground.png" alt="">
+          </button>
+          <button class="touch-btn" data-key="up" aria-label="Springen" data-i18n-label="guideJump">&#9650;</button>
+        </div>
+      </div>
+
+      <div id="chapterDialog" class="chapter-dialog chapter-complete-dialog d-none" role="dialog" aria-modal="true" aria-labelledby="chapterDialogTitle">
+        <div class="chapter-dialog-box">
+          <h2 id="chapterDialogTitle" data-i18n="hooray">Hurra!</h2>
+          <p id="chapterDialogText" class="chapter-dialog-text"></p>
+          <div id="chapterBonus" class="chapter-bonus d-none">
+            <img src="assets/pixart/imgs/coin/spin/coin_1.png" alt="">
+            <span id="chapterBonusCount">+0</span>
+          </div>
+          <button class="retry-btn pause-btn next-btn" onclick="closeChapterDialog()" data-i18n="continue">Weiter</button>
+        </div>
+      </div>
     </div>
-    </div>
+  </main>
 
-    <!-- Hinweis im Hochformat: nur auf Touch-Geräten (style.css, Media Query), pausiert ein laufendes Spiel (orientation.js) -->
-    <div id="rotateHint" class="rotate-hint">
-        <div class="rotate-phone"></div>
-        <h2 data-i18n="rotateDevice">Bitte dreh dein Gerät</h2>
-        <p data-i18n="rotateDeviceHint">Das Spiel läuft nur im Querformat.</p>
-    </div>
+  <!-- Hinweis im Hochformat: nur auf Touch-Geräten (Media Query in src/styles/controls.css), pausiert ein laufendes Spiel (orientation.js) -->
+  <aside id="rotateHint" class="rotate-hint">
+    <div class="rotate-phone"></div>
+    <h2 data-i18n="rotateDevice">Bitte dreh dein Gerät</h2>
+    <p data-i18n="rotateDeviceHint">Das Spiel läuft nur im Querformat.</p>
+  </aside>
 </body>
 </html>

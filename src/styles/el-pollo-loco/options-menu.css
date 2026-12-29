@@ -1,0 +1,232 @@
+/* ---------- El Pollo Loco: Optionen und Reset-Dialog ---------- */
+
+/* El Pollo Loco – Optionen und Spielstand zurücksetzen */
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.options-menu, .reset-dialog, .shop-menu, .level-menu, .chapter-complete-dialog) {
+  font-family: var(--font-bungee);
+  letter-spacing: normal;
+  color: #52220d;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .options-menu {
+  gap: 6px;
+  padding: 0;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-dialog-box h2,
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-box .menu-title,
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.options-menu, .shop-menu, .level-menu) .menu-subtitle {
+  width: 336px;
+  font-size: 26px;
+  line-height: 50px;
+  text-align: center;
+  color: #fff3bc;
+  -webkit-text-stroke: 3px var(--color-brown);
+  paint-order: stroke fill;
+  text-shadow: 0 3px var(--color-brown);
+  background: url('../../../assets/el_pollo_loco/imgs/ui/main/title-banner.svg') center / contain no-repeat;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-dialog-box,
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-box,
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.options-list, .reset-dialog-box, .chapter-complete-dialog .chapter-dialog-box) {
+  background: linear-gradient(100deg, var(--color-sand), #fff1be 48%, var(--color-sand));
+  border: 4px solid #61280c;
+  border-radius: 17px;
+  box-shadow: inset 0 0 0 3px #ed9430, inset 0 0 0 5px #fff3bd, 0 4px #461b09;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .options-list {
+  gap: 0;
+  width: 510px;
+  max-height: none;
+  padding: 7px 20px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-row {
+  gap: 9px;
+  min-height: 30px;
+  font-size: 16px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-row:nth-child(even) {
+  background: #d8852120;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-group,
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-extra:has([data-i18n="controls"]) {
+  border-top: 2px solid #b75b215e;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: url('../../../assets/el_pollo_loco/imgs/ui/options/symbols.svg') no-repeat;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-icon[data-icon="sounds"] {
+  background-position-x: -24px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-icon[data-icon="mute"] {
+  background-position-x: -48px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-icon[data-icon="difficulty"] {
+  background-position-x: -72px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-icon[data-icon="graphics"] {
+  background-position-x: -96px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-icon[data-icon="resolution"] {
+  background-position-x: -120px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-icon[data-icon="fullscreen"] {
+  background-position-x: -144px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-icon[data-icon="fps"] {
+  background-position-x: -168px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-icon[data-icon="hitboxes"] {
+  background-position-x: -192px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-extra > span {
+  margin-left: 33px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-row > span[data-i18n] {
+  margin-right: auto;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.option-control, .option-stepper) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 222px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .stepper-value {
+  font-size: 16px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .range-value {
+  display: block;
+  font-size: 16px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-control input {
+  width: 164px;
+  height: 28px;
+  margin: 0;
+  accent-color: #b1400d;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .toggle {
+  width: 48px;
+  height: 24px;
+  margin: 0;
+  background: radial-gradient(circle at 10px, #fff6cf 7px, #61260d 8px 9px, transparent 10px), #af6943;
+  border: 2px solid #622708;
+  border-radius: 15px;
+  appearance: none;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .toggle:checked {
+  background-color: #218253;
+  background-position: 24px 0;
+  background-repeat: no-repeat;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-btn {
+  height: 27px;
+  padding: 0;
+  font-size: 16px;
+  color: #53210b;
+  background: linear-gradient(#ffd75c, #fa9227);
+  border: 2px solid #6b2b0d;
+  border-radius: 8px;
+  box-shadow: 0 2px #773109;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-extra .option-btn {
+  width: 154px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .option-btn.danger {
+  color: #fff2c0;
+  background: #ad2d18;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .options-menu :is(.option-btn:disabled, .option-control:has(:disabled)) {
+  opacity: 0.53;
+  filter: grayscale(1);
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.options-menu, .reset-dialog, .shop-menu, .level-menu, .chapter-complete-dialog) .retry-btn {
+  width: 216px;
+  height: 45px;
+  padding: 0 0 5px;
+  font-size: 18px;
+  letter-spacing: normal;
+  color: var(--color-brown-dark);
+  text-shadow: 0 1px var(--color-sand-light);
+  background: url('../../../assets/el_pollo_loco/imgs/ui/main/plank.svg') center / contain no-repeat;
+  border: none;
+  box-shadow: none;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .reset-dialog {
+  background: #311305ab;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .reset-dialog-box {
+  gap: 12px;
+  padding: 22px 28px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .reset-dialog-box::before {
+  content: "";
+  width: 64px;
+  height: 56px;
+  background: url('../../../assets/el_pollo_loco/imgs/ui/options/warning.svg') center / contain no-repeat;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .reset-dialog-title {
+  font-size: 26px;
+  color: #962509;
+  text-shadow: 0 2px #fff4cd;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .reset-dialog-text {
+  font: bold 19px/1.4 Arial, sans-serif;
+  text-wrap: balance;
+  color: #52220d;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .reset-dialog .end-screen-buttons {
+  width: auto;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .reset-dialog.final-step .reset-confirm-btn {
+  font-size: 16px;
+  color: #fff6d2;
+  text-shadow: 0 2px #671700;
+  background: linear-gradient(#cb371c, #921c0c);
+  border: 3px solid #5b210d;
+  border-radius: 10px;
+  box-shadow: inset 0 -4px #731707;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.options-menu, .reset-dialog, .shop-menu, .level-menu, .chapter-complete-dialog) button:enabled:not(.disabled, .locked):is(:hover, :focus-visible) {
+  filter: brightness(1.13);
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.options-menu, .reset-dialog, .shop-menu, .level-menu, .chapter-complete-dialog) button:enabled:not(.disabled, .locked):active {
+  transform: translateY(2px);
+}

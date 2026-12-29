@@ -1,0 +1,101 @@
+/* ---------- Sharkie: Optionen und Reset-Dialog ---------- */
+
+html[data-texture="sharkie"] :is(.options-menu, .reset-dialog, .shop-menu, .level-menu, .chapter-complete-dialog) {
+  font-family: 'Luckiest Guy', var(--font-bungee);
+  color: var(--color-navy-text);
+}
+
+html[data-texture="sharkie"] .guide-dialog-box h2,
+html[data-texture="sharkie"] .imprint-box .menu-title,
+html[data-texture="sharkie"] :is(.options-menu, .shop-menu, .level-menu) .menu-subtitle {
+  color: var(--color-ice);
+  -webkit-text-stroke: 3px var(--color-navy);
+  text-shadow: 0 3px var(--color-navy);
+  background-image: url('../../../assets/sharkie/imgs/ui/main/title-banner.svg');
+}
+
+html[data-texture="sharkie"] .guide-dialog-box,
+html[data-texture="sharkie"] .imprint-box,
+html[data-texture="sharkie"] :is(.options-list, .reset-dialog-box, .chapter-complete-dialog .chapter-dialog-box) {
+  background: linear-gradient(100deg, var(--color-aqua), var(--color-ice) 48%, var(--color-aqua));
+  border: 4px solid #1a1e53;
+  box-shadow: inset 0 0 0 3px #3ee0da, inset 0 0 0 5px var(--color-ice), 0 4px var(--color-navy-deep);
+}
+
+html[data-texture="sharkie"] .option-row:nth-child(even) {
+  background: #23d6d020;
+}
+
+html[data-texture="sharkie"] .option-group,
+html[data-texture="sharkie"] .option-extra:has([data-i18n="controls"]) {
+  border-top: 2px solid #1ebab55e;
+}
+
+html[data-texture="sharkie"] .option-icon {
+  background-image: url('../../../assets/sharkie/imgs/ui/options/symbols.svg');
+}
+
+html[data-texture="sharkie"] .option-control input {
+  accent-color: #2e3490;
+}
+
+html[data-texture="sharkie"] .toggle {
+  background: radial-gradient(circle at 10px, #d3f6fb 7px, #1a1e54 8px 9px, transparent 10px), #22d0ca;
+  border: 2px solid #191d51;
+}
+
+html[data-texture="sharkie"] .toggle:checked {
+  background-color: #218272;
+}
+
+html[data-texture="sharkie"] .option-btn {
+  color: #171a47;
+  background: linear-gradient(var(--color-aqua), #41e0db);
+  border: 2px solid #1d215b;
+  box-shadow: 0 2px #1f2361;
+}
+
+html[data-texture="sharkie"] .option-btn.danger {
+  color: var(--color-ice);
+  background: #a52043;
+}
+
+html[data-texture="sharkie"] :is(.options-menu, .reset-dialog, .shop-menu, .level-menu, .chapter-complete-dialog) .retry-btn {
+  color: var(--color-navy-dark);
+  text-shadow: 0 1px var(--color-aqua);
+  background-image: url('../../../assets/sharkie/imgs/ui/main/plank.svg');
+}
+
+html[data-texture="sharkie"] .reset-dialog {
+  background: #0d0f29ab;
+}
+
+html[data-texture="sharkie"] .reset-dialog-box::before {
+  background-image: url('../../../assets/sharkie/imgs/ui/options/warning.svg');
+}
+
+html[data-texture="sharkie"] .reset-dialog-title {
+  color: #262c79;
+  text-shadow: 0 2px #d1f6fb;
+}
+
+html[data-texture="sharkie"] .reset-dialog-text {
+  color: var(--color-navy-text);
+}
+
+html[data-texture="sharkie"] .reset-dialog.final-step .reset-confirm-btn {
+  color: #d5f7fc;
+  text-shadow: 0 2px #571023;
+  background: linear-gradient(#c2254f, #851936);
+  border: 3px solid #571123;
+  box-shadow: inset 0 -4px #66142a;
+}
+
+html[data-texture="sharkie"] .shop-tab,
+html[data-texture="sharkie"] .shop-balance-item {
+  color: var(--color-ice);
+  text-shadow: 0 2px #151842;
+  background: #21266a;
+  border: 3px solid var(--color-navy-text);
+  box-shadow: inset 0 0 0 2px #22cfc9, 0 3px var(--color-navy-deep);
+}

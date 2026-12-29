@@ -1,0 +1,134 @@
+/* ---------- Sharkie: Pause, Touch-Leiste, Game Over und Gewonnen ---------- */
+
+html[data-texture="sharkie"] .pause-screen {
+  font-family: 'Luckiest Guy', var(--font-bungee);
+  background: radial-gradient(ellipse, #11133479, #0b0d24d9);
+}
+
+html[data-texture="sharkie"] .pause-screen h2 {
+  color: var(--color-ice);
+  -webkit-text-stroke: 4px var(--color-navy);
+  text-shadow: 0 3px var(--color-navy);
+  background-image: url('../../../assets/sharkie/imgs/ui/main/title-banner.svg');
+}
+
+html[data-texture="sharkie"] .pause-buttons {
+  background: linear-gradient(110deg, var(--color-aqua), var(--color-ice) 48%, var(--color-aqua));
+  border: 5px solid #1a1e53;
+  box-shadow: inset 0 0 0 4px #3ee0da, inset 0 0 0 7px var(--color-ice), 0 6px var(--color-navy-deep);
+}
+
+html[data-texture="sharkie"] .pause-buttons::before {
+  background:
+    url('../../../assets/sharkie/imgs/character/sleep/sleep_1.png') center / contain no-repeat,
+    radial-gradient(ellipse 66px 8px at 50% 97%, #31389aa6, transparent);
+}
+
+html[data-texture="sharkie"] .pause-screen .pause-btn {
+  color: var(--color-navy-dark);
+  text-shadow: 0 1px var(--color-aqua);
+  background-image: url('../../../assets/sharkie/imgs/ui/main/plank.svg');
+}
+
+html[data-texture="sharkie"] .pause-screen .pause-btn::before {
+  background-image: url('../../../assets/sharkie/imgs/ui/controls/actions.svg');
+}
+
+html[data-texture="sharkie"] .pause-screen .next-btn {
+  filter: hue-rotate(-25deg) brightness(1.05);
+}
+
+html[data-texture="sharkie"] .touch-controls {
+  background: linear-gradient(#272c7a, #161945);
+  border-top-color: #14173e;
+  box-shadow: inset 0 3px #54e3de;
+}
+
+html[data-texture="sharkie"] .touch-btn {
+  background: linear-gradient(var(--color-aqua), #4ce2dd 65%, #37ded9);
+  border: 3px solid var(--color-navy-deep);
+  box-shadow: inset 0 3px var(--color-ice), inset 0 -4px #1fbdb8, 0 3px #101233;
+}
+
+html[data-texture="sharkie"] .touch-btn:not([data-key="d"])::before {
+  background-image: url('../../../assets/sharkie/imgs/ui/controls/arrow.svg');
+}
+
+html[data-texture="sharkie"] .touch-btn.touch-pause {
+  background: #a52043;
+  box-shadow: inset 0 2px #de4f75, 0 3px #380b17;
+}
+
+html[data-texture="sharkie"] .touch-btn[data-key="pause"]::before {
+  background-image: url('../../../assets/sharkie/imgs/ui/controls/pause.svg');
+}
+
+html[data-texture="sharkie"] .touch-btn:is(.is-pressed, :active) {
+  box-shadow: inset 0 4px #22266a88;
+}
+
+html[data-texture="sharkie"] .fps-counter {
+  font: 16px/21px 'Luckiest Guy', var(--font-bungee);
+  color: #ffde71;
+  background: #12153be6;
+}
+
+html[data-texture="sharkie"] .rotate-hint {
+  font-family: 'Luckiest Guy', var(--font-bungee);
+  background-image: linear-gradient(#0d0f2855, #0d0f28aa), var(--menu-scenery);
+}
+
+html[data-texture="sharkie"] .rotate-hint h2 {
+  -webkit-text-stroke: 4px var(--color-navy);
+  text-shadow: 0 3px var(--color-navy);
+}
+
+html[data-texture="sharkie"] .rotate-hint p {
+  text-shadow: 0 2px 4px #111436;
+}
+
+html[data-texture="sharkie"] .rotate-phone {
+  background: var(--color-navy-soft);
+  border-color: #ffd54d;
+  box-shadow: 0 0 0 4px var(--color-navy-soft);
+}
+
+html[data-texture="sharkie"] :is(.game-over, .you-win) {
+  font-family: 'Luckiest Guy', var(--font-bungee);
+  background: radial-gradient(ellipse, #1e236094, #0b0d23ed);
+}
+
+html[data-texture="sharkie"] .game-over h2 {
+  filter: drop-shadow(0 6px 2px #121438aa);
+}
+
+html[data-texture="sharkie"] .you-win {
+  background: radial-gradient(ellipse, #2e349185, #0e102ce6);
+}
+
+html[data-texture="sharkie"] .you-win h2 {
+  color: #ffd036;
+  -webkit-text-stroke: 7px #1a1e54;
+  text-shadow: 0 5px #24dbd5, 0 9px #1a1e54;
+  background:
+    url('../../../assets/sharkie/imgs/character/jump/jump_4.png') center top / 220px auto no-repeat,
+    url('../../../assets/sharkie/imgs/ui/results/celebration.svg') center top / contain no-repeat;
+}
+
+html[data-texture="sharkie"] :is(.game-over, .you-win) .retry-btn {
+  color: var(--color-navy-dark);
+  text-shadow: 0 1px var(--color-aqua);
+  background-image: url('../../../assets/sharkie/imgs/ui/main/plank.svg');
+}
+
+html[data-texture="sharkie"] .you-win .next-btn {
+  filter: hue-rotate(-25deg) brightness(1.05);
+}
+
+html[data-texture="sharkie"] :is(.game-over, .you-win) .retry-btn::before {
+  background-image: url('../../../assets/sharkie/imgs/ui/controls/actions.svg');
+}
+
+html[data-texture="sharkie"] :is(.game-over, .you-win) [data-icon="menu"]::before {
+  background-image: url('../../../assets/sharkie/imgs/ui/results/home.svg');
+}

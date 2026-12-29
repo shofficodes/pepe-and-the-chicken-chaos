@@ -1,0 +1,128 @@
+/* ---------- El Pollo Loco: Shop ---------- */
+
+/* El Pollo Loco – Shop */
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-menu {
+  gap: 14px;
+  padding: 0;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-header {
+  width: 660px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-tab,
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-balance-item {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 13px;
+  font-size: 17px;
+  color: #fff3bd;
+  text-shadow: 0 2px #4e1f09;
+  background: #793212;
+  border: 3px solid #562409;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2px #c7702a, 0 3px #461b09;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-balance-item {
+  padding-left: 5px;
+  font-size: 19px;
+  background: #51200c;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-tab.active,
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-buy-btn {
+  color: #51200c;
+  text-shadow: 0 1px #ffecab;
+  background: linear-gradient(#ffe481, #ffab2f 65%, #f48a21);
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-item {
+  position: relative;
+  width: 156px;
+  height: 262px;
+  padding: 0 0 10px;
+  overflow: hidden;
+  background: #ffe1a0;
+  border-color: #58230d;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 3px #ed9137, 0 5px #441c09;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-item::before {
+  content: "";
+  width: 100%;
+  height: 152px;
+  background: url('../../../assets/el_pollo_loco/imgs/ui/shop/desert-card.svg') center / cover no-repeat;
+  border-bottom: 3px solid #762e10;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-item-img {
+  position: absolute;
+  top: 0;
+  width: 140px;
+  height: 140px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-menu:has([data-tab="weapons"].active) .shop-item-img {
+  top: 0;
+  width: 112px;
+  height: 112px;
+  margin-top: 20px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-item-name {
+  font-size: 18px;
+  text-shadow: 0 2px #fff3bf;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.shop-owned, .shop-buy-btn, .shop-locked) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-sizing: border-box;
+  width: 132px;
+  height: 38px;
+  padding: 0;
+  font-size: 18px;
+  border: 2px solid #65290b;
+  border-radius: 10px;
+  box-shadow: 0 2px #64290c;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-select-btn {
+  font-size: 16px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.shop-locked, .shop-buy-btn.disabled) {
+  color: var(--color-parchment);
+  text-shadow: none;
+  background: #624736;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-locked::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: url('../../../assets/el_pollo_loco/imgs/ui/shop/lock.svg') center / contain no-repeat;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-item:has(.shop-owned) {
+  border-color: #16482a;
+  box-shadow: 0 0 0 3px #ffdb66, 0 6px #55230a;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-owned {
+  font-size: 13px;
+  color: #fff6cf;
+  background: #21643b;
+  border-color: #153a20;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-owned:not(.shop-unlocked)::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  background: url('../../../assets/el_pollo_loco/imgs/ui/shop/check.svg') center / contain no-repeat;
+}

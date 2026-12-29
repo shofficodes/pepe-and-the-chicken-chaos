@@ -1,0 +1,158 @@
+/* ---------- El Pollo Loco: Levelauswahl und Kapitelabschluss ---------- */
+
+/* El Pollo Loco – Kapitelkarten und Level-Fortschritt */
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter-list {
+  flex-direction: row;
+  gap: 14px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter {
+  width: 208px;
+  overflow: hidden;
+  background: #ffdfa0;
+  border: 4px solid #58230d;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 3px #ed9137, 0 5px #441c09;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter::before {
+  content: "";
+  display: block;
+  height: 126px;
+  background: var(--menu-scenery);
+  background-size: 100% 100%;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter:nth-child(2)::before {
+  background-image:
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/hills/layers/5_ground.png'),
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/hills/layers/4_dunes_near.png'),
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/hills/layers/3_mesas_mid.png'),
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/hills/layers/2_mountains_far.png'),
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/hills/layers/1_sky.png');
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter:nth-child(3)::before {
+  background-image:
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/moon/layers/5_ground.png'),
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/moon/layers/4_dunes_near.png'),
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/moon/layers/3_mesas_mid.png'),
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/moon/layers/2_mountains_far.png'),
+    url('../../../assets/el_pollo_loco/imgs/backgrounds/moon/layers/1_sky.png');
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 36px;
+  text-align: center;
+  color: #ffeaab;
+  background: #68290e;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter-levels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 10px;
+  padding: 14px 12px 17px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .level-btn {
+  width: 100%;
+  height: 55px;
+  padding: 0;
+  font-size: 26px;
+  color: #522009;
+  background: linear-gradient(#fff2b0, #ffc35a);
+  border: 3px solid #5b240c;
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 2px #fff3ae, 0 3px #642609;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .level-btn.locked {
+  color: #ffe4b2;
+  background: #70503e;
+  box-shadow: inset 0 0 0 2px #93684d, 0 3px #492010;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .level-btn.current {
+  background: linear-gradient(#ffce39, #ff8417);
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .level-btn:is(.current, .locked) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .level-btn:is(.current, .locked)::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: url('../../../assets/el_pollo_loco/imgs/ui/shop/lock.svg') center / contain no-repeat;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .level-btn.current::before {
+  background-image: url('../../../assets/el_pollo_loco/imgs/ui/levels/play.svg');
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .level-btn:has(.level-check) {
+  color: #fff4bf;
+  background: linear-gradient(#38895c, #1a5a38);
+  box-shadow: inset 0 0 0 2px #65ad65, 0 3px #48230e;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .level-check {
+  content: url('../../../assets/el_pollo_loco/imgs/ui/shop/check.svg');
+  inset: auto auto 4px 4px;
+  width: 20px;
+  opacity: 1;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .level-master-coin {
+  top: -8px;
+  right: -7px;
+  width: 32px;
+  filter: drop-shadow(0 1px 1px #662705);
+}
+
+/* Kapitelabschluss mit einmaligem Münzbonus */
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter-complete-dialog {
+  background: #311305ab;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter-complete-dialog .chapter-dialog-box {
+  gap: 10px;
+  width: 438px;
+  padding: 18px 24px;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter-complete-dialog h2 {
+  font-size: 32px;
+  color: #a2300d;
+  text-shadow: 0 2px #fff4cd;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter-complete-dialog h2::before {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 90px;
+  margin: 0 auto;
+  background: url('../../../assets/el_pollo_loco/imgs/ui/levels/trophy.svg') center / contain no-repeat;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter-dialog-text {
+  font-size: 20px;
+  text-wrap: balance;
+  color: #52220d;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapter-bonus {
+  padding: 0 16px 0 8px;
+  font-size: 26px;
+  text-shadow: 0 2px #a54314;
+  background: #54200c;
+  border-radius: 24px;
+}

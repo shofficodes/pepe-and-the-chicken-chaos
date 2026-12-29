@@ -1,0 +1,31 @@
+/* Farben und Schriften, die mehrfach vorkommen */
+:root {
+  --color-outline: #3b1f0e;
+  --color-ice: #c6f3fa;
+  --color-cream: #fff4d6;
+  --color-gold: #ffd23f;
+  --color-aqua: #73e8e4;
+  --color-navy: #171a49;
+  --color-brown: #56200a;
+  --color-parchment: #fff3d4;
+  --color-slate: #464654;
+  --color-navy-light: #191c4e;
+  --color-navy-dark: #151844;
+  --color-sand-light: #ffd879;
+  --color-orange: #d06522;
+  --color-chili: #d8340d;
+  --color-rust: #8b3a1a;
+  --color-brown-light: #58270f;
+  --color-brown-dark: #502009;
+  --color-navy-text: #171a48;
+  --color-sand: #ffdb91;
+  --color-cactus: #477619;
+  --color-navy-soft: #181c4d;
+  --color-navy-deep: #13163c;
+  --color-fps-outline: #0b1a0b;
+  --font-pixel: 'Jersey 10', sans-serif;
+  --font-bungee: 'Bungee', sans-serif;
+  --font-chalk: 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+  --font-rounded: 'Arial Rounded MT Bold', sans-serif;
+  --font-script: 'SignPainter', 'Brush Script MT', cursive;
+}

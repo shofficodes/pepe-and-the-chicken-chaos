@@ -1,0 +1,63 @@
+/* ---------- Seite, Canvas und Hilfsklassen ---------- */
+
+/* sanfter Übergang zwischen Spiel und Impressum (Chrome, Edge, Safari; andere Browser wechseln wie bisher) */
+@view-transition {
+  navigation: auto;
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('../../assets/pixart/fonts/Silkscreen-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Bungee';
+  src: url('../../assets/pixart/fonts/Bungee-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Luckiest Guy';
+  src: url('../../assets/sharkie/fonts/LuckiestGuy-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Jersey 10';
+  src: url('../../assets/pixart/fonts/Jersey10-Regular.ttf') format('truetype');
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background: #2e3354 url('../../assets/pixart/imgs/ui/page_bg_canyon.png') center / cover no-repeat fixed;
+  image-rendering: pixelated;
+}
+
+canvas {
+  width: 720px;
+  height: 480px;
+  background-color: black;
+  image-rendering: pixelated;
+}
+
+/* gameFrame bekommt per JS die skalierte Größe, gameContainer bleibt intern 720x480 und wird skaliert */
+.game-frame {
+  position: relative;
+  flex-shrink: 0;
+  box-shadow:
+    0 0 0 4px var(--color-outline),
+    8px 8px 0 4px rgba(59, 31, 14, 0.5);
+}
+
+.game-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 720px;
+  height: 480px;
+  transform-origin: top left;
+}
