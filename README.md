@@ -11,9 +11,10 @@ Ein 2D-Jump-and-Run im Browser, geschrieben in reinem JavaScript mit HTML5 Canva
 - 4 Grafikstile: Pixel-Art, Cartoon, El Pollo Loco und Sharkie
 - Shop mit Skins und Waffen, die mit gesammelten Coins gekauft werden
 - 3 Schwierigkeitsgrade
+- Musik und Soundeffekte, getrennt regelbar und jederzeit stummschaltbar
 - Deutsch und Englisch
 - Touch-Steuerung für Handy und Tablet im Querformat
-- Spielstand, Sprache, Schwierigkeit und Grafikstil werden im Browser gespeichert
+- Spielstand, Sprache, Schwierigkeit, Grafikstil und Lautstärke werden im Browser gespeichert
 
 ## Spiel starten
 
@@ -34,6 +35,7 @@ git clone https://github.com/shofficodes/pepe-and-the-chicken-chaos.git
 | Pfeil hoch / Leertaste | Springen |
 | D | Chili werfen |
 | Esc / Backspace | Pause |
+| M | Ton an / aus |
 
 Auf Touch-Geräten erscheinen dafür Buttons auf dem Bildschirm.
 
@@ -50,9 +52,9 @@ Auf Touch-Geräten erscheinen dafür Buttons auf dem Bildschirm.
 index.html          Spiel und Menüs
 imprint.html        Impressum
 style.css           lädt alle Dateien aus src/styles
-assets/             Grafiken und Schriften, ein Ordner je Grafikstil
+assets/             Grafiken, Schriften und Sounds, ein Ordner je Grafikstil
 src/scripts/
-  config/           Einstellungen für Spielwelt, Figuren und Gegner
+  config/           Einstellungen für Spielwelt, Figuren, Gegner und Sounds
   levels/           Level 1 bis 12
   menu/             Menüs, Shop, Optionen und Übersetzungen
   models/           Klassen für Figuren, Gegner, Gegenstände und Spielwelt
@@ -60,11 +62,12 @@ src/scripts/
 src/styles/         Styles, nach Bereich und Grafikstil getrennt
 ```
 
-## Grafiken und Schriften
+## Grafiken, Schriften und Sounds
 
 - Pixel-Art: selbst erstellt
 - Cartoon-Grafiken: mit ChatGPT erstellt
 - El Pollo Loco und Sharkie: Developer Akademie, ergänzt mit ChatGPT
 - Schriften: Balsamiq Sans, Bungee, Damion, Jersey 10, Nunito und Silkscreen (SIL Open Font License), Luckiest Guy (Apache License 2.0)
+- Musik und Soundeffekte: mit ChatGPT erstellt
 
 Dieses Spiel ist ein nicht-kommerzielles Lernprojekt, entstanden im Rahmen einer Weiterbildung bei der Developer Akademie.

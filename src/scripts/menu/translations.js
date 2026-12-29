@@ -52,6 +52,7 @@ const TRANSLATIONS = {
     guideJump: 'Springen',
     guideThrow: 'Chili werfen',
     guidePause: 'Pause',
+    guideMute: 'Ton an / aus',
     keySpace: 'Leertaste',
     guideTipStomp: 'Spring auf Hühner und Küken, um sie zu besiegen.',
     guideTipChili: 'Sammle Chilis ein, den Endboss besiegst du nur mit ihnen.',
@@ -89,9 +90,9 @@ const TRANSLATIONS = {
     imprintProjectTitle: 'Über dieses Projekt',
     imprintProjectText:
       'Dieses Spiel ist ein nicht-kommerzielles Lernprojekt, entstanden im Rahmen einer Weiterbildung bei der Developer Akademie.',
-    imprintCreditsTitle: 'Grafiken und Schriften',
+    imprintCreditsTitle: 'Grafiken, Schriften und Sounds',
     imprintCreditsText:
-      'Pixel-Art selbst erstellt. Cartoon-Grafiken mit ChatGPT erstellt. Grafiken der Stile El Pollo Loco und Sharkie: Developer Akademie, ergänzt mit ChatGPT. Schriften: Balsamiq Sans, Bungee, Damion, Jersey 10, Nunito und Silkscreen (SIL Open Font License), Luckiest Guy (Apache License 2.0).',
+      'Pixel-Art selbst erstellt. Cartoon-Grafiken mit ChatGPT erstellt. Grafiken der Stile El Pollo Loco und Sharkie: Developer Akademie, ergänzt mit ChatGPT. Musik und Soundeffekte mit ChatGPT erstellt. Schriften: Balsamiq Sans, Bungee, Damion, Jersey 10, Nunito und Silkscreen (SIL Open Font License), Luckiest Guy (Apache License 2.0).',
     imprintLiabilityTitle: 'Haftung für Links',
     imprintLiabilityText:
       'Für die Inhalte externer Seiten, auf die verlinkt wird, sind ausschließlich deren Betreiber verantwortlich.'
@@ -148,6 +149,7 @@ const TRANSLATIONS = {
     guideJump: 'Jump',
     guideThrow: 'Throw chili',
     guidePause: 'Pause',
+    guideMute: 'Sound on / off',
     keySpace: 'Space',
     guideTipStomp: 'Jump on chickens and chicks to defeat them.',
     guideTipChili: 'Collect chilis, the final boss can only be beaten with them.',
@@ -185,9 +187,9 @@ const TRANSLATIONS = {
     imprintProjectTitle: 'About this project',
     imprintProjectText:
       'This game is a non-commercial learning project, created as part of a training program at the Developer Akademie.',
-    imprintCreditsTitle: 'Graphics and fonts',
+    imprintCreditsTitle: 'Graphics, fonts and sounds',
     imprintCreditsText:
-      'Pixel art made by myself. Cartoon graphics created with ChatGPT. Graphics of the El Pollo Loco and Sharkie styles: Developer Akademie, extended with ChatGPT. Fonts: Balsamiq Sans, Bungee, Damion, Jersey 10, Nunito and Silkscreen (SIL Open Font License), Luckiest Guy (Apache License 2.0).',
+      'Pixel art made by myself. Cartoon graphics created with ChatGPT. Graphics of the El Pollo Loco and Sharkie styles: Developer Akademie, extended with ChatGPT. Music and sound effects created with ChatGPT. Fonts: Balsamiq Sans, Bungee, Damion, Jersey 10, Nunito and Silkscreen (SIL Open Font License), Luckiest Guy (Apache License 2.0).',
     imprintLiabilityTitle: 'Liability for links',
     imprintLiabilityText: 'The operators of linked external pages are solely responsible for their content.'
   }
