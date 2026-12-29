@@ -194,7 +194,7 @@ html[data-texture="cartoon"] :is(.level-menu, .options-menu, .shop-menu) button 
   font-weight: bold;
 }
 
-/* Shop: feste Zeilenhöhen, damit Chalkboard (Mac) nicht nach unten rutscht:
+/* Shop: feste Zeilenhöhen, damit der Text nicht verrutscht:
    Text mittig auf der Button-Fläche (über dem dunklen Rand), Name und Zustand direkt unter dem Bild */
 html[data-texture="cartoon"] .shop-menu :is(.shop-tab, .shop-balance-item, .shop-owned, .shop-locked, .shop-buy-btn) {
   display: flex;

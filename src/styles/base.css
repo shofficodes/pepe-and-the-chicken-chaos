@@ -25,6 +25,34 @@
   src: url('../../assets/pixart/fonts/Jersey10-Regular.ttf') format('truetype');
 }
 
+/* Cartoon-Schriften: size-adjust gleicht die Breite an, damit alle Texte in ihre Schilder und Buttons passen */
+@font-face {
+  font-family: 'Balsamiq Sans';
+  src: url('../../assets/cartoon/fonts/BalsamiqSans-Regular.ttf') format('truetype');
+  size-adjust: 104%;
+}
+
+@font-face {
+  font-family: 'Balsamiq Sans';
+  font-weight: bold;
+  src: url('../../assets/cartoon/fonts/BalsamiqSans-Bold.ttf') format('truetype');
+  size-adjust: 104%;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 200 1000;
+  src: url('../../assets/cartoon/fonts/Nunito-Variable.ttf') format('truetype');
+}
+
+/* italic: die Schrift ist schon geneigt, der Browser soll sie nicht noch einmal schräg stellen */
+@font-face {
+  font-family: 'Damion';
+  font-style: italic;
+  src: url('../../assets/cartoon/fonts/Damion-Regular.ttf') format('truetype');
+  size-adjust: 85%;
+}
+
 body {
   display: flex;
   flex-direction: column;

@@ -68,7 +68,7 @@ html[data-texture="cartoon"] .level-menu .chapter-badge {
   top: 13.6cqw;
   left: 21%;
   width: 58%;
-  font: 700 2.23cqw / 2.8cqw var(--font-rounded);
+  font: 800 2.23cqw / 2.8cqw var(--font-rounded);
   letter-spacing: 0.1cqw;
   text-transform: uppercase;
   color: white;

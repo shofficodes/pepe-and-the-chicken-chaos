@@ -8,7 +8,7 @@ html[data-texture="cartoon"] body.imprint-page {
   place-items: center;
   place-content: center;
   padding: 0;
-  font: 17px / 1.48 'Chalkboard SE', 'Trebuchet MS', sans-serif;
+  font: 17px / 1.48 var(--font-chalk);
   color: #623222;
   background: #edb8a6 url('../../../assets/cartoon/imgs/ui/main_menu/art/background.png') center / cover fixed;
 }
@@ -93,7 +93,7 @@ html[data-texture="cartoon"] .imprint-box section:not(:nth-of-type(3n)) {
 
 html[data-texture="cartoon"] .imprint-box h2 {
   margin: 0 0 6px;
-  font: bold 22px / 1.25 'Chalkboard SE', 'Trebuchet MS', sans-serif;
+  font: bold 22px / 1.25 var(--font-chalk);
   color: #a23a18;
 }
 
@@ -112,7 +112,7 @@ html[data-texture="cartoon"] .imprint-back {
   height: 60px;
   margin-top: 26px;
   padding: 0 0 0 40px;
-  font: bold 26px 'Chalkboard SE', sans-serif;
+  font: bold 26px var(--font-chalk);
   text-decoration: none;
   text-transform: none;
   color: #80351c;

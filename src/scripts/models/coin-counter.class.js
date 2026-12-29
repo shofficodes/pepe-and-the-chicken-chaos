@@ -12,7 +12,7 @@ class CoinCounter extends DrawableObject {
   /** Pixel-Schrift aus assets/pixart/fonts */
   fontFamily = "'Silkscreen', monospace";
   /** wie die Cartoon-Menüs */
-  cartoonFontFamily = "'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif";
+  cartoonFontFamily = "'Balsamiq Sans', sans-serif";
   textColor = '#ffffff';
   /** gleiche Outline-Farbe wie die Sprites */
   outlineColor = '#222034';
