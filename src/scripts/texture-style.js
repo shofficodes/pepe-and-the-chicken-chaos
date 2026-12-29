@@ -153,4 +153,17 @@ function applyStoredStyleEarly() {
   document.documentElement.lang = loadLanguage() || 'de';
 }
 
+/**
+ * Der Übergang zwischen Spiel und Impressum (@view-transition in base.css) wird vom Browser abgebrochen,
+ * wenn sich dabei die Fenstergröße ändert (Handy). Die Seite wechselt trotzdem, nur ohne Überblendung:
+ * Der Abbruch soll deshalb keinen Fehler in der Konsole auslösen.
+ * @param {PageRevealEvent|PageSwapEvent} event - Ereignis beim Anzeigen oder Verlassen der Seite
+ */
+function ignoreSkippedTransition(event) {
+  event.viewTransition?.ready.catch(() => {});
+}
+
+window.addEventListener('pagereveal', ignoreSkippedTransition);
+window.addEventListener('pageswap', ignoreSkippedTransition);
+
 applyStoredStyleEarly();

@@ -129,12 +129,11 @@ function setGameWidth(width) {
   document.getElementById('gameContainer').style.width = `${width}px`;
 }
 
-window.addEventListener('resize', fitGameToScreen);
-
-window.addEventListener('orientationchange', fitGameToScreen);
-
 window.addEventListener('load', () => {
   fitGameToScreen();
+  /** erst ab hier: auf Handys ändert sich die Fenstergröße schon beim Laden, bevor es Menü und Canvas gibt */
+  window.addEventListener('resize', fitGameToScreen);
+  window.addEventListener('orientationchange', fitGameToScreen);
   /** Menü auf/zu blendet die Touch-Leiste ein oder aus, dann muss neu skaliert werden */
   new MutationObserver(fitGameToScreen).observe(document.getElementById('menu'), {
     attributes: true,
