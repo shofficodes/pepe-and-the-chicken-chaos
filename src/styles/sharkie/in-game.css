@@ -50,13 +50,17 @@ html[data-texture="sharkie"] .touch-btn {
   box-shadow: inset 0 3px var(--color-ice), inset 0 -4px #1fbdb8, 0 3px #101233;
 }
 
-html[data-texture="sharkie"] .touch-btn:not([data-key="d"])::before {
+html[data-texture="sharkie"] .touch-btn:not([data-key="d"], .mute-toggle)::before {
   background-image: url('../../../assets/sharkie/imgs/ui/controls/arrow.svg');
 }
 
-html[data-texture="sharkie"] .touch-btn.touch-pause {
+html[data-texture="sharkie"] :is(.touch-btn.touch-small-btn, .mute-btn) {
   background: #a52043;
   box-shadow: inset 0 2px #de4f75, 0 3px #380b17;
+}
+
+html[data-texture="sharkie"] .mute-btn {
+  border-color: var(--color-navy-deep);
 }
 
 html[data-texture="sharkie"] .touch-btn[data-key="pause"]::before {

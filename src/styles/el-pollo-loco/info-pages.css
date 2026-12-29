@@ -196,7 +196,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .fps-counter:n
     font-size: 16px;
   }
 
-  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touch-pause {
+  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touch-small-btn {
     width: 68px;
     height: 62px;
   }

@@ -46,11 +46,12 @@ function setStoppableInterval(callback, time) {
   return id;
 }
 
-/** Beendet alle Intervalle und das Zeichnen. */
+/** Beendet alle Intervalle, das Zeichnen und die Soundeffekte. */
 function stopGame() {
   intervalIds.forEach(id => clearInterval(id));
   intervalIds = [];
   cancelAnimationFrame(world.animationFrameId);
+  soundManager.stopEffects();
 }
 
 /** Zeigt den Game-Over-Screen. */
@@ -184,16 +185,18 @@ function togglePause() {
   }
 }
 
-/** Hält das Spiel an und zeigt das Pausenmenü. */
+/** Hält Spiel und Ton an und zeigt das Pausenmenü. */
 function pauseGame() {
   isPaused = true;
+  soundManager.pause();
   releaseAllKeys();
   document.getElementById('pauseScreen').classList.remove('d-none');
 }
 
-/** Setzt das Spiel nach der Pause fort. */
+/** Setzt Spiel und Ton nach der Pause fort. */
 function continueGame() {
   isPaused = false;
+  soundManager.resume();
   document.getElementById('pauseScreen').classList.add('d-none');
 }
 

@@ -82,6 +82,7 @@
   <script src="src/scripts/menu/menu.js"></script>
   <script src="src/scripts/script.js"></script>
   <script src="src/scripts/responsive.js"></script>
+  <script src="src/scripts/sound-control.js"></script>
   <script src="src/scripts/touch-controls.js"></script>
   <script src="src/scripts/orientation.js"></script>
   <script src="src/scripts/fps-counter.js"></script>
@@ -299,13 +300,19 @@
         </div>
       </section>
 
+      <!-- Mute-Button über dem Spielfeld, auf Touch-Geräten liegt er stattdessen in der Touch-Leiste -->
+      <button class="mute-btn mute-toggle" onclick="clickMuteButton(this)" aria-label="Ton stummschalten" data-i18n-label="muteSound" aria-pressed="false"></button>
+
       <!-- Touch-Steuerung: Leiste unter dem Spielfeld, nur auf Touch-Geräten (Media Query in src/styles/controls.css) -->
       <div id="touchControls" class="touch-controls" role="group" aria-label="Steuerung" data-i18n-label="controls">
         <div class="touch-group">
           <button class="touch-btn" data-key="left" aria-label="Nach links laufen" data-i18n-label="walkLeft">&#9664;</button>
           <button class="touch-btn" data-key="right" aria-label="Nach rechts laufen" data-i18n-label="walkRight">&#9654;</button>
         </div>
-        <button class="touch-btn touch-pause" data-key="pause" aria-label="Pause" data-i18n-label="pause">II</button>
+        <div class="touch-group">
+          <button class="touch-btn touch-small-btn" data-key="pause" aria-label="Pause" data-i18n-label="pause">II</button>
+          <button class="touch-btn touch-small-btn mute-toggle" data-key="mute" aria-label="Ton stummschalten" data-i18n-label="muteSound" aria-pressed="false"></button>
+        </div>
         <div class="touch-group">
           <button class="touch-btn" data-key="d" aria-label="Chili werfen" data-i18n-label="guideThrow">
             <img src="assets/pixart/imgs/throwable/ground/ground.png" alt="">

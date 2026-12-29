@@ -231,6 +231,26 @@ html[data-texture="cartoon"] :is(.menu, .rotate-hint, .touch-btn) {
   letter-spacing: normal;
 }
 
+/* Cartoon: Mute-Button mit den Symbolen aus dem Optionsmenü */
+html[data-texture="cartoon"] .mute-btn {
+  background: var(--color-parchment);
+  border-color: var(--color-brown);
+  border-radius: 10px;
+}
+
+html[data-texture="cartoon"] .touch-btn.mute-toggle {
+  background-color: var(--color-parchment);
+}
+
+html[data-texture="cartoon"] .mute-toggle::before {
+  background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/sounds.png');
+  image-rendering: auto;
+}
+
+html[data-texture="cartoon"] .mute-toggle[aria-pressed="true"]::before {
+  background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/mute.png');
+}
+
 /* ---------- Media Queries ---------- */
 
 @media (prefers-reduced-motion: reduce) {

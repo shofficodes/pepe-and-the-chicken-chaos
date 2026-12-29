@@ -50,9 +50,19 @@ class SoundManager {
     this.pausedAudios = this.pausedAudios.filter(paused => paused != audio);
   }
 
-  /** Beendet alle Sounds. */
-  stopAll() {
-    Object.keys(this.audios).forEach(name => this.stop(name));
+  /** Beendet alle Sounds außer der Musik. */
+  stopEffects() {
+    Object.keys(this.audios).forEach(name => name != 'music' && this.stop(name));
+  }
+
+  /**
+   * Startet die Musik bei der ersten Eingabe. iOS gibt jedes Audio-Element einzeln frei,
+   * deshalb werden die Effekte dabei neu geladen und dürfen danach auch ohne Eingabe spielen.
+   * @returns {Promise<void>} erfüllt, sobald die Musik läuft, abgelehnt, wenn der Browser sie noch blockiert
+   */
+  unlock() {
+    Object.keys(this.audios).forEach(name => name != 'music' && this.audios[name].load());
+    return this.audios.music.play();
   }
 
   /** Hält alle laufenden Sounds an. */

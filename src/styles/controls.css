@@ -1,4 +1,4 @@
-/* ---------- FPS-Anzeige, Pfeil-Schalter, Touch-Steuerung und Hochformat-Hinweis ---------- */
+/* ---------- FPS-Anzeige, Pfeil-Schalter, Mute-Button, Touch-Steuerung und Hochformat-Hinweis ---------- */
 
 .fps-counter {
   position: absolute;
@@ -40,6 +40,44 @@
   font-size: 18px;
   text-align: center;
   white-space: nowrap;
+}
+
+/* Mute-Button */
+/* rechts oben unter der Endboss-Leiste, nur bei geschlossenem Menü sichtbar */
+.mute-btn {
+  position: absolute;
+  top: 76px;
+  right: 20px;
+  z-index: 5;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background-color: #8a4b24;
+  border: 3px solid var(--color-outline);
+  cursor: pointer;
+}
+
+.menu.d-none ~ .mute-btn {
+  display: flex;
+}
+
+.mute-btn:is(:hover, :focus-visible) {
+  filter: brightness(1.2);
+}
+
+/* Lautsprecher-Symbol in beiden Mute-Buttons (Spielfeld und Touch-Leiste) */
+.mute-toggle::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: url('../../assets/pixart/imgs/ui/icons/sound_on.svg') center / contain no-repeat;
+}
+
+.mute-toggle[aria-pressed="true"]::before {
+  background-image: url('../../assets/pixart/imgs/ui/icons/sound_off.svg');
 }
 
 /* Touch-Steuerung */
@@ -99,7 +137,7 @@
   pointer-events: none;
 }
 
-.touch-pause {
+.touch-small-btn {
   width: 56px;
   height: 48px;
   font-size: 28px;
@@ -166,6 +204,15 @@
 
   .menu.d-none ~ .touch-controls {
     display: flex;
+  }
+
+  .menu.d-none ~ .mute-btn {
+    display: none;
+  }
+
+  .mute-toggle::before {
+    width: 32px;
+    height: 32px;
   }
 }
 

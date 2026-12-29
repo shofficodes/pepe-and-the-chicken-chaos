@@ -104,7 +104,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touch-btn {
   box-shadow: inset 0 3px #fff0a4, inset 0 -4px #c75915, 0 3px #401803;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touch-btn:not([data-key="d"])::before {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touch-btn:not([data-key="d"], .mute-toggle)::before {
   content: "";
   width: 38px;
   height: 38px;
@@ -119,7 +119,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touch-btn[dat
   transform: rotate(-90deg);
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touch-btn.touch-pause {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touch-btn.touch-small-btn {
   background: #b23513;
   border-radius: 14px;
   box-shadow: inset 0 2px #f87935, 0 3px #401803;
@@ -133,6 +133,22 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touch-btn:is(
   box-shadow: inset 0 4px #83360988;
   filter: brightness(0.87);
   transform: translateY(3px);
+}
+
+/* Mute-Button */
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .mute-btn {
+  background: #b23513;
+  border-color: #461d09;
+  border-radius: 10px;
+  box-shadow: inset 0 2px #f87935, 0 3px #401803;
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .mute-toggle::before {
+  background-image: url('../../../assets/el_pollo_loco/imgs/ui/controls/sound_on.svg');
+}
+
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .mute-toggle[aria-pressed="true"]::before {
+  background-image: url('../../../assets/el_pollo_loco/imgs/ui/controls/sound_off.svg');
 }
 
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .fps-counter {

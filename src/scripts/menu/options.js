@@ -145,8 +145,7 @@ function changeSetting(input) {
  */
 function applySettings(settings) {
   areHitboxesVisible = settings.showHitboxes;
-  soundManager.applySettings(settings);
-  updateVolumeSliders(settings.isMuted);
+  applySoundSettings(settings);
   applyTextureStyle(settings.textureStyle);
   renderTexts();
   setRenderScale(settings.renderScale);

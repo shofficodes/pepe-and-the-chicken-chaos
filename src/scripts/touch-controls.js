@@ -3,6 +3,12 @@
  * setzen dieselben Werte im keyboard-Objekt wie die Tastatur (data-key = Name im keyboard, siehe KEY_MAP in script.js)
  */
 
+/** Diese Buttons lösen einmal etwas aus, statt eine Taste gedrückt zu halten (Schlüssel = data-key) */
+const TOUCH_ACTIONS = {
+  pause: () => canTogglePause() && togglePause(),
+  mute: toggleMute
+};
+
 /**
  * Hängt an jeden Touch-Button die Touch-Events und schaltet das Kontextmenü (langes Drücken) ab.
  */
@@ -16,15 +22,15 @@ function initTouchControls() {
 }
 
 /**
- * Finger auf dem Button: Taste gedrückt halten bzw. Pause umschalten.
+ * Finger auf dem Button: Taste gedrückt halten bzw. Pause oder Ton umschalten.
  * @param {TouchEvent} e - die Berührung
  * @param {HTMLButtonElement} button - der Touch-Button
  */
 function pressTouchButton(e, button) {
   e.preventDefault();
   let key = button.dataset.key;
-  if (key == 'pause') {
-    if (canTogglePause()) togglePause();
+  if (TOUCH_ACTIONS[key]) {
+    TOUCH_ACTIONS[key]();
     return;
   }
   if (isPaused) return;
@@ -40,7 +46,7 @@ function pressTouchButton(e, button) {
 function releaseTouchButton(e, button) {
   e.preventDefault();
   let key = button.dataset.key;
-  if (key != 'pause') keyboard[key] = false;
+  if (!TOUCH_ACTIONS[key]) keyboard[key] = false;
   button.classList.remove('is-pressed');
 }
 
