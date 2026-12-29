@@ -54,8 +54,10 @@ function stopGame() {
   soundManager.stopEffects();
 }
 
-/** Zeigt den Game-Over-Screen. */
+/** Zeigt den Game-Over-Screen. Pepe ruft das in jedem Animationsschritt auf, der Sound startet nur beim ersten Mal. */
 function gameOver() {
+  if (isScreenVisible('gameOverScreen')) return;
+  soundManager.playAfter('gameOver', 'dead');
   document.getElementById('gameOverScreen').classList.remove('d-none');
 }
 
@@ -65,6 +67,9 @@ function gameOver() {
  */
 function youWin(isFirstWin = false) {
   let chapterIndex = getCompletedChapterIndex(currentLevelNumber);
+  soundManager.stop('music');
+  soundManager.stop('snore');
+  soundManager.playAfter('win', 'endbossDead');
   if (isFirstWin && chapterIndex !== null) {
     showChapterDialog(chapterIndex);
   } else {
@@ -132,6 +137,7 @@ function restartGame() {
   document.getElementById('gameOverScreen').classList.add('d-none');
   document.getElementById('youWinScreen').classList.add('d-none');
   keyboard = new Keyboard();
+  soundManager.playMusic();
   init();
 }
 
@@ -210,6 +216,7 @@ function retryFromPause() {
 function quitGame() {
   continueGame();
   stopGame();
+  soundManager.playMusic();
   releaseAllKeys();
   document.getElementById('menu').classList.remove('d-none');
   showMenuScreen('mainMenu');

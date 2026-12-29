@@ -27,8 +27,28 @@ class SoundManager {
    */
   play(name) {
     let audio = this.audios[name];
+    audio.onended = null;
     audio.currentTime = 0;
     this.startAudio(audio);
+  }
+
+  /**
+   * Spielt einen Sound, sobald ein anderer zu Ende ist. Läuft der andere nicht, startet er sofort.
+   * @param {string} name - Schlüssel aus SOUNDS
+   * @param {string} previousName - Sound, auf den gewartet wird
+   */
+  playAfter(name, previousName) {
+    let previous = this.audios[previousName];
+    if (previous.paused) {
+      this.play(name);
+    } else {
+      previous.onended = () => this.play(name);
+    }
+  }
+
+  /** Startet die Musik von vorne, falls sie nicht schon läuft. */
+  playMusic() {
+    if (this.audios.music.paused) this.play('music');
   }
 
   /**
@@ -40,11 +60,12 @@ class SoundManager {
   }
 
   /**
-   * Beendet einen Sound und spult ihn zurück.
+   * Beendet einen Sound und spult ihn zurück. Ein Sound, der auf sein Ende wartet (playAfter), startet dann nicht mehr.
    * @param {string} name - Schlüssel aus SOUNDS
    */
   stop(name) {
     let audio = this.audios[name];
+    audio.onended = null;
     audio.pause();
     audio.currentTime = 0;
     this.pausedAudios = this.pausedAudios.filter(paused => paused != audio);

@@ -192,6 +192,7 @@ class Chick extends MovableObjects {
   /** Chili-Treffer: Küken explodiert */
   hit() {
     if (this.isDefeated()) return;
+    soundManager.play('chickHit');
     this.isExploding = true;
     this.onceFrame = 0;
   }
@@ -200,6 +201,7 @@ class Chick extends MovableObjects {
    * Zerdrückt das Küken: bleibt kurz platt liegen und wird dann entfernt.
    */
   stomp() {
+    soundManager.play('chickHit');
     this.isSquashed = true;
     this.img = this.imageCache[this.deadImage];
     setTimeout(() => (this.hp = 0), CHICK_SQUASH_DURATION);

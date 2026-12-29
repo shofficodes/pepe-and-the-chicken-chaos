@@ -198,6 +198,7 @@ class ChickenBase extends MovableObjects {
 
   /** Character springt auf das Huhn: 1. Mal Schaden, 2. Mal besiegt */
   stomp() {
+    soundManager.play('chickenHit');
     this.stompCount++;
     if (this.stompCount >= CHICKEN_MAX_STOMPS) {
       this.die();
@@ -210,6 +211,7 @@ class ChickenBase extends MovableObjects {
   /** Chili-Treffer: Huhn explodiert */
   hit() {
     if (this.isDefeated()) return;
+    soundManager.play('chickenHit');
     this.isExploding = true;
     this.isTakingHit = false;
     this.onceFrame = 0;

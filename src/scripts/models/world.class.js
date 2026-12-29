@@ -168,9 +168,10 @@ class World extends WorldItems {
     }
   }
 
-  /** Spielt nach einem Treffer den passenden Sound, beim Tod endet auch das Schnarchen. */
+  /** Spielt nach einem Treffer den passenden Sound, beim Tod enden auch Musik und Schnarchen. */
   playHurtSound() {
     if (this.character.isDead()) {
+      soundManager.stop('music');
       soundManager.stop('snore');
       soundManager.play('dead');
     } else {

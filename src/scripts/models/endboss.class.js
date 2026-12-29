@@ -86,9 +86,11 @@ class Endboss extends EndbossAttack {
     behaviors[this.state]?.();
   }
 
-  /** Wartet am Startpunkt, bis der Character in Sichtweite kommt. */
+  /** Wartet am Startpunkt, bis der Character in Sichtweite kommt, und schlägt dann Alarm. */
   watchForCharacter() {
-    if (this.seesCharacter()) this.setState('alert');
+    if (!this.seesCharacter()) return;
+    this.setState('alert');
+    soundManager.play('endbossAlert');
   }
 
   /**
@@ -169,10 +171,12 @@ class Endboss extends EndbossAttack {
     if (this.isInvulnerable()) return;
     if (this.hp - damage <= 0) {
       this.setState('dead');
+      soundManager.play('endbossDead');
       return;
     }
     super.hit(damage);
     this.setState('hurt');
+    soundManager.play('endbossHurt');
   }
 
   /** Letzter Tod-Frame bleibt kurz liegen, danach wird der Endboss entfernt und der Sieg ausgelöst. */

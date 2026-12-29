@@ -216,6 +216,7 @@ class Vulture extends MovableObjects {
   /** Draufspringen: stürzt ab */
   stomp() {
     if (this.isDefeated()) return;
+    soundManager.play('vultureHit');
     this.isFalling = true;
     this.isDropping = false;
     this.speedY = 0;
@@ -225,6 +226,7 @@ class Vulture extends MovableObjects {
   /** Chili-Treffer: explodiert in der Luft */
   hit() {
     if (this.isDefeated()) return;
+    soundManager.play('vultureHit');
     this.isExploding = true;
     this.isDropping = false;
     this.onceFrame = 0;
