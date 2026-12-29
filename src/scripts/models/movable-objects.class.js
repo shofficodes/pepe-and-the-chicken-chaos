@@ -142,15 +142,6 @@ class MovableObjects extends DrawableObject {
   }
 
   /**
-   * Prüft, ob dieses Objekt gerade von oben auf ein anderes fällt.
-   * @param {MovableObjects} target - das Objekt darunter
-   * @returns {boolean} true, wenn es fällt und das Ziel berührt
-   */
-  isFallingOn(target) {
-    return this.speedY < 0 && this.isAboveGround() && this.isColliding(target);
-  }
-
-  /**
    * @returns {boolean} true kurz nach einem Treffer (HURT_DURATION)
    */
   isHurt() {

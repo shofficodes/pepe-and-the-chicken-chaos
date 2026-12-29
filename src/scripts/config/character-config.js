@@ -23,6 +23,9 @@ const CHAPTER_PHYSICS = [
   { gravity: 1.5, jumpSpeed: 25.5 }
 ];
 
+/** so weit (px) dürfen die Füße vor dem Aufprall schon unter der Oberkante des Gegners sein (er läuft oder hüpft ja selbst) */
+const STOMP_TOLERANCE = 15;
+
 /** positionY, wenn der Character auf dem Boden steht */
 const CHARACTER_GROUND_Y = 350;
 /** so weit muss die Hitbox auf der Plattform sein, sonst fällt er an der Kante herunter */

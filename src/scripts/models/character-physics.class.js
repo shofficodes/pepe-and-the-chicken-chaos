@@ -1,5 +1,8 @@
 /** Schwerkraft, Plattformen und Rückstoß von Pepe. */
 class CharacterPhysics extends CharacterBase {
+  /** Fußhöhe vor dem letzten Schwerkraft-Schritt (siehe isFallingOn) */
+  previousFeetY = 0;
+
   /**
    * Übernimmt Schwerkraft und Sprungkraft des Kapitels (siehe CHAPTER_PHYSICS).
    * @param {number} chapterIndex - Kapitel ab 0
@@ -14,10 +17,10 @@ class CharacterPhysics extends CharacterBase {
   applyGravity() {
     setStoppableInterval(() => {
       if (!this.isAboveGround() && this.speedY <= 0) return;
-      let feetBefore = this.getFeetY();
+      this.previousFeetY = this.getFeetY();
       this.positionY -= this.speedY;
       this.speedY -= this.acceleration;
-      this.landOnPlatform(feetBefore);
+      this.landOnPlatform(this.previousFeetY);
       this.landOnGround();
     }, GRAVITY_INTERVAL);
   }
@@ -47,6 +50,18 @@ class CharacterPhysics extends CharacterBase {
    */
   getFeetY() {
     return this.positionY + this.height - this.offset.bottom;
+  }
+
+  /**
+   * Prüft, ob Pepe von oben auf einen Gegner fällt. Waren die Füße schon vor dem letzten Schritt
+   * unter der Oberkante des Gegners, hat Pepe ihn nur seitlich berührt.
+   * @param {MovableObjects} target - der Gegner darunter
+   * @returns {boolean} true, wenn Pepe von oben auf dem Gegner landet
+   */
+  isFallingOn(target) {
+    if (this.speedY >= 0 || !this.isAboveGround() || !this.isColliding(target)) return false;
+    let targetTop = target.positionY + target.offset.top;
+    return this.previousFeetY <= targetTop + STOMP_TOLERANCE;
   }
 
   /**
