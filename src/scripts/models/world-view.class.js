@@ -54,11 +54,79 @@ class WorldView {
   drawScenery() {
     this.addObjectsToMap(this.level.backgroundObjects);
     this.addObjectsToMap(this.level.clouds);
-    this.level.platforms.forEach(platform => platform.draw(this.ctx));
+    this.drawPlatforms();
+    this.foreground = currentTextureStyle === 'cartoon';
     this.addObjectsToMap(this.level.obstacles);
     this.addObjectsToMap(this.level.throwableObjects);
     this.addObjectsToMap(this.level.coins);
     if (this.masterCoin) this.addToMap(this.masterCoin);
+  }
+
+  // Pro Bild und Größe nur einmal berechnen. Die Spielwelt besitzt den Cache.
+  contours = new Map();
+  foreground = false;
+
+  drawPlatforms() {
+    this.level.platforms.forEach(platform => {
+      if (currentTextureStyle === 'cartoon' && platform.tiles.every(t => t.naturalWidth)) {
+        this.drawContour(platform, true);
+      }
+      platform.draw(this.ctx);
+    });
+  }
+
+  drawContour(obj, platform = false) {
+    const { width, height, positionX: x, positionY } = obj;
+    // flipImage negiert x zum Zeichnen. Für die Sichtprüfung zählt die Weltposition.
+    const screenX = (obj.otherDirection && !platform ? -x : x) + this.cameraX;
+    if (screenX + width < -4 || screenX > getGameCanvasWidth(this.canvas) + 4) return;
+    if (!platform && !obj.img.naturalWidth) return;
+    const y = positionY + (platform ? 0 : obj.getImageDrop());
+    const key = [platform ? obj.tiles[0].src : obj.img.src, width, height, obj === this.character].join('|');
+    if (!this.contours.has(key)) {
+      this.contours.set(key, this.createContour(obj, platform));
+    }
+    this.ctx.drawImage(this.contours.get(key), x - 4, y - 4, width + 8, height + 8);
+  }
+
+  // Plattformen als Ganzes umranden, damit die Kacheln keine Trennlinien bekommen.
+  createContour(obj, platform) {
+    const mask = document.createElement('canvas');
+    mask.width = Math.ceil((obj.width + 8) * 2);
+    mask.height = Math.ceil((obj.height + 8) * 2);
+    const ctx = mask.getContext('2d');
+    ctx.scale(2, 2);
+    ctx.imageSmoothingQuality = 'high';
+    if (platform) {
+      ctx.translate(4 - obj.positionX, 4 - obj.positionY);
+      obj.draw(ctx);
+    } else {
+      ctx.drawImage(obj.img, 4, 4, obj.width, obj.height);
+    }
+    const result = mask.cloneNode();
+    const out = result.getContext('2d');
+    const radius = platform ? 1.1 : Math.min(1.65, Math.max(1, obj.height / 44));
+    // Pepe bekommt eine schmalere, halbtransparente Kontur.
+    const player = obj === this.character;
+    this.paintRing(out, mask, player ? 0.9 : radius, player ? '#41233780' : '#412337e6');
+    out.globalCompositeOperation = 'destination-over';
+    this.paintRing(out, mask, player ? 1.4 : radius + 0.95, player ? '#fff0c466' : '#fff0c4d9');
+    out.globalCompositeOperation = 'destination-out';
+    out.drawImage(mask, 0, 0);
+    return result;
+  }
+
+  paintRing(out, mask, radius, color) {
+    const layer = mask.cloneNode();
+    const ctx = layer.getContext('2d');
+    for (let i = 0; i < 16; i++) {
+      const angle = i * Math.PI / 8;
+      ctx.drawImage(mask, Math.cos(angle) * radius * 2, Math.sin(angle) * radius * 2);
+    }
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, mask.width, mask.height);
+    out.drawImage(layer, 0, 0);
   }
 
   /** Zeichnet Character, Gegner samt Vorwarnung und alles, was fliegt. */
@@ -68,6 +136,7 @@ class WorldView {
     this.level.enemies.filter(enemy => enemy instanceof Chicken).forEach(chicken => chicken.drawAlert(this.ctx));
     this.addObjectsToMap(this.thrownObjects);
     this.addObjectsToMap(this.eggs);
+    this.foreground = false;
   }
 
   /** Zeichnet die Anzeigen am oberen Rand, sie bewegen sich nicht mit der Kamera. */
@@ -112,6 +181,7 @@ class WorldView {
    * @param {DrawableObject} object - das Objekt
    */
   drawImage(object) {
+    if (this.foreground) this.drawContour(object);
     this.ctx.filter = object.filter || 'none';
     let y = object.positionY + object.getImageDrop();
     this.ctx.drawImage(object.img, object.positionX, y, object.width, object.height);
