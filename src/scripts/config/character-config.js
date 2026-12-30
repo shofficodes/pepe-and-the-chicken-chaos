@@ -1,41 +1,42 @@
-/** nach so vielen ms ohne Eingabe schläft Pepe ein (DA: spätestens nach 15 s) */
+/** Pepe falls asleep after this many ms without input (15 s at the latest). */
 const CHARACTER_SLEEP_DELAY = 2500;
 
-/** Rückstoß nach hinten bei Schaden (Pixel pro Frame, wird schnell langsamer) */
+/** Knockback when Pepe gets hurt (pixels per frame, slows down quickly). */
 const CHARACTER_KNOCKBACK_SPEED_X = 6;
-/** kleiner Hüpfer nach oben (Sprung: 30); Vielfaches der Schwerkraft 2,5, sonst landet Pepe unter der Bodenlinie */
+/** Small hop upwards (jump: 30). It is a multiple of the gravity 2.5, otherwise Pepe lands below the ground line. */
 const CHARACTER_KNOCKBACK_SPEED_Y = 12.5;
-/** so viel langsamer wird der Rückstoß pro Frame (ca. 45 px, 0,25 s ohne Steuerung) */
+/** The knockback slows down by this value per frame (about 45 px, 0.25 s without control). */
 const CHARACTER_KNOCKBACK_FRICTION = 0.4;
-/** so lange (ms ab Treffer) kann Pepe nicht zurück Richtung Gegner laufen und nichts zertreten */
+/** For this long (ms after the hit) Pepe can neither walk back to the enemy nor stomp anything. */
 const CHARACTER_KNOCKBACK_LOCK = 600;
 
 /**
- * Sprung-Physik pro Kapitel (Index = Kapitel ab 0). Sprungkraft ein Vielfaches der Schwerkraft, sonst landet Pepe neben der Bodenlinie.
- * Mond: geringe Schwerkraft, Sprung ca. 230 statt 195 px hoch und ca. 1,4 statt 1 s in der Luft
+ * Jump physics per chapter (index = chapter from 0). The jump speed is a multiple of the gravity, otherwise Pepe
+ * misses the ground line. Moon: low gravity, jumps are about 230 instead of 195 px high and last about 1.4 instead of
+ * 1 s.
  */
 const CHAPTER_PHYSICS = [
-  /** Wüste */
+  /** Desert. */
   { gravity: 2.5, jumpSpeed: 30 },
-  /** Hügel */
+  /** Hills. */
   { gravity: 2.5, jumpSpeed: 30 },
-  /** Mond */
+  /** Moon. */
   { gravity: 1.5, jumpSpeed: 25.5 }
 ];
 
-/** so weit (px) dürfen die Füße vor dem Aufprall schon unter der Oberkante des Gegners sein (er läuft oder hüpft ja selbst) */
+/** The feet may be this far (px) below the top edge of the enemy before the impact, because the enemy moves as well. */
 const STOMP_TOLERANCE = 15;
 
-/** positionY, wenn der Character auf dem Boden steht */
+/** positionY of the character on the ground. */
 const CHARACTER_GROUND_Y = 350;
-/** so weit muss die Hitbox auf der Plattform sein, sonst fällt er an der Kante herunter */
+/** The hitbox has to be this far on the platform, otherwise the character falls off the edge. */
 const PLATFORM_EDGE_INSET = 8;
-/** nach dem Durchspringen von unten: so weit über der Oberkante darf direkt weitergesprungen werden */
+/** After jumping through a platform from below, the next jump is possible up to this far above the top edge. */
 const PLATFORM_JUMP_WINDOW = 60;
 
 /**
- * Sharkies Bilder haben unten einen leeren Rand, ohne Ausgleich schwebt er über Boden und Plattformen.
- * So weit (Anteil der Bildhöhe) wird das Bild tiefer gezeichnet, frames gilt für Bilder mit kleinerem Rand.
+ * The images of Sharkie have an empty bottom margin, without compensation he floats above the ground and the
+ * platforms. The image is drawn lower by this share of its height, frames is used for images with a smaller margin.
  */
 const CHARACTER_IMAGE_DROPS = {
   sharkie: {
@@ -61,5 +62,5 @@ const CHARACTER_IMAGE_DROPS = {
     }
   }
 };
-/** oberer Hitbox-Rand (vor der Vergrößerung) in Stilen, deren Figur nicht bis oben ins Bild reicht */
+/** Top margin of the hitbox (before scaling) in styles where the figure does not fill the image up to the top. */
 const CHARACTER_OFFSET_TOPS = { sharkie: 35 };

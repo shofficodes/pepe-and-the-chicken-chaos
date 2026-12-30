@@ -1,4 +1,4 @@
-/** Chili: liegt am Boden, wird eingesammelt und geworfen. */
+/** Represents a chili that lies on the ground, gets collected and thrown. */
 class ThrowableObject extends MovableObjects {
   width = 60;
   height = 60;
@@ -9,25 +9,25 @@ class ThrowableObject extends MovableObjects {
     right: 5,
     bottom: 5
   };
-  /** Wurf-Einstellungen (zum Optimieren) */
+  /** Throw settings. */
 
-  /** Pixel pro Frame nach vorne */
+  /** Pixels per frame forwards. */
   throwSpeedX = 7.5;
-  /** Startgeschwindigkeit nach oben */
+  /** Initial upward speed. */
   throwSpeedY = 12.5;
-  /** wie stark die Chili pro Frame nach unten gezogen wird */
+  /** The chili is pulled down by this value per frame. */
   gravity = 0.8;
-  /** Höhe, auf der die Chili aufschlägt */
+  /** Height at which the chili hits the ground. */
   groundY = 390;
-  /** Geschwindigkeit von Rotation und Splash */
+  /** Speed of the rotation and the splash. */
   animationFps = 15;
-  /** Größe der Splash-Animation */
+  /** Size of the splash animation. */
   splashSize = 120;
-  /** so weit (Anteil der Höhe) ragt der Splash über den Aufschlagpunkt */
+  /** The splash reaches this far (share of the height) above the point of impact. */
   splashAnchorY = 0.75;
-  /** Hitbox-Rand der fliegenden Chili */
+  /** Hitbox margin of the flying chili. */
   flightOffset = 10;
-  /** Hitbox-Rand des Splashs */
+  /** Hitbox margin of the splash. */
   splashOffset = 15;
   rotationImages = [
     'assets/pixart/imgs/throwable/rotation/rotation_1.png',
@@ -53,9 +53,9 @@ class ThrowableObject extends MovableObjects {
 
 
   /**
-   * Erstellt eine Chili am Boden mit dem Aussehen der ausgewählten Waffe.
-   * @param {number} x - linke Kante
-   * @param {number} [y] - obere Kante
+   * Creates a chili on the ground that looks like the selected weapon.
+   * @param {number} x - The left edge.
+   * @param {number} [y] - The top edge.
    */
   constructor(x, y = 390) {
     super().loadImage('assets/pixart/imgs/throwable/ground/ground.png');
@@ -67,8 +67,9 @@ class ThrowableObject extends MovableObjects {
 
 
   /**
-   * Übernimmt Farbe und ggf. eigenes Bild (am Boden und im Flug) der im Shop ausgewählten Waffe.
-   * @param {Object} weapon - Eintrag aus SHOP_WEAPONS
+   * Applies the color and, if available, the own image of the weapon selected in the shop (on the ground and in the
+   * air).
+   * @param {Object} weapon - The entry from SHOP_WEAPONS.
    */
   setWeapon(weapon) {
     this.filter = weapon.filter;
@@ -80,8 +81,8 @@ class ThrowableObject extends MovableObjects {
 
 
   /**
-   * Wirft die Chili nach vorne.
-   * @param {boolean} throwLeft - true für einen Wurf nach links
+   * Throws the chili forwards.
+   * @param {boolean} throwLeft - True for a throw to the left.
    */
   throw(throwLeft) {
     this.loadImages(this.rotationImages);
@@ -96,7 +97,7 @@ class ThrowableObject extends MovableObjects {
   }
 
 
-  /** Bewegt die Chili auf ihrer Flugbahn, am Boden zerplatzt sie. */
+  /** Moves the chili along its curve, it bursts on the ground. */
   updateFlight() {
     if (!this.isFlying) return;
     const direction = this.otherDirection ? -1 : 1;
@@ -111,7 +112,7 @@ class ThrowableObject extends MovableObjects {
   }
 
 
-  /** Startet das Zerplatzen, die Mitte bleibt an derselben Stelle. */
+  /** Starts the splash, the center stays in the same place. */
   startSplash() {
     this.isFlying = false;
     this.isSplashing = true;
@@ -128,8 +129,8 @@ class ThrowableObject extends MovableObjects {
 
 
   /**
-   * Setzt den Abstand der Hitbox auf allen Seiten.
-   * @param {number} size - Abstand in px
+   * Sets the hitbox margin on all sides.
+   * @param {number} size - The distance in px.
    */
   setOffset(size) {
     this.offset = { top: size, left: size, right: size, bottom: size };
@@ -137,9 +138,9 @@ class ThrowableObject extends MovableObjects {
 
 
   /**
-   * Prüft, ob die Chili einen Gegner trifft. Jeder Gegner wird nur einmal getroffen.
-   * @param {MovableObjects} enemy - der Gegner
-   * @returns {boolean} true bei einem Treffer
+   * Checks whether the chili hits an enemy. Every enemy is only hit once.
+   * @param {MovableObjects} enemy - The enemy.
+   * @returns {boolean} True on a hit.
    */
   canHit(enemy) {
     const isActive = this.isFlying || this.isSplashing;
@@ -148,8 +149,8 @@ class ThrowableObject extends MovableObjects {
 
 
   /**
-   * Trifft einen Gegner: Die Chili zerplatzt und zieht ein Leben ab.
-   * @param {MovableObjects} enemy - der Gegner
+   * Hits an enemy: the chili bursts and removes one hp.
+   * @param {MovableObjects} enemy - The enemy.
    */
   hitEnemy(enemy) {
     if (this.isFlying) {
@@ -160,7 +161,7 @@ class ThrowableObject extends MovableObjects {
   }
 
 
-  /** Zeigt das nächste Bild: Drehen im Flug, danach Zerplatzen. */
+  /** Shows the next image: rotation in the air, then bursting. */
   updateAnimation() {
     if (this.isFlying) {
       this.playAnimation(this.rotationImages);
@@ -170,7 +171,7 @@ class ThrowableObject extends MovableObjects {
   }
 
 
-  /** Zeigt das nächste Bild beim Zerplatzen und beendet die Animation nach dem letzten. */
+  /** Shows the next image of the splash and ends the animation after the last one. */
   playSplashAnimation() {
     if (this.splashFrame < this.splashImages.length) {
       this.img = this.imageCache[this.splashImages[this.splashFrame]];
@@ -184,11 +185,11 @@ class ThrowableObject extends MovableObjects {
 
 
   /**
-   * Verteilt Chilis zufällig mit Mindestabstand THROWABLE_MIN_DISTANCE.
-   * @param {number} amount - Anzahl
-   * @param {number} minX - linker Rand
-   * @param {number} maxX - rechter Rand
-   * @returns {ThrowableObject[]} die neuen Chilis
+   * Places chilis randomly with the minimum distance THROWABLE_MIN_DISTANCE.
+   * @param {number} amount - The number of chickens.
+   * @param {number} minX - The left limit.
+   * @param {number} maxX - The right limit.
+   * @returns {ThrowableObject[]} The new chilis.
    */
   static spawnRandom(amount, minX, maxX) {
     const freeSpace = maxX - minX - (amount - 1) * THROWABLE_MIN_DISTANCE;

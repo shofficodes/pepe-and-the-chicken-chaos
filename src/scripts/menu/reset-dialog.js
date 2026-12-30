@@ -1,8 +1,8 @@
-/** Spielstand zurücksetzen (zwei Schritte: Hinweis, dann endgültige Nachfrage) */
+/** Reset of the save state in two steps: information first, then the final confirmation. */
 let resetStep = 1;
 
 
-/** Öffnet den Dialog zum Zurücksetzen beim ersten Schritt. */
+/** Opens the reset dialog with the first step. */
 function openResetDialog() {
   resetStep = 1;
   renderResetDialog();
@@ -10,13 +10,13 @@ function openResetDialog() {
 }
 
 
-/** Schließt den Dialog zum Zurücksetzen. */
+/** Closes the reset dialog. */
 function closeResetDialog() {
   document.getElementById('resetDialog').classList.add('d-none');
 }
 
 
-/** Geht zur endgültigen Nachfrage weiter bzw. löscht im zweiten Schritt den Spielstand. */
+/** Moves on to the final confirmation or deletes the save state in the second step. */
 function confirmReset() {
   if (resetStep === 1) {
     resetStep = 2;
@@ -30,7 +30,7 @@ function confirmReset() {
 }
 
 
-/** Texte über data-i18n setzen, damit sie auch beim Sprachwechsel stimmen */
+/** Renders the texts of the reset dialog with data-i18n, so that they also change with the language. */
 function renderResetDialog() {
   const isFinalStep = resetStep === 2;
   document.getElementById('resetDialog').classList.toggle('finalStep', isFinalStep);
@@ -41,9 +41,9 @@ function renderResetDialog() {
 
 
 /**
- * Setzt den Übersetzungsschlüssel und den Text eines Elements.
- * @param {string} elementId - id des Elements
- * @param {string} key - Übersetzungsschlüssel
+ * Sets the translation key and the text of an element.
+ * @param {string} elementId - The id of the element.
+ * @param {string} key - The translation key.
  */
 function setI18nText(elementId, key) {
   const element = document.getElementById(elementId);

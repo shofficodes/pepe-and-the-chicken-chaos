@@ -1,12 +1,13 @@
-/** Zeichnet Konturen um Plattformen, Figuren und Gegenstände (Werte in contour-config.js). */
+/** Draws contours around platforms, figures and items (values in contour-config.js). */
 class ContourPainter {
   world;
-  /** fertige Konturen, pro Bild und Größe nur einmal berechnet */
+  /** Finished contours, calculated only once per image and size. */
   contours = new Map();
 
 
   /**
-   * @param {WorldView} world - Spielwelt, auf deren Canvas gezeichnet wird
+   * Creates the painter for a game world.
+   * @param {WorldView} world - The game world with the canvas to draw on.
    */
   constructor(world) {
     this.world = world;
@@ -14,8 +15,8 @@ class ContourPainter {
 
 
   /**
-   * Prüft, ob der gewählte Grafikstil Konturen hat.
-   * @returns {boolean} true, wenn Konturen gezeichnet werden
+   * Checks whether the selected texture style has contours.
+   * @returns {boolean} True if contours are drawn.
    */
   isEnabled() {
     return CONTOUR_STYLES.includes(currentTextureStyle);
@@ -23,9 +24,9 @@ class ContourPainter {
 
 
   /**
-   * Zeichnet die Kontur einer Figur oder eines Gegenstands. Beim Spiegeln ist positionX negiert (WorldView.flipImage),
-   * für die Sichtprüfung zählt die Position in der Spielwelt.
-   * @param {DrawableObject} object - das Objekt, dessen Bild danach gezeichnet wird
+   * Draws the contour of a figure or an item. positionX is negative while mirroring (WorldView.flipImage), so the
+   * visibility check uses the position in the game world.
+   * @param {DrawableObject} object - The object whose image is drawn afterwards.
    */
   drawAroundObject(object) {
     const worldX = object.otherDirection ? -object.positionX : object.positionX;
@@ -41,8 +42,8 @@ class ContourPainter {
 
 
   /**
-   * Zeichnet die Kontur um eine ganze Plattform, damit zwischen den Kacheln keine Trennlinien entstehen.
-   * @param {Platform} platform - die Plattform, die danach gezeichnet wird
+   * Draws the contour around a whole platform, so that there are no lines between the tiles.
+   * @param {Platform} platform - The platform that is drawn afterwards.
    */
   drawAroundPlatform(platform) {
     const isLoaded = platform.tiles.every(tile => tile.naturalWidth);
@@ -56,10 +57,10 @@ class ContourPainter {
 
 
   /**
-   * Prüft, ob ein Objekt samt Kontur gerade im Bild ist.
-   * @param {number} worldX - linke Kante in der Spielwelt
-   * @param {number} width - Breite in px
-   * @returns {boolean} true, wenn es zu sehen ist
+   * Checks whether an object and its contour are currently visible.
+   * @param {number} worldX - The left edge in the game world.
+   * @param {number} width - The width in px.
+   * @returns {boolean} True if it is visible.
    */
   isOnScreen(worldX, width) {
     const screenX = worldX + this.world.cameraX;
@@ -68,10 +69,10 @@ class ContourPainter {
 
 
   /**
-   * Holt eine Kontur aus dem Speicher oder berechnet sie beim ersten Mal.
-   * @param {string} key - Bild und Größe
-   * @param {function(): HTMLCanvasElement} create - berechnet die Kontur
-   * @returns {HTMLCanvasElement} die Kontur
+   * Returns a contour from the cache or creates it the first time.
+   * @param {string} key - The image and the size.
+   * @param {function(): HTMLCanvasElement} create - The function that creates the contour.
+   * @returns {HTMLCanvasElement} The contour.
    */
   getContour(key, create) {
     if (!this.contours.has(key)) this.contours.set(key, create());
@@ -80,10 +81,10 @@ class ContourPainter {
 
 
   /**
-   * Zeichnet eine fertige Kontur auf das Spielfeld.
-   * @param {HTMLCanvasElement} contour - die Kontur
-   * @param {DrawableObject} object - Objekt, zu dem sie gehört
-   * @param {number} y - obere Kante des Bilds
+   * Draws a finished contour on the playing field.
+   * @param {HTMLCanvasElement} contour - The contour.
+   * @param {DrawableObject} object - The object it belongs to.
+   * @param {number} y - The top edge of the image.
    */
   drawContour(contour, object, y) {
     const x = object.positionX - CONTOUR_PADDING;
@@ -94,9 +95,9 @@ class ContourPainter {
 
 
   /**
-   * Bestimmt die Breite der dunklen Kontur: große Figuren bekommen eine breitere.
-   * @param {number} height - Bildhöhe in px
-   * @returns {number} Breite in px
+   * Determines the width of the dark contour, large figures get a wider one.
+   * @param {number} height - The image height in px.
+   * @returns {number} The width in px.
    */
   getRadius(height) {
     return Math.min(CONTOUR_MAX_RADIUS, Math.max(CONTOUR_MIN_RADIUS, height / CONTOUR_HEIGHT_DIVISOR));
@@ -104,8 +105,9 @@ class ContourPainter {
 
 
   /**
-   * @param {number} radius - Breite der dunklen Kontur in px
-   * @returns {{dark: Object, light: Object}} Breite und Farbe beider Ringe
+   * Returns the settings for the dark and the bright ring.
+   * @param {number} radius - The width of the dark contour in px.
+   * @returns {{dark: Object, light: Object}} The width and color of both rings.
    */
   createRings(radius) {
     return {
@@ -116,9 +118,9 @@ class ContourPainter {
 
 
   /**
-   * Erstellt eine leere Zeichenfläche mit Platz für die Kontur, das Objekt beginnt bei (0, 0).
-   * @param {DrawableObject} object - das Objekt
-   * @returns {CanvasRenderingContext2D} die Zeichenfläche
+   * Creates an empty canvas with space for the contour, the object starts at (0, 0).
+   * @param {DrawableObject} object - The object.
+   * @returns {CanvasRenderingContext2D} The canvas.
    */
   createMaskContext(object) {
     const canvas = document.createElement('canvas');
@@ -133,8 +135,9 @@ class ContourPainter {
 
 
   /**
-   * @param {DrawableObject} object - Figur oder Gegenstand
-   * @returns {HTMLCanvasElement} Zeichenfläche mit dem aktuellen Bild
+   * Draws a figure or an item on its own canvas.
+   * @param {DrawableObject} object - The figure or item.
+   * @returns {HTMLCanvasElement} The canvas with the current image.
    */
   createObjectMask(object) {
     const ctx = this.createMaskContext(object);
@@ -144,8 +147,9 @@ class ContourPainter {
 
 
   /**
-   * @param {Platform} platform - die Plattform
-   * @returns {HTMLCanvasElement} Zeichenfläche mit allen Kacheln
+   * Draws a whole platform on its own canvas.
+   * @param {Platform} platform - The platform.
+   * @returns {HTMLCanvasElement} The canvas with all tiles.
    */
   createPlatformMask(platform) {
     const ctx = this.createMaskContext(platform);
@@ -156,10 +160,10 @@ class ContourPainter {
 
 
   /**
-   * Legt den hellen Ring hinter den dunklen und schneidet das Objekt aus, damit nur die Kontur übrig bleibt.
-   * @param {HTMLCanvasElement} mask - Zeichenfläche mit dem Objekt
-   * @param {{dark: Object, light: Object}} rings - Breite und Farbe beider Ringe
-   * @returns {HTMLCanvasElement} die Kontur
+   * Puts the bright ring behind the dark one and cuts out the object, so that only the contour is left.
+   * @param {HTMLCanvasElement} mask - The canvas with the object.
+   * @param {{dark: Object, light: Object}} rings - The width and color of both rings.
+   * @returns {HTMLCanvasElement} The contour.
    */
   createContour(mask, rings) {
     const contour = mask.cloneNode();
@@ -174,10 +178,10 @@ class ContourPainter {
 
 
   /**
-   * Zeichnet das Objekt im Kreis versetzt und färbt die so vergrößerte Form ein.
-   * @param {HTMLCanvasElement} mask - Zeichenfläche mit dem Objekt
-   * @param {{radius: number, color: string}} ring - Breite in px und Farbe
-   * @returns {HTMLCanvasElement} die eingefärbte Form
+   * Draws the object several times in a circle and colors the enlarged shape.
+   * @param {HTMLCanvasElement} mask - The canvas with the object.
+   * @param {{radius: number, color: string}} ring - The width in px and the color.
+   * @returns {HTMLCanvasElement} The colored shape.
    */
   createRing(mask, { radius, color }) {
     const layer = mask.cloneNode();

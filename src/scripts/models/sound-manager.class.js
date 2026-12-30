@@ -1,13 +1,13 @@
-/** Lädt alle Sounds aus SOUNDS passend zum Grafikstil und spielt sie mit den Einstellungen aus dem Optionsmenü ab. */
+/** Loads all sounds from SOUNDS for the texture style and plays them with the settings of the options menu. */
 class SoundManager {
   audios = {};
-  /** Sounds, die beim Pausieren liefen und danach weiterlaufen */
+  /** Sounds that were playing when the game was paused and continue afterwards. */
   pausedAudios = [];
-  /** Ordner der geladenen Sounds */
+  /** Folder of the loaded sounds. */
   folder = '';
 
 
-  /** Legt für jeden Sound ein Audio-Element an, die Dateien lädt loadStyle. */
+  /** Creates an audio element for every sound, loadStyle loads the files. */
   constructor() {
     for (const name of Object.keys(SOUNDS)) {
       this.audios[name] = this.createAudio(SOUNDS[name]);
@@ -16,9 +16,9 @@ class SoundManager {
 
 
   /**
-   * Erstellt das Audio-Element zu einem Sound.
-   * @param {{loop: boolean}} sound - Eintrag aus SOUNDS
-   * @returns {HTMLAudioElement} Audio-Element, noch ohne Datei
+   * Creates the audio element of a sound.
+   * @param {{loop: boolean}} sound - The entry from SOUNDS.
+   * @returns {HTMLAudioElement} The audio element, still without a file.
    */
   createAudio(sound) {
     const audio = new Audio();
@@ -29,8 +29,8 @@ class SoundManager {
 
 
   /**
-   * Lädt die Sounds des Grafikstils, falls sie noch nicht geladen sind. Läuft die Musik gerade, spielt die neue weiter.
-   * @param {string} style - Grafikstil, z. B. sharkie
+   * Loads the sounds of the texture style if they are not loaded yet. If music is playing, the new music continues.
+   * @param {string} style - The texture style, e.g. sharkie.
    */
   loadStyle(style) {
     const folder = STYLE_AUDIO_FOLDERS[style] || DEFAULT_AUDIO_FOLDER;
@@ -45,8 +45,8 @@ class SoundManager {
 
 
   /**
-   * Spielt einen Sound von vorne ab.
-   * @param {string} name - Schlüssel aus SOUNDS
+   * Plays a sound from the beginning.
+   * @param {string} name - The key from SOUNDS.
    */
   play(name) {
     const audio = this.audios[name];
@@ -57,9 +57,9 @@ class SoundManager {
 
 
   /**
-   * Spielt einen Sound, sobald ein anderer zu Ende ist. Läuft der andere nicht, startet er sofort.
-   * @param {string} name - Schlüssel aus SOUNDS
-   * @param {string} previousName - Sound, auf den gewartet wird
+   * Plays a sound as soon as another one has ended. If the other one is not playing, it starts immediately.
+   * @param {string} name - The key from SOUNDS.
+   * @param {string} previousName - The sound to wait for.
    */
   playAfter(name, previousName) {
     const previous = this.audios[previousName];
@@ -71,15 +71,15 @@ class SoundManager {
   }
 
 
-  /** Startet die Musik von vorne, falls sie nicht schon läuft. */
+  /** Starts the music from the beginning if it is not already playing. */
   playMusic() {
     if (this.audios.music.paused) this.play('music');
   }
 
 
   /**
-   * Startet ein Audio-Element. Vor dem ersten Klick blockiert der Browser Töne, das soll keinen Fehler auslösen.
-   * @param {HTMLAudioElement} audio - das Audio-Element
+   * Starts an audio element. Browsers block sounds before the first click, this should not cause an error.
+   * @param {HTMLAudioElement} audio - The audio element.
    */
   startAudio(audio) {
     audio.play().catch(() => {});
@@ -87,8 +87,8 @@ class SoundManager {
 
 
   /**
-   * Beendet einen Sound und spult ihn zurück. Ein Sound, der auf sein Ende wartet (playAfter), startet dann nicht mehr.
-   * @param {string} name - Schlüssel aus SOUNDS
+   * Stops a sound and rewinds it. A sound that is waiting for its end (playAfter) does not start anymore.
+   * @param {string} name - The key from SOUNDS.
    */
   stop(name) {
     const audio = this.audios[name];
@@ -99,7 +99,7 @@ class SoundManager {
   }
 
 
-  /** Beendet alle Sounds außer der Musik. */
+  /** Stops all sounds except the music. */
   stopEffects() {
     for (const name of Object.keys(this.audios)) {
       if (name !== 'music') this.stop(name);
@@ -108,9 +108,9 @@ class SoundManager {
 
 
   /**
-   * Startet die Musik bei der ersten Eingabe. iOS gibt jedes Audio-Element einzeln frei,
-   * deshalb werden die Effekte dabei neu geladen und dürfen danach auch ohne Eingabe spielen.
-   * @returns {Promise<void>} erfüllt, sobald die Musik läuft, abgelehnt, wenn der Browser sie noch blockiert
+   * Starts the music with the first input. iOS unlocks every audio element separately, so the effects are loaded
+   * again here and can play without input afterwards.
+   * @returns {Promise<void>} Resolves as soon as the music is playing, rejects if the browser still blocks it.
    */
   unlock() {
     for (const name of Object.keys(this.audios)) {
@@ -120,7 +120,7 @@ class SoundManager {
   }
 
 
-  /** Hält alle laufenden Sounds an. */
+  /** Pauses all playing sounds. */
   pause() {
     const playing = Object.values(this.audios).filter(audio => !audio.paused);
     for (const audio of playing) {
@@ -130,7 +130,7 @@ class SoundManager {
   }
 
 
-  /** Setzt die Sounds fort, die beim Pausieren liefen. */
+  /** Continues the sounds that were playing before the pause. */
   resume() {
     for (const audio of this.pausedAudios) {
       this.startAudio(audio);
@@ -140,9 +140,9 @@ class SoundManager {
 
 
   /**
-   * Übernimmt Grafikstil, Lautstärke und Stummschaltung. iOS ignoriert volume, deshalb schaltet ein Regler auf 0
-   * den Ton ganz ab.
-   * @param {Object} settings - Einstellungen wie in DEFAULT_SETTINGS
+   * Applies the texture style, volume and mute setting. iOS ignores the volume, so a slider at 0 mutes the sound
+   * completely.
+   * @param {Object} settings - The settings as in DEFAULT_SETTINGS.
    */
   applySettings(settings) {
     this.loadStyle(settings.textureStyle);

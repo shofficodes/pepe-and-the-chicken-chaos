@@ -1,14 +1,14 @@
 /**
- * Boden-Hühner laufen nicht ineinander: ist das nächste Huhn in Laufrichtung zu nah, wartet ein laufendes
- * Huhn, bis wieder CHICKEN_FOLLOW_GAP Luft ist, ein patrouillierendes dreht um. Steht ein patrouillierendes
- * Huhn im Weg, springt das laufende darüber (sonst käme es nie vorbei). Kakteen zählen wie ein Huhn im Weg:
- * laufende Hühner springen darüber, patrouillierende drehen um.
+ * Keeps ground chickens from walking into each other. If the next chicken ahead is too close, a walking chicken waits
+ * for the gap CHICKEN_FOLLOW_GAP and a patrolling one turns around. A walking chicken jumps over a patrolling one,
+ * otherwise it would never get past. Cacti are treated the same way: walking chickens jump over them, patrolling ones
+ * turn around.
  */
 class ChickenQueue {
   /**
-   * Prüft für alle Boden-Hühner die Abstände und lässt sie darauf reagieren.
-   * @param {MovableObjects[]} enemies - alle Gegner des Levels
-   * @param {Cactus[]} [cacti] - Kakteen des Levels
+   * Checks the gaps of all ground chickens and lets them react.
+   * @param {MovableObjects[]} enemies - All enemies of the level.
+   * @param {Cactus[]} [cacti] - The cacti of the level.
    */
   static update(enemies, cacti = []) {
     const walkers = ChickenQueue.findWalkers(enemies);
@@ -23,9 +23,9 @@ class ChickenQueue {
 
 
   /**
-   * Sucht alle Hühner, die gerade am Boden laufen oder patrouillieren.
-   * @param {MovableObjects[]} enemies - alle Gegner des Levels
-   * @returns {Chicken[]} von links nach rechts sortiert
+   * Finds all chickens that currently walk or patrol on the ground.
+   * @param {MovableObjects[]} enemies - All enemies of the level.
+   * @returns {Chicken[]} The chickens, sorted from left to right.
    */
   static findWalkers(enemies) {
     return enemies
@@ -35,11 +35,11 @@ class ChickenQueue {
 
 
   /**
-   * Bestimmt, was in Laufrichtung und was hinter dem Huhn liegt.
-   * @param {Chicken[]} walkers - alle Boden-Hühner von links nach rechts
-   * @param {number} index - Platz des Huhns in walkers
-   * @param {Cactus[]} cacti - Kakteen des Levels
-   * @returns {{ahead: Object, behind: Object}} Ergebnisse von lookLeft und lookRight, nach Laufrichtung sortiert
+   * Determines what is ahead of and behind the chicken.
+   * @param {Chicken[]} walkers - All ground chickens from left to right.
+   * @param {number} index - The index of the chicken in walkers.
+   * @param {Cactus[]} cacti - The cacti of the level.
+   * @returns {{ahead: Object, behind: Object}} The results of lookLeft and lookRight, sorted by walking direction.
    */
   static lookAround(walkers, index, cacti) {
     const chicken = walkers[index];
@@ -51,11 +51,12 @@ class ChickenQueue {
 
 
   /**
-   * Misst die Luft nach links.
-   * @param {Chicken} chicken - das Huhn
-   * @param {Chicken} [neighbor] - nächstes Huhn links davon
-   * @param {Cactus[]} cacti - Kakteen des Levels
-   * @returns {{neighbor: Chicken, chickenGap: number, cactus: Object|null, cactusGap: number}} nächstes Huhn und nächster Kaktus mit Abstand
+   * Measures the gap to the left.
+   * @param {Chicken} chicken - The chicken.
+   * @param {Chicken} [neighbor] - The next chicken on the left.
+   * @param {Cactus[]} cacti - The cacti of the level.
+   * @returns {{neighbor: Chicken, chickenGap: number, cactus: Object|null, cactusGap: number}} The next chicken and
+   * the next cactus with their gaps.
    */
   static lookLeft(chicken, neighbor, cacti) {
     const chickenGap = neighbor ? chicken.getHitboxLeft() - neighbor.getHitboxRight() : Infinity;
@@ -65,11 +66,12 @@ class ChickenQueue {
 
 
   /**
-   * Misst die Luft nach rechts.
-   * @param {Chicken} chicken - das Huhn
-   * @param {Chicken} [neighbor] - nächstes Huhn rechts davon
-   * @param {Cactus[]} cacti - Kakteen des Levels
-   * @returns {{neighbor: Chicken, chickenGap: number, cactus: Object|null, cactusGap: number}} nächstes Huhn und nächster Kaktus mit Abstand
+   * Measures the gap to the right.
+   * @param {Chicken} chicken - The chicken.
+   * @param {Chicken} [neighbor] - The next chicken on the right.
+   * @param {Cactus[]} cacti - The cacti of the level.
+   * @returns {{neighbor: Chicken, chickenGap: number, cactus: Object|null, cactusGap: number}} The next chicken and
+   * the next cactus with their gaps.
    */
   static lookRight(chicken, neighbor, cacti) {
     const chickenGap = neighbor ? neighbor.getHitboxLeft() - chicken.getHitboxRight() : Infinity;
@@ -79,9 +81,10 @@ class ChickenQueue {
 
 
   /**
-   * Ein Kaktus zählt wie ein Huhn im Weg, nur mit mehr Abstand: so stehen Hühner davor nie zu nah zum Absprung.
-   * @param {{cactus: Cactus, gap: number}|null} found - Ergebnis von Cactus.findLeft/findRight
-   * @returns {number} Luft wie zu einem Huhn (Infinity ohne Kaktus)
+   * Treats a cactus like a chicken in the way, but with a larger distance, so that chickens always have enough space
+   * to jump.
+   * @param {{cactus: Cactus, gap: number}|null} found - The result of Cactus.findLeft or Cactus.findRight.
+   * @returns {number} The gap as if it were a chicken (Infinity without a cactus).
    */
   static toCactusGap(found) {
     return found ? found.gap - (CHICKEN_CACTUS_LEAP_GAP - CHICKEN_FOLLOW_GAP) : Infinity;
@@ -89,11 +92,11 @@ class ChickenQueue {
 
 
   /**
-   * Lässt ein wartendes Huhn über das Hindernis springen. Während der Schonfrist springt es nicht in Pepes Richtung.
-   * @param {Chicken} chicken - das Huhn
-   * @param {Object} ahead - nächstes Huhn und nächster Kaktus in Laufrichtung
-   * @param {Chicken[]} walkers - alle Boden-Hühner
-   * @param {Cactus[]} cacti - Kakteen des Levels
+   * Lets a waiting chicken jump over the obstacle. During the grace period it does not jump towards Pepe.
+   * @param {Chicken} chicken - The chicken.
+   * @param {Object} ahead - The next chicken and the next cactus in walking direction.
+   * @param {Chicken[]} walkers - All ground chickens.
+   * @param {Cactus[]} cacti - The cacti of the level.
    */
   static react(chicken, ahead, walkers, cacti) {
     const isStuck = chicken.isQueued && !chicken.isPatrolling && !chicken.isTakingHit;

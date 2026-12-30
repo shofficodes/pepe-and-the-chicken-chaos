@@ -1,9 +1,9 @@
 /**
- * misst die Bilder pro Sekunde der ganzen Seite (Menü und Spiel) und zeigt sie oben rechts an
- * sichtbar nur mit der Option "FPS anzeigen" (menu.js, applySettings)
+ * Measures the frames per second of the whole page (menu and game) and shows them in the top right corner. It is only
+ * visible with the option "Show FPS" (options.js, applySettings).
  */
 
-/** ms, so oft wird der angezeigte Wert erneuert */
+/** The displayed value is updated every x ms. */
 const FPS_UPDATE_INTERVAL = 500;
 
 let fpsFrameCount = 0;
@@ -12,8 +12,8 @@ let fpsLastUpdate = performance.now();
 
 
 /**
- * Zählt ein Bild und erneuert alle FPS_UPDATE_INTERVAL ms die Anzeige.
- * @param {number} now - Zeitstempel des Bildes in ms
+ * Counts a frame and updates the display every FPS_UPDATE_INTERVAL ms.
+ * @param {number} now - The timestamp of the frame in ms.
  */
 function updateFpsCounter(now) {
   fpsFrameCount++;

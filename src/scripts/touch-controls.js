@@ -1,18 +1,16 @@
 /**
- * Touch-Steuerung: die Buttons in der Leiste unter dem Spielfeld (index.html, #touchControls)
- * setzen dieselben Werte im keyboard-Objekt wie die Tastatur (data-key = Name im keyboard, siehe KEY_MAP in script.js)
+ * Touch controls: the buttons in the bar below the playing field (index.html, #touchControls) set the same values in
+ * the keyboard object as the keyboard (data-key = name in the keyboard, see KEY_MAP in script.js).
  */
 
-/** Diese Buttons lösen einmal etwas aus, statt eine Taste gedrückt zu halten (Schlüssel = data-key) */
+/** These buttons trigger something once instead of holding a key (key = data-key). */
 const TOUCH_ACTIONS = {
   pause: () => canTogglePause() && togglePause(),
   mute: toggleMute
 };
 
 
-/**
- * Hängt an jeden Touch-Button die Touch-Events und schaltet das Kontextmenü (langes Drücken) ab.
- */
+/** Adds the touch events to every touch button and disables the context menu (long press). */
 function initTouchControls() {
   for (const button of document.querySelectorAll('#touchControls .touchButton')) {
     button.addEventListener('touchstart', event => pressTouchButton(event, button), { passive: false });
@@ -24,9 +22,9 @@ function initTouchControls() {
 
 
 /**
- * Finger auf dem Button: Taste gedrückt halten bzw. Pause oder Ton umschalten.
- * @param {TouchEvent} event - die Berührung
- * @param {HTMLButtonElement} button - der Touch-Button
+ * Handles a finger on the button: holds the key or toggles the pause or the sound.
+ * @param {TouchEvent} event - The touch event.
+ * @param {HTMLButtonElement} button - The touch button.
  */
 function pressTouchButton(event, button) {
   event.preventDefault();
@@ -42,9 +40,9 @@ function pressTouchButton(event, button) {
 
 
 /**
- * Finger losgelassen (oder vom System abgebrochen): Taste wieder loslassen.
- * @param {TouchEvent} event - die Berührung
- * @param {HTMLButtonElement} button - der Touch-Button
+ * Handles a released finger (or a touch canceled by the system): releases the key.
+ * @param {TouchEvent} event - The touch event.
+ * @param {HTMLButtonElement} button - The touch button.
  */
 function releaseTouchButton(event, button) {
   event.preventDefault();

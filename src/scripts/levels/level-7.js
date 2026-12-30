@@ -1,15 +1,16 @@
 /**
- * Kapitel 2, Level 7: Die Hügel, Sonnenuntergang, Herbstbäume
- * Standardregeln stehen in level-config.js; hier optional überschreibbar: segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures
+ * Chapter 2, level 7: the hills, sunset, autumn trees.
+ * The default rules are defined in level-config.js, a level can override:
+ * segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures, cacti
  */
 const LEVEL7_CONFIG = {
-  /** Schlüssel für gespeicherte Coins und Fortschritt */
+  /** Key for the saved coins and the progress. */
   id: 'level7',
   backgroundFolder: 'assets/pixart/imgs/backgrounds/level7',
-  /** Levellänge in Hintergrund-Abschnitten */
+  /** Level length in background segments. */
   segments: 6,
   chickens: 14,
   chicks: 4,
-  /** Tempo-Faktor für Chickens und Küken */
+  /** Speed factor for chickens and chicks. */
   speed: 1.2
 };

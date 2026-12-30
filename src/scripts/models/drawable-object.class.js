@@ -1,4 +1,4 @@
-/** Basis für alles, was auf das Canvas gezeichnet wird. */
+/** Base class for everything that is drawn on the canvas. */
 class DrawableObject {
   positionX = 50;
   positionY = 350;
@@ -10,8 +10,8 @@ class DrawableObject {
 
 
   /**
-   * Setzt das aktuelle Bild im gewählten Grafikstil.
-   * @param {string} path - Pfad wie im Code (assets/pixart/...)
+   * Sets the current image in the selected texture style.
+   * @param {string} path - The path as in the code (assets/pixart/...).
    */
   loadImage(path) {
     this.img = new Image();
@@ -20,8 +20,8 @@ class DrawableObject {
 
 
   /**
-   * Lädt mehrere Bilder in den imageCache. Der Schlüssel bleibt der Pfad aus dem Code, auch bei anderen Grafikstilen.
-   * @param {string[]} paths - Pfade wie im Code (assets/pixart/...)
+   * Loads several images into the imageCache. The key is always the path from the code, even in other texture styles.
+   * @param {string[]} paths - The paths as in the code (assets/pixart/...).
    */
   loadImages(paths) {
     for (const path of paths) {
@@ -33,8 +33,8 @@ class DrawableObject {
 
 
   /**
-   * So weit wird das Bild unter positionY gezeichnet.
-   * @returns {number} Abstand in px, normalerweise 0
+   * Returns how far the image is drawn below positionY.
+   * @returns {number} The distance in px, usually 0.
    */
   getImageDrop() {
     return 0;
@@ -42,8 +42,8 @@ class DrawableObject {
 
 
   /**
-   * Zeichnet die Hitbox als blauen Rahmen (Option "Hitboxen anzeigen").
-   * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
+   * Draws the hitbox as a blue frame (option "Show hitboxes").
+   * @param {CanvasRenderingContext2D} ctx - The canvas context.
    */
   drawFrame(ctx) {
     if (!areHitboxesVisible || !this.hasVisibleHitbox()) return;
@@ -58,8 +58,8 @@ class DrawableObject {
 
 
   /**
-   * Prüft, ob für dieses Objekt eine Hitbox angezeigt wird.
-   * @returns {boolean} true für Character, Hühner, Küken, Endboss und Kakteen
+   * Checks whether a hitbox is shown for this object.
+   * @returns {boolean} True for the character, chickens, chicks, the endboss and cacti.
    */
   hasVisibleHitbox() {
     return [Character, Chicken, Chick, Endboss, Cactus].some(type => this instanceof type);

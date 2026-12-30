@@ -1,6 +1,6 @@
 /* ---------- Shop ---------- */
 
-/* Shop */
+/* shop */
 .shopHeader {
   display: flex;
   align-items: center;
@@ -68,7 +68,7 @@
   border: 4px solid var(--colorOutline);
 }
 
-/* fünf Artikel (Skins in Pixart): etwas schmalere Karten, damit alle in die Spielfläche passen */
+/* five items (skins in Pixart): slightly narrower cards, so that all of them fit into the playing field */
 .shopItems:has(.shopItem:nth-child(5)) {
   gap: 8px;
 }
@@ -119,7 +119,7 @@
   font-size: 24px;
 }
 
-/* gesperrt bis genug MasterCoins gesammelt sind, gleiche Größe wie der Kauf-Button */
+/* locked until enough MasterCoins are collected, same size as the buy button */
 .shopLocked {
   display: flex;
   align-items: center;
@@ -147,7 +147,7 @@
   height: 13px;
 }
 
-/* ploppt auf, bleibt kurz stehen und blendet nach 3 Sekunden aus */
+/* pops up, stays for a moment and fades out after 3 seconds */
 .shopUnlocked {
   color: #8fe07a;
   animation: unlockedMessage 3s forwards;

@@ -1,15 +1,16 @@
 /**
- * Kapitel 1, Level 3: Wüste bei Nacht
- * Standardregeln stehen in level-config.js; hier optional überschreibbar: segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures
+ * Chapter 1, level 3: desert at night.
+ * The default rules are defined in level-config.js, a level can override:
+ * segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures, cacti
  */
 const LEVEL3_CONFIG = {
-  /** Schlüssel für gespeicherte Coins und Fortschritt */
+  /** Key for the saved coins and the progress. */
   id: 'level3',
   backgroundFolder: 'assets/pixart/imgs/backgrounds/level3',
-  /** Levellänge in Hintergrund-Abschnitten */
+  /** Level length in background segments. */
   segments: 5,
   chickens: 9,
   chicks: 2,
-  /** Tempo-Faktor für Chickens und Küken */
+  /** Speed factor for chickens and chicks. */
   speed: 1.0
 };

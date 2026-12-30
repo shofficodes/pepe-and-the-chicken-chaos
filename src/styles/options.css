@@ -1,6 +1,6 @@
-/* ---------- Optionen ---------- */
+/* ---------- Options ---------- */
 
-/* Optionen */
+/* options */
 .optionsList {
   display: flex;
   flex-direction: column;
@@ -34,7 +34,7 @@
   cursor: pointer;
 }
 
-/* die ganze Zeile schaltet den Haken um (label), also auch dort die Hand zeigen */
+/* the whole row toggles the check mark (label), so it also shows the pointer */
 .optionRow:has(.toggle) {
   cursor: pointer;
 }
@@ -53,7 +53,7 @@
   background-color: #b03030;
 }
 
-/* nur im Cartoon-Optionsmenü sichtbar (Icons, Prozentanzeige) */
+/* only visible in the cartoon options menu (icons, percentage) */
 .optionIcon,
 .rangeValue {
   display: none;

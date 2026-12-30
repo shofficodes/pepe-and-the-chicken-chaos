@@ -1,24 +1,27 @@
 /**
- * Grafikstil (Option "Grafikstil"): jeder Stil hat unter assets/<stil>/ dieselben Dateinamen.
- * Im Code stehen alle Pfade als assets/pixart/..., beim Laden wird der Ordner gegen den gewählten Stil getauscht.
+ * Texture style (option of the same name): every style has the same file names in assets/<style>/. All paths in the
+ * code are written as assets/pixart/..., the folder is replaced by the selected style when loading.
  */
 const TEXTURE_STYLES = ['pixart', 'cartoon', 'el_pollo_loco', 'sharkie'];
 const DEFAULT_TEXTURE_STYLE = 'cartoon';
 const TEXTURE_PATH_PREFIX = 'assets/pixart/';
 
-/** Diese Stile haben die Hintergründe pro Kapitel statt pro Level (Ordner in Kapitel-Reihenfolge) */
+/** These styles have one background per chapter instead of per level (folders in the order of the chapters). */
 const CHAPTER_BACKGROUND_FOLDERS = {
   el_pollo_loco: ['desert', 'hills', 'moon'],
   sharkie: ['reef', 'cave', 'deep']
 };
 const LEVELS_PER_CHAPTER = 4;
 
-/** Sharkie hat eigene Plattform-Ordner je Kapitel, im Code heißen sie desert, hills, moon (PLATFORM_STYLES) */
+/**
+ * Sharkie has its own platform folders per chapter, in the code they are called desert, hills, moon
+ * (PLATFORM_STYLES).
+ */
 const PLATFORM_FOLDERS = {
   sharkie: { desert: 'reef', hills: 'cave', moon: 'deep' }
 };
 
-/** Diese Bilder fehlen in den DA-Stilen, dafür wird das Pixart-Bild genommen */
+/** These images are missing in the other styles, the Pixart image is used instead. */
 const MISSING_UI_FILES = [
   'imgs/ui/flags/de.png',
   'imgs/ui/flags/us.png',
@@ -27,10 +30,10 @@ const MISSING_UI_FILES = [
 ];
 const PIXART_FALLBACKS = { el_pollo_loco: MISSING_UI_FILES, sharkie: MISSING_UI_FILES };
 
-/** In diesen Stilen wird die Spielfigur größer gezeichnet, die Hitbox wächst mit (Füße bleiben auf der Bodenlinie) */
+/** The character is drawn larger in these styles, the hitbox grows with it (the feet stay on the ground line). */
 const CHARACTER_SCALES = { el_pollo_loco: 1.5, sharkie: 1.4 };
 
-/** Manche DA-Hintergründe passen nur abwechselnd aneinander: jeder zweite Abschnitt nimmt die zweite Hälfte aus layers_2/ */
+/** Some backgrounds only fit together alternately: every second segment uses the second half from layers_2/. */
 const ALTERNATE_LAYERS = {
   'assets/el_pollo_loco/imgs/backgrounds/desert/layers/': [
     '2_mountains_far.png',
@@ -55,8 +58,9 @@ let currentTextureStyle = DEFAULT_TEXTURE_STYLE;
 
 
 /**
- * @param {string} path - Pfad wie im Code (assets/pixart/...)
- * @returns {string} derselbe Pfad im gewählten Stil
+ * Replaces the style folder of a path with the selected texture style.
+ * @param {string} path - The path as in the code (assets/pixart/...).
+ * @returns {string} The same path in the selected style.
  */
 function styledAsset(path) {
   if (typeof path !== 'string' || !path.startsWith(TEXTURE_PATH_PREFIX)) return path;
@@ -67,8 +71,10 @@ function styledAsset(path) {
 
 
 /**
- * @param {string} file - Pfad ab dem Stil-Ordner, z. B. imgs/backgrounds/level6/layers/1_sky.png
- * @returns {string} derselbe Pfad mit Kapitel-Ordner, z. B. imgs/backgrounds/hills/layers/1_sky.png (unverändert bei Stilen mit Level-Ordnern)
+ * Replaces the level folder of a background with the folder of its chapter.
+ * @param {string} file - The path from the style folder on, e.g. imgs/backgrounds/level6/layers/1_sky.png.
+ * @returns {string} The same path with the chapter folder, e.g. imgs/backgrounds/hills/layers/1_sky.png (unchanged
+ * for styles with level folders).
  */
 function toChapterBackground(file) {
   const folders = CHAPTER_BACKGROUND_FOLDERS[currentTextureStyle];
@@ -81,8 +87,9 @@ function toChapterBackground(file) {
 
 
 /**
- * @param {string} file - Pfad ab dem Stil-Ordner, z. B. imgs/platforms/desert/left.png
- * @returns {string} derselbe Pfad mit dem Plattform-Ordner des Stils, z. B. imgs/platforms/reef/left.png
+ * Replaces the platform folder for styles with their own folders.
+ * @param {string} file - The path from the style folder on, e.g. imgs/platforms/desert/left.png.
+ * @returns {string} The same path with the platform folder of the style, e.g. imgs/platforms/reef/left.png.
  */
 function toPlatformFolder(file) {
   const folders = PLATFORM_FOLDERS[currentTextureStyle];
@@ -92,9 +99,10 @@ function toPlatformFolder(file) {
 
 
 /**
- * @param {string} path - Character-Pfad wie im Code (assets/pixart/imgs/character/walk/walk_1.png)
- * @param {object} character - Eintrag aus SHOP_CHARACTERS
- * @returns {string} derselbe Pfad im Ordner des Skins, z. B. .../character/rosa/walk/walk_1.png (Pepe: unverändert)
+ * Returns the path of a character image for a skin.
+ * @param {string} path - The character path as in the code (assets/pixart/imgs/character/walk/walk_1.png).
+ * @param {object} character - The entry from SHOP_CHARACTERS.
+ * @returns {string} The same path in the folder of the skin, e.g. .../character/rosa/walk/walk_1.png (unchanged for Pepe).
  */
 function skinAsset(path, character) {
   const folder = character.skins?.[currentTextureStyle];
@@ -103,7 +111,8 @@ function skinAsset(path, character) {
 
 
 /**
- * @returns {number} Größenfaktor für Pepe im gewählten Stil (1 = normal)
+ * Returns how much larger the character is drawn.
+ * @returns {number} The size factor for Pepe in the selected style (1 = normal).
  */
 function getCharacterScale() {
   return CHARACTER_SCALES[currentTextureStyle] || 1;
@@ -111,10 +120,11 @@ function getCharacterScale() {
 
 
 /**
- * Hintergrund-Ebene für einen Abschnitt: wo nötig (ALTERNATE_LAYERS) in jedem zweiten Abschnitt die zweite Hälfte.
- * @param {string} path - Pfad wie im Code (assets/pixart/...)
- * @param {number} segment - Nummer des Abschnitts (darf negativ sein)
- * @returns {string} Pfad im gewählten Stil
+ * Returns the background layer of a segment. Where necessary (ALTERNATE_LAYERS) every second segment uses the second
+ * half.
+ * @param {string} path - The path as in the code (assets/pixart/...).
+ * @param {number} segment - The number of the segment (can be negative).
+ * @returns {string} The path in the selected style.
  */
 function styledBackgroundLayer(path, segment) {
   const styled = styledAsset(path);
@@ -127,9 +137,9 @@ function styledBackgroundLayer(path, segment) {
 
 
 /**
- * Merkt sich den Stil und tauscht alle Bilder im HTML aus. Bilder im Spiel werden beim nächsten Levelstart neu geladen,
- * den Shop zeichnet renderTexts() neu (seine Skins gibt es nicht in jedem Stil).
- * @param {string} style - pixart | cartoon | el_pollo_loco | sharkie
+ * Stores the style and replaces all images in the HTML. Images in the game are loaded again with the next level
+ * start, the shop is rendered by renderTexts() (its skins do not exist in every style).
+ * @param {string} style - pixart | cartoon | el_pollo_loco | sharkie.
  */
 function applyTextureStyle(style) {
   currentTextureStyle = TEXTURE_STYLES.includes(style) ? style : DEFAULT_TEXTURE_STYLE;
@@ -142,8 +152,9 @@ function applyTextureStyle(style) {
 
 
 /**
- * @param {string} path - Bildpfad in irgendeinem Stil (auch schon getauschte Pfade aus den Menü-Templates)
- * @returns {string|null} derselbe Pfad unter assets/pixart/, null wenn es kein Stil-Asset ist
+ * Converts an image path of any style back to the Pixart path.
+ * @param {string} path - The image path in any style (also paths from the menu templates that are already replaced).
+ * @returns {string|null} The same path in assets/pixart/, null if it is not a style asset.
  */
 function toPixartPath(path) {
   const match = path && path.match(/^assets\/([^/]+)\/(.*)$/);
@@ -153,9 +164,8 @@ function toPixartPath(path) {
 
 
 /**
- * Setzt Grafikstil und Sprache aus dem Speicher sofort beim Laden der Seite am html-Element,
- * noch bevor etwas gezeichnet wird. Sonst zeigt die Seite kurz das Pixart-Menü (dunkler Hintergrund),
- * bis initMenu() bzw. initImprint() nach dem Laden aller Bilder läuft.
+ * Sets the saved texture style and language on the html element right when the page is loaded, before anything is
+ * drawn. Otherwise the page shows the Pixart menu for a moment until initMenu() or initImprint() runs.
  */
 function applyStoredStyleEarly() {
   const style = loadSettings().textureStyle;
@@ -165,10 +175,10 @@ function applyStoredStyleEarly() {
 
 
 /**
- * Der Übergang zwischen Spiel und Impressum (@view-transition in base.css) wird vom Browser abgebrochen,
- * wenn sich dabei die Fenstergröße ändert (Handy). Die Seite wechselt trotzdem, nur ohne Überblendung:
- * Der Abbruch soll deshalb keinen Fehler in der Konsole auslösen.
- * @param {PageRevealEvent|PageSwapEvent} event - Ereignis beim Anzeigen oder Verlassen der Seite
+ * Ignores a skipped page transition. The browser cancels the transition between game and imprint (@view-transition in
+ * base.css) if the window size changes meanwhile (phones). The page still changes, so this should not cause an error
+ * in the console.
+ * @param {PageRevealEvent|PageSwapEvent} event - The event when the page is shown or left.
  */
 function ignoreSkippedTransition(event) {
   event.viewTransition?.ready.catch(() => {});

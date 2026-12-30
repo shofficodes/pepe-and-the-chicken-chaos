@@ -1,5 +1,5 @@
-/* ---------- Cartoon: Levelauswahl ---------- */
-/* cqw = Prozent der Bühnenbreite, die Bühne ist wie im Hauptmenü immer 3:2 */
+/* ---------- Cartoon: level menu ---------- */
+/* cqw = percent of the stage width, the stage is always 3:2 as in the main menu */
 
 html[data-texture="cartoon"] .menu:is([data-screen="levelMenu"], [data-screen="optionsMenu"], [data-screen="shopMenu"]) .languageSwitch {
   top: calc((100cqh - var(--stageHeight)) / 2 + var(--stageHeight) * 0.03);
@@ -28,7 +28,7 @@ html[data-texture="cartoon"] .shopMenu * {
   box-sizing: border-box;
 }
 
-/* Überschrift steckt im Bild, Text bleibt für Screenreader */
+/* the title is part of the image, the text stays for screen readers */
 html[data-texture="cartoon"] .levelMenu .menuSubtitle {
   width: 30%;
   height: 10cqw;
@@ -191,7 +191,7 @@ html[data-texture="cartoon"] .shopMenu .backButton {
   transition: transform 0.16s, filter 0.16s;
 }
 
-/* ---------- Media Queries ---------- */
+/* ---------- Media queries ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html[data-texture="cartoon"] .levelMenu .levelButton,

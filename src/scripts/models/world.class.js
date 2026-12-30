@@ -1,9 +1,9 @@
-/** Spielwelt: prüft in jedem Schritt Treffer, Schaden und Sieg. */
+/** Represents the game world and checks hits, damage and the win in every step. */
 class World extends WorldItems {
   /**
-   * Baut die Spielwelt auf und startet Zeichnen und Prüfungen.
-   * @param {HTMLCanvasElement} canvas - Zeichenfläche des Spiels
-   * @param {Keyboard} keyboard - gedrückte Tasten
+   * Builds the game world and starts the drawing and the checks.
+   * @param {HTMLCanvasElement} canvas - The canvas of the game.
+   * @param {Keyboard} keyboard - The pressed keys.
    */
   constructor(canvas, keyboard) {
     super();
@@ -21,13 +21,13 @@ class World extends WorldItems {
   }
 
 
-  /** Startet das Intervall, das alle Spielregeln prüft. */
+  /** Starts the interval that checks all game rules. */
   startGameLoop() {
     setStoppableInterval(() => this.update(), FRAME_INTERVAL);
   }
 
 
-  /** Ein Spielschritt: Eingabe, Gegenstände, Kämpfe, danach Nachschub und Sieg prüfen. */
+  /** Runs one game step: input, items and fights, then new chilis and the win. */
   update() {
     this.updateSpawnGrace();
     this.handleThrowInput();
@@ -39,7 +39,7 @@ class World extends WorldItems {
   }
 
 
-  /** Prüft alle Treffer und entfernt besiegte Gegner. */
+  /** Checks all hits and removes defeated enemies. */
   updateFights() {
     this.checkChiliHits();
     this.checkEggHits();
@@ -49,7 +49,7 @@ class World extends WorldItems {
   }
 
 
-  /** Schonfrist nach dem Spawn: läuft erst ab, wenn der Spieler zum ersten Mal nach links oder rechts läuft */
+  /** Updates the grace period after the spawn. It starts to run out when the player walks for the first time. */
   updateSpawnGrace() {
     if (this.keyboard.left || this.keyboard.right) this.hasStartedRunning = true;
     if (this.hasStartedRunning && this.graceFramesLeft > 0) this.graceFramesLeft--;
@@ -57,7 +57,8 @@ class World extends WorldItems {
 
 
   /**
-   * @returns {boolean} false während der Schonfrist: kein Gegner wirft, stürmt oder läuft auf Pepe zu
+   * Checks whether the grace period is over.
+   * @returns {boolean} False during the grace period: no enemy throws, charges or walks towards Pepe.
    */
   canEnemiesAttack() {
     return this.graceFramesLeft <= 0;
@@ -65,15 +66,15 @@ class World extends WorldItems {
 
 
   /**
-   * Nach dem Sieg liest die Welt nur noch eine leere Tastatur: kein Laufen, Springen oder Werfen mehr,
-   * die Welt selbst (Animationen, Wolken) läuft weiter.
+   * Replaces the keyboard with an empty one after the win. Pepe can no longer walk, jump or throw, but the world
+   * itself (animations, clouds) keeps running.
    */
   disableControls() {
     this.keyboard = new Keyboard();
   }
 
 
-  /** Prüft, ob der Endboss besiegt ist, und beendet dann das Level. */
+  /** Checks whether the endboss is defeated and ends the level. */
   checkWin() {
     const isBossLeft = this.level.enemies.some(enemy => enemy instanceof Endboss);
     if (isBossLeft || this.isWon || this.character.isDead()) return;
@@ -85,7 +86,7 @@ class World extends WorldItems {
   }
 
 
-  /** Speichert das geschaffte Level, seine Coins und den MasterCoin. */
+  /** Saves the completed level, its coins and the MasterCoin. */
   saveProgress() {
     saveLevelCompleted(this.level.id);
     saveCoins(this.level.id, this.character.coins);
@@ -93,9 +94,7 @@ class World extends WorldItems {
   }
 
 
-  /**
-   * Fliegende Eier, die den Character treffen, zerplatzen und machen Schaden. Fertige Eier werden entfernt.
-   */
+  /** Lets flying eggs burst when they hit the character and removes finished eggs. */
   checkEggHits() {
     for (const egg of this.eggs) {
       if (egg.hits(this.character)) {
@@ -107,7 +106,7 @@ class World extends WorldItems {
   }
 
 
-  /** Prüft alle geworfenen Chilis auf Treffer. */
+  /** Checks all thrown chilis for hits. */
   checkChiliHits() {
     for (const chili of this.thrownObjects) {
       for (const enemy of this.level.enemies) {
@@ -119,15 +118,15 @@ class World extends WorldItems {
   }
 
 
-  /** Entfernt besiegte Gegner und solche, die aus dem Level gelaufen sind. */
+  /** Removes defeated enemies and those that have left the level. */
   removeInactiveEnemies() {
     this.level.enemies = this.level.enemies.filter(enemy => !enemy.isDead() && !enemy.hasLeftLevel());
   }
 
 
   /**
-   * Gegner, auf die der Character von oben fällt, werden getroffen (Küken: sofort besiegt, Huhn: 2 Sprünge)
-   * Kettensprünge: nach jedem Treffer prallt der Character ab und kann direkt auf den nächsten (oder denselben) Gegner fallen
+   * Checks whether the character falls onto an enemy (chick: defeated immediately, chicken: 2 stomps). He bounces off
+   * after every hit and can land directly on the next or the same enemy.
    */
   checkStomps() {
     if (this.character.isDead() || this.character.isRecoveringFromHit()) return;
@@ -139,7 +138,7 @@ class World extends WorldItems {
   }
 
 
-  /** Kaktus berührt: Schaden und Rückstoß, danach ist Pepe kurz geschützt (sonst träfe ihn derselbe Kaktus mehrmals) */
+  /** Checks whether Pepe touches a cactus: damage and knockback, then a short protection against the same cactus. */
   checkCactusHits() {
     if (this.isWon || this.character.isDead() || this.character.isHurt()) return;
     const cactus = this.level.obstacles.find(obstacle => this.character.isColliding(obstacle));
@@ -148,16 +147,16 @@ class World extends WorldItems {
 
 
   /**
-   * Gegner verletzen nicht, wenn sie gerade getroffen/besiegt werden oder der Character auf sie fällt.
-   * @param {MovableObjects} enemy - der Gegner
-   * @returns {boolean} true, wenn der Gegner nicht verletzt
+   * Checks whether an enemy is harmless, because it was just hit or defeated or the character falls onto it.
+   * @param {MovableObjects} enemy - The enemy.
+   * @returns {boolean} True if the enemy does not hurt.
    */
   isHarmless(enemy) {
     return enemy.isHarmless() || enemy.canBeStompedBy(this.character);
   }
 
 
-  /** Prüft regelmäßig, ob ein Gegner Pepe berührt und verletzt. */
+  /** Checks regularly whether an enemy touches and hurts Pepe. */
   checkCollisions() {
     setStoppableInterval(() => {
       for (const enemy of this.level.enemies) {
@@ -170,9 +169,9 @@ class World extends WorldItems {
 
 
   /**
-   * Fügt dem Character Schaden zu und aktualisiert die Lebensanzeige.
-   * @param {number} damage - abgezogene Lebenspunkte (Standard wie bei Gegnerkontakt)
-   * @param {MovableObjects} [source] - Verursacher, von ihm weg wird Pepe zurückgestoßen
+   * Damages the character and updates the health bar.
+   * @param {number} damage - The hp to remove (default as for contact with an enemy).
+   * @param {MovableObjects} [source] - The source from which Pepe is pushed away.
    */
   hurtCharacter(damage = CONTACT_DAMAGE, source) {
     if (this.isWon || this.character.isDead()) return;
@@ -185,7 +184,7 @@ class World extends WorldItems {
   }
 
 
-  /** Spielt nach einem Treffer den passenden Sound, beim Tod enden auch Musik und Schnarchen. */
+  /** Plays the matching sound after a hit. When Pepe dies, the music and the snoring stop as well. */
   playHurtSound() {
     if (this.character.isDead()) {
       soundManager.stop('music');
@@ -198,8 +197,9 @@ class World extends WorldItems {
 
 
   /**
-   * @param {MovableObjects} object - Gegner, Ei usw.
-   * @returns {number} Mitte der Hitbox (die Bilder haben teils leere Ränder)
+   * Returns the horizontal center of a hitbox.
+   * @param {MovableObjects} object - The enemy, egg etc.
+   * @returns {number} The center of the hitbox (some images have empty margins).
    */
   getHitboxCenterX(object) {
     const left = object.positionX + object.offset.left;
@@ -208,7 +208,7 @@ class World extends WorldItems {
   }
 
 
-  /** Gibt dem Character und allen Gegnern, die ihn kennen müssen, Zugriff auf die Welt. */
+  /** Gives the character and all enemies that have to know him access to the world. */
   setWorld() {
     this.character.world = this;
     for (const enemy of this.level.enemies) {

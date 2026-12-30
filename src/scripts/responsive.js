@@ -1,30 +1,30 @@
-/** auf großen Bildschirmen höchstens doppelt so groß */
+/** At most twice as large on big screens. */
 const MAX_GAME_SCALE = 2;
 
-/** kleiner wird das Spiel nie */
+/** The game never gets smaller than this. */
 const MIN_GAME_SCALE = 0.1;
 
-/** Mindestabstand zum Fensterrand */
+/** Minimum distance to the window edge. */
 const SCREEN_PADDING = 16;
 
-/** breitester Canvas auf Touch-Geräten (2,25 : 1), man sieht dann mehr vom Level */
+/** Widest canvas on touch devices (2.25 : 1), more of the level is visible then. */
 const MAX_GAME_WIDTH = 1080;
 
-/** Leiste mit Touch-Buttons unter dem Canvas (nur Touch-Geräte, siehe style.css) */
+/** Bar with touch buttons below the canvas (touch devices only, see controls.css). */
 const TOUCH_BAR_HEIGHT = 88;
 
-/** Option "Auflösung": so viele echte Pixel pro Spiel-Pixel zeichnet der Canvas */
+/** Option "Resolution": the canvas draws this many real pixels per game pixel. */
 const RENDER_SCALES = [1, 2, 3, 4];
 
 const DEFAULT_RENDER_SCALE = 3;
 
-/** die Spiellogik bleibt in Spiel-Pixeln (720 x 480), nur die Zeichenfläche wird größer */
+/** The game logic always uses game pixels (720 x 480), only the drawing area gets larger. */
 let renderScale = DEFAULT_RENDER_SCALE;
 
 
 /**
- * Stellt die Auflösung der Zeichenfläche um (wirkt sofort, auch im laufenden Spiel).
- * @param {number} scale - Eintrag aus RENDER_SCALES
+ * Changes the resolution of the drawing area (applies immediately, even in a running game).
+ * @param {number} scale - The entry from RENDER_SCALES.
  */
 function setRenderScale(scale) {
   renderScale = RENDER_SCALES.includes(Number(scale)) ? Number(scale) : DEFAULT_RENDER_SCALE;
@@ -33,9 +33,9 @@ function setRenderScale(scale) {
 
 
 /**
- * Liefert die Breite des Canvas ohne Auflösungsfaktor.
- * @param {HTMLCanvasElement} canvasElement - Zeichenfläche des Spiels
- * @returns {number} Breite des Canvas in Spiel-Pixeln (ohne Auflösungsfaktor)
+ * Returns the width of the canvas without the resolution factor.
+ * @param {HTMLCanvasElement} canvasElement - The canvas of the game.
+ * @returns {number} The width of the canvas in game pixels.
  */
 function getGameCanvasWidth(canvasElement) {
   return canvasElement.width / renderScale;
@@ -43,7 +43,7 @@ function getGameCanvasWidth(canvasElement) {
 
 
 /**
- * Prüft, ob das Gerät per Touch bedient wird (gleiche Bedingung wie die Media Query in style.css).
+ * Checks whether the device is used by touch (same condition as the media query in the CSS).
  * @returns {boolean}
  */
 function isTouchDevice() {
@@ -52,7 +52,7 @@ function isTouchDevice() {
 
 
 /**
- * Prüft, ob die Touch-Leiste gerade angezeigt wird: Touch-Gerät und Menü geschlossen.
+ * Checks whether the touch bar is currently visible: touch device and closed menu.
  * @returns {boolean}
  */
 function isTouchBarVisible() {
@@ -61,7 +61,7 @@ function isTouchBarVisible() {
 
 
 /**
- * Höhe des ganzen Spiels in Spiel-Pixeln: Canvas plus Touch-Leiste, wenn sie sichtbar ist.
+ * Returns the height of the whole game in game pixels: canvas plus touch bar if it is visible.
  * @returns {number}
  */
 function getTotalGameHeight() {
@@ -69,7 +69,7 @@ function getTotalGameHeight() {
 }
 
 
-/** Passt die Größe des Spiels an das Fenster an. */
+/** Fits the size of the game to the window. */
 function fitGameToScreen() {
   const available = getAvailableSize();
   const totalHeight = getTotalGameHeight();
@@ -84,8 +84,9 @@ function fitGameToScreen() {
 
 
 /**
- * Berechnet den freien Platz im Fenster. Im Vollbild und auf Touch-Geräten füllt das Spiel den ganzen Bildschirm: kein Rand.
- * @returns {{width: number, height: number}} Breite und Höhe in px
+ * Calculates the free space in the window. In fullscreen mode and on touch devices the game fills the whole screen
+ * without a margin.
+ * @returns {{width: number, height: number}} The width and height in px.
  */
 function getAvailableSize() {
   const hasNoPadding = !!document.fullscreenElement || isTouchDevice();
@@ -98,10 +99,10 @@ function getAvailableSize() {
 
 
 /**
- * Berechnet, wie stark das Spiel vergrößert wird. Nur im Vollbild gibt es keine Obergrenze.
- * @param {{width: number, height: number}} available - freier Platz im Fenster
- * @param {number} totalHeight - Höhe des ganzen Spiels in Spiel-Pixeln
- * @returns {number} Größenfaktor
+ * Calculates how much the game is enlarged. There is only no upper limit in fullscreen mode.
+ * @param {{width: number, height: number}} available - The free space in the window.
+ * @param {number} totalHeight - The height of the whole game in game pixels.
+ * @returns {number} The size factor.
  */
 function getGameScale(available, totalHeight) {
   const maxScale = document.fullscreenElement ? Infinity : MAX_GAME_SCALE;
@@ -111,9 +112,9 @@ function getGameScale(available, totalHeight) {
 
 
 /**
- * Breite des Spiels in Spiel-Pixeln. Auf Touch-Geräten so breit wie der freie Platz (720 bis MAX_GAME_WIDTH),
- * sonst immer 720.
- * @param {number} freeWidth - verfügbare Breite in Spiel-Pixeln
+ * Calculates the width of the game in game pixels. On touch devices it is as wide as the free space (720 to
+ * MAX_GAME_WIDTH), otherwise always 720.
+ * @param {number} freeWidth - The available width in game pixels.
  * @returns {number}
  */
 function getGameWidth(freeWidth) {
@@ -123,9 +124,9 @@ function getGameWidth(freeWidth) {
 
 
 /**
- * Setzt die Breite von Canvas und Spielcontainer (Menüs, Dialoge und Touch-Leiste passen sich per CSS an).
- * Die Zeichenfläche wird nur bei einer Änderung gesetzt, weil das den Canvas leert.
- * @param {number} width - Breite in Spiel-Pixeln
+ * Sets the width of the canvas and the game container (menus, dialogs and the touch bar adjust via CSS). The drawing
+ * area is only set after a change, because this clears the canvas.
+ * @param {number} width - The width in game pixels.
  */
 function setGameWidth(width) {
   const canvasElement = document.getElementById('canvas');
@@ -142,10 +143,10 @@ function setGameWidth(width) {
 
 window.addEventListener('load', function () {
   fitGameToScreen();
-  /** erst ab hier: auf Handys ändert sich die Fenstergröße schon beim Laden, bevor es Menü und Canvas gibt */
+  /** Only from here on: on phones the window size already changes while loading, before the menu and the canvas exist. */
   window.addEventListener('resize', fitGameToScreen);
   window.addEventListener('orientationchange', fitGameToScreen);
-  /** Menü auf/zu blendet die Touch-Leiste ein oder aus, dann muss neu skaliert werden */
+  /** Opening and closing the menu toggles the touch bar, then the game has to be scaled again. */
   new MutationObserver(fitGameToScreen).observe(document.getElementById('menu'), {
     attributes: true,
     attributeFilter: ['class']
@@ -154,8 +155,8 @@ window.addEventListener('load', function () {
 
 
 /**
- * Schaltet den Vollbildmodus für die ganze Seite ein oder aus (Schalter im Optionsmenü).
- * @param {boolean} isEnabled - true = Vollbild an
+ * Turns the fullscreen mode of the whole page on or off (toggle in the options menu).
+ * @param {boolean} isEnabled - True = fullscreen on.
  */
 function setFullscreen(isEnabled) {
   if (isEnabled && !document.fullscreenElement) {
@@ -166,7 +167,7 @@ function setFullscreen(isEnabled) {
 }
 
 
-/** Zeigt im Schalter immer den echten Zustand, auch wenn Vollbild per Esc, F11 oder vom Browser beendet wird. */
+/** Syncs the toggle with the real state, even if fullscreen is ended with Escape, F11 or by the browser. */
 function syncFullscreenToggle() {
   document.getElementById('fullscreenToggle').checked = !!document.fullscreenElement;
 }

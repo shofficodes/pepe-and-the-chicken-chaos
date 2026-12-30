@@ -1,11 +1,11 @@
-/** nur im Grafikstil Cartoon */
+/** Only in the cartoon style. */
 const SHOP_MENU_ASSETS = 'assets/cartoon/imgs/ui/shop_menu/';
 
 
 /**
- * Karte eines Shop-Gegenstands mit Bild, Name und Button.
- * @param {Object} item - Eintrag aus SHOP_CHARACTERS oder SHOP_WEAPONS
- * @returns {string} HTML
+ * Creates the card of a shop item with image, name and button.
+ * @param {Object} item - The entry from SHOP_CHARACTERS or SHOP_WEAPONS.
+ * @returns {string} The HTML.
  */
 function shopItemTemplate(item) {
   const name = getItemName(item);
@@ -19,10 +19,11 @@ function shopItemTemplate(item) {
 
 
 /**
- * Cartoon: eigenes Bild (cartoonArt) oder Skin vor der Wüsten-Kulisse der Karte, sonst: Spielgrafik (Skin bzw. Waffe mit Farbfilter)
- * @param {Object} item - Eintrag aus SHOP_CHARACTERS oder SHOP_WEAPONS
- * @param {string} name - angezeigter Name
- * @returns {string} HTML
+ * Creates the image of a shop item. Cartoon: own image (cartoonArt) or skin in front of the desert scene, otherwise
+ * the game graphic (skin or weapon with a color filter).
+ * @param {Object} item - The entry from SHOP_CHARACTERS or SHOP_WEAPONS.
+ * @param {string} name - The displayed name.
+ * @returns {string} The HTML.
  */
 function shopItemImageTemplate(item, name) {
   const skinImg = styledAsset(skinAsset(item.img, item));
@@ -38,9 +39,10 @@ function shopItemImageTemplate(item, name) {
 
 
 /**
- * Unterer Teil einer Shop-Karte: Zustand eigener Gegenstände, Fortschritt bei zu wenig MasterCoins, sonst der Kauf-Button.
- * @param {Object} item - Eintrag aus SHOP_CHARACTERS oder SHOP_WEAPONS
- * @returns {string} HTML
+ * Creates the lower part of a shop card: state of owned items, progress if MasterCoins are missing, otherwise the buy
+ * button.
+ * @param {Object} item - The entry from SHOP_CHARACTERS or SHOP_WEAPONS.
+ * @returns {string} The HTML.
  */
 function shopActionTemplate(item) {
   if (isItemOwned(item)) return shopOwnedTemplate(item);
@@ -50,9 +52,9 @@ function shopActionTemplate(item) {
 
 
 /**
- * Ausgerüstet, gerade gekauft (kurz "Freigeschaltet") oder Auswählen-Button.
- * @param {Object} item - ein freigeschalteter Gegenstand
- * @returns {string} HTML
+ * Creates the state of an owned item: equipped, just purchased ("Unlocked" for a moment) or the select button.
+ * @param {Object} item - The unlocked item.
+ * @returns {string} The HTML.
  */
 function shopOwnedTemplate(item) {
   const checkIcon = shopIconTemplate('level_menu/badges/check.png');
@@ -67,9 +69,9 @@ function shopOwnedTemplate(item) {
 
 
 /**
- * Kauf-Button mit Preis, grau, wenn das Guthaben nicht reicht.
- * @param {Object} item - ein kaufbarer Gegenstand
- * @returns {string} HTML
+ * Creates the buy button with the price, grey if the balance is too low.
+ * @param {Object} item - The purchasable item.
+ * @returns {string} The HTML.
  */
 function shopBuyTemplate(item) {
   const disabledClass = canAfford(item) ? '' : 'disabled';
@@ -81,9 +83,9 @@ function shopBuyTemplate(item) {
 
 
 /**
- * Noch gesperrt: zeigt gesammelte und benötigte MasterCoins statt des Preises.
- * @param {Object} item - ein gesperrter Gegenstand
- * @returns {string} HTML
+ * Creates the state of a locked item: collected and required MasterCoins instead of the price.
+ * @param {Object} item - The locked item.
+ * @returns {string} The HTML.
  */
 function shopLockedTemplate(item) {
   const collected = Math.min(getMasterCoinCount(), item.requiredMasterCoins);
@@ -97,10 +99,10 @@ function shopLockedTemplate(item) {
 
 
 /**
- * Wie shopLockedTemplate, im Cartoon-Stil mit Schloss davor.
- * @param {Object} item - ein gesperrter Gegenstand
- * @param {number} collected - gesammelte MasterCoins
- * @returns {string} HTML
+ * Creates the same as shopLockedTemplate for the cartoon style, with a lock in front.
+ * @param {Object} item - The locked item.
+ * @param {number} collected - The collected MasterCoins.
+ * @returns {string} The HTML.
  */
 function cartoonShopLockedTemplate(item, collected) {
   return `
@@ -113,10 +115,10 @@ function cartoonShopLockedTemplate(item, collected) {
 
 
 /**
- * Kleines Symbol auf den Shop-Buttons, nur im Cartoon-Stil (die anderen zeigen dort nur Text).
- * @param {string} path - Datei unter assets/cartoon/imgs/ui
- * @param {string} [alt] - Alternativtext, leer bei reiner Dekoration
- * @returns {string} HTML
+ * Creates a small icon for the shop buttons, only in the cartoon style (the others only show text).
+ * @param {string} path - The file in assets/cartoon/imgs/ui.
+ * @param {string} [alt] - The alternative text, empty for pure decoration.
+ * @returns {string} The HTML.
  */
 function shopIconTemplate(path, alt = '') {
   if (currentTextureStyle !== 'cartoon') return '';
@@ -125,8 +127,8 @@ function shopIconTemplate(path, alt = '') {
 
 
 /**
- * Attribute für das Coin-Bild auf dem Kauf-Button.
- * @returns {string} class, data- und src-Attribute
+ * Returns the attributes for the coin image on the buy button.
+ * @returns {string} The class, data and src attributes.
  */
 function shopCoinImageAttributes() {
   if (currentTextureStyle === 'cartoon') {

@@ -1,15 +1,16 @@
 /**
- * Kapitel 3, Level 12: Der Mond, dunkle Finalzone, Ringplanet
- * Standardregeln stehen in level-config.js; hier optional überschreibbar: segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures
+ * Chapter 3, level 12: the moon, dark final zone, ringed planet.
+ * The default rules are defined in level-config.js, a level can override:
+ * segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures, cacti
  */
 const LEVEL12_CONFIG = {
-  /** Schlüssel für gespeicherte Coins und Fortschritt */
+  /** Key for the saved coins and the progress. */
   id: 'level12',
   backgroundFolder: 'assets/pixart/imgs/backgrounds/level12',
-  /** Levellänge in Hintergrund-Abschnitten */
+  /** Level length in background segments. */
   segments: 7,
   chickens: 20,
   chicks: 7,
-  /** Tempo-Faktor für Chickens und Küken */
+  /** Speed factor for chickens and chicks. */
   speed: 1.4
 };

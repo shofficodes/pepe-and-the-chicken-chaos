@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pepe &amp; the Chicken Chaos</title>
-  <!-- Browser-Übersetzung aus: das Spiel übersetzt sich selbst (DE/EN) -->
+  <!-- Browser translation off: the game translates itself (DE/EN) -->
   <meta name="google" content="notranslate">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/cartoon/imgs/favicon/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/cartoon/imgs/favicon/favicon-32.png">
@@ -95,7 +95,7 @@
     <div id="gameContainer" class="gameContainer">
       <canvas id="canvas" width="720" height="480" role="img" aria-label="Spielfeld" data-i18n-label="gameCanvas"></canvas>
 
-      <!-- Option "FPS anzeigen": liegt über allem, auch über Menü und Dialogen -->
+      <!-- Option "Show FPS": above everything, including menu and dialogs -->
       <div id="fpsCounter" class="fpsCounter d-none">0 FPS</div>
 
       <div id="menu" class="menu" data-screen="mainMenu">
@@ -109,7 +109,7 @@
         </div>
 
         <section id="mainMenu" class="menuScreen mainMenu">
-          <!-- nur im Grafikstil Cartoon sichtbar, Bilder kommen per CSS -->
+          <!-- Only visible in the cartoon style, the images are set via CSS -->
           <div class="cartoonMenuArt" aria-hidden="true">
             <div class="cartoonMenuLogo"></div>
             <div class="cartoonMenuDustPepe"></div>
@@ -241,7 +241,7 @@
           <button class="retryButton backButton" data-action="showMenuScreen" data-target="mainMenu" data-i18n="back">Zurück</button>
         </section>
 
-        <!-- Anleitung: schließt per X, Klick neben die Box oder Esc -->
+        <!-- Guide: closes with the X, a click next to the box or Escape -->
         <div id="guideDialog" class="chapterDialog guideDialog d-none" role="dialog" aria-modal="true" aria-labelledby="guideDialogTitle">
           <div class="chapterDialogBox guideDialogBox">
             <button class="dialogCloseButton" data-action="closeGuideDialog" aria-label="Anleitung schließen" data-i18n-label="closeGuide">X</button>
@@ -266,7 +266,7 @@
           </div>
         </div>
 
-        <!-- Spielstand zurücksetzen: Schritt 1 erklärt, Schritt 2 fragt endgültig nach -->
+        <!-- Reset save state: step 1 explains, step 2 asks for the final confirmation -->
         <div id="resetDialog" class="chapterDialog resetDialog d-none" role="dialog" aria-modal="true" aria-labelledby="resetDialogTitle">
           <div class="chapterDialogBox resetDialogBox">
             <h2 id="resetDialogTitle" class="resetDialogTitle" data-i18n="resetTitle">Spielstand zurücksetzen?</h2>
@@ -305,10 +305,10 @@
         </div>
       </section>
 
-      <!-- Mute-Button über dem Spielfeld, auf Touch-Geräten liegt er stattdessen in der Touch-Leiste -->
+      <!-- Mute button above the playing field, on touch devices it is part of the touch bar instead -->
       <button class="muteButton muteToggle" data-action="toggleMute" aria-label="Ton stummschalten" data-i18n-label="muteSound" aria-pressed="false"></button>
 
-      <!-- Touch-Steuerung: Leiste unter dem Spielfeld, nur auf Touch-Geräten (Media Query in src/styles/controls.css) -->
+      <!-- Touch controls: bar below the playing field, only on touch devices (media query in src/styles/controls.css) -->
       <div id="touchControls" class="touchControls" role="group" aria-label="Steuerung" data-i18n-label="controls">
         <div class="touchGroup">
           <button class="touchButton" data-key="left" aria-label="Nach links laufen" data-i18n-label="walkLeft">&#9664;</button>
@@ -340,7 +340,7 @@
     </div>
   </main>
 
-  <!-- Hinweis im Hochformat: nur auf Touch-Geräten (Media Query in src/styles/controls.css), pausiert ein laufendes Spiel (orientation.js) -->
+  <!-- Portrait hint: only on touch devices (media query in src/styles/controls.css), pauses a running game (orientation.js) -->
   <aside id="rotateHint" class="rotateHint">
     <div class="rotatePhone"></div>
     <h2 data-i18n="rotateDevice">Bitte dreh dein Gerät</h2>

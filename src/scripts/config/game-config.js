@@ -1,53 +1,53 @@
-/** Werte, die mehrere Dateien brauchen. Diese Datei wird als erste geladen. */
+/** Values that are needed by several files. This file is loaded first. */
 
-/** Breite und Höhe des Spiels in Spiel-Pixeln */
+/** Width and height of the game in game pixels. */
 const GAME_WIDTH = 720;
 const GAME_HEIGHT = 480;
 
-/** eine Sekunde in ms */
+/** One second in ms. */
 const SECOND = 1000;
-/** ms zwischen zwei Schritten der Spiellogik (60 pro Sekunde) */
+/** Time between two steps of the game logic in ms (60 per second). */
 const FRAME_INTERVAL = SECOND / 60;
-/** ms zwischen zwei Schritten der Schwerkraft (25 pro Sekunde) */
+/** Time between two steps of the gravity in ms (25 per second). */
 const GRAVITY_INTERVAL = SECOND / 25;
-/** ms zwischen zwei Bildern einer Figur (9 pro Sekunde) */
+/** Time between two images of a figure in ms (9 per second). */
 const ANIMATION_INTERVAL = SECOND / 9;
-/** ms zwischen zwei Bildern bei Küken und Eiern (15 pro Sekunde) */
+/** Time between two images of chicks and eggs in ms (15 per second). */
 const FAST_ANIMATION_INTERVAL = SECOND / 15;
 
-/** positionY der Figuren auf dem Boden */
+/** positionY of the figures on the ground. */
 const GROUND_Y = 350;
-/** so lange (ms) gilt eine Figur nach einem Treffer als verletzt */
+/** A figure counts as hurt for this long (ms) after a hit. */
 const HURT_DURATION = 500;
-/** Kantenlänge eines Pixels der Pixel-Art in Spiel-Pixeln */
+/** Edge length of one pixel of the pixel art in game pixels. */
 const PIXEL_SIZE = 4;
 
-/** verschiebt Math.random() auf -0,5 bis 0,5, damit sort() eine Liste mischt */
+/** Shifts Math.random() to -0.5 to 0.5, so that sort() shuffles a list. */
 const RANDOM_SORT_OFFSET = 0.5;
-/** Chance, dass eine Figur zuerst nach rechts läuft */
+/** Chance that a figure walks to the right first. */
 const START_RIGHT_CHANCE = 0.5;
 
-/** Wolken: Breite, Mindestabstand und zufälliger Zuschlag in Wolkenbreiten */
+/** Clouds: width, minimum distance and random extra distance in cloud widths. */
 const CLOUD_WIDTH = 120;
 const CLOUD_MIN_DISTANCE = 90;
 const CLOUD_RANDOM_WIDTHS = 3;
 
-/** Mindestabstand zwischen zwei Chilis beim Verteilen (1,5 Breiten) */
+/** Minimum distance between two chilis when they are placed (1.5 widths). */
 const THROWABLE_MIN_DISTANCE = 90;
 
-/** Statusleisten: Bilder pro Leiste in Prozent, voller Wert und Abstand zum Rand */
+/** Status bars: images per bar in percent, full value and distance to the edge. */
 const STATUS_BAR_STEPS = [0, 20, 40, 60, 80, 100];
 const STATUS_BAR_FULL = 100;
 const STATUS_BAR_MARGIN = 20;
-/** Prozent pro Balken bei Leisten mit fünf Balken (Chilis, Endboss) */
+/** Percent per segment for bars with five segments (chilis, endboss). */
 const STATUS_BAR_STEP = 20;
-/** ms pro Blinkphase der leeren Lebensanzeige */
+/** Duration of a blink phase of the empty health bar in ms. */
 const STATUS_BAR_BLINK_INTERVAL = 250;
 
-/** Kapitel-Bonus im Dialog: Start nach dem Aufploppen, Tempo und Schritt beim Hochzählen (ms, ms, Coins) */
+/** Chapter bonus in the dialog: start after the pop-up, speed and step of the count (ms, ms, coins). */
 const BONUS_COUNT_DELAY = 600;
 const BONUS_COUNT_INTERVAL = 30;
 const BONUS_COUNT_STEP = 2;
-/** Chili-Leiste: Höhe auf dem Canvas und Füllung am Anfang in Prozent */
+/** Chili bar: height on the canvas and initial fill level in percent. */
 const CHILI_BAR_POSITION_Y = 70;
 const CHILI_BAR_START = 60;

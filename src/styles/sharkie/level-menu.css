@@ -1,4 +1,4 @@
-/* ---------- Sharkie: Levelauswahl und Kapitelabschluss ---------- */
+/* ---------- Sharkie: level menu and completed chapter ---------- */
 
 html[data-texture="sharkie"] .chapter {
   background: var(--colorIce);

@@ -1,4 +1,4 @@
-/* ---------- Cartoon: Hauptmenü ---------- */
+/* ---------- Cartoon: main menu ---------- */
 
 html[data-texture="cartoon"] body {
   background-image: url('../../../assets/cartoon/imgs/ui/page_bg_canyon.png');
@@ -14,7 +14,7 @@ html[data-texture="cartoon"] .menu {
     url('../../../assets/cartoon/imgs/backgrounds/level1/layers/1_sky.png');
 }
 
-/* Cartoon-, El-Pollo-Loco- und Sharkie-Bilder sind hoch aufgelöst: glatt skalieren statt Pixel-Kanten */
+/* cartoon, El Pollo Loco and Sharkie images have a high resolution: smooth scaling instead of pixel edges */
 html[data-texture="cartoon"] body,
 html[data-texture="cartoon"] body *,
 html[data-texture="el_pollo_loco"] body,
@@ -24,8 +24,8 @@ html[data-texture="sharkie"] body * {
   image-rendering: auto;
 }
 
-/* Cartoon-Hauptmenü und Levelauswahl: eigenes Layout mit Bildern aus assets/cartoon/imgs/ui/main_menu
-   Die Bühne (.mainMenu) ist immer 3:2 und zentriert, alle Positionen in Prozent der Bühne. */
+/* cartoon main menu and level menu: own layout with images from assets/cartoon/imgs/ui/main_menu
+   The stage (.mainMenu) is always 3:2 and centered, all positions are percentages of the stage. */
 .cartoonMenuArt,
 .menuLinksDivider {
   display: none;
@@ -60,7 +60,7 @@ html[data-texture="cartoon"] .shopMenu.d-none {
   display: none;
 }
 
-/* nichts ragt über den Spielbereich hinaus */
+/* nothing extends beyond the game area */
 html[data-texture="cartoon"] .cartoonMenuArt {
   position: absolute;
   inset: 0;
@@ -100,8 +100,8 @@ html[data-texture="cartoon"] .cartoonMenuChicken {
   background-image: url('../../../assets/cartoon/imgs/ui/main_menu/art/chicken.png');
 }
 
-/* Staubwolken hinter den Füßen (assets/cartoon/imgs/effects/dust): Pepe läuft nach rechts, das Huhn nach links.
-   Standbild mit der größten Wolke (Bild 4 der Animation) */
+/* dust clouds behind the feet (assets/cartoon/imgs/effects/dust): Pepe runs to the right, the chicken to the left.
+   Still image with the largest cloud (image 4 of the animation) */
 html[data-texture="cartoon"] .cartoonMenuDustPepe {
   bottom: 12.88%;
   left: 0;
@@ -118,7 +118,7 @@ html[data-texture="cartoon"] .cartoonMenuDustChicken {
   background-image: url('../../../assets/cartoon/imgs/effects/dust/left/4.png');
 }
 
-/* Titel steckt im Logo-Bild, bleibt aber für Screenreader im HTML */
+/* the title is part of the logo image, but stays in the HTML for screen readers */
 html[data-texture="cartoon"] .mainMenu .menuTitle {
   position: absolute;
   width: 1px;
@@ -127,7 +127,7 @@ html[data-texture="cartoon"] .mainMenu .menuTitle {
   clip-path: inset(50%);
 }
 
-/* Button-Leiste und Fußzeile decken die Bühne ab, nur die Buttons selbst sind klickbar */
+/* button bar and footer cover the stage, only the buttons themselves are clickable */
 html[data-texture="cartoon"] .mainMenu .menuButtons,
 html[data-texture="cartoon"] .mainMenu .menuLinks {
   position: absolute;
@@ -136,7 +136,7 @@ html[data-texture="cartoon"] .mainMenu .menuLinks {
   pointer-events: none;
 }
 
-/* links Platz für das Icon (Prozent würde sich auf die ganze Bühne beziehen) */
+/* space for the icon on the left (percentages would refer to the whole stage) */
 html[data-texture="cartoon"] .mainMenu .menuButton {
   position: absolute;
   left: 59.05%;
@@ -194,7 +194,7 @@ html[data-texture="cartoon"] .mainMenu .menuButton[data-i18n="guide"] {
   background-image: url('../../../assets/cartoon/imgs/ui/main_menu/buttons/blank/instructions.png');
 }
 
-/* Deutsch und Englisch: Beschriftung ist ins Bild gemalt, HTML-Text bleibt unsichtbar (Screenreader) */
+/* German and English: the label is painted into the image, the HTML text stays invisible (screen readers) */
 html[lang="de"][data-texture="cartoon"] .mainMenu .menuButton[data-i18n="start"] {
   background-image: url('../../../assets/cartoon/imgs/ui/main_menu/buttons/de/start.png');
 }
@@ -244,7 +244,7 @@ html[lang="en"][data-texture="cartoon"] .mainMenu .imprintLink {
   color: transparent;
 }
 
-/* Beenden (nur aus dem Arcade-Automaten) hat kein Bild: kleiner Button unten rechts */
+/* quit (only from the arcade machine) has no image: small button at the bottom right */
 html[data-texture="cartoon"] .mainMenu .quitButton {
   top: 88.5%;
   left: 80%;
@@ -256,7 +256,7 @@ html[data-texture="cartoon"] .mainMenu .quitButton {
   background: #b3261e;
 }
 
-/* Fußzeile: Spielstand zurücksetzen ◆ Impressum */
+/* footer: reset save state ◆ imprint */
 html[data-texture="cartoon"] .mainMenu .resetProgressButton,
 html[data-texture="cartoon"] .mainMenu .imprintLink,
 html[data-texture="cartoon"] .mainMenu .menuLinksDivider {
@@ -315,7 +315,7 @@ html[data-texture="cartoon"] .mainMenu .imprintLink:hover {
   filter: brightness(1.25);
 }
 
-/* runde Sprach-Buttons oben rechts auf der Bühne */
+/* round language buttons at the top right of the stage */
 html[data-texture="cartoon"] .menu[data-screen="mainMenu"] .languageSwitch {
   top: calc((100cqh - var(--stageHeight)) / 2 + var(--stageHeight) * 0.0117);
   right: calc((100cqw - var(--stageWidth)) / 2 + var(--stageWidth) * 0.1361);

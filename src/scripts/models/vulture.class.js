@@ -1,9 +1,9 @@
 /**
- * Geier: kreist über dem Level und lässt Eier auf Pepe fallen.
- * Besiegen: Chili oder Draufspringen (dann stürzt er ab).
+ * Represents a vulture that circles above the level and drops eggs on Pepe. It is defeated by a chili or a stomp,
+ * then it crashes.
  */
 class Vulture extends MovableObjects {
-  /** 48 x 32 logische Pixel, gleicher Maßstab wie die Hühner */
+  /** 48 x 32 logical pixels, same scale as the chickens. */
   width = 150;
   height = 100;
   flyImages = [
@@ -39,7 +39,7 @@ class Vulture extends MovableObjects {
     'assets/pixart/imgs/enemies/vulture/explode/5.png',
     'assets/pixart/imgs/enemies/vulture/explode/6.png'
   ];
-  /** Hitbox nur um Körper und Kopf, die Flügel zählen nicht */
+  /** Hitbox only around the body and head, the wings do not count. */
   offset = {
     top: 31,
     left: 22,
@@ -47,23 +47,24 @@ class Vulture extends MovableObjects {
     bottom: 31
   };
   hp = 1;
-  /** wird von World.setWorld gesetzt (Pepes Position und die Eier-Liste) */
+  /** Set by World.setWorld (position of Pepe and the list of eggs). */
   world;
   homeX = 0;
   speedFactor = 1;
   isDropping = false;
   hasReleasedEgg = false;
   nextDropTime = 0;
-  /** nach dem Draufspringen: Treffer-, dann Absturz-Animation */
+  /** After a stomp: hurt animation, then crash animation. */
   isFalling = false;
-  /** nach Chili-Treffer */
+  /** After a chili hit. */
   isExploding = false;
   isRemoveScheduled = false;
 
 
   /**
-   * @param {number} x - Startpunkt (Mitte des Reviers)
-   * @param {number} speedFactor - Tempo-Faktor des Levels (fliegt schneller und wirft öfter)
+   * Creates a vulture above its territory.
+   * @param {number} x - The starting point (center of the territory).
+   * @param {number} speedFactor - The speed factor of the level (flies faster and throws more often).
    */
   constructor(x, speedFactor = 1) {
     super().loadImage('assets/pixart/imgs/enemies/vulture/fly/1.png');
@@ -79,7 +80,7 @@ class Vulture extends MovableObjects {
   }
 
 
-  /** Lädt die Bilder aller Animationen vor. */
+  /** Preloads the images of all animations. */
   loadAnimations() {
     this.loadImages(this.flyImages);
     this.loadImages(this.dropImages);
@@ -89,14 +90,14 @@ class Vulture extends MovableObjects {
   }
 
 
-  /** Startet Bewegung und Animation. */
+  /** Starts the movement and the animation. */
   animate() {
     setStoppableInterval(() => this.update(), FRAME_INTERVAL);
     setStoppableInterval(() => this.updateAnimation(), VULTURE_ANIMATION_INTERVAL);
   }
 
 
-  /** Bewegt den Geier: Er fliegt durch sein Revier, wirft Eier ab oder stürzt ab. */
+  /** Moves the vulture: it flies through its territory, drops eggs or crashes. */
   update() {
     if (this.isExploding) return;
     if (this.isFalling) {
@@ -108,7 +109,7 @@ class Vulture extends MovableObjects {
   }
 
 
-  /** Hin und her über dem Revier (otherDirection = true: fliegt nach rechts) */
+  /** Flies back and forth above the territory (otherDirection = true: to the right). */
   fly() {
     if (this.positionX <= this.homeX - VULTURE_PATROL_RANGE) this.otherDirection = true;
     if (this.positionX >= this.homeX + VULTURE_PATROL_RANGE) this.otherDirection = false;
@@ -117,8 +118,8 @@ class Vulture extends MovableObjects {
 
 
   /**
-   * Prüft, ob der Geier ein Ei abwerfen darf: Pepe lebt, ist nah genug und die Pause ist vorbei.
-   * @returns {boolean} true, wenn er abwerfen darf
+   * Checks whether the vulture can drop an egg: Pepe is alive and close enough and the pause is over.
+   * @returns {boolean} True if it can drop an egg.
    */
   canStartDrop() {
     if (!this.world || this.isDropping || this.world.isWon || !this.world.canEnemiesAttack()) return false;
@@ -128,7 +129,7 @@ class Vulture extends MovableObjects {
   }
 
 
-  /** Startet den Abwurf eines Eis. */
+  /** Starts to drop an egg. */
   startDrop() {
     this.isDropping = true;
     this.hasReleasedEgg = false;
@@ -136,7 +137,7 @@ class Vulture extends MovableObjects {
   }
 
 
-  /** Ei fällt unter dem Körper los und zielt auf Pepes aktuelle Mitte */
+  /** Drops an egg below the body, aimed at the current center of Pepe. */
   releaseEgg() {
     this.hasReleasedEgg = true;
     const x = this.getCenterX() - VULTURE_EGG_SIZE / 2;
@@ -145,21 +146,21 @@ class Vulture extends MovableObjects {
   }
 
 
-  /** Beendet den Abwurf und plant den nächsten. */
+  /** Ends the drop and plans the next one. */
   finishDrop() {
     this.isDropping = false;
     this.planNextDrop();
   }
 
 
-  /** Legt den Zeitpunkt des nächsten Abwurfs fest. */
+  /** Sets the time of the next drop. */
   planNextDrop() {
     this.nextDropTime =
       new Date().getTime() + VULTURE_DROP_COOLDOWN / this.speedFactor + Math.random() * VULTURE_DROP_RANDOM;
   }
 
 
-  /** Stürzt nach dem Draufspringen zu Boden, bleibt kurz liegen und verschwindet. */
+  /** Falls to the ground after a stomp, stays there for a moment and disappears. */
   fall() {
     if (this.positionY + this.height >= VULTURE_GROUND_BOTTOM) {
       this.positionY = VULTURE_GROUND_BOTTOM - this.height;
@@ -171,7 +172,7 @@ class Vulture extends MovableObjects {
   }
 
 
-  /** Lässt den abgestürzten Geier nach kurzer Zeit verschwinden. */
+  /** Lets the crashed vulture disappear after a short time. */
   scheduleRemove() {
     if (this.isRemoveScheduled) return;
     this.isRemoveScheduled = true;
@@ -179,7 +180,7 @@ class Vulture extends MovableObjects {
   }
 
 
-  /** Zeigt das nächste Bild: Explosion, Absturz, Abwurf oder Flug. */
+  /** Shows the next image: explosion, crash, drop or flight. */
   updateAnimation() {
     if (this.isExploding) {
       this.playOnce(this.explodeImages, () => (this.hp = 0));
@@ -194,7 +195,7 @@ class Vulture extends MovableObjects {
   }
 
 
-  /** Erst die Treffer-Frames, danach die Absturz-Frames (der letzte bleibt stehen) */
+  /** Shows the hurt frames first, then the crash frames (the last one stays). */
   playFallAnimation() {
     const frames = [...this.hurtImages, ...this.deadImages];
     const i = Math.min(this.onceFrame, frames.length - 1);
@@ -204,9 +205,9 @@ class Vulture extends MovableObjects {
 
 
   /**
-   * Prüft, ob der Character auf den Geier fällt.
-   * @param {Character} character - der Spieler
-   * @returns {boolean} true, wenn der Geier getroffen wird
+   * Checks whether the character falls onto the vulture.
+   * @param {Character} character - The player character.
+   * @returns {boolean} True if the vulture gets hit.
    */
   canBeStompedBy(character) {
     return !this.isDefeated() && character.isFallingOn(this);
@@ -214,8 +215,8 @@ class Vulture extends MovableObjects {
 
 
   /**
-   * Prüft, ob eine Berührung ungefährlich ist.
-   * @returns {boolean} true, wenn er besiegt ist
+   * Checks whether contact is harmless.
+   * @returns {boolean} True if it is defeated.
    */
   isHarmless() {
     return this.isDefeated();
@@ -223,15 +224,15 @@ class Vulture extends MovableObjects {
 
 
   /**
-   * Prüft, ob der Geier abstürzt oder explodiert.
-   * @returns {boolean} true, wenn er besiegt ist
+   * Checks whether the vulture is crashing or exploding.
+   * @returns {boolean} True if it is defeated.
    */
   isDefeated() {
     return this.isFalling || this.isExploding;
   }
 
 
-  /** Draufspringen: stürzt ab */
+  /** Handles a stomp: the vulture crashes. */
   stomp() {
     if (this.isDefeated()) return;
     soundManager.play('vultureHit');
@@ -242,7 +243,7 @@ class Vulture extends MovableObjects {
   }
 
 
-  /** Chili-Treffer: explodiert in der Luft */
+  /** Handles a chili hit: the vulture explodes in the air. */
   hit() {
     if (this.isDefeated()) return;
     soundManager.play('vultureHit');
@@ -253,8 +254,8 @@ class Vulture extends MovableObjects {
 
 
   /**
-   * Liefert die Mitte des Geiers.
-   * @returns {number} x in px
+   * Returns the center of the vulture.
+   * @returns {number} The x position in px.
    */
   getCenterX() {
     return this.positionX + this.width / 2;
@@ -262,8 +263,8 @@ class Vulture extends MovableObjects {
 
 
   /**
-   * Liefert die Mitte des Characters.
-   * @returns {number} x in px
+   * Returns the center of the character.
+   * @returns {number} The x position in px.
    */
   getCharacterCenterX() {
     const character = this.world.character;
@@ -272,11 +273,11 @@ class Vulture extends MovableObjects {
 
 
   /**
-   * Verteilt Geier gleichmäßig über den Bereich (je ein eigenes Revier).
-   * @param {number} amount - Anzahl
-   * @param {number} minX - frühester Startpunkt
-   * @param {number} maxX - spätester Startpunkt
-   * @param {number} speedFactor - Tempo-Faktor des Levels
+   * Spreads vultures evenly across the area, each with its own territory.
+   * @param {number} amount - The number of chickens.
+   * @param {number} minX - The first possible starting point.
+   * @param {number} maxX - The last possible starting point.
+   * @param {number} speedFactor - The speed factor of the level.
    * @returns {Vulture[]}
    */
   static spawnRandom(amount, minX, maxX, speedFactor = 1) {

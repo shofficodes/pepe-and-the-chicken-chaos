@@ -1,15 +1,16 @@
 /**
- * Kapitel 1, Level 2: Wüste in der Abenddämmerung
- * Standardregeln stehen in level-config.js; hier optional überschreibbar: segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures
+ * Chapter 1, level 2: desert at dusk.
+ * The default rules are defined in level-config.js, a level can override:
+ * segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures, cacti
  */
 const LEVEL2_CONFIG = {
-  /** Schlüssel für gespeicherte Coins und Fortschritt */
+  /** Key for the saved coins and the progress. */
   id: 'level2',
   backgroundFolder: 'assets/pixart/imgs/backgrounds/level2',
-  /** Levellänge in Hintergrund-Abschnitten */
+  /** Level length in background segments. */
   segments: 4,
   chickens: 7,
   chicks: 1,
-  /** Tempo-Faktor für Chickens und Küken */
+  /** Speed factor for chickens and chicks. */
   speed: 1.0
 };

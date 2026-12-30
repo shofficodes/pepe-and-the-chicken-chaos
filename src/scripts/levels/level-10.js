@@ -1,15 +1,16 @@
 /**
- * Kapitel 3, Level 10: Der Mond, violetter Nebel, blaue Kristalle
- * Standardregeln stehen in level-config.js; hier optional überschreibbar: segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures
+ * Chapter 3, level 10: the moon, purple fog, blue crystals.
+ * The default rules are defined in level-config.js, a level can override:
+ * segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures, cacti
  */
 const LEVEL10_CONFIG = {
-  /** Schlüssel für gespeicherte Coins und Fortschritt */
+  /** Key for the saved coins and the progress. */
   id: 'level10',
   backgroundFolder: 'assets/pixart/imgs/backgrounds/level10',
-  /** Levellänge in Hintergrund-Abschnitten */
+  /** Level length in background segments. */
   segments: 7,
   chickens: 18,
   chicks: 5,
-  /** Tempo-Faktor für Chickens und Küken */
+  /** Speed factor for chickens and chicks. */
   speed: 1.3
 };

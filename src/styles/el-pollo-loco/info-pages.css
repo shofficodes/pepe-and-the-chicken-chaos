@@ -1,6 +1,6 @@
-/* ---------- El Pollo Loco: Anleitung und Impressum ---------- */
+/* ---------- El Pollo Loco: guide and imprint ---------- */
 
-/* El Pollo Loco – Anleitung */
+/* El Pollo Loco - guide */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideDialog {
   font-family: var(--fontBungee);
   letter-spacing: normal;
@@ -80,7 +80,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideTips [da
   background-image: url('../../../assets/el_pollo_loco/imgs/coin/spin/coin_1.png');
 }
 
-/* El Pollo Loco – Impressum */
+/* El Pollo Loco - imprint */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBox {
   position: relative;
   padding: 20px clamp(18px, 5vw, 40px) 25px;
@@ -149,7 +149,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBack:a
   transform: translateY(3px);
 }
 
-/* Im Menü bleibt bei sichtbarer FPS-Anzeige Platz zwischen Flaggen und Titel. */
+/* keeps space between the flags and the title while the FPS display is visible */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .fpsCounter:has(~ .menu:not(.d-none)) {
   right: auto;
   left: 8px;
@@ -159,7 +159,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .fpsCounter:no
   top: 12px;
 }
 
-/* ---------- Media Queries ---------- */
+/* ---------- Media queries ---------- */
 
 @media (max-width: 600px) {
   html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBox::before {
@@ -168,7 +168,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .fpsCounter:no
 }
 
 @media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 480px) {
-  /* El Pollo Loco – kompakte Touch-Ansicht im Querformat */
+  /* El Pollo Loco - compact touch view in landscape format */
   html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .languageSwitch {
     gap: 10px;
   }

@@ -1,8 +1,8 @@
-/** Sprungangriff und Ausweichen des Endbosses. */
+/** Handles jump attacks and dodging of the endboss. */
 class EndbossJump extends EndbossBase {
   /**
-   * Prüft, ob der Character auf mittlerer Distanz ist und die Abklingzeit des Sprungangriffs vorbei ist.
-   * @returns {boolean} true, wenn der Endboss auf den Character springen soll
+   * Checks whether the character is at medium distance and the cooldown of the jump attack is over.
+   * @returns {boolean} True if the endboss should jump onto the character.
    */
   canJumpAttack() {
     const isCooledDown = new Date().getTime() - this.lastJumpTime > this.settings.jumpCooldown;
@@ -13,8 +13,8 @@ class EndbossJump extends EndbossBase {
 
 
   /**
-   * Weicht einer fliegenden Chili mit einem Sprung nach hinten aus (nicht immer, mit Abklingzeit).
-   * @returns {boolean} true, wenn der Endboss ausweichen soll
+   * Checks whether the endboss dodges a flying chili with a jump backwards (not every time, with a cooldown).
+   * @returns {boolean} True if the endboss should dodge.
    */
   canDodge() {
     const isCooledDown = new Date().getTime() - this.lastJumpTime > ENDBOSS_DODGE_COOLDOWN;
@@ -28,8 +28,9 @@ class EndbossJump extends EndbossBase {
 
 
   /**
-   * @param {ThrowableObject} chili - eine geworfene Chili
-   * @returns {boolean} true, wenn sie fliegt, auf den Endboss zukommt und nah genug ist
+   * Checks whether a chili is about to hit the endboss.
+   * @param {ThrowableObject} chili - The thrown chili.
+   * @returns {boolean} True if it is flying towards the endboss and close enough.
    */
   isChiliIncoming(chili) {
     const chiliX = chili.positionX + chili.width / 2;
@@ -41,7 +42,8 @@ class EndbossJump extends EndbossBase {
 
 
   /**
-   * @param {string} type - 'attack' (auf den Character) oder 'dodge' (nach hinten weg)
+   * Starts a jump with a crouch.
+   * @param {string} type - Either 'attack' (onto the character) or 'dodge' (backwards).
    */
   startJump(type) {
     this.jumpType = type;
@@ -50,9 +52,7 @@ class EndbossJump extends EndbossBase {
   }
 
 
-  /**
-   * Nach dem In-die-Knie-Gehen: abspringen, beim Angriff gezielt auf die Stelle, an der der Character gerade steht.
-   */
+  /** Takes off after crouching. An attack is aimed at the current position of the character. */
   launch() {
     this.jumpPhase = 'air';
     this.speedY = ENDBOSS_JUMP_SPEED;
@@ -63,10 +63,9 @@ class EndbossJump extends EndbossBase {
 
 
   /**
-   * Lenkt den Sprungangriff in jedem Frame: Er landet mit der Vorderkante auf der Stelle, an der der Character
-   * beim Absprung stand. Läuft der Character auf ihn zu (unter ihm durch), korrigiert er nach hinten.
-   * Weglaufen funktioniert also, Unterlaufen nicht.
-   * @returns {number} Pixel pro Frame, positiv = nach vorne
+   * Steers the jump attack in every frame. The front edge lands where the character stood at take-off. If the
+   * character runs towards the boss, it corrects backwards. So running away works, running through below does not.
+   * @returns {number} The pixels per frame, positive = forwards.
    */
   getJumpSpeedX() {
     const direction = this.otherDirection ? 1 : -1;
@@ -79,7 +78,8 @@ class EndbossJump extends EndbossBase {
 
 
   /**
-   * @returns {number} Frames bis zur Landung (aus Höhe, Geschwindigkeit und Schwerkraft)
+   * Calculates how long the boss stays in the air.
+   * @returns {number} The frames until the landing (based on height, speed and gravity).
    */
   getFramesUntilLanding() {
     const height = ENDBOSS_GROUND_Y - this.positionY;
@@ -87,7 +87,10 @@ class EndbossJump extends EndbossBase {
   }
 
 
-  /** Flug: steigt, fällt und fliegt dabei nach vorne (Angriff) oder nach hinten (Ausweichen); beim Aufkommen beginnt die Landung */
+  /**
+   * Moves the boss through the air, forwards when attacking and backwards when dodging. The landing starts on the
+   * ground.
+   */
   updateJump() {
     if (this.jumpPhase !== 'air') return;
     if (this.jumpType === 'attack') this.jumpSpeedX = this.getJumpSpeedX();
@@ -99,7 +102,10 @@ class EndbossJump extends EndbossBase {
   }
 
 
-  /** Landung nach einem Angriff: steht der Character am Boden unter ihm, wird er zerquetscht (springt er rechtzeitig, passiert nichts) */
+  /**
+   * Lands after an attack. The character gets squashed if he is on the ground below, a jump at the right time avoids
+   * it.
+   */
   land() {
     this.jumpPhase = 'land';
     this.onceFrame = 0;
@@ -110,9 +116,7 @@ class EndbossJump extends EndbossBase {
   }
 
 
-  /**
-   * Wählt das Sprungbild passend zur Phase und zur Flugrichtung (steigen, oben, fallen).
-   */
+  /** Shows the jump image for the phase and the flight direction (rising, top, falling). */
   playJumpAnimation() {
     if (this.jumpPhase === 'crouch') {
       const crouchImages = this.jumpType === 'attack' ? this.jumpCrouchImages : this.dodgeCrouchImages;
@@ -126,8 +130,8 @@ class EndbossJump extends EndbossBase {
 
 
   /**
-   * Wählt das Bild für den Flug.
-   * @returns {string} Pfad des Bildes: steigen, oben oder fallen
+   * Chooses the image for the flight.
+   * @returns {string} The path of the image: rising, top or falling.
    */
   getJumpAirImage() {
     const [risingImage, topImage, fallingImage] = this.jumpAirImages;

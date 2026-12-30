@@ -1,6 +1,6 @@
-/* ---------- Sharkie: Anpassungen an Schrift und Figuren ---------- */
+/* ---------- Sharkie: adjustments for font and figures ---------- */
 
-/* Sharkie – kein Titelbild vorhanden: Schriftzug mit besiegtem Sharkie darüber */
+/* Sharkie - there is no title image: lettering with the defeated Sharkie above it */
 html[data-texture="sharkie"] .gameOver h2 {
   box-sizing: border-box;
   width: 460px;
@@ -16,7 +16,7 @@ html[data-texture="sharkie"] .gameOver h2 {
   background: url('../../../assets/sharkie/imgs/character/dead/dead_5.png') center -20px / 230px auto no-repeat;
 }
 
-/* Sharkie – Hauptmenü: Figuren passen neben die Buttons */
+/* Sharkie - main menu: the figures fit next to the buttons */
 html[data-texture="sharkie"] .mainMenu::before {
   bottom: 112px;
   left: 2px;
@@ -31,7 +31,7 @@ html[data-texture="sharkie"] .mainMenu::after {
   height: 248px;
 }
 
-/* Sharkie – Luckiest Guy ist eine Großbuchstaben-Schrift und sitzt höher in der Zeile als Bungee */
+/* Sharkie - Luckiest Guy is a capital letter font and sits higher in the line than Bungee */
 html[data-texture="sharkie"] .menuTitle {
   font-family: 'Luckiest Guy', var(--fontBungee);
 }
@@ -55,7 +55,7 @@ html[data-texture="sharkie"] :is(.shopTab, .shopBalanceItem, .optionButton, .lev
   padding-top: 4px;
 }
 
-/* Sharkie – Symbole der Tipps: die Figuren füllen ihre Bilder nicht aus */
+/* Sharkie - icons of the tips: the figures do not fill their images */
 html[data-texture="sharkie"] .guideTips [data-i18n="guideTipStomp"]::before {
   background-image: url('../../../assets/sharkie/imgs/enemies/chicken/chicken_normal/1.png');
 }
@@ -64,13 +64,13 @@ html[data-texture="sharkie"] .guideTips [data-i18n="guideTipChili"]::before {
   background-size: auto 125%;
 }
 
-/* Sharkie – Zeilenumbruch im Spieltitel wie bei El Pollo Loco, die Schrift ist schmaler */
+/* Sharkie - line break in the game title like El Pollo Loco, the font is narrower */
 html[data-texture="sharkie"] .mainMenu .menuTitle {
   padding-right: 1.7em;
   padding-left: 1.7em;
 }
 
-/* Buttons erben die Großschreibung nicht */
+/* buttons do not inherit the capital letters */
 html[data-texture="sharkie"] :is(.menu, .chapterDialog, .imprintBox) :is(button, a) {
   text-transform: uppercase;
 }
@@ -79,7 +79,7 @@ html[data-texture="sharkie"] .imprintBox p a {
   text-transform: none;
 }
 
-/* Sharkie – Pause: das "Z" bleibt neben den Buttons */
+/* Sharkie - pause: the "Z" stays next to the buttons */
 html[data-texture="sharkie"] .pauseButtons::before {
   left: -62px;
 }

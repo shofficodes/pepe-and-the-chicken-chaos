@@ -1,4 +1,4 @@
-/* ---------- FPS-Anzeige, Pfeil-Schalter, Mute-Button, Touch-Steuerung und Hochformat-Hinweis ---------- */
+/* ---------- FPS display, arrow controls, mute button, touch controls and portrait hint ---------- */
 
 .fpsCounter {
   position: absolute;
@@ -12,12 +12,12 @@
   pointer-events: none;
 }
 
-/* im Menü rutschen die Sprach-Flaggen unter die FPS-Anzeige */
+/* in the menu the language flags move below the FPS display */
 .fpsCounter:not(.d-none) ~ .menu .languageSwitch {
   top: 36px;
 }
 
-/* Auswahl mit Pfeilen (Schwierigkeit, Grafikstil, Auflösung) */
+/* selection with arrows (difficulty, texture style, resolution) */
 .optionStepper {
   display: flex;
   align-items: center;
@@ -42,8 +42,8 @@
   white-space: nowrap;
 }
 
-/* Mute-Button */
-/* rechts oben unter der Endboss-Leiste, nur bei geschlossenem Menü sichtbar */
+/* mute button */
+/* at the top right below the endboss bar, only visible while the menu is closed */
 .muteButton {
   position: absolute;
   top: 76px;
@@ -68,7 +68,7 @@
   filter: brightness(1.2);
 }
 
-/* Lautsprecher-Symbol in beiden Mute-Buttons (Spielfeld und Touch-Leiste) */
+/* speaker icon in both mute buttons (playing field and touch bar) */
 .muteToggle::before {
   content: "";
   width: 24px;
@@ -80,10 +80,10 @@
   background-image: url('../../assets/pixart/imgs/ui/icons/sound_off.svg');
 }
 
-/* Touch-Steuerung */
-/* Leiste direkt unter dem Canvas (top: 480px), damit kein Button über dem Spielgeschehen liegt.
-   Standardmäßig aus, nur auf Touch-Geräten (kein Hover, grober Zeiger) und nur bei geschlossenem Menü sichtbar.
-   responsive.js rechnet die Höhe der Leiste (TOUCH_BAR_HEIGHT) beim Skalieren mit ein. Auch zwischen den Buttons kein Scrollen oder Zoomen */
+/* touch controls */
+/* Bar right below the canvas (top: 480px), so that no button covers the game. Hidden by default, only visible on
+   touch devices (no hover, coarse pointer) while the menu is closed. responsive.js includes the height of the bar
+   (TOUCH_BAR_HEIGHT) when scaling. No scrolling or zooming between the buttons either. */
 .touchControls {
   position: absolute;
   top: 480px;
@@ -105,7 +105,7 @@
   gap: 16px;
 }
 
-/* kein Kontextmenü, keine Textauswahl, kein Zoom und kein Tipp-Highlight beim Drücken */
+/* no context menu, text selection, zoom or tap highlight when pressing */
 .touchButton {
   display: flex;
   align-items: center;
@@ -130,7 +130,7 @@
   box-shadow: inset 4px 4px 0 rgba(0, 0, 0, 0.25);
 }
 
-/* langes Drücken auf das Chili-Bild öffnet sonst das Bild-Menü */
+/* a long press on the chili image would open the image menu otherwise */
 .touchButton img {
   width: 48px;
   image-rendering: pixelated;
@@ -143,8 +143,8 @@
   font-size: 28px;
 }
 
-/* Hochformat-Hinweis */
-/* liegt über der ganzen Seite, nur auf Touch-Geräten im Hochformat sichtbar */
+/* portrait hint */
+/* covers the whole page, only visible on touch devices in portrait format */
 .rotateHint {
   position: fixed;
   inset: 0;
@@ -173,7 +173,7 @@
   font-size: 22px;
 }
 
-/* Handy-Umriss, der sich immer wieder ins Querformat dreht */
+/* outline of a phone that keeps turning to landscape format */
 .rotatePhone {
   width: 44px;
   height: 72px;
@@ -193,11 +193,11 @@
   }
 }
 
-/* ---------- Media Queries ---------- */
+/* ---------- Media queries ---------- */
 
 @media (hover: none) and (pointer: coarse) {
-  /* nur im laufenden Spiel: im Menü wird per Touch direkt getippt, da braucht es keine Leiste */
-  /* das Spiel füllt auf Touch-Geräten den Bildschirm, ein Rahmen würde abgeschnitten */
+  /* only in a running game: the menu is used by touch directly and needs no bar */
+  /* the game fills the screen on touch devices, a frame would be cut off */
   .gameFrame {
     box-shadow: none;
   }

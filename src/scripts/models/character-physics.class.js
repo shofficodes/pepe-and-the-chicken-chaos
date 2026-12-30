@@ -1,12 +1,12 @@
-/** Schwerkraft, Plattformen und Rückstoß von Pepe. */
+/** Handles gravity, platforms and knockback of Pepe. */
 class CharacterPhysics extends CharacterBase {
-  /** Fußhöhe vor dem letzten Schwerkraft-Schritt (siehe isFallingOn) */
+  /** Height of the feet before the last gravity step (see isFallingOn). */
   previousFeetY = 0;
 
 
   /**
-   * Übernimmt Schwerkraft und Sprungkraft des Kapitels (siehe CHAPTER_PHYSICS).
-   * @param {number} chapterIndex - Kapitel ab 0
+   * Applies the gravity and jump speed of the chapter (see CHAPTER_PHYSICS).
+   * @param {number} chapterIndex - The chapter from 0.
    */
   applyChapterPhysics(chapterIndex) {
     const physics = CHAPTER_PHYSICS[chapterIndex] || CHAPTER_PHYSICS[0];
@@ -15,7 +15,7 @@ class CharacterPhysics extends CharacterBase {
   }
 
 
-  /** Landet Pepe, wird erst geprüft, ob er auf einer Plattform oder auf dem Boden steht. */
+  /** Applies the gravity and lands Pepe on a platform or on the ground. */
   applyGravity() {
     setStoppableInterval(() => {
       if (!this.isAboveGround() && this.speedY <= 0) return;
@@ -29,7 +29,7 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * Von einer Plattform aus passt die Höhe nicht mehr ins 2,5er-Raster der Schwerkraft: nie unter die Bodenlinie fallen.
+   * Keeps Pepe above the ground line. Coming from a platform, his height no longer fits the 2.5 steps of the gravity.
    */
   landOnGround() {
     if (this.positionY > this.groundY) {
@@ -40,8 +40,8 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * Prüft, ob Pepe in der Luft ist (weder auf dem Boden noch auf einer Plattform).
-   * @returns {boolean} true in der Luft
+   * Checks whether Pepe is in the air (neither on the ground nor on a platform).
+   * @returns {boolean} True in the air.
    */
   isAboveGround() {
     if (this.isStandingOnPlatform()) return false;
@@ -50,8 +50,8 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * Liefert die Höhe der Füße (untere Kante der Hitbox).
-   * @returns {number} y in px
+   * Returns the height of the feet (bottom edge of the hitbox).
+   * @returns {number} The y position in px.
    */
   getFeetY() {
     return this.positionY + this.height - this.offset.bottom;
@@ -59,10 +59,10 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * Prüft, ob Pepe von oben auf einen Gegner fällt. Waren die Füße schon vor dem letzten Schritt
-   * unter der Oberkante des Gegners, hat Pepe ihn nur seitlich berührt.
-   * @param {MovableObjects} target - der Gegner darunter
-   * @returns {boolean} true, wenn Pepe von oben auf dem Gegner landet
+   * Checks whether Pepe falls onto an enemy from above. If the feet were already below the top edge of the enemy
+   * before the last step, Pepe only touched it from the side.
+   * @param {MovableObjects} target - The enemy below.
+   * @returns {boolean} True if Pepe lands on the enemy from above.
    */
   isFallingOn(target) {
     if (this.speedY >= 0 || !this.isAboveGround() || !this.isColliding(target)) return false;
@@ -72,8 +72,8 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * Landet auf der Plattform, deren Oberkante die Füße in diesem Schritt von oben nach unten durchquert haben.
-   * @param {number} feetBefore - Fußhöhe vor dem Schwerkraft-Schritt
+   * Lands on the platform whose top edge was crossed by the feet from top to bottom in this step.
+   * @param {number} feetBefore - The height of the feet before the gravity step.
    */
   landOnPlatform(feetBefore) {
     const feetNow = this.getFeetY();
@@ -90,8 +90,8 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * Springt er von unten durch eine Plattform, darf er direkt weiterspringen, sobald die Füße über der Oberkante sind,
-   * ohne erst auf ihr zu landen. Einmal pro Plattform, bis er wieder irgendwo steht.
+   * Allows the next jump as soon as the feet are above the top edge of a platform that Pepe jumps through from below.
+   * This works once per platform until he stands somewhere again.
    * @returns {boolean}
    */
   canJumpFromPassedPlatform() {
@@ -105,9 +105,9 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * Prüft, ob die Füße knapp über der Oberkante sind (höchstens PLATFORM_JUMP_WINDOW).
-   * @param {Platform} platform - die Plattform
-   * @returns {boolean} true, wenn direkt weitergesprungen werden darf
+   * Checks whether the feet are just above the top edge (PLATFORM_JUMP_WINDOW at most).
+   * @param {Platform} platform - The platform.
+   * @returns {boolean} True if the next jump is allowed.
    */
   isJustAbove(platform) {
     const feet = this.getFeetY();
@@ -116,8 +116,8 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * Prüft, ob Pepe genau auf der Oberkante steht und noch nicht über die Kante gelaufen ist.
-   * @returns {boolean} true auf einer Plattform
+   * Checks whether Pepe stands exactly on the top edge and has not walked off the platform.
+   * @returns {boolean} True on a platform.
    */
   isStandingOnPlatform() {
     const platform = this.currentPlatform;
@@ -129,9 +129,9 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * Prüft, ob Pepe waagerecht über einer Plattform ist.
-   * @param {Platform} platform - die Plattform
-   * @returns {boolean} true, wenn die Hitbox waagerecht über der Plattform ist
+   * Checks whether Pepe is horizontally above a platform.
+   * @param {Platform} platform - The platform.
+   * @returns {boolean} True if the hitbox is horizontally above the platform.
    */
   isOverPlatform(platform) {
     const left = this.positionX + this.offset.left;
@@ -144,8 +144,8 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * Schleudert Pepe nach einem Treffer ein Stück weg vom Gegner und leicht nach oben.
-   * @param {number} [sourceX] - Mitte des Verursachers; ohne Angabe geht es entgegen der Blickrichtung
+   * Pushes Pepe away from the enemy and slightly upwards after a hit.
+   * @param {number} [sourceX] - The center of the source, without it Pepe is pushed against his viewing direction.
    */
   knockBack(sourceX) {
     const direction = this.getKnockbackDirection(sourceX);
@@ -159,9 +159,9 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * Bestimmt, in welche Richtung der Rückstoß geht: weg vom Verursacher, sonst entgegen der Blickrichtung.
-   * @param {number} [sourceX] - Mitte des Verursachers
-   * @returns {number} -1 nach links, 1 nach rechts
+   * Determines the direction of the knockback: away from the source, otherwise against the viewing direction.
+   * @param {number} [sourceX] - The center of the source.
+   * @returns {number} -1 to the left, 1 to the right.
    */
   getKnockbackDirection(sourceX) {
     if (sourceX === undefined) return this.otherDirection ? 1 : -1;
@@ -171,9 +171,10 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * Kurz nach einem Treffer darf Pepe nicht zurück zum Gegner laufen (weg von ihm schon).
-   * @param {number} direction - gewünschte Laufrichtung (-1 links, 1 rechts)
-   * @returns {boolean} true, wenn diese Richtung gerade gesperrt ist
+   * Checks whether a direction is blocked. Shortly after a hit Pepe can not walk back to the enemy, only away from
+   * it.
+   * @param {number} direction - The desired direction (-1 left, 1 right).
+   * @returns {boolean} True if this direction is currently blocked.
    */
   isMoveLocked(direction) {
     return this.isRecoveringFromHit() && direction === -this.knockbackDirection;
@@ -181,14 +182,15 @@ class CharacterPhysics extends CharacterBase {
 
 
   /**
-   * @returns {boolean} true kurz nach einem Treffer: dann kann Pepe auch keinen Gegner zertreten
+   * Checks whether Pepe is still recovering from a hit.
+   * @returns {boolean} True shortly after a hit, then Pepe can not stomp enemies either.
    */
   isRecoveringFromHit() {
     return new Date().getTime() - this.knockbackTime < CHARACTER_KNOCKBACK_LOCK;
   }
 
 
-  /** Bewegt Pepe mit dem Rückstoß, bremst ihn ab und hält ihn im Level. */
+  /** Moves Pepe with the knockback, slows him down and keeps him inside the level. */
   updateKnockback() {
     const level = this.world.level;
     this.positionX = Math.min(Math.max(this.positionX + this.knockbackSpeedX, level.levelStartX), level.levelEndX);

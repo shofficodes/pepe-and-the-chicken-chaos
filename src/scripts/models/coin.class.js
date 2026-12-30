@@ -1,28 +1,31 @@
-/** Coin zum Einsammeln. */
+/** Represents a coin to collect. */
 class Coin extends MovableObjects {
   width = 50;
   height = 50;
-  /** Coin-Einstellungen (zum Optimieren) */
+  /** Coin settings. */
 
-  /** Geschwindigkeit der Drehung */
+  /** Speed of the rotation. */
   animationFps = 10;
-  /** Pepe (Hitbox ab y=359 im Stand) erreicht im Laufen nur Coins ab y≈316, im Sprung bis y≈120 */
+  /**
+   * Pepe (hitbox from y=359 when standing) only reaches coins from y≈316 on while walking and up to y≈120 while
+   * jumping.
+   */
 
-  /** Sprung-Coins: höchste Position */
+  /** Jump coins: highest position. */
   static JUMP_MIN_Y = 200;
-  /** Sprung-Coins: tiefste Position, sicher über Pepes Kopf */
+  /** Jump coins: lowest position, safely above the head of Pepe. */
   static JUMP_MAX_Y = 290;
-  /** Boden-Coins: im Laufen einsammelbar */
+  /** Ground coins: can be collected while walking. */
   static GROUND_MIN_Y = 330;
-  /** knapp über dem Boden */
+  /** Just above the ground. */
   static GROUND_MAX_Y = 390;
-  /** höchstens so viele Coins pro Level ohne Springen */
+  /** Maximum number of coins per level that need no jump. */
   static MAX_GROUND_COINS = 3;
   static WIDTH = 50;
   static HEIGHT = 50;
-  /** Coins auf Plattformen schweben so weit über der Oberkante (im Stehen einsammelbar) */
+  /** Coins on platforms float this far above the top edge (can be collected while standing). */
   static PLATFORM_GAP = 14;
-  /** Geschwindigkeit der Einsammel-Animation */
+  /** Speed of the collect animation. */
   collectFps = 15;
   offset = {
     top: 6,
@@ -53,10 +56,10 @@ class Coin extends MovableObjects {
 
 
   /**
-   * Erstellt einen Coin.
-   * @param {number} x - linke Kante
-   * @param {boolean} isGroundCoin - auf Laufhöhe statt nur per Sprung erreichbar
-   * @param {number} [y] - feste Höhe (z. B. auf einer Plattform), sonst zufällig
+   * Creates a coin.
+   * @param {number} x - The left edge.
+   * @param {boolean} isGroundCoin - True if it is reachable while walking instead of only by jumping.
+   * @param {number} [y] - The fixed height (e.g. on a platform), otherwise random.
    */
   constructor(x, isGroundCoin = false, y = null) {
     super().loadImage(this.spinImages[0]);
@@ -69,9 +72,9 @@ class Coin extends MovableObjects {
 
 
   /**
-   * Wählt eine zufällige Höhe.
-   * @param {boolean} isGroundCoin - auf Laufhöhe statt nur per Sprung erreichbar
-   * @returns {number} positionY des Coins
+   * Picks a random height.
+   * @param {boolean} isGroundCoin - True if it is reachable while walking instead of only by jumping.
+   * @returns {number} The positionY of the coin.
    */
   static randomY(isGroundCoin) {
     if (isGroundCoin) return Coin.randomBetween(Coin.GROUND_MIN_Y, Coin.GROUND_MAX_Y);
@@ -79,23 +82,23 @@ class Coin extends MovableObjects {
   }
 
 
-  /** Dreht den Coin. */
+  /** Rotates the coin. */
   animate() {
     this.spinIntervalId = setStoppableInterval(() => this.playAnimation(this.spinImages), SECOND / this.animationFps);
   }
 
 
   /**
-   * Prüft, ob der Character den Coin einsammelt.
-   * @param {Character} character - der Spieler
-   * @returns {boolean} true bei Berührung
+   * Checks whether the character collects the coin.
+   * @param {Character} character - The player character.
+   * @returns {boolean} True on contact.
    */
   canBeCollectedBy(character) {
     return !this.isCollected && character.isColliding(this);
   }
 
 
-  /** Stoppt die Drehung und spielt die Einsammel-Animation einmal ab. */
+  /** Stops the rotation and plays the collect animation once. */
   collect() {
     this.isCollected = true;
     clearInterval(this.spinIntervalId);
@@ -103,7 +106,7 @@ class Coin extends MovableObjects {
   }
 
 
-  /** Zeigt das nächste Bild der Einsammel-Animation und beendet sie nach dem letzten. */
+  /** Shows the next image of the collect animation and ends it after the last one. */
   playCollectAnimation() {
     if (this.collectFrame < this.collectImages.length) {
       this.img = this.imageCache[this.collectImages[this.collectFrame]];
@@ -116,10 +119,10 @@ class Coin extends MovableObjects {
 
 
   /**
-   * Wählt eine zufällige Zahl zwischen zwei Grenzen.
-   * @param {number} min - untere Grenze
-   * @param {number} max - obere Grenze
-   * @returns {number} Zufallszahl
+   * Picks a random number between two limits.
+   * @param {number} min - The lower limit.
+   * @param {number} max - The upper limit.
+   * @returns {number} The random number.
    */
   static randomBetween(min, max) {
     return min + Math.random() * (max - min);
@@ -127,10 +130,9 @@ class Coin extends MovableObjects {
 
 
   /**
-   * Wählt höchstens MAX_GROUND_COINS zufällige Coins aus, die auf Laufhöhe liegen. Alle anderen sind nur per Sprung
-   * erreichbar.
-   * @param {number} amount - Anzahl
-   * @returns {number[]} Stellen in der Reihe der Coins
+   * Picks up to MAX_GROUND_COINS random coins that are reachable while walking. All others need a jump.
+   * @param {number} amount - The number of chickens.
+   * @returns {number[]} The indices in the row of coins.
    */
   static pickGroundCoinIndexes(amount) {
     const indexes = [...Array(amount).keys()].sort(() => Math.random() - RANDOM_SORT_OFFSET);
@@ -139,11 +141,11 @@ class Coin extends MovableObjects {
 
 
   /**
-   * Verteilt die Coins zufällig, mit mindestens einer Coin-Breite Abstand zueinander.
-   * @param {number} amount - Anzahl
-   * @param {number} minX - linker Rand
-   * @param {number} maxX - rechter Rand
-   * @returns {Coin[]} die neuen Coins
+   * Places the coins randomly with at least one coin width between them.
+   * @param {number} amount - The number of chickens.
+   * @param {number} minX - The left limit.
+   * @param {number} maxX - The right limit.
+   * @returns {Coin[]} The new coins.
    */
   static spawnRandom(amount, minX, maxX) {
     const minDistance = Coin.WIDTH * 2;
@@ -159,9 +161,9 @@ class Coin extends MovableObjects {
 
 
   /**
-   * Belohnung für das Risiko: je ein Coin mittig über zufällig gewählten Plattformen.
-   * @param {Platform[]} platforms - Plattformen des Levels
-   * @param {number} amount - höchstens so viele (nie mehr als Plattformen)
+   * Places one coin each centered above randomly chosen platforms as a reward for the risk.
+   * @param {Platform[]} platforms - The platforms of the level.
+   * @param {number} amount - The maximum number (never more than platforms).
    * @returns {Coin[]}
    */
   static spawnOnPlatforms(platforms, amount) {
@@ -174,9 +176,9 @@ class Coin extends MovableObjects {
 
 
   /**
-   * Zufällige Coins, die in einer Plattform stecken würden, werden auf die Plattform gesetzt.
-   * @param {Coin[]} coins - die Coins
-   * @param {Platform[]} platforms - Plattformen des Levels
+   * Lifts random coins that would be inside a platform onto the platform.
+   * @param {Coin[]} coins - The coins.
+   * @param {Platform[]} platforms - The platforms of the level.
    */
   static moveOutOfPlatforms(coins, platforms) {
     for (const coin of coins) {
@@ -187,9 +189,9 @@ class Coin extends MovableObjects {
 
 
   /**
-   * Prüft, ob der Coin in der Plattform oder im Platz direkt darüber steckt.
-   * @param {Platform} platform - die Plattform
-   * @returns {boolean} true, wenn er verschoben werden muss
+   * Checks whether the coin is inside the platform or right above it.
+   * @param {Platform} platform - The platform.
+   * @returns {boolean} True if it has to be moved.
    */
   isInsidePlatform(platform) {
     const overlapsX =
@@ -200,9 +202,9 @@ class Coin extends MovableObjects {
 
 
   /**
-   * Berechnet die Höhe eines Coins über einer Plattform.
-   * @param {Platform} platform - die Plattform
-   * @returns {number} positionY des Coins
+   * Calculates the height of a coin above a platform.
+   * @param {Platform} platform - The platform.
+   * @returns {number} The positionY of the coin.
    */
   static getYOnPlatform(platform) {
     return platform.positionY - Coin.PLATFORM_GAP - Coin.HEIGHT;

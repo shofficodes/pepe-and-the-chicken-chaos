@@ -1,6 +1,6 @@
-/** Laufen, Ansturm und Patrouille der Hühner. */
+/** Handles walking, charging and patrolling of the chickens. */
 class ChickenMovement extends ChickenBase {
-  /** Ein Bewegungsschritt: auf der Plattform patrouillieren oder am Boden laufen. */
+  /** Runs one movement step: patrol on the platform or walk on the ground. */
   updateMovement() {
     if (this.isTakingHit || this.isDefeated()) {
       this.stopCharge();
@@ -12,7 +12,7 @@ class ChickenMovement extends ChickenBase {
   }
 
 
-  /** Wählt die Bewegung am Boden: springen, patrouillieren oder nach links laufen. */
+  /** Chooses the movement on the ground: jump, patrol or walk to the left. */
   moveOnGround() {
     if (this.isLeaping) {
       this.updateLeap();
@@ -24,7 +24,7 @@ class ChickenMovement extends ChickenBase {
   }
 
 
-  /** Läuft nach links, solange vorne Platz ist, und stürmt los, wenn Pepe nah genug ist. */
+  /** Walks to the left while there is space ahead and charges when Pepe is close enough. */
   walkOrCharge() {
     if (this.chargeState === 'none' && this.shouldStartCharge()) this.startAlert();
     if (this.chargeState === 'charge') {
@@ -37,8 +37,8 @@ class ChickenMovement extends ChickenBase {
 
 
   /**
-   * Prüft, ob nach dem nächsten Schritt zu wenig Luft nach vorne bliebe.
-   * @returns {boolean} true, wenn das Huhn warten oder umdrehen muss
+   * Checks whether the gap ahead would be too small after the next step.
+   * @returns {boolean} True if the chicken has to wait or turn around.
    */
   isBlockedAhead() {
     return this.gapAhead - this.speed < CHICKEN_FOLLOW_GAP;
@@ -46,8 +46,8 @@ class ChickenMovement extends ChickenBase {
 
 
   /**
-   * Prüft, ob Pepe am Boden vor dem Huhn (links) steht und nah genug für einen Ansturm ist.
-   * @returns {boolean} true, wenn der Ansturm beginnt
+   * Checks whether Pepe is on the ground in front of the chicken (left) and close enough for a charge.
+   * @returns {boolean} True if the charge starts.
    */
   shouldStartCharge() {
     if (!this.canCharge || !this.world || this.world.isWon || this.isQueued) return false;
@@ -58,7 +58,7 @@ class ChickenMovement extends ChickenBase {
   }
 
 
-  /** Bleibt kurz mit "!" stehen und startet danach den Ansturm. */
+  /** Stops for a moment with a "!" and then starts the charge. */
   startAlert() {
     this.chargeState = 'alert';
     setTimeout(() => {
@@ -70,8 +70,8 @@ class ChickenMovement extends ChickenBase {
 
 
   /**
-   * Stürmt nach links, bis die Strecke geschafft ist oder ein Huhn im Weg steht. Der Abstand wird bis zur
-   * nächsten Prüfung selbst mitgerechnet, sonst rennt es in den Vordermann.
+   * Charges to the left until the distance is covered or a chicken is in the way. The gap is updated here until the
+   * next check, otherwise it runs into the chicken in front.
    */
   updateCharge() {
     const step = CHICKEN_CHARGE_SPEED * this.speedFactor;
@@ -85,7 +85,7 @@ class ChickenMovement extends ChickenBase {
   }
 
 
-  /** Beendet Vorwarnung oder Ansturm und startet die Pause bis zum nächsten. */
+  /** Ends the warning or the charge and starts the pause until the next one. */
   stopCharge() {
     if (this.chargeState === 'none') return;
     this.chargeState = 'none';
@@ -93,7 +93,7 @@ class ChickenMovement extends ChickenBase {
   }
 
 
-  /** Startet die Patrouille an der aktuellen Stelle in zufälliger Richtung. */
+  /** Starts the patrol at the current position in a random direction. */
   startPatrol() {
     this.isPatrolling = true;
     this.patrolHomeX = this.positionX;
@@ -101,7 +101,7 @@ class ChickenMovement extends ChickenBase {
   }
 
 
-  /** Beendet die Patrouille am Boden, das Huhn läuft danach normal nach links. */
+  /** Ends the patrol on the ground, afterwards the chicken walks to the left as usual. */
   stopPatrol() {
     this.isPatrolling = false;
     this.otherDirection = false;
@@ -109,9 +109,9 @@ class ChickenMovement extends ChickenBase {
 
 
   /**
-   * Hin und her um den Startpunkt (otherDirection = true: läuft nach rechts). Ist in Laufrichtung kein Platz,
-   * dreht das Huhn um, sofern hinter ihm genug Platz ist (im Revier und bis zum nächsten Huhn). Ist auch danach
-   * kein Platz, wartet es, sonst zittert es am Rand des Reviers hin und her.
+   * Walks back and forth around the starting point (otherDirection = true: to the right). If there is no space ahead,
+   * the chicken turns around, as long as there is enough space behind it. Otherwise it waits, so that it does not
+   * tremble at the edge of its territory.
    */
   groundPatrol() {
     this.turnAtPatrolEdge();
@@ -125,7 +125,7 @@ class ChickenMovement extends ChickenBase {
   }
 
 
-  /** Dreht am linken und rechten Rand des Reviers um. */
+  /** Turns around at the left and right edge of the territory. */
   turnAtPatrolEdge() {
     if (this.positionX <= this.patrolHomeX - CHICKEN_PATROL_RANGE) this.setPatrolDirection(true);
     if (this.positionX >= this.patrolHomeX + CHICKEN_PATROL_RANGE) this.setPatrolDirection(false);
@@ -133,8 +133,8 @@ class ChickenMovement extends ChickenBase {
 
 
   /**
-   * Berechnet den Platz hinter dem Huhn: bis zum Rand des Reviers und bis zum nächsten Huhn.
-   * @returns {number} freie Strecke in px
+   * Calculates the space behind the chicken: up to the edge of the territory and up to the next chicken.
+   * @returns {number} The free distance in px.
    */
   getPatrolRoomBehind() {
     const roomInZone = this.otherDirection
@@ -145,8 +145,8 @@ class ChickenMovement extends ChickenBase {
 
 
   /**
-   * Dreht das Huhn um, dabei tauschen die beiden Abstände der Hitbox die Rolle.
-   * @param {boolean} walksRight - true, wenn es nach rechts läuft
+   * Turns the chicken around and swaps the two side offsets of the hitbox.
+   * @param {boolean} walksRight - True if it walks to the right.
    */
   setPatrolDirection(walksRight) {
     if (this.otherDirection === walksRight) return;
@@ -155,7 +155,7 @@ class ChickenMovement extends ChickenBase {
   }
 
 
-  /** OtherDirection = true: läuft nach rechts (Bild gespiegelt) */
+  /** Moves one step in the current direction (otherDirection = true: to the right, mirrored image). */
   patrol() {
     if (this.getHitboxLeft() <= this.platform.positionX) this.otherDirection = true;
     if (this.getHitboxRight() >= this.platform.positionX + this.platform.width) this.otherDirection = false;

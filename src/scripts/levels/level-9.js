@@ -1,15 +1,16 @@
 /**
- * Kapitel 3, Level 9: Der Mond, grauer Mond, Erde am Himmel
- * Standardregeln stehen in level-config.js; hier optional überschreibbar: segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures
+ * Chapter 3, level 9: the moon, grey moon, earth in the sky.
+ * The default rules are defined in level-config.js, a level can override:
+ * segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures, cacti
  */
 const LEVEL9_CONFIG = {
-  /** Schlüssel für gespeicherte Coins und Fortschritt */
+  /** Key for the saved coins and the progress. */
   id: 'level9',
   backgroundFolder: 'assets/pixart/imgs/backgrounds/level9',
-  /** Levellänge in Hintergrund-Abschnitten */
+  /** Level length in background segments. */
   segments: 6,
   chickens: 15,
   chicks: 5,
-  /** Tempo-Faktor für Chickens und Küken */
+  /** Speed factor for chickens and chicks. */
   speed: 1.25
 };

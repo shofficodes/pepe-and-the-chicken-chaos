@@ -1,13 +1,14 @@
-/** Plattform aus einzelnen Kacheln, auf der man landen kann. */
+/** Represents a platform made of single tiles that can be landed on. */
 class Platform extends DrawableObject {
   tiles = [];
 
 
   /**
-   * @param {number} x - linke Kante
-   * @param {number} y - begehbare Oberkante
-   * @param {number} tileCount - Breite in Kacheln (mindestens 2: links + rechts)
-   * @param {string} style - Ordner unter assets/pixart/imgs/platforms (desert, hills, moon)
+   * Creates a platform and loads its tiles.
+   * @param {number} x - The left edge.
+   * @param {number} y - The walkable top edge.
+   * @param {number} tileCount - The width in tiles (at least 2: left + right).
+   * @param {string} style - The folder in assets/pixart/imgs/platforms (desert, hills, moon).
    */
   constructor(x, y, tileCount, style) {
     super();
@@ -20,10 +21,10 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Stellt die Kacheln zusammen: Rand links, Mitte, Rand rechts.
-   * @param {number} tileCount - Anzahl der Kacheln
-   * @param {string} style - Ordner der Plattform-Optik
-   * @returns {HTMLImageElement[]} Bilder von links nach rechts
+   * Combines the tiles: left edge, middle, right edge.
+   * @param {number} tileCount - The number of tiles.
+   * @param {string} style - The folder of the platform look.
+   * @returns {HTMLImageElement[]} The images from left to right.
    */
   createTiles(tileCount, style) {
     const folder = `assets/pixart/imgs/platforms/${style}`;
@@ -40,9 +41,9 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Lädt ein Bild im gewählten Grafikstil.
-   * @param {string} path - Pfad des Bilds
-   * @returns {HTMLImageElement} das Bild
+   * Loads an image in the selected texture style.
+   * @param {string} path - The path of the image.
+   * @returns {HTMLImageElement} The image.
    */
   createImage(path) {
     const img = new Image();
@@ -52,8 +53,8 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Zeichnet alle Kacheln nebeneinander.
-   * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
+   * Draws all tiles side by side.
+   * @param {CanvasRenderingContext2D} ctx - The canvas context.
    */
   draw(ctx) {
     for (const [i, tile] of this.tiles.entries()) {
@@ -69,15 +70,14 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Verteilt Plattformen über den Bereich. Höchstens PLATFORM_MAX_LINKS Lücken sind schmal genug zum
-   * Rüberspringen, alle anderen mindestens splitGap breit. Reicht der Platz nicht, werden
-   * Plattformen schmaler und notfalls weniger.
-   * @param {number} amount - gewünschte Anzahl Plattformen
-   * @param {number} minX - frühester Start
-   * @param {number} maxX - späteste rechte Kante
-   * @param {{style: string, splitGap: number, maxTiles: number}} options - Optik des Kapitels, Mindestbreite der Lücken,
-   * über die man nicht springen kann, und breiteste Plattform in Kacheln
-   * @returns {Platform[]} die neuen Plattformen von links nach rechts
+   * Spreads platforms across the area. At most PLATFORM_MAX_LINKS gaps are narrow enough to jump across, all others
+   * are at least splitGap wide. If there is not enough space, the platforms get narrower and, if necessary, fewer.
+   * @param {number} amount - The desired number of platforms.
+   * @param {number} minX - The first possible start.
+   * @param {number} maxX - The last possible right edge.
+   * @param {{style: string, splitGap: number, maxTiles: number}} options - The look of the chapter, the minimum width
+   * of gaps that can not be jumped across and the widest platform in tiles.
+   * @returns {Platform[]} The new platforms from left to right.
    */
   static spawnRandom(amount, minX, maxX, { style, splitGap, maxTiles }) {
     const range = maxX - minX;
@@ -90,12 +90,12 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Lost die Breiten aus und verkleinert sie, bis alle Plattformen samt Lücken in den Bereich passen.
-   * @param {number} amount - gewünschte Anzahl Plattformen
-   * @param {number} maxTiles - breiteste Plattform in Kacheln
-   * @param {number} range - verfügbare Breite in px
-   * @param {number} splitGap - Breite der Trennungen
-   * @returns {number[]} Breiten in Kacheln
+   * Picks random widths and reduces them until all platforms and gaps fit into the area.
+   * @param {number} amount - The desired number of platforms.
+   * @param {number} maxTiles - The widest platform in tiles.
+   * @param {number} range - The available width in px.
+   * @param {number} splitGap - The width of the wide gaps.
+   * @returns {number[]} The widths in tiles.
    */
   static createTileCounts(amount, maxTiles, range, splitGap) {
     const tiles = Array.from({ length: amount }, () => Platform.randomInt(PLATFORM_MIN_TILES, maxTiles));
@@ -107,12 +107,12 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Stellt die Plattformen nebeneinander auf, jede in zufälliger Höhe.
-   * @param {number[]} tiles - Breiten in Kacheln
-   * @param {number[]} gaps - Lücken dazwischen in px
-   * @param {number} startX - linke Kante der ersten Plattform
-   * @param {string} style - Optik des Kapitels
-   * @returns {Platform[]} die neuen Plattformen von links nach rechts
+   * Lines up the platforms, each at a random height.
+   * @param {number[]} tiles - The widths in tiles.
+   * @param {number[]} gaps - The gaps in between in px.
+   * @param {number} startX - The left edge of the first platform.
+   * @param {string} style - The look of the chapter.
+   * @returns {Platform[]} The new platforms from left to right.
    */
   static placeInRow(tiles, gaps, startX, style) {
     let x = startX;
@@ -126,12 +126,12 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Macht aus breiten Plattformen Treppen: eine niedrige Stufe und eine hohe, die eine Kachel überlappen.
-   * Die Treppe bleibt auf der Fläche der alten Plattform, so gelten die Lücken-Regeln weiter.
-   * @param {Platform[]} platforms - aus spawnRandom
-   * @param {number} share - Anteil der breiten Plattformen, die zur Treppe werden (aufgerundet)
-   * @param {string} style - Optik des Kapitels
-   * @returns {Platform[]} nach x sortiert
+   * Turns wide platforms into stairs: a low and a high step that overlap by one tile. The stairs stay in the area of
+   * the old platform, so the rules for the gaps still apply.
+   * @param {Platform[]} platforms - The platforms from spawnRandom.
+   * @param {number} share - The share of the wide platforms that become stairs (rounded up).
+   * @param {string} style - The look of the chapter.
+   * @returns {Platform[]} The platforms, sorted by x.
    */
   static buildStairs(platforms, share, style) {
     const wide = platforms.filter(platform => platform.width >= PLATFORM_STAIRS_MIN_TILES * PLATFORM_TILE_SIZE);
@@ -143,10 +143,10 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Ersetzt eine Plattform durch zwei Stufen, aufwärts nach rechts oder nach links.
-   * @param {Platform} platform - die breite Plattform
-   * @param {string} style - Optik des Kapitels
-   * @returns {Platform[]} beide Stufen, nach x sortiert
+   * Replaces a platform with two steps that lead up to the right or to the left.
+   * @param {Platform} platform - The wide platform.
+   * @param {string} style - The look of the chapter.
+   * @returns {Platform[]} Both steps, sorted by x.
    */
   static createStairs(platform, style) {
     const tiles = platform.width / PLATFORM_TILE_SIZE;
@@ -164,8 +164,9 @@ class Platform extends DrawableObject {
 
 
   /**
-   * @param {number[]} range - [kleinstes, größtes] y
-   * @returns {number} zufällige Höhe im 4-px-Raster
+   * Picks a random height for a platform.
+   * @param {number[]} range - The [smallest, largest] y.
+   * @returns {number} The random height in steps of 4 px.
    */
   static randomY(range) {
     return Platform.randomInt(range[0] / PIXEL_SIZE, range[1] / PIXEL_SIZE) * PIXEL_SIZE;
@@ -173,9 +174,10 @@ class Platform extends DrawableObject {
 
 
   /**
-   * @param {number[]} tiles - Breiten in Kacheln
-   * @param {number} splitGap - Breite der Trennungen
-   * @returns {number} Platz in px bei kleinstmöglichen Lücken
+   * Calculates how much space the platforms and gaps need.
+   * @param {number[]} tiles - The widths in tiles.
+   * @param {number} splitGap - The width of the wide gaps.
+   * @returns {number} The space in px with the smallest possible gaps.
    */
   static neededSpace(tiles, splitGap) {
     const gapCount = Math.max(tiles.length - 1, 0);
@@ -185,8 +187,8 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Macht die breiteste Plattform eine Kachel schmaler. Sind alle schon minimal, fällt eine Plattform weg.
-   * @param {number[]} tiles - Kacheln pro Plattform
+   * Makes the widest platform one tile narrower. If all are already at the minimum, one platform is removed.
+   * @param {number[]} tiles - The tiles per platform.
    */
   static shrink(tiles) {
     const widest = tiles.indexOf(Math.max(...tiles));
@@ -199,10 +201,10 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Mindestlücken: zufällig gewählte schmale Verbindungen, sonst breite Trennungen.
-   * @param {number} count - Anzahl Lücken
-   * @param {number} splitGap - Breite der Trennungen
-   * @returns {number[]} Lücken in px
+   * Creates the minimum gaps: some randomly chosen narrow ones, otherwise wide ones.
+   * @param {number} count - The number of gaps.
+   * @param {number} splitGap - The width of the wide gaps.
+   * @returns {number[]} The gaps in px.
    */
   static createGaps(count, splitGap) {
     const gaps = Array(count).fill(splitGap);
@@ -215,11 +217,11 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Verteilt den freien Platz zufällig: Verbindungen höchstens bis PLATFORM_LINK_GAP_MAX, der Rest geht
-   * an die breiten Lücken und an den Rand vor der ersten Plattform.
-   * @param {number} free - freier Platz in px
-   * @param {number[]} gaps - Lücken, werden verändert
-   * @returns {number} Abstand vor der ersten Plattform
+   * Distributes the free space randomly. Narrow gaps get up to PLATFORM_LINK_GAP_MAX, the rest goes to the wide gaps
+   * and to the space before the first platform.
+   * @param {number} free - The free space in px.
+   * @param {number[]} gaps - The gaps, they are changed.
+   * @returns {number} The distance before the first platform.
    */
   static distribute(free, gaps) {
     const rest = Platform.widenLinks(free, gaps);
@@ -234,10 +236,10 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Verbreitert die schmalen Verbindungen zufällig, höchstens bis PLATFORM_LINK_GAP_MAX.
-   * @param {number} free - freier Platz in px
-   * @param {number[]} gaps - Lücken, werden verändert
-   * @returns {number} übriger Platz in px
+   * Widens the narrow gaps randomly, up to PLATFORM_LINK_GAP_MAX.
+   * @param {number} free - The free space in px.
+   * @param {number[]} gaps - The gaps, they are changed.
+   * @returns {number} The remaining space in px.
    */
   static widenLinks(free, gaps) {
     let rest = free;
@@ -252,9 +254,9 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Summiert Zahlen.
-   * @param {number[]} values - die Zahlen
-   * @returns {number} Summe
+   * Adds up numbers.
+   * @param {number[]} values - The numbers.
+   * @returns {number} The sum.
    */
   static sum(values) {
     return values.reduce((a, b) => a + b, 0);
@@ -262,10 +264,10 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Wählt eine zufällige ganze Zahl, beide Grenzen eingeschlossen.
-   * @param {number} min - untere Grenze
-   * @param {number} max - obere Grenze
-   * @returns {number} Zufallszahl
+   * Picks a random integer, both limits included.
+   * @param {number} min - The lower limit.
+   * @param {number} max - The upper limit.
+   * @returns {number} The random number.
    */
   static randomInt(min, max) {
     return min + Math.floor(Math.random() * (max - min + 1));

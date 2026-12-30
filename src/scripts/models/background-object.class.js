@@ -1,14 +1,14 @@
-/** Eine Ebene des Hintergrunds. */
+/** Represents a layer of the background. */
 class BackgroundObject extends MovableObjects {
   width = GAME_WIDTH;
   height = GAME_HEIGHT;
 
 
   /**
-   * Lädt ein Hintergrundbild und setzt es an seine Position.
-   * @param {string} imagePath - Pfad des Bilds
-   * @param {number} x - linke Kante
-   * @param {number} y - obere Kante
+   * Loads a background image and sets its position.
+   * @param {string} imagePath - The path of the image.
+   * @param {number} x - The left edge.
+   * @param {number} y - The top edge.
    */
   constructor(imagePath, x, y) {
     super().loadImage(imagePath);

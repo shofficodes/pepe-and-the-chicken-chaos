@@ -1,15 +1,16 @@
 /**
- * Kapitel 2, Level 6: Die Hügel, Nachmittag, Tannenwald
- * Standardregeln stehen in level-config.js; hier optional überschreibbar: segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures
+ * Chapter 2, level 6: the hills, afternoon, fir forest.
+ * The default rules are defined in level-config.js, a level can override:
+ * segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures, cacti
  */
 const LEVEL6_CONFIG = {
-  /** Schlüssel für gespeicherte Coins und Fortschritt */
+  /** Key for the saved coins and the progress. */
   id: 'level6',
   backgroundFolder: 'assets/pixart/imgs/backgrounds/level6',
-  /** Levellänge in Hintergrund-Abschnitten */
+  /** Level length in background segments. */
   segments: 6,
   chickens: 13,
   chicks: 3,
-  /** Tempo-Faktor für Chickens und Küken */
+  /** Speed factor for chickens and chicks. */
   speed: 1.15
 };

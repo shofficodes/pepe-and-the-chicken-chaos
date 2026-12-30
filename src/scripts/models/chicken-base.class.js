@@ -1,4 +1,4 @@
-/** Bilder, Werte und Treffer der Hühner. */
+/** Holds the images, values and hits of the chickens. */
 class ChickenBase extends MovableObjects {
   chickenImages = [
     'assets/pixart/imgs/enemies/chicken/chicken_normal/1.png',
@@ -28,43 +28,43 @@ class ChickenBase extends MovableObjects {
     'assets/pixart/imgs/enemies/chicken/chicken_dead/4.png'
   ];
   hp = 1;
-  /** 1. Sprung: Schaden, 2. Sprung: besiegt */
+  /** 1st stomp: hurt, 2nd stomp: defeated. */
   stompCount = 0;
-  /** Hurt-Animation läuft */
+  /** Hurt animation is running. */
   isTakingHit = false;
-  /** Death-Animation läuft (nach 2. Sprung) */
+  /** Death animation is running (after the 2nd stomp). */
   isDying = false;
-  /** Explosions-Animation läuft (nach Chili-Treffer) */
+  /** Explosion animation is running (after a chili hit). */
   isExploding = false;
   isRemoveScheduled = false;
-  /** Plattform, auf der das Huhn patrouilliert (null = läuft am Boden nach links) */
+  /** Platform on which the chicken patrols (null = walks to the left on the ground). */
   platform = null;
   alertImage = 'assets/pixart/imgs/enemies/chicken/alert.png';
-  /** nur ein Teil der Boden-Hühner stürmt los (siehe spawnRandom) */
+  /** Only some of the ground chickens charge (see spawnRandom). */
   canCharge = false;
-  /** none | alert | charge */
+  /** none | alert | charge. */
   chargeState = 'none';
   chargeStartX = 0;
   nextChargeTime = 0;
   speedFactor = 1;
-  /** wird von World.setWorld gesetzt (Pepes Position) */
+  /** Set by World.setWorld (position of Pepe). */
   world;
-  /** läuft am Boden um patrolHomeX hin und her */
+  /** Walks back and forth around patrolHomeX on the ground. */
   isPatrolling = false;
   patrolHomeX = 0;
-  /** springt gerade über ein patrouillierendes Huhn oder einen Kaktus */
+  /** Currently jumping over a patrolling chicken or a cactus. */
   isLeaping = false;
-  /** so weit pro Frame, dass es genau am freien Landeplatz aufkommt */
+  /** Distance per frame, so that it lands exactly at the free spot. */
   leapSpeedX = 0;
-  /** weiter fliegt es nicht (die Timer laufen nie ganz gleichmäßig) */
+  /** It does not fly any further, because the timers are never perfectly regular. */
   leapTargetX = 0;
-  /** seit wann es hinter einem patrouillierenden Huhn ohne Landeplatz wartet */
+  /** Time since it waits behind a patrolling chicken without a landing spot. */
   blockedSince = null;
-  /** Vordermann ist zu nah: Huhn bleibt kurz stehen (wird von World über Chicken.updateQueue gesetzt) */
+  /** The chicken in front is too close: it stops for a moment (set by Chicken.updateQueue). */
   isQueued = false;
-  /** Luft bis zum nächsten Huhn in Laufrichtung (ebenfalls von Chicken.updateQueue) */
+  /** Gap to the next chicken in walking direction (also set by Chicken.updateQueue). */
   gapAhead = Infinity;
-  /** Luft zum Huhn auf der anderen Seite (für die Patrouille) */
+  /** Gap to the chicken on the other side (for the patrol). */
   gapBehind = Infinity;
   offset = {
     top: 16,
@@ -75,9 +75,9 @@ class ChickenBase extends MovableObjects {
 
 
   /**
-   * Erstellt ein Huhn am Boden.
-   * @param {number} x - Startposition
-   * @param {number} speedFactor - Tempo-Faktor des Levels (1 = Grundtempo)
+   * Creates a chicken on the ground.
+   * @param {number} x - The starting position.
+   * @param {number} speedFactor - The speed factor of the level (1 = base speed).
    */
   constructor(x, speedFactor = 1) {
     super().loadImage('assets/pixart/imgs/enemies/chicken/chicken_normal/1.png');
@@ -91,7 +91,7 @@ class ChickenBase extends MovableObjects {
   }
 
 
-  /** Lädt die Bilder aller Animationen vor. */
+  /** Preloads the images of all animations. */
   loadAnimations() {
     this.loadImages(this.chickenImages);
     this.loadImages(this.hurtImages);
@@ -100,7 +100,7 @@ class ChickenBase extends MovableObjects {
   }
 
 
-  /** Startet die beiden Intervalle für Bewegung und Animation. */
+  /** Starts the two intervals for movement and animation. */
   animate() {
     setStoppableInterval(() => this.updateMovement(), FRAME_INTERVAL);
     setStoppableInterval(() => this.updateAnimation(), ANIMATION_INTERVAL);
@@ -108,8 +108,8 @@ class ChickenBase extends MovableObjects {
 
 
   /**
-   * Liefert die linke Kante der Hitbox.
-   * @returns {number} x in px
+   * Returns the left edge of the hitbox.
+   * @returns {number} The x position in px.
    */
   getHitboxLeft() {
     return this.positionX + this.offset.left;
@@ -117,8 +117,8 @@ class ChickenBase extends MovableObjects {
 
 
   /**
-   * Liefert die rechte Kante der Hitbox.
-   * @returns {number} x in px
+   * Returns the right edge of the hitbox.
+   * @returns {number} The x position in px.
    */
   getHitboxRight() {
     return this.positionX + this.width - this.offset.right;
@@ -126,9 +126,9 @@ class ChickenBase extends MovableObjects {
 
 
   /**
-   * Setzt das Huhn auf eine Plattform: dort läuft es hin und her und dreht an der Kante um.
-   * @param {Platform} platform - die Plattform
-   * @param {number} x - Startposition auf der Plattform
+   * Places the chicken on a platform, where it walks back and forth and turns around at the edge.
+   * @param {Platform} platform - The platform.
+   * @param {number} x - The starting position on the platform.
    */
   placeOnPlatform(platform, x) {
     this.platform = platform;
@@ -139,8 +139,8 @@ class ChickenBase extends MovableObjects {
 
 
   /**
-   * Prüft, ob das Huhn in der Luft ist. Auf einer Plattform wirkt keine Schwerkraft.
-   * @returns {boolean} true in der Luft
+   * Checks whether the chicken is in the air. There is no gravity on a platform.
+   * @returns {boolean} True in the air.
    */
   isAboveGround() {
     return this.platform ? false : super.isAboveGround();
@@ -148,15 +148,16 @@ class ChickenBase extends MovableObjects {
 
 
   /**
-   * Schonfrist nach dem Spawn: Boden-Hühner bleiben stehen, nur Patrouillen laufen weiter in ihrem Revier.
-   * @returns {boolean} true während der Schonfrist
+   * Checks whether the chicken waits for the player. During the grace period ground chickens stand still, only
+   * patrols keep walking.
+   * @returns {boolean} True during the grace period.
    */
   isWaitingForPlayer() {
     return !this.platform && !this.isPatrolling && !this.world.canEnemiesAttack();
   }
 
 
-  /** Zeigt die Animation zum aktuellen Zustand (besiegt, getroffen oder in Bewegung). */
+  /** Shows the animation of the current state (defeated, hurt or moving). */
   updateAnimation() {
     if (this.isExploding) {
       this.playOnce(this.explodeImages, () => (this.hp = 0));
@@ -170,7 +171,10 @@ class ChickenBase extends MovableObjects {
   }
 
 
-  /** Steht bei Vorwarnung und Schonfrist still, beim Ansturm laufen die Schritte doppelt so schnell. */
+  /**
+   * Shows the walking animation. The chicken stands still during the warning and the grace period, during a charge
+   * the steps are twice as fast.
+   */
   playWalkAnimation() {
     if (this.chargeState === 'alert' || this.isWaitingForPlayer()) {
       this.img = this.imageCache[this.chickenImages[0]];
@@ -182,10 +186,10 @@ class ChickenBase extends MovableObjects {
 
 
   /**
-   * Prüft, ob der Character auf das Huhn fällt. Das gilt auch während der Hurt-Animation: So kann er nach dem
-   * Abprallen direkt ein zweites Mal landen.
-   * @param {Character} character - der Spieler
-   * @returns {boolean} true, wenn das Huhn getroffen wird
+   * Checks whether the character falls onto the chicken. This also counts during the hurt animation, so a second hit
+   * is possible right after the bounce.
+   * @param {Character} character - The player character.
+   * @returns {boolean} True if the chicken gets hit.
    */
   canBeStompedBy(character) {
     return !this.isDefeated() && character.isFallingOn(this);
@@ -193,8 +197,8 @@ class ChickenBase extends MovableObjects {
 
 
   /**
-   * Während Hurt-, Death- und Explosions-Animation verletzt das Huhn nicht.
-   * @returns {boolean} true, wenn es nicht verletzt
+   * Checks whether the chicken is harmless. It does not hurt during the hurt, death and explosion animation.
+   * @returns {boolean} True if it does not hurt.
    */
   isHarmless() {
     return this.isTakingHit || this.isDefeated();
@@ -202,15 +206,15 @@ class ChickenBase extends MovableObjects {
 
 
   /**
-   * Prüft, ob das Huhn stirbt oder explodiert.
-   * @returns {boolean} true, wenn es besiegt ist
+   * Checks whether the chicken is dying or exploding.
+   * @returns {boolean} True if it is defeated.
    */
   isDefeated() {
     return this.isDying || this.isExploding;
   }
 
 
-  /** Character springt auf das Huhn: 1. Mal Schaden, 2. Mal besiegt */
+  /** Handles a stomp of the character: the 1st one hurts, the 2nd one defeats the chicken. */
   stomp() {
     soundManager.play('chickenHit');
     this.stompCount++;
@@ -223,7 +227,7 @@ class ChickenBase extends MovableObjects {
   }
 
 
-  /** Chili-Treffer: Huhn explodiert */
+  /** Handles a chili hit: the chicken explodes. */
   hit() {
     if (this.isDefeated()) return;
     soundManager.play('chickenHit');
@@ -233,7 +237,7 @@ class ChickenBase extends MovableObjects {
   }
 
 
-  /** Startet die Todesanimation. */
+  /** Starts the death animation. */
   die() {
     if (this.isDefeated()) return;
     this.isDying = true;
@@ -242,7 +246,7 @@ class ChickenBase extends MovableObjects {
   }
 
 
-  /** Letzter Death-Frame bleibt kurz liegen, danach wird das Huhn entfernt. */
+  /** Keeps the last death frame for a moment and then removes the chicken. */
   scheduleRemove() {
     if (this.isRemoveScheduled) return;
     this.isRemoveScheduled = true;
@@ -251,8 +255,8 @@ class ChickenBase extends MovableObjects {
 
 
   /**
-   * Zeichnet während der Vorwarnung ein "!" über den Kopf (der Kopf ist links im Bild).
-   * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
+   * Draws a "!" above the head during the warning (the head is on the left side of the image).
+   * @param {CanvasRenderingContext2D} ctx - The canvas context.
    */
   drawAlert(ctx) {
     if (this.chargeState !== 'alert') return;

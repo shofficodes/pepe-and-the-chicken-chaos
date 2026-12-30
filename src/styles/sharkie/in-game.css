@@ -1,4 +1,4 @@
-/* ---------- Sharkie: Pause, Touch-Leiste, Game Over und Gewonnen ---------- */
+/* ---------- Sharkie: pause, touch bar, game over and you win ---------- */
 
 html[data-texture="sharkie"] .pauseScreen {
   font-family: 'Luckiest Guy', var(--fontBungee);

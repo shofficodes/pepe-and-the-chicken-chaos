@@ -1,38 +1,38 @@
 /**
- * Plattform: zweite Ebene über dem Boden. Wird aus Kacheln zusammengesetzt: links + n x mitte + rechts.
- * positionY ist die begehbare Oberkante (oberste Pixelzeile der Kacheln).
+ * Platform: second layer above the ground. It is built from tiles: left + n x middle + right. positionY is the
+ * walkable top edge (top pixel row of the tiles).
  */
 
-/** eine Kachel ist 64 x 64 px (16 x 16 logische Pixel) */
+/** One tile is 64 x 64 px (16 x 16 logical pixels). */
 const PLATFORM_TILE_SIZE = 64;
-/** Optik pro Kapitel (Index = Kapitel ab 0) */
+/** Look per chapter (index = chapter from 0). */
 const PLATFORM_STYLES = ['desert', 'hills', 'moon'];
-/** kürzeste Plattform: links + 1 x mitte + rechts */
+/** Shortest platform: left + 1 x middle + right. */
 const PLATFORM_MIN_TILES = 3;
 const PLATFORM_MAX_TILES = 5;
-/** Oberkante 163 - 183 px über dem Boden (Füße bei y 447), */
+/** Top edge 163 - 183 px above the ground (feet at y 447). */
 const PLATFORM_MIN_Y = 264;
-/** Pepe springt max. 195 px hoch: höher ist nicht mehr erreichbar */
+/** Pepe jumps up to 195 px high, anything higher is out of reach. */
 const PLATFORM_MAX_Y = 284;
-/** Lücke, über die Pepe von Plattform zu Plattform springen kann */
+/** Gap that Pepe can jump across from platform to platform. */
 const PLATFORM_LINK_GAP_MIN = 140;
 const PLATFORM_LINK_GAP_MAX = 200;
-/** höchstens so oft pro Level direkt von Plattform zu Plattform */
+/** Maximum number of direct jumps from platform to platform per level. */
 const PLATFORM_MAX_LINKS = 2;
-/** alle anderen Lücken sind zu breit zum Rüberspringen (pro Kapitel; Mond: weitere Sprünge) */
+/** All other gaps are too wide to jump across (per chapter, jumps are longer on the moon). */
 const PLATFORM_SPLIT_GAPS = [450, 450, 600];
-/** Hügel: breitere Plattformen, daraus werden Treppen */
+/** Hills: wider platforms that are turned into stairs. */
 const PLATFORM_MAX_TILES_BY_CHAPTER = [5, 6, 5];
-/** so viele Plattformen (ab PLATFORM_STAIRS_MIN_TILES) werden zur Treppe, pro Kapitel */
+/** Share of the platforms (from PLATFORM_STAIRS_MIN_TILES on) that become stairs, per chapter. */
 const PLATFORM_STAIRS_SHARE = [0, 0.7, 0];
-/** eine Treppe: untere Stufe mind. 2 Kacheln, obere mind. 3 (1 Kachel überlappt) */
+/** Stairs: lower step with at least 2 tiles, upper step with at least 3 (1 tile overlaps). */
 const PLATFORM_STAIRS_MIN_TILES = 4;
-/** untere Stufe: 139 - 147 px über dem Boden, vom Boden aus erreichbar */
+/** Lower step: 139 - 147 px above the ground, reachable from the ground. */
 const PLATFORM_STEP_LOW_Y = [300, 308];
 /**
- * obere Stufe: 203 - 207 px, nur über die untere Stufe erreichbar (Sprung max. 195);
- * höher geht nicht, sonst steht Pepe hinter der Anzeige oben links
+ * Upper step: 203 - 207 px, only reachable from the lower step (jump up to 195). Higher is not possible, otherwise
+ * Pepe is hidden behind the status bars.
  */
 const PLATFORM_STEP_HIGH_Y = [240, 244];
-/** Chance, dass eine Treppe nach rechts aufwärts führt */
+/** Chance that the stairs lead up to the right. */
 const STAIRS_ASCENDING_CHANCE = 0.5;

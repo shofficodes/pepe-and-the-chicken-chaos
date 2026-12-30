@@ -1,4 +1,4 @@
-/* ---------- Cartoon: Anleitung und Reset-Dialog ---------- */
+/* ---------- Cartoon: guide and reset dialog ---------- */
 
 html[data-texture="cartoon"] .guideDialog {
   --unit: calc(var(--stageWidth, 100cqw) / 100);
@@ -115,7 +115,7 @@ html[data-texture="cartoon"] .guideTips li:last-child::before {
   background-image: url('../../../assets/cartoon/imgs/ui/instructions/art/coin.png');
 }
 
-/* Cartoon-Reset-Dialog (Vorlage: assets/cartoon/imgs/ui/reset_dialogs/reset.css) */
+/* cartoon reset dialog */
 html[data-texture="cartoon"] .resetDialog {
   --unit: calc(var(--stageWidth, 100cqw) / 100);
   font: bold calc(2.4 * var(--unit)) / 1.25 var(--fontChalk);
@@ -193,7 +193,7 @@ html[data-texture="cartoon"] .resetDialogBox .dangerButton {
   border-color: #ffc664;
 }
 
-/* Schritt 2: rot, damit klar ist, dass jetzt wirklich gelöscht wird */
+/* step 2: red, to make clear that the data is really deleted now */
 html[data-texture="cartoon"] .resetDialog.finalStep .dangerButton {
   color: #fff;
   background: linear-gradient(#e54425, #b51a0c);
@@ -215,7 +215,7 @@ html[data-texture="cartoon"] .resetDialogBox .retryButton:focus-visible {
   outline-offset: 0.14em;
 }
 
-/* ---------- Media Queries ---------- */
+/* ---------- Media queries ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html[data-texture="cartoon"] .guideDialogBox .dialogCloseButton {

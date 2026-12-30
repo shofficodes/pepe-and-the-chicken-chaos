@@ -1,9 +1,9 @@
-/** Huhn: springt über Hindernisse, besiegt durch zwei Sprünge oder eine Chili. */
+/** Represents a chicken: it jumps over obstacles and is defeated by two stomps or one chili. */
 class Chicken extends ChickenMovement {
   /**
-   * Startet einen Sprung nach links. Höhere Sprünge dauern länger, darum sinkt das Tempo nach vorne.
-   * @param {number} distance - Sprungweite in px bis zum freien Landeplatz
-   * @param {number} [speedY] - Absprung nach oben (Vielfaches der Schwerkraft, sonst landet es neben der Bodenlinie)
+   * Starts a jump to the left. Higher jumps take longer, so the forward speed is lower.
+   * @param {number} distance - The jump distance in px to the free landing spot.
+   * @param {number} [speedY] - The upward speed (a multiple of the gravity, otherwise the chicken misses the ground line).
    */
   startLeap(distance, speedY = CHICKEN_LEAP_SPEED_Y) {
     this.isLeaping = true;
@@ -14,9 +14,7 @@ class Chicken extends ChickenMovement {
   }
 
 
-  /**
-   * In der Luft nach links, gelandet ist es, sobald die Schwerkraft es wieder auf den Boden gesetzt hat.
-   */
+  /** Moves to the left in the air. The chicken has landed as soon as the gravity puts it back on the ground. */
   updateLeap() {
     if (!this.isAboveGround() && this.speedY <= 0) {
       this.isLeaping = false;
@@ -27,11 +25,11 @@ class Chicken extends ChickenMovement {
 
 
   /**
-   * Springt über das patrouillierende Huhn. Ist kein Landeplatz frei, wartet es; dauert das zu lange,
-   * gibt das patrouillierende Huhn auf und läuft vorneweg nach links (so hängt nie ein Huhn fest).
-   * @param {Chicken} patroller - das patrouillierende Huhn im Weg
-   * @param {Chicken[]} walkers - alle Boden-Hühner
-   * @param {Cactus[]} cacti - dort landet es nicht
+   * Jumps over the patrolling chicken. Without a free landing spot it waits. If that takes too long, the patrolling
+   * chicken gives up and walks to the left, so that no chicken gets stuck.
+   * @param {Chicken} patroller - The patrolling chicken in the way.
+   * @param {Chicken[]} walkers - All ground chickens.
+   * @param {Cactus[]} cacti - The cacti where it must not land.
    */
   leapOrWait(patroller, walkers, cacti) {
     const distance = this.findLeapDistance(patroller.getHitboxLeft(), walkers, cacti, { canCrossCactus: false });
@@ -45,8 +43,8 @@ class Chicken extends ChickenMovement {
 
 
   /**
-   * Zählt die Wartezeit hinter einem Hindernis und beginnt danach wieder von vorn.
-   * @returns {boolean} true, wenn das Huhn länger als CHICKEN_PATROL_GIVE_UP keinen Landeplatz gefunden hat
+   * Counts the waiting time behind an obstacle and starts over afterwards.
+   * @returns {boolean} True if the chicken found no landing spot for longer than CHICKEN_PATROL_GIVE_UP.
    */
   hasWaitedTooLong() {
     const now = new Date().getTime();
@@ -58,11 +56,11 @@ class Chicken extends ChickenMovement {
 
 
   /**
-   * Springt über den Kaktus und landet mit gleichem Abstand dahinter (so streift der Bogen ihn nicht).
-   * Ist dort kein Platz, wartet es vor dem Kaktus, bis die Hühner davor weitergelaufen sind.
-   * @param {{cactus: Cactus, gap: number}} ahead - Kaktus vor dem Huhn und die Luft bis dorthin
-   * @param {Chicken[]} walkers - alle Boden-Hühner
-   * @param {Cactus[]} cacti - Kakteen des Levels
+   * Jumps over the cactus and lands with the same distance behind it, so that the curve does not touch it. Without
+   * enough space it waits until the chickens ahead have moved on.
+   * @param {{cactus: Cactus, gap: number}} ahead - The cactus ahead of the chicken and the gap to it.
+   * @param {Chicken[]} walkers - All ground chickens.
+   * @param {Cactus[]} cacti - The cacti of the level.
    */
   leapOverCactus(ahead, walkers, cacti) {
     const distance = this.findLeapDistance(ahead.cactus.getHitboxLeft(), walkers, cacti, {
@@ -80,10 +78,10 @@ class Chicken extends ChickenMovement {
 
 
   /**
-   * Wählt den niedrigsten Sprung, dessen Bogen den Kaktus nicht streift (je weiter der Sprung, desto steiler muss er sein).
-   * @param {number} distance - Sprungweite in px
-   * @param {{cactus: Cactus, gap: number}} ahead - Kaktus und die Luft bis dorthin
-   * @returns {number|null} Absprung nach oben, null wenn selbst der höchste Sprung den Kaktus streift
+   * Finds the lowest jump whose curve does not touch the cactus. The longer the jump, the steeper it has to be.
+   * @param {number} distance - The jump distance in px.
+   * @param {{cactus: Cactus, gap: number}} ahead - The cactus and the gap to it.
+   * @returns {number|null} The upward speed, null if even the highest jump touches the cactus.
    */
   findCactusLeapSpeed(distance, ahead) {
     const width = this.getHitboxRight() - this.getHitboxLeft();
@@ -99,13 +97,13 @@ class Chicken extends ChickenMovement {
 
 
   /**
-   * Rechnet den Sprung Schwerkraft-Schritt für Schritt nach (wie applyGravity, 25 pro Sekunde).
-   * @param {number} distance - Sprungweite
-   * @param {number} speedY - Absprung nach oben
-   * @param {number} overlapStart - ab dieser Strecke ist das Huhn waagerecht über dem Kaktus ...
-   * @param {number} overlapEnd - ... bis zu dieser
-   * @param {number} cactusHeight - so hoch muss es dabei mindestens sein
-   * @returns {boolean} true, wenn es in jedem Schritt über dem Kaktus hoch genug ist
+   * Simulates the jump step by step (like applyGravity, 25 per second).
+   * @param {number} distance - The jump distance.
+   * @param {number} speedY - The upward speed.
+   * @param {number} overlapStart - The distance from which on the chicken is horizontally above the cactus.
+   * @param {number} overlapEnd - The distance up to which it is above the cactus.
+   * @param {number} cactusHeight - The minimum height above the cactus.
+   * @returns {boolean} True if every step above the cactus is high enough.
    */
   leapClears(distance, speedY, overlapStart, overlapEnd, cactusHeight) {
     const steps = (2 * speedY) / this.acceleration;
@@ -123,9 +121,9 @@ class Chicken extends ChickenMovement {
 
 
   /**
-   * Patrouillen hinter dem Kaktus belegen den Landeplatz: sie geben auf und laufen nach links weiter.
-   * @param {Cactus} cactus - der Kaktus
-   * @param {Chicken[]} walkers - alle Boden-Hühner
+   * Stops patrols behind the cactus, because they block the landing spot. They walk to the left afterwards.
+   * @param {Cactus} cactus - The cactus.
+   * @param {Chicken[]} walkers - All ground chickens.
    */
   stopPatrolsBehind(cactus, walkers) {
     for (const other of walkers) {
@@ -137,15 +135,15 @@ class Chicken extends ChickenMovement {
 
 
   /**
-   * Sucht links hinter dem Hindernis den ersten freien Landeplatz (notfalls hinter mehreren Hühnern).
-   * @param {number} obstacleLeft - linke Kante des Huhns oder Kaktus, über das gesprungen wird
-   * @param {Chicken[]} walkers - alle Boden-Hühner
-   * @param {Cactus[]} cacti - dort landet es nicht
-   * @param {Object} options - Abweichungen von CHICKEN_LEAP_DEFAULTS
-   * @param {number} [options.landingGap] - so viel Luft bleibt mindestens zwischen Hindernis und Landeplatz
-   * @param {number} [options.margin] - so viel Luft bleibt am Landeplatz zu anderen Hühnern
-   * @param {boolean} [options.canCrossCactus] - false beim Sprung über ein Huhn: der flache Bogen würde einen Kaktus dahinter streifen
-   * @returns {number|null} Sprungweite in px, null wenn bis CHICKEN_LEAP_MAX_DISTANCE nichts frei ist
+   * Finds the first free landing spot to the left of the obstacle, if necessary behind several chickens.
+   * @param {number} obstacleLeft - The left edge of the chicken or cactus to jump over.
+   * @param {Chicken[]} walkers - All ground chickens.
+   * @param {Cactus[]} cacti - The cacti where it must not land.
+   * @param {Object} options - The values that differ from CHICKEN_LEAP_DEFAULTS.
+   * @param {number} [options.landingGap] - The minimum gap between the obstacle and the landing spot.
+   * @param {number} [options.margin] - The gap to other chickens at the landing spot.
+   * @param {boolean} [options.canCrossCactus] - False when jumping over a chicken, because the flat curve would touch a cactus behind it.
+   * @returns {number|null} The jump distance in px, null if nothing is free up to CHICKEN_LEAP_MAX_DISTANCE.
    */
   findLeapDistance(obstacleLeft, walkers, cacti, options) {
     const { landingGap, margin, canCrossCactus } = { ...CHICKEN_LEAP_DEFAULTS, ...options };
@@ -163,12 +161,12 @@ class Chicken extends ChickenMovement {
 
 
   /**
-   * Prüft, ob an einem Landeplatz kein anderes Huhn steht.
-   * @param {number} landLeft - linke Kante des Landeplatzes
-   * @param {number} landRight - rechte Kante des Landeplatzes
-   * @param {Chicken[]} walkers - alle Boden-Hühner
-   * @param {number} margin - so viel Luft bleibt zu anderen Hühnern
-   * @returns {boolean} true, wenn der Platz frei ist
+   * Checks whether there is no other chicken at a landing spot.
+   * @param {number} landLeft - The left edge of the landing spot.
+   * @param {number} landRight - The right edge of the landing spot.
+   * @param {Chicken[]} walkers - All ground chickens.
+   * @param {number} margin - The gap to other chickens.
+   * @returns {boolean} True if the spot is free.
    */
   isLandingFree(landLeft, landRight, walkers, margin) {
     return walkers.every(
@@ -178,11 +176,12 @@ class Chicken extends ChickenMovement {
 
 
   /**
-   * Verteilt Boden-Hühner zufällig, aber mit Mindestabstand CHICKEN_SPAWN_GAP (reicht der Platz nicht, entsprechend enger).
-   * @param {number} amount - Anzahl
-   * @param {number} minX - frühester Spawn
-   * @param {number} maxX - spätester Spawn
-   * @param {number} speedFactor - Tempo-Faktor des Levels
+   * Places ground chickens randomly with the minimum distance CHICKEN_SPAWN_GAP, or closer if there is not enough
+   * space.
+   * @param {number} amount - The number of chickens.
+   * @param {number} minX - The first possible position.
+   * @param {number} maxX - The last possible position.
+   * @param {number} speedFactor - The speed factor of the level.
    * @returns {Chicken[]}
    */
   static spawnRandom(amount, minX, maxX, speedFactor = 1) {
@@ -198,7 +197,7 @@ class Chicken extends ChickenMovement {
   }
 
 
-  /** Lost aus, ob das Huhn losstürmen kann, patrouilliert oder einfach nur läuft. */
+  /** Decides randomly whether the chicken can charge, patrols or just walks. */
   assignRandomRole() {
     const role = Math.random();
     this.canCharge = role < CHICKEN_CHARGER_SHARE;
@@ -207,10 +206,10 @@ class Chicken extends ChickenMovement {
 
 
   /**
-   * Nach dem Verschieben aus den Kakteen (Cactus.moveOutOfCacti) können Hühner aufeinander stehen:
-   * schiebt jedes so weit nach rechts, dass zum Vordermann CHICKEN_FOLLOW_GAP Luft bleibt (und nie in einen Kaktus).
-   * @param {MovableObjects[]} enemies - Boden-Gegner (Küken werden übersprungen)
-   * @param {Cactus[]} cacti - Kakteen des Levels
+   * Separates chickens that overlap after they were moved out of the cacti (Cactus.moveOutOfCacti). Each one is moved
+   * to the right until the gap CHICKEN_FOLLOW_GAP is free, but never into a cactus.
+   * @param {MovableObjects[]} enemies - The ground enemies (chicks are skipped).
+   * @param {Cactus[]} cacti - The cacti of the level.
    */
   static keepApart(enemies, cacti) {
     const chickens = enemies
@@ -227,11 +226,11 @@ class Chicken extends ChickenMovement {
 
 
   /**
-   * Je ein Huhn auf zufällig gewählten Plattformen, an zufälliger Stelle.
-   * @param {Platform[]} platforms - Plattformen des Levels
-   * @param {number} amount - höchstens so viele (eins pro Plattform)
-   * @param {number} speedFactor - Tempo-Faktor des Levels
-   * @returns {Chicken[]} Instanzen der aufrufenden Klasse (z. B. HunterChicken.spawnOnPlatforms)
+   * Places one chicken each at a random position on randomly chosen platforms.
+   * @param {Platform[]} platforms - The platforms of the level.
+   * @param {number} amount - The maximum number (one per platform).
+   * @param {number} speedFactor - The speed factor of the level.
+   * @returns {Chicken[]} The instances of the calling class (e.g. HunterChicken.spawnOnPlatforms).
    */
   static spawnOnPlatforms(platforms, amount, speedFactor = 1) {
     const chosen = [...platforms].sort(() => Math.random() - RANDOM_SORT_OFFSET).slice(0, amount);

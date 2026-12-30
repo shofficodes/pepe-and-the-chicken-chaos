@@ -1,4 +1,4 @@
-/* ---------- Cartoon: Optionen ---------- */
+/* ---------- Cartoon: options ---------- */
 
 html[data-texture="cartoon"] .optionsMenu .menuSubtitle {
   width: 40%;
@@ -36,14 +36,14 @@ html[data-texture="cartoon"] .optionsMenu .optionRow {
   font-size: 2.4cqw;
 }
 
-/* Trennlinien vor Schwierigkeit und Vollbild */
+/* dividers above difficulty and fullscreen */
 html[data-texture="cartoon"] .optionsMenu .optionRow.optionGroup {
   margin-top: 0.23cqw;
   padding-top: 0.28cqw;
   border-top: 0.18cqw solid #da874d66;
 }
 
-/* Steuerung und Spielstand gibt es im Cartoon-Hauptmenü schon (Anleitung, Fußzeile) */
+/* controls and save state are already part of the cartoon main menu (guide, footer) */
 html[data-texture="cartoon"] .optionsMenu .optionRow.optionExtra {
   display: none;
 }
@@ -92,7 +92,7 @@ html[data-texture="cartoon"] .optionsMenu .optionIcon[data-icon="hitboxes"] {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/hitboxes.png');
 }
 
-/* rechte Spalte: Regler, Pfeil-Schalter und Schalter stehen bündig rechts */
+/* right column: sliders, arrow controls and toggles are aligned to the right */
 html[data-texture="cartoon"] .optionsMenu .optionControl,
 html[data-texture="cartoon"] .optionsMenu .optionStepper {
   display: flex;
@@ -204,12 +204,12 @@ html[data-texture="cartoon"] .optionsMenu .backButton {
   font-size: 3.1cqw;
 }
 
-/* FPS-Anzeige oben rechts: runde Flaggen rutschen darunter */
+/* FPS display at the top right: the round flags move below it */
 html[data-texture="cartoon"] .fpsCounter:not(.d-none) ~ .menu[data-screen] .languageSwitch {
   margin-top: 28px;
 }
 
-/* ---------- Media Queries ---------- */
+/* ---------- Media queries ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html[data-texture="cartoon"] .optionsMenu .stepperButton,

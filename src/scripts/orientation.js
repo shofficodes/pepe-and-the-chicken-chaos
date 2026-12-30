@@ -1,13 +1,13 @@
 /**
- * Hochformat-Hinweis: das Overlay (#rotateHint) blendet style.css per Media Query ein,
- * hier wird nur ein laufendes Spiel pausiert, sobald das Gerät ins Hochformat gedreht wird
+ * Portrait hint: the overlay (.rotateHint) is shown by a media query, this file only pauses a running game as soon as
+ * the device is turned to portrait format.
  */
 const PORTRAIT_TOUCH_QUERY = window.matchMedia('(orientation: portrait) and (hover: none) and (pointer: coarse)');
 
 
 /**
- * Pausiert das Spiel, wenn das Gerät im Hochformat ist und gerade ein Level läuft.
- * Fortgesetzt wird bewusst nicht automatisch: nach dem Zurückdrehen tippt man selbst auf Weiter.
+ * Pauses the game if the device is in portrait format while a level is running. It does not continue automatically,
+ * the player taps on continue after turning the device back.
  */
 function pauseInPortrait() {
   if (PORTRAIT_TOUCH_QUERY.matches && canTogglePause() && !isPaused) {

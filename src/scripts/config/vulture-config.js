@@ -1,25 +1,25 @@
-/** Flughöhe (Oberkante): unter der Anzeige oben links, Draufspringen nur von Plattformen aus */
+/** Flight altitude (top edge): below the status bars, can only be stomped from platforms. */
 const VULTURE_MIN_Y = 90;
 const VULTURE_MAX_Y = 120;
-/** px pro Frame (mal Level-Tempo) */
+/** Speed in px per frame (times the level speed). */
 const VULTURE_SPEED = 1.3;
-/** kreist so weit links und rechts vom Startpunkt */
+/** Flight range to the left and right of the starting point. */
 const VULTURE_PATROL_RANGE = 300;
-/** Pepe ist waagerecht so nah: Ei fallen lassen */
+/** Pepe is this close horizontally: drop an egg. */
 const VULTURE_DROP_RANGE = 160;
-/** ms bis zum nächsten Ei (durch das Level-Tempo geteilt) */
+/** Pause until the next egg in ms (divided by the level speed). */
 const VULTURE_DROP_COOLDOWN = 3000;
-/** plus bis zu so viel Zufall */
+/** Random extra time. */
 const VULTURE_DROP_RANDOM = 1000;
-/** in Frame 3 der Abwurf-Animation lässt er das Ei los */
+/** The egg is released in frame 3 of the drop animation. */
 const VULTURE_RELEASE_FRAME = 3;
 const VULTURE_EGG_SIZE = 36;
 const VULTURE_EGG_DAMAGE = 15;
-/** Absturz nach dem Draufspringen */
+/** Speed of the fall after a stomp. */
 const VULTURE_FALL_ACCELERATION = 0.5;
-/** Unterkante liegt dann auf dem Boden */
+/** The bottom edge is on the ground then. */
 const VULTURE_GROUND_BOTTOM = 450;
-/** ms bleibt er am Boden liegen */
+/** Time on the ground in ms. */
 const VULTURE_CORPSE_TIME = 600;
-/** ms zwischen zwei Bildern (10 pro Sekunde) */
+/** Time between two images in ms (10 per second). */
 const VULTURE_ANIMATION_INTERVAL = SECOND / 10;

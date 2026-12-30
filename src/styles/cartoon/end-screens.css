@@ -1,4 +1,4 @@
-/* ---------- Cartoon: Pause, Game Over, Gewonnen und Kapitelabschluss ---------- */
+/* ---------- Cartoon: pause, game over, you win and completed chapter ---------- */
 
 html[data-texture="cartoon"] .endScreen {
   container-type: size;
@@ -29,7 +29,7 @@ html[data-texture="cartoon"] .endScreen h2 {
   filter: drop-shadow(0 0.55cqw #d67532) drop-shadow(0 0.55cqw 0.45cqw #54203b77);
 }
 
-/* Gewonnen: Stern-Coins links und rechts vom Titel */
+/* you win: star coins to the left and right of the title */
 html[data-texture="cartoon"] .youWin h2::before,
 html[data-texture="cartoon"] .youWin h2::after {
   content: '';
@@ -90,7 +90,7 @@ html[data-texture="cartoon"] .endScreen .retryButton[data-icon="quit"]::before {
   content: '↩';
 }
 
-/* Weiter / Nächstes Level: grün und über die volle Breite */
+/* continue / next level: green and full width */
 html[data-texture="cartoon"] .endScreen .nextButton {
   grid-column: 1 / -1;
   color: #fff;
@@ -120,7 +120,7 @@ html[data-texture="cartoon"] .endScreen .nextButton:active {
   box-shadow: 0 0.2cqw var(--colorCactus);
 }
 
-/* Cartoon-Kapitelabschluss (Vorlage: assets/cartoon/imgs/ui/chapter_complete/chapter.css) */
+/* cartoon dialog for a completed chapter */
 html[data-texture="cartoon"] .chapterCompleteDialog {
   container-type: size;
   font-family: var(--fontChalk);
@@ -178,7 +178,7 @@ html[data-texture="cartoon"] .chapterCompleteDialog .chapterBonus::after {
   color: #ffac14;
 }
 
-/* Stevens Coin statt des Spiel-Coins (das img behält seinen Pixart-Pfad für den anderen Stil) */
+/* separate coin instead of the game coin (the img keeps its Pixart path for the other style) */
 html[data-texture="cartoon"] .chapterCompleteDialog .chapterBonus img {
   content: url('../../../assets/cartoon/imgs/ui/chapter_complete/coin.png');
   width: 10cqw;
@@ -224,14 +224,14 @@ html[data-texture="cartoon"] .chapterCompleteDialog .retryButton:active {
   transform: scale(0.97);
 }
 
-/* Cartoon: keine Pixel-Schrift (Jersey 10) in Texten, die nicht über ein Bild laufen */
+/* cartoon: no pixel font (Jersey 10) in texts that are not part of an image */
 html[data-texture="cartoon"] :is(.menu, .rotateHint, .touchButton) {
   font-family: var(--fontChalk);
   font-weight: bold;
   letter-spacing: normal;
 }
 
-/* Cartoon: Mute-Button mit den Symbolen aus dem Optionsmenü */
+/* cartoon: mute button with the icons of the options menu */
 html[data-texture="cartoon"] .muteButton {
   background: var(--colorParchment);
   border-color: var(--colorBrown);
@@ -251,7 +251,7 @@ html[data-texture="cartoon"] .muteToggle[aria-pressed="true"]::before {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/mute.png');
 }
 
-/* ---------- Media Queries ---------- */
+/* ---------- Media queries ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html[data-texture="cartoon"] .endScreen .retryButton {

@@ -1,4 +1,4 @@
-/** Basis für alles, was sich bewegt: Leben, Kollision und Animationen. */
+/** Base class for everything that moves: hp, collision and animations. */
 class MovableObjects extends DrawableObject {
   speed = 0.15;
   otherDirection = false;
@@ -9,18 +9,18 @@ class MovableObjects extends DrawableObject {
     right: 0,
     bottom: 0
   };
-  /** aktueller Frame einer einmal abgespielten Animation */
+  /** Current frame of an animation that is played once. */
   onceFrame = 0;
   speedY = 0;
   acceleration = 2.5;
-  /** Absprung nach oben */
+  /** The upward speed. */
   jumpSpeed = 30;
 
 
   /**
-   * Prüft, ob sich die Hitboxen zweier Objekte berühren.
-   * @param {DrawableObject} other - das andere Objekt
-   * @returns {boolean} true, wenn sie sich überschneiden
+   * Checks whether the hitboxes of two objects touch.
+   * @param {DrawableObject} other - The other object.
+   * @returns {boolean} True if they overlap.
    */
   isColliding(other) {
     return (
@@ -33,9 +33,9 @@ class MovableObjects extends DrawableObject {
 
 
   /**
-   * Spielt eine Animation genau einmal ab und ruft danach onFinished auf.
-   * @param {string[]} images - Bilder der Animation
-   * @param {Function} onFinished - wird nach dem letzten Bild aufgerufen
+   * Plays an animation exactly once and calls onFinished afterwards.
+   * @param {string[]} images - The images of the animation.
+   * @param {Function} onFinished - The function that is called after the last image.
    */
   playOnce(images, onFinished) {
     if (this.onceFrame < images.length) {
@@ -48,8 +48,8 @@ class MovableObjects extends DrawableObject {
 
 
   /**
-   * Zeigt das nächste Bild einer Animation, die sich endlos wiederholt.
-   * @param {string[]} images - Bilder der Animation
+   * Shows the next image of an animation that repeats endlessly.
+   * @param {string[]} images - The images of the animation.
    */
   playAnimation(images) {
     const i = this.currentImage % images.length;
@@ -58,7 +58,7 @@ class MovableObjects extends DrawableObject {
   }
 
 
-  /** Lässt das Objekt fallen, solange es in der Luft ist oder gerade nach oben springt. */
+  /** Lets the object fall while it is in the air or jumping upwards. */
   applyGravity() {
     setStoppableInterval(() => {
       if (this.isAboveGround() || this.speedY > 0) {
@@ -70,14 +70,15 @@ class MovableObjects extends DrawableObject {
 
 
   /**
-   * @returns {boolean} true, wenn das Objekt über der Bodenlinie ist
+   * Checks whether the object is in the air.
+   * @returns {boolean} True if the object is above the ground line.
    */
   isAboveGround() {
     return this.positionY < GROUND_Y;
   }
 
 
-  /** Bewegt das Objekt einen Schritt in Blickrichtung (otherDirection = true: nach rechts). */
+  /** Moves the object one step in its viewing direction (otherDirection = true: to the right). */
   moveInDirection() {
     if (this.otherDirection) {
       this.moveRight();
@@ -87,27 +88,27 @@ class MovableObjects extends DrawableObject {
   }
 
 
-  /** Bewegt das Objekt einen Schritt nach links. */
+  /** Moves the object one step to the left. */
   moveLeft() {
     this.positionX -= this.speed;
   }
 
 
-  /** Bewegt das Objekt einen Schritt nach rechts. */
+  /** Moves the object one step to the right. */
   moveRight() {
     this.positionX += this.speed;
   }
 
 
-  /** Springt nach oben. */
+  /** Jumps upwards. */
   jump() {
     this.speedY = this.jumpSpeed;
   }
 
 
   /**
-   * Zieht Leben ab, höchstens bis 0.
-   * @param {number} [damage] - abgezogene Leben
+   * Reduces the hp, down to 0 at most.
+   * @param {number} [damage] - The hp to remove.
    */
   hit(damage = 10) {
     this.hp -= damage;
@@ -120,8 +121,8 @@ class MovableObjects extends DrawableObject {
 
 
   /**
-   * Prüft, ob keine Leben mehr übrig sind.
-   * @returns {boolean} true bei 0 Leben
+   * Checks whether there are no hp left.
+   * @returns {boolean} True at 0 hp.
    */
   isDead() {
     return this.hp === 0;
@@ -129,8 +130,8 @@ class MovableObjects extends DrawableObject {
 
 
   /**
-   * Prüft, ob das Objekt links aus dem Level gelaufen ist.
-   * @returns {boolean} true, wenn es nicht mehr zu sehen ist
+   * Checks whether the object has left the level on the left side.
+   * @returns {boolean} True if it is no longer visible.
    */
   hasLeftLevel() {
     return this.positionX + this.width < 0;
@@ -138,9 +139,9 @@ class MovableObjects extends DrawableObject {
 
 
   /**
-   * Standard: Gegner lassen sich nicht zertreten und verletzen immer (Huhn und Küken überschreiben das)
-   * @param {Character} character - der Spieler
-   * @returns {boolean} true, wenn der Gegner zertreten wird
+   * Checks whether the enemy can be stomped. By default enemies can not, chickens and chicks override this.
+   * @param {Character} character - The player character.
+   * @returns {boolean} True if the enemy gets stomped.
    */
   canBeStompedBy(character) {
     return false;
@@ -148,8 +149,8 @@ class MovableObjects extends DrawableObject {
 
 
   /**
-   * Prüft, ob eine Berührung ungefährlich ist (Gegner überschreiben das).
-   * @returns {boolean} true, wenn der Gegner nicht verletzt
+   * Checks whether contact is harmless (enemies override this).
+   * @returns {boolean} True if the enemy does not hurt.
    */
   isHarmless() {
     return false;
@@ -157,7 +158,8 @@ class MovableObjects extends DrawableObject {
 
 
   /**
-   * @returns {boolean} true kurz nach einem Treffer (HURT_DURATION)
+   * Checks whether the object was hit a moment ago.
+   * @returns {boolean} True shortly after a hit (HURT_DURATION).
    */
   isHurt() {
     return new Date().getTime() - this.lastHit < HURT_DURATION;

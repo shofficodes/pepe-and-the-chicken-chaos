@@ -1,8 +1,8 @@
-/** Hacken und Eierwurf des Endbosses. */
+/** Handles pecking and egg throwing of the endboss. */
 class EndbossAttack extends EndbossJump {
   /**
-   * Prüft, ob der Character auf Wurfdistanz ist (zu weit für einen Angriff) und die Abklingzeit vorbei ist.
-   * @returns {boolean} true, wenn der Endboss ein Ei werfen soll
+   * Checks whether the character is in throwing range (too far away for an attack) and the cooldown is over.
+   * @returns {boolean} True if the endboss should throw an egg.
    */
   canThrow() {
     const isCooledDown = new Date().getTime() - this.lastThrowTime > this.settings.throwCooldown;
@@ -12,14 +12,14 @@ class EndbossAttack extends EndbossJump {
   }
 
 
-  /** Startet den Eierwurf. */
+  /** Starts the egg throw. */
   startThrow() {
     this.hasThrownEgg = false;
     this.setState('throw');
   }
 
 
-  /** Im Release-Frame fliegt das Ei los, gezielt auf die Stelle, an der der Character gerade steht. */
+  /** Runs the egg throw. In the release frame the egg is thrown to the current position of the character. */
   updateThrow() {
     if (this.onceFrame >= ENDBOSS_EGG_RELEASE_FRAME && !this.hasThrownEgg) {
       this.hasThrownEgg = true;
@@ -29,8 +29,8 @@ class EndbossAttack extends EndbossJump {
 
 
   /**
-   * Erzeugt ein Ei vor dem Schnabel. Im Release-Frame ragt der Kopf über die Hitbox hinaus.
-   * @returns {Egg} das geworfene Ei
+   * Creates an egg in front of the beak. In the release frame the head reaches beyond the hitbox.
+   * @returns {Egg} The thrown egg.
    */
   createEgg() {
     const bodyRight = this.positionX + this.width - this.offset.right;
@@ -41,7 +41,7 @@ class EndbossAttack extends EndbossJump {
   }
 
 
-  /** Beendet den Eierwurf und startet die Pause bis zum nächsten. */
+  /** Ends the egg throw and starts the pause until the next one. */
   finishThrow() {
     this.lastThrowTime = new Date().getTime();
     this.setState('walk');
@@ -49,8 +49,8 @@ class EndbossAttack extends EndbossJump {
 
 
   /**
-   * Prüft, ob der Character nah genug für einen Angriff ist und die Abklingzeit vorbei ist.
-   * @returns {boolean} true, wenn der Endboss angreifen soll
+   * Checks whether the character is close enough for an attack and the cooldown is over.
+   * @returns {boolean} True if the endboss should attack.
    */
   canAttack() {
     const isCooledDown = new Date().getTime() - this.lastAttackTime > this.settings.attackCooldown;
@@ -58,7 +58,7 @@ class EndbossAttack extends EndbossJump {
   }
 
 
-  /** Startet den Angriff mit dem Schnabel. */
+  /** Starts the attack with the beak. */
   startAttack() {
     this.hasPecked = false;
     this.setState('attack');
@@ -66,8 +66,8 @@ class EndbossAttack extends EndbossJump {
 
 
   /**
-   * Während der Angriffs-Frames 3-5 stürmt er nach vorne, in den Frames 4-5 trifft der Hacker.
-   * onceFrame ist die Nummer des gerade gezeigten Frames.
+   * Runs the attack: the boss lunges forward in the frames 3-5 and pecks in the frames 4-5. onceFrame is the number
+   * of the current frame.
    */
   updateAttack() {
     const isCharging = this.onceFrame >= ENDBOSS_CHARGE_FIRST_FRAME && this.onceFrame <= ENDBOSS_ATTACK_LAST_FRAME;
@@ -77,7 +77,7 @@ class EndbossAttack extends EndbossJump {
   }
 
 
-  /** Stürmt nach vorne und bremst kurz vor dem Character, statt hindurchzulaufen. */
+  /** Lunges forward and stops right in front of the character instead of running through. */
   chargeForward() {
     if (this.getGapToCharacter() <= ENDBOSS_CHARGE_SPEED) return;
     this.speed = ENDBOSS_CHARGE_SPEED;
@@ -86,7 +86,7 @@ class EndbossAttack extends EndbossJump {
   }
 
 
-  /** Trifft den Character mit dem Schnabel, höchstens einmal pro Angriff. */
+  /** Hits the character with the beak, only once per attack. */
   peck() {
     if (this.hasPecked || this.getGapToCharacter() >= ENDBOSS_PECK_REACH) return;
     this.hasPecked = true;
@@ -94,7 +94,7 @@ class EndbossAttack extends EndbossJump {
   }
 
 
-  /** Beendet den Angriff und startet die Pause bis zum nächsten. */
+  /** Ends the attack and starts the pause until the next one. */
   finishAttack() {
     this.lastAttackTime = new Date().getTime();
     this.setState('walk');

@@ -1,8 +1,8 @@
-/** Ei, das Gegner werfen oder abwerfen. */
+/** Represents an egg that enemies throw or drop. */
 class Egg extends MovableObjects {
   width = 56;
   height = 56;
-  /** Unterkante liegt dann auf dem Boden (wie bei den Chilis) */
+  /** The bottom edge is on the ground then (same as the chilis). */
   groundY = 394;
   splashSize = 112;
   offset = {
@@ -26,7 +26,7 @@ class Egg extends MovableObjects {
   ];
   isFlying = true;
   isFinished = false;
-  /** wird vom Endboss beim Wurf gesetzt */
+  /** Set by the endboss when throwing. */
   damage;
   speedX;
   flightIntervalId;
@@ -34,13 +34,13 @@ class Egg extends MovableObjects {
 
 
   /**
-   * Wirft ein Ei im Bogen auf eine Zielposition.
-   * @param {number} x - Startposition (links)
-   * @param {number} y - Startposition (oben)
-   * @param {number} targetX - hier soll das Ei landen (Mitte des Characters beim Wurf)
-   * @param {number} damage - Schaden bei einem Treffer (steigt pro Kapitel, siehe ENDBOSS_CHAPTER_SETTINGS)
-   * @param {number} size - Breite und Höhe in px (Hitbox und Platsch wachsen mit)
-   * @param {number} speedY - Startgeschwindigkeit nach oben (0 = fallen lassen, z. B. vom Geier)
+   * Throws an egg in a curve to a target position.
+   * @param {number} x - The starting position (left).
+   * @param {number} y - The starting position (top).
+   * @param {number} targetX - The position where the egg should land (center of the character at the time of the throw).
+   * @param {number} damage - The damage of a hit (increases per chapter, see ENDBOSS_CHAPTER_SETTINGS).
+   * @param {number} size - The width and height in px (hitbox and splash grow with it).
+   * @param {number} speedY - The initial upward speed (0 = drop, e.g. by the vulture).
    */
   constructor(x, y, targetX, damage, size = EGG_DEFAULT_SIZE, speedY = EGG_SPEED_Y) {
     super().loadImage('assets/pixart/imgs/enemies/endboss/egg/rotation/1.png');
@@ -58,8 +58,8 @@ class Egg extends MovableObjects {
 
 
   /**
-   * Passt Bild, Hitbox, Platsch und Landehöhe an die Größe an.
-   * @param {number} size - Breite und Höhe in px
+   * Adjusts the image, hitbox, splash and landing height to the size.
+   * @param {number} size - The width and height in px.
    */
   setSize(size) {
     const scale = size / EGG_DEFAULT_SIZE;
@@ -74,10 +74,10 @@ class Egg extends MovableObjects {
 
 
   /**
-   * Berechnet die Geschwindigkeit nach vorne, mit der das Ei bei targetX auf dem Boden landet.
-   * Fallen gelassene Eier (ohne Schwung nach oben) dürfen auch senkrecht fallen.
-   * @param {number} targetX - Ziel auf der x-Achse
-   * @returns {number} Pixel pro Frame (negativ = nach links)
+   * Calculates the forward speed with which the egg lands on the ground at targetX. Dropped eggs without upward speed
+   * may also fall straight down.
+   * @param {number} targetX - The target on the x axis.
+   * @returns {number} The pixels per frame (negative = to the left).
    */
   aimAt(targetX) {
     const fallHeight = this.groundY - this.positionY;
@@ -89,7 +89,7 @@ class Egg extends MovableObjects {
   }
 
 
-  /** Bewegt das Ei auf seiner Flugbahn, am Boden zerplatzt es. */
+  /** Moves the egg along its curve, it bursts on the ground. */
   updateFlight() {
     this.positionX += this.speedX;
     this.positionY -= this.speedY;
@@ -101,9 +101,7 @@ class Egg extends MovableObjects {
   }
 
 
-  /**
-   * Ei zerplatzt (am Boden oder am Character): größeres Bild, unten mittig verankert.
-   */
+  /** Lets the egg burst on the ground or on the character. The larger image is anchored at the bottom center. */
   splash() {
     if (!this.isFlying) return;
     this.isFlying = false;
@@ -118,7 +116,7 @@ class Egg extends MovableObjects {
   }
 
 
-  /** Zeigt das nächste Bild: Drehen im Flug, danach Zerplatzen. */
+  /** Shows the next image: rotation in the air, then bursting. */
   updateAnimation() {
     if (this.isFlying) {
       this.playAnimation(this.rotationImages);
@@ -128,7 +126,7 @@ class Egg extends MovableObjects {
   }
 
 
-  /** Markiert das Ei als fertig, damit die Welt es entfernt. */
+  /** Marks the egg as finished, so that the world removes it. */
   finish() {
     this.isFinished = true;
     clearInterval(this.animationIntervalId);
@@ -136,8 +134,9 @@ class Egg extends MovableObjects {
 
 
   /**
-   * @param {Character} character - der Character
-   * @returns {boolean} true, wenn das fliegende Ei den Character trifft
+   * Checks whether the egg hits the character.
+   * @param {Character} character - The character.
+   * @returns {boolean} True if the flying egg hits the character.
    */
   hits(character) {
     return this.isFlying && character.isColliding(this);

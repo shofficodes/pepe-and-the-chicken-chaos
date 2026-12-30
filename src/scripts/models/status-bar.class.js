@@ -1,14 +1,14 @@
-/** Statusleiste, je nach Füllstand mit einem anderen Bild. */
+/** Represents a status bar that shows a different image for each fill level. */
 class StatusBar extends DrawableObject {
   images = [];
   percentage = 100;
 
 
   /**
-   * Lädt die Bilder der Leiste und setzt den Anfangswert.
-   * @param {string} [type] - Ordner der Bilder, z. B. health
-   * @param {number} [positionY] - Höhe auf dem Canvas
-   * @param {number} [percentage] - Füllstand von 0 bis 100
+   * Loads the images of the bar and sets the initial value.
+   * @param {string} [type] - The folder of the images, e.g. health.
+   * @param {number} [positionY] - The height on the canvas.
+   * @param {number} [percentage] - The fill level from 0 to 100.
    */
   constructor(type = 'health', positionY = 20, percentage = 100) {
     super();
@@ -23,8 +23,8 @@ class StatusBar extends DrawableObject {
 
 
   /**
-   * Setzt den Füllstand und das passende Bild.
-   * @param {number} percentage - Füllstand von 0 bis 100
+   * Sets the fill level and the matching image.
+   * @param {number} percentage - The fill level from 0 to 100.
    */
   setPercentage(percentage) {
     this.percentage = percentage;
@@ -34,8 +34,8 @@ class StatusBar extends DrawableObject {
 
 
   /**
-   * Prüft, ob die leere Leiste beim Blinken gerade unsichtbar ist.
-   * @returns {boolean} true, wenn sie nicht gezeichnet wird
+   * Checks whether the empty bar is currently invisible while blinking.
+   * @returns {boolean} True if it is not drawn.
    */
   isHiddenByBlink() {
     const blinkPhase = Math.floor(new Date().getTime() / STATUS_BAR_BLINK_INTERVAL) % 2;
@@ -46,8 +46,8 @@ class StatusBar extends DrawableObject {
 
 
   /**
-   * Wählt das Bild zum aktuellen Wert: voll nur bei genau 100 Prozent, sonst eine Stufe je überschrittener Grenze.
-   * @returns {number} Platz in images (0 = leer, 5 = voll)
+   * Chooses the image for the current value: full only at exactly 100 percent, otherwise one step per passed limit.
+   * @returns {number} The index in images (0 = empty, 5 = full).
    */
   resolveImageIndex() {
     if (this.percentage === STATUS_BAR_FULL) return STATUS_BAR_STEPS.length - 1;

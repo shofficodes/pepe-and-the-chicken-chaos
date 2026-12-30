@@ -1,4 +1,4 @@
-/** Küken: kleiner, schneller Gegner, der ab und zu hüpft. */
+/** Represents a chick: a small, fast enemy that hops now and then. */
 class Chick extends MovableObjects {
   walkImages = [
     'assets/pixart/imgs/enemies/chick/walk/1.png',
@@ -18,17 +18,17 @@ class Chick extends MovableObjects {
     'assets/pixart/imgs/enemies/chick/explode/6.png'
   ];
   hp = 1;
-  /** durch Draufspringen besiegt */
+  /** Defeated by a stomp. */
   isSquashed = false;
-  /** durch Chili besiegt */
+  /** Defeated by a chili. */
   isExploding = false;
   nextHopTime = 0;
-  /** springt gerade über einen Kaktus */
+  /** Currently jumping over a cactus. */
   isLeaping = false;
   leapSpeedX = 0;
-  /** wird von World.setWorld gesetzt (Kakteen des Levels) */
+  /** Set by World.setWorld (cacti of the level). */
   world;
-  /** das Küken füllt nur die untere Hälfte des 128er-Bildes */
+  /** The chick only fills the lower half of the 128 px image. */
   offset = {
     top: 56,
     left: 26,
@@ -38,9 +38,9 @@ class Chick extends MovableObjects {
 
 
   /**
-   * Erstellt ein Küken am Boden.
-   * @param {number} x - Startposition
-   * @param {number} speedFactor - Tempo-Faktor des Levels (1 = Grundtempo)
+   * Creates a chick on the ground.
+   * @param {number} x - The starting position.
+   * @param {number} speedFactor - The speed factor of the level (1 = base speed).
    */
   constructor(x, speedFactor = 1) {
     super().loadImage('assets/pixart/imgs/enemies/chick/walk/1.png');
@@ -55,7 +55,7 @@ class Chick extends MovableObjects {
   }
 
 
-  /** Startet die beiden Intervalle für Bewegung und Animation. */
+  /** Starts the two intervals for movement and animation. */
   animate() {
     setStoppableInterval(() => this.updateMovement(), FRAME_INTERVAL);
     setStoppableInterval(() => this.updateAnimation(), FAST_ANIMATION_INTERVAL);
@@ -63,8 +63,8 @@ class Chick extends MovableObjects {
 
 
   /**
-   * Ein Bewegungsschritt. Während der Schonfrist wird der nächste Hüpfer laufend verschoben,
-   * sonst hüpfen danach alle Küken gleichzeitig.
+   * Runs one movement step. During the grace period the next hop is postponed, otherwise all chicks would hop at the
+   * same time afterwards.
    */
   updateMovement() {
     if (this.isDefeated()) return;
@@ -78,7 +78,7 @@ class Chick extends MovableObjects {
   }
 
 
-  /** Läuft nach links, springt über Kakteen und hüpft zwischendurch zufällig. */
+  /** Walks to the left, jumps over cacti and hops randomly in between. */
   walk() {
     const cactus = this.findCactusAhead();
     if (cactus && cactus.gap < CHICK_CACTUS_LEAP_GAP && this.isOnGround()) {
@@ -91,7 +91,7 @@ class Chick extends MovableObjects {
   }
 
 
-  /** Zeigt die Animation zum aktuellen Zustand. */
+  /** Shows the animation of the current state. */
   updateAnimation() {
     if (this.isExploding) {
       this.playOnce(this.explodeImages, () => (this.hp = 0));
@@ -104,8 +104,8 @@ class Chick extends MovableObjects {
 
 
   /**
-   * Schonfrist nach dem Spawn: Küken bleiben stehen, bis Pepe losgelaufen ist.
-   * @returns {boolean} true während der Schonfrist
+   * Checks whether the chick waits for the player. During the grace period after the spawn it stands still.
+   * @returns {boolean} True during the grace period.
    */
   isWaitingForPlayer() {
     return !this.world.canEnemiesAttack();
@@ -113,8 +113,8 @@ class Chick extends MovableObjects {
 
 
   /**
-   * Prüft, ob das Küken hüpfen darf: nur vom Boden aus und wenn die zufällige Pause vorbei ist.
-   * @returns {boolean} true, wenn es hüpfen darf
+   * Checks whether the chick can hop: only from the ground and after the random pause.
+   * @returns {boolean} True if it can hop.
    */
   canHop() {
     return this.isOnGround() && new Date().getTime() >= this.nextHopTime;
@@ -122,8 +122,8 @@ class Chick extends MovableObjects {
 
 
   /**
-   * Prüft, ob das Küken gelandet ist.
-   * @returns {boolean} true am Boden
+   * Checks whether the chick has landed.
+   * @returns {boolean} True on the ground.
    */
   isOnGround() {
     return !this.isAboveGround() && this.speedY <= 0;
@@ -131,7 +131,8 @@ class Chick extends MovableObjects {
 
 
   /**
-   * @returns {{cactus: Cactus, gap: number}|null} nächster Kaktus links vom Küken
+   * Finds the next cactus in walking direction.
+   * @returns {{cactus: Cactus, gap: number}|null} The next cactus to the left of the chick.
    */
   findCactusAhead() {
     if (!this.world) return null;
@@ -140,8 +141,8 @@ class Chick extends MovableObjects {
 
 
   /**
-   * Springt über den Kaktus und landet mit gleichem Abstand dahinter.
-   * @param {{cactus: Cactus, gap: number}} ahead - Kaktus und die Luft bis dorthin
+   * Jumps over the cactus and lands with the same distance behind it.
+   * @param {{cactus: Cactus, gap: number}} ahead - The cactus and the gap to it.
    */
   leapOver(ahead) {
     const width = this.width - this.offset.left - this.offset.right;
@@ -152,7 +153,7 @@ class Chick extends MovableObjects {
   }
 
 
-  /** Gelandet ist es, sobald die Schwerkraft es wieder auf den Boden gesetzt hat. */
+  /** Moves the chick through the jump, it has landed as soon as the gravity puts it back on the ground. */
   updateLeap() {
     if (this.isOnGround()) {
       this.isLeaping = false;
@@ -163,25 +164,23 @@ class Chick extends MovableObjects {
   }
 
 
-  /**
-   * Kleiner Hüpfer: das Küken läuft in der Luft weiter, Draufspringen klappt so nicht immer im gleichen Moment.
-   */
+  /** Makes a small hop. The chick keeps moving in the air, so the right moment for a stomp varies. */
   hop() {
     this.speedY = CHICK_HOP_SPEED;
     this.planNextHop();
   }
 
 
-  /** Legt den Zeitpunkt des nächsten Hüpfers zufällig fest. */
+  /** Sets a random time for the next hop. */
   planNextHop() {
     this.nextHopTime = new Date().getTime() + CHICK_HOP_MIN_DELAY + Math.random() * CHICK_HOP_RANDOM_DELAY;
   }
 
 
   /**
-   * Prüft, ob der Character gerade von oben auf das Küken fällt.
-   * @param {Character} character - der Spieler
-   * @returns {boolean} true, wenn das Küken zerdrückt wird
+   * Checks whether the character is falling onto the chick from above.
+   * @param {Character} character - The player character.
+   * @returns {boolean} True if the chick gets squashed.
    */
   canBeStompedBy(character) {
     return !this.isDefeated() && character.isFallingOn(this);
@@ -189,8 +188,8 @@ class Chick extends MovableObjects {
 
 
   /**
-   * Besiegte Küken verletzen nicht mehr.
-   * @returns {boolean} true, wenn es besiegt ist
+   * Checks whether the chick is harmless. Defeated chicks no longer hurt.
+   * @returns {boolean} True if it is defeated.
    */
   isHarmless() {
     return this.isDefeated();
@@ -198,15 +197,15 @@ class Chick extends MovableObjects {
 
 
   /**
-   * Prüft, ob das Küken zertreten oder von einer Chili getroffen wurde.
-   * @returns {boolean} true, wenn es besiegt ist
+   * Checks whether the chick was stomped or hit by a chili.
+   * @returns {boolean} True if it is defeated.
    */
   isDefeated() {
     return this.isSquashed || this.isExploding;
   }
 
 
-  /** Chili-Treffer: Küken explodiert */
+  /** Handles a chili hit: the chick explodes. */
   hit() {
     if (this.isDefeated()) return;
     soundManager.play('chickHit');
@@ -215,9 +214,7 @@ class Chick extends MovableObjects {
   }
 
 
-  /**
-   * Zerdrückt das Küken: bleibt kurz platt liegen und wird dann entfernt.
-   */
+  /** Squashes the chick. It stays flat for a moment and is then removed. */
   stomp() {
     soundManager.play('chickHit');
     this.isSquashed = true;
@@ -227,12 +224,12 @@ class Chick extends MovableObjects {
 
 
   /**
-   * Verteilt Küken zufällig zwischen minX und maxX.
-   * @param {number} amount - Anzahl der Küken
-   * @param {number} minX - linker Rand
-   * @param {number} maxX - rechter Rand
-   * @param {number} [speedFactor] - Tempo-Faktor des Levels (1 = Grundtempo)
-   * @returns {Chick[]} die neuen Küken
+   * Places chicks randomly between minX and maxX.
+   * @param {number} amount - The number of chicks.
+   * @param {number} minX - The left limit.
+   * @param {number} maxX - The right limit.
+   * @param {number} [speedFactor] - The speed factor of the level (1 = base speed).
+   * @returns {Chick[]} The new chicks.
    */
   static spawnRandom(amount, minX, maxX, speedFactor = 1) {
     const chicks = [];

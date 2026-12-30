@@ -1,14 +1,14 @@
 let currentShopTab = 'characters';
 
-/** nur dieser Gegenstand zeigt kurz "Freigeschaltet" */
+/** Only this item shows the "Unlocked" message for a moment. */
 let justUnlockedItemId = null;
 
 const UNLOCKED_MESSAGE_DURATION = 3000;
 
 
 /**
- * Wechselt den Reiter im Shop.
- * @param {string} tab - characters oder weapons
+ * Changes the tab of the shop.
+ * @param {string} tab - Either characters or weapons.
  */
 function showShopTab(tab) {
   currentShopTab = tab;
@@ -17,8 +17,8 @@ function showShopTab(tab) {
 
 
 /**
- * Guthaben = alle gesicherten Coins plus Kapitel-Boni minus die Preise aller freigeschalteten Gegenstände.
- * @returns {number} verfügbare Coins
+ * Calculates the balance: all saved coins plus chapter bonuses minus the prices of all unlocked items.
+ * @returns {number} The available coins.
  */
 function getCoinBalance() {
   const unlockedItems = loadUnlockedItems();
@@ -30,9 +30,9 @@ function getCoinBalance() {
 
 
 /**
- * Übersetzbarer Name (nameKey), eigener Name des Grafikstils (id) oder Eigenname (name)
- * @param {Object} item - Eintrag aus SHOP_CHARACTERS oder SHOP_WEAPONS
- * @returns {string} angezeigter Name
+ * Returns the translated name (nameKey), the name of the texture style (id) or the proper name (name) of an item.
+ * @param {Object} item - The entry from SHOP_CHARACTERS or SHOP_WEAPONS.
+ * @returns {string} The displayed name.
  */
 function getItemName(item) {
   return t(item.nameKey || item.id) || item.name;
@@ -40,9 +40,9 @@ function getItemName(item) {
 
 
 /**
- * Prüft, ob ein Gegenstand von Anfang an dabei oder schon gekauft ist.
- * @param {Object} item - Eintrag aus SHOP_CHARACTERS oder SHOP_WEAPONS
- * @returns {boolean} true, wenn er ausgewählt werden kann
+ * Checks whether an item is available from the start or already purchased.
+ * @param {Object} item - The entry from SHOP_CHARACTERS or SHOP_WEAPONS.
+ * @returns {boolean} True if it can be selected.
  */
 function isItemOwned(item) {
   return item.owned || loadUnlockedItems().includes(item.id);
@@ -50,9 +50,9 @@ function isItemOwned(item) {
 
 
 /**
- * Prüft, ob genug MasterCoins gesammelt sind, damit der Gegenstand im Shop kaufbar ist.
- * @param {Object} item - Eintrag aus SHOP_CHARACTERS oder SHOP_WEAPONS
- * @returns {boolean} true, wenn er kaufbar ist
+ * Checks whether enough MasterCoins are collected to buy the item.
+ * @param {Object} item - The entry from SHOP_CHARACTERS or SHOP_WEAPONS.
+ * @returns {boolean} True if it can be purchased.
  */
 function isItemAvailable(item) {
   return getMasterCoinCount() >= (item.requiredMasterCoins || 0);
@@ -60,9 +60,9 @@ function isItemAvailable(item) {
 
 
 /**
- * Prüft, ob das Guthaben für einen Gegenstand reicht.
- * @param {Object} item - Eintrag aus SHOP_CHARACTERS oder SHOP_WEAPONS
- * @returns {boolean} true, wenn genug Coins da sind
+ * Checks whether the balance is high enough for an item.
+ * @param {Object} item - The entry from SHOP_CHARACTERS or SHOP_WEAPONS.
+ * @returns {boolean} True if there are enough coins.
  */
 function canAfford(item) {
   return getCoinBalance() >= item.price;
@@ -70,10 +70,10 @@ function canAfford(item) {
 
 
 /**
- * Liefert die Gegenstände eines Typs. Skins ohne Bilder im gewählten Grafikstil fehlen (El Luchador gibt es nur in
- * Pixart).
- * @param {string} type - character oder weapon
- * @returns {Object[]} Einträge aus SHOP_CHARACTERS oder SHOP_WEAPONS
+ * Returns the items of a type. Skins without images in the selected texture style are left out (El Luchador only
+ * exists in Pixart).
+ * @param {string} type - Either character or weapon.
+ * @returns {Object[]} The entries from SHOP_CHARACTERS or SHOP_WEAPONS.
  */
 function getShopItems(type) {
   if (type === 'weapon') return SHOP_WEAPONS;
@@ -82,9 +82,9 @@ function getShopItems(type) {
 
 
 /**
- * Bestimmt, ob ein Gegenstand ein Charakter oder eine Waffe ist.
- * @param {Object} item - Eintrag aus SHOP_CHARACTERS oder SHOP_WEAPONS
- * @returns {string} character oder weapon
+ * Determines whether an item is a character or a weapon.
+ * @param {Object} item - The entry from SHOP_CHARACTERS or SHOP_WEAPONS.
+ * @returns {string} Either character or weapon.
  */
 function getShopItemType(item) {
   return SHOP_CHARACTERS.includes(item) ? 'character' : 'weapon';
@@ -92,9 +92,9 @@ function getShopItemType(item) {
 
 
 /**
- * Liefert den ausgewählten Gegenstand, fällt auf den Standard zurück, falls nichts (Gültiges) gespeichert ist.
- * @param {string} type - character oder weapon
- * @returns {Object} Eintrag aus SHOP_CHARACTERS oder SHOP_WEAPONS
+ * Returns the selected item or the default item if nothing valid is saved.
+ * @param {string} type - Either character or weapon.
+ * @returns {Object} The entry from SHOP_CHARACTERS or SHOP_WEAPONS.
  */
 function getEquippedItem(type) {
   const items = getShopItems(type);
@@ -105,9 +105,9 @@ function getEquippedItem(type) {
 
 
 /**
- * Prüft, ob ein Gegenstand gerade ausgewählt ist.
- * @param {Object} item - Eintrag aus SHOP_CHARACTERS oder SHOP_WEAPONS
- * @returns {boolean} true, wenn er ausgewählt ist
+ * Checks whether an item is currently selected.
+ * @param {Object} item - The entry from SHOP_CHARACTERS or SHOP_WEAPONS.
+ * @returns {boolean} True if it is selected.
  */
 function isItemEquipped(item) {
   return getEquippedItem(getShopItemType(item)) === item;
@@ -115,9 +115,9 @@ function isItemEquipped(item) {
 
 
 /**
- * Sucht einen Shop-Gegenstand.
- * @param {string} itemId - id des Gegenstands
- * @returns {Object} Eintrag aus SHOP_CHARACTERS oder SHOP_WEAPONS
+ * Finds a shop item.
+ * @param {string} itemId - The id of the item.
+ * @returns {Object} The entry from SHOP_CHARACTERS or SHOP_WEAPONS.
  */
 function findShopItem(itemId) {
   return [...SHOP_CHARACTERS, ...SHOP_WEAPONS].find(item => item.id === itemId);
@@ -125,8 +125,8 @@ function findShopItem(itemId) {
 
 
 /**
- * Rüstet einen freigeschalteten Gegenstand aus.
- * @param {string} itemId - id des Gegenstands
+ * Equips an unlocked item.
+ * @param {string} itemId - The id of the item.
  */
 function equipItem(itemId) {
   const item = findShopItem(itemId);
@@ -138,8 +138,8 @@ function equipItem(itemId) {
 
 
 /**
- * Schaltet einen Gegenstand frei. Nach der Meldung "Freigeschaltet" erscheint der Auswählen-Button.
- * @param {string} itemId - id des Gegenstands
+ * Unlocks an item. The select button appears after the "Unlocked" message.
+ * @param {string} itemId - The id of the item.
  */
 function unlockItem(itemId) {
   const item = findShopItem(itemId);
@@ -152,8 +152,8 @@ function unlockItem(itemId) {
 
 
 /**
- * Beendet die Meldung "Freigeschaltet", falls sie noch zu diesem Gegenstand gehört.
- * @param {string} itemId - id des Gegenstands
+ * Hides the "Unlocked" message if it still belongs to this item.
+ * @param {string} itemId - The id of the item.
  */
 function hideUnlockedMessage(itemId) {
   if (justUnlockedItemId !== itemId) return;
@@ -162,14 +162,14 @@ function hideUnlockedMessage(itemId) {
 }
 
 
-/** Zeigt Coins und MasterCoins im Shop an. */
+/** Shows the coins and MasterCoins in the shop. */
 function renderShopBalance() {
   document.getElementById('shopCoinBalance').textContent = getCoinBalance();
   document.getElementById('shopMasterCoinCount').textContent = getMasterCoinCount();
 }
 
 
-/** Zeichnet den gewählten Reiter des Shops neu. */
+/** Renders the selected tab of the shop. */
 function renderShop() {
   const items = getShopItems(currentShopTab === 'characters' ? 'character' : 'weapon');
   let html = '';

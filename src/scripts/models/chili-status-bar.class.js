@@ -1,15 +1,15 @@
-/** Zeigt den Chili-Vorrat mit dem Icon der ausgewählten Waffe. */
+/** Shows the chili ammo with the icon of the selected weapon. */
 class ChiliStatusBar extends StatusBar {
-  /** Maße im Statusbar-Bild (240x56): links das Chili-Icon, ab x=48 die Leiste */
+  /** Dimensions in the status bar image (240x56): chili icon on the left, the bar starts at x=48. */
   static SOURCE_WIDTH = 240;
   static SOURCE_HEIGHT = 56;
   static ICON_SOURCE_WIDTH = 44;
   weapon;
-  /** eigenes Bild der Waffe (z. B. Kaktus), sonst wird das Chili-Icon umgefärbt */
+  /** Own image of the weapon (e.g. cactus), otherwise the chili icon is recolored. */
   weaponIcon;
 
 
-  /** Erstellt die Chili-Leiste mit dem Icon der ausgewählten Waffe. */
+  /** Creates the chili bar with the icon of the selected weapon. */
   constructor() {
     super('chili', CHILI_BAR_POSITION_Y, CHILI_BAR_START);
     this.weapon = getEquippedItem('weapon');
@@ -21,8 +21,8 @@ class ChiliStatusBar extends StatusBar {
 
 
   /**
-   * Bestimmt das Bild zum Füllstand.
-   * @returns {number} Index in images
+   * Determines the image for the fill level.
+   * @returns {number} The index in images.
    */
   resolveImageIndex() {
     return Math.round(this.percentage / STATUS_BAR_STEP);
@@ -30,8 +30,8 @@ class ChiliStatusBar extends StatusBar {
 
 
   /**
-   * Zeichnet Leiste und Icon getrennt, damit nur das Icon die ausgewählte Waffe zeigt.
-   * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
+   * Draws the bar and the icon separately, so that only the icon shows the selected weapon.
+   * @param {CanvasRenderingContext2D} ctx - The canvas context.
    */
   draw(ctx) {
     if (!this.img.complete || !this.img.naturalWidth) return;
@@ -48,8 +48,9 @@ class ChiliStatusBar extends StatusBar {
 
 
   /**
-   * Die Bilder der anderen Grafikstile sind höher aufgelöst als die Pixel-Art.
-   * @returns {number} Bildpixel pro Pixel der Maße SOURCE_WIDTH und SOURCE_HEIGHT
+   * Returns the scale of the image. The images of the other texture styles have a higher resolution than the pixel
+   * art.
+   * @returns {number} The image pixels per pixel of SOURCE_WIDTH and SOURCE_HEIGHT.
    */
   getSourceScale() {
     return this.img.naturalWidth / ChiliStatusBar.SOURCE_WIDTH;
@@ -57,9 +58,9 @@ class ChiliStatusBar extends StatusBar {
 
 
   /**
-   * Zeichnet die Leiste rechts neben dem Icon.
-   * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
-   * @param {number} iconWidth - Breite des Icons im Spiel
+   * Draws the bar to the right of the icon.
+   * @param {CanvasRenderingContext2D} ctx - The canvas context.
+   * @param {number} iconWidth - The width of the icon in the game.
    */
   drawBar(ctx, iconWidth) {
     const scale = this.getSourceScale();
@@ -73,9 +74,9 @@ class ChiliStatusBar extends StatusBar {
 
 
   /**
-   * Zeichnet das Chili-Icon aus dem Statusbar-Bild, umgefärbt durch den Filter der Waffe.
-   * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
-   * @param {number} iconWidth - Breite des Icons im Spiel
+   * Draws the chili icon from the status bar image, recolored with the filter of the weapon.
+   * @param {CanvasRenderingContext2D} ctx - The canvas context.
+   * @param {number} iconWidth - The width of the icon in the game.
    */
   drawChiliIcon(ctx, iconWidth) {
     const scale = this.getSourceScale();
@@ -86,9 +87,9 @@ class ChiliStatusBar extends StatusBar {
 
 
   /**
-   * Passt ein eigenes Waffenbild proportional in den Icon-Bereich ein.
-   * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
-   * @param {number} iconWidth - Breite des Icon-Bereichs
+   * Fits an own weapon image proportionally into the icon area.
+   * @param {CanvasRenderingContext2D} ctx - The canvas context.
+   * @param {number} iconWidth - The width of the icon area.
    */
   drawWeaponIcon(ctx, iconWidth) {
     const icon = this.weaponIcon;

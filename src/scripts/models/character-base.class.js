@@ -1,4 +1,4 @@
-/** Bilder, Werte und Skin von Pepe. */
+/** Holds the images, values and the skin of Pepe. */
 class CharacterBase extends MovableObjects {
   characterImgs = [
     'assets/pixart/imgs/character/walk/walk_1.png',
@@ -16,7 +16,7 @@ class CharacterBase extends MovableObjects {
     'assets/pixart/imgs/character/jump/jump_5.png',
     'assets/pixart/imgs/character/jump/jump_6.png'
   ];
-  /** Frames doppelt, damit das Stehen ruhiger wirkt als das Laufen: atmen, blinzeln, umschauen */
+  /** Every frame twice, so that standing looks calmer than walking: breathe, blink, look around. */
   characterImgsIdle = [
     'assets/pixart/imgs/character/idle/idle_1.png',
     'assets/pixart/imgs/character/idle/idle_1.png',
@@ -35,7 +35,7 @@ class CharacterBase extends MovableObjects {
     'assets/pixart/imgs/character/idle/idle_6.png',
     'assets/pixart/imgs/character/idle/idle_6.png'
   ];
-  /** gähnen, Augen zu, Kopf sackt ab (jeder Frame doppelt = langsamer) */
+  /** Yawn, close the eyes, head drops (every frame twice = slower). */
   characterImgsFallAsleep = [
     'assets/pixart/imgs/character/sleep/fall_asleep_1.png',
     'assets/pixart/imgs/character/sleep/fall_asleep_1.png',
@@ -44,7 +44,7 @@ class CharacterBase extends MovableObjects {
     'assets/pixart/imgs/character/sleep/fall_asleep_3.png',
     'assets/pixart/imgs/character/sleep/fall_asleep_3.png'
   ];
-  /** schlafen mit aufsteigenden Zs (jeder Frame dreifach = ruhiges Atmen) */
+  /** Sleep with rising Zs (every frame three times = calm breathing). */
   characterImgsSleep = [
     'assets/pixart/imgs/character/sleep/sleep_1.png',
     'assets/pixart/imgs/character/sleep/sleep_1.png',
@@ -72,12 +72,12 @@ class CharacterBase extends MovableObjects {
     'assets/pixart/imgs/character/dead/dead_5.png'
   ];
   world;
-  /** positionY auf dem Boden, bei größerem Pepe entsprechend höher */
+  /** positionY on the ground, higher if Pepe is larger. */
   groundY = CHARACTER_GROUND_Y;
   jumpSpeed = 30;
-  /** Plattform, auf der er zuletzt gelandet ist */
+  /** Platform of the last landing. */
   currentPlatform = null;
-  /** Plattform, von der aus er schon in der Luft weitergesprungen ist */
+  /** Platform from which Pepe already jumped again in the air. */
   boostPlatform = null;
   speed = 5;
   deadFrame = 0;
@@ -85,15 +85,15 @@ class CharacterBase extends MovableObjects {
   maxChiliAmmo = 5;
   coins = 0;
   hasMasterCoin = false;
-  /** letzte Eingabe oder letzter Treffer */
+  /** Last input or last hit. */
   lastActionTime = new Date().getTime();
-  /** Einschlaf-Animation ist durch, jetzt läuft die Schlafschleife */
+  /** The animation of falling asleep is finished, the sleep loop is running. */
   hasFallenAsleep = false;
-  /** aktueller Rückstoß, negativ = nach links; solange er läuft, gibt es keine Steuerung */
+  /** Current knockback, negative = to the left. There is no control while it lasts. */
   knockbackSpeedX = 0;
-  /** Richtung des letzten Rückstoßes (-1 links, 1 rechts) */
+  /** Direction of the last knockback (-1 left, 1 right). */
   knockbackDirection = 0;
-  /** Zeitpunkt des letzten Rückstoßes */
+  /** Time of the last knockback. */
   knockbackTime = 0;
   offset = {
     top: 9,
@@ -104,8 +104,8 @@ class CharacterBase extends MovableObjects {
 
 
   /**
-   * Stellt alle Animationen auf den im Shop ausgewählten Skin um. Muss vor dem Laden der Bilder laufen.
-   * @param {object} character - Eintrag aus SHOP_CHARACTERS
+   * Switches all animations to the skin selected in the shop. It has to run before the images are loaded.
+   * @param {object} character - The entry from SHOP_CHARACTERS.
    */
   applySkin(character) {
     const toSkin = path => skinAsset(path, character);
@@ -119,7 +119,7 @@ class CharacterBase extends MovableObjects {
   }
 
 
-  /** Lädt die Bilder aller Animationen vor. */
+  /** Preloads the images of all animations. */
   loadAnimations() {
     this.loadImages(this.characterImgs);
     this.loadImages(this.characterImgsJump);
@@ -132,8 +132,8 @@ class CharacterBase extends MovableObjects {
 
 
   /**
-   * Vergrößert Pepe samt Hitbox, wenn der Grafikstil es vorsieht (getCharacterScale).
-   * Die Unterkante bleibt auf der Bodenlinie, darum wandert groundY nach oben.
+   * Enlarges Pepe and his hitbox if the texture style requires it (getCharacterScale). The bottom edge stays on the
+   * ground line, so groundY moves up.
    */
   applyStyleScale() {
     const scale = getCharacterScale();
@@ -151,8 +151,8 @@ class CharacterBase extends MovableObjects {
 
 
   /**
-   * Gleicht den leeren Rand unter der Figur aus (CHARACTER_IMAGE_DROPS), damit sie den Boden berührt.
-   * @returns {number} Abstand in px
+   * Compensates the empty margin below the figure (CHARACTER_IMAGE_DROPS), so that it touches the ground.
+   * @returns {number} The distance in px.
    */
   getImageDrop() {
     const drops = CHARACTER_IMAGE_DROPS[currentTextureStyle];
@@ -163,7 +163,8 @@ class CharacterBase extends MovableObjects {
 
 
   /**
-   * @returns {boolean} true, wenn der Spieler gerade etwas tut (laufen, springen, werfen) oder Pepe getroffen wird
+   * Checks whether something is happening that keeps Pepe awake.
+   * @returns {boolean} True if the player is active (walking, jumping, throwing) or Pepe gets hit.
    */
   isActive() {
     const keyboard = this.world.keyboard;
@@ -172,7 +173,8 @@ class CharacterBase extends MovableObjects {
 
 
   /**
-   * Merkt sich die Zeit; schläft Pepe gerade, wacht er auf und die Einschlaf-Animation beginnt beim nächsten Mal von vorn.
+   * Remembers the time of the last activity. If Pepe is asleep, he wakes up and falls asleep from the beginning next
+   * time.
    */
   wakeUp() {
     this.lastActionTime = new Date().getTime();
@@ -183,15 +185,15 @@ class CharacterBase extends MovableObjects {
 
 
   /**
-   * Prüft, ob Pepe lange genug nichts gemacht hat, um einzuschlafen.
-   * @returns {boolean} true, wenn er schläft
+   * Checks whether Pepe has been inactive long enough to fall asleep.
+   * @returns {boolean} True if he is asleep.
    */
   isSleeping() {
     return new Date().getTime() - this.lastActionTime > CHARACTER_SLEEP_DELAY;
   }
 
 
-  /** Erst einmal einschlafen, danach in der Schlafschleife bleiben. Nach dem Sieg schläft Pepe ohne Schnarchen. */
+  /** Plays the animation of falling asleep once and then the sleep loop. After winning Pepe sleeps without snoring. */
   playSleepAnimation() {
     if (this.hasFallenAsleep) {
       this.playAnimation(this.characterImgsSleep);
@@ -206,15 +208,15 @@ class CharacterBase extends MovableObjects {
 
 
   /**
-   * Prüft, ob alle Bilder der Todesanimation gezeigt wurden.
-   * @returns {boolean} true am Ende der Animation
+   * Checks whether all images of the death animation were shown.
+   * @returns {boolean} True at the end of the animation.
    */
   isDeadAnimationFinished() {
     return this.deadFrame >= this.characterImgsDead.length;
   }
 
 
-  /** Zeigt das nächste Bild der Todesanimation, das letzte bleibt stehen. */
+  /** Shows the next image of the death animation, the last one stays. */
   playDeadAnimation() {
     if (this.deadFrame < this.characterImgsDead.length) {
       this.img = this.imageCache[this.characterImgsDead[this.deadFrame]];

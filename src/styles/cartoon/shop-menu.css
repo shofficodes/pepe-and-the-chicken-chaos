@@ -1,6 +1,6 @@
-/* ---------- Cartoon: Shop ---------- */
-/* Die Button-Bilder haben Rand und Schatten: Hintergrund größer als die Box und verschoben,
-   damit die Box genau der sichtbaren Fläche entspricht */
+/* ---------- Cartoon: shop ---------- */
+/* the button images have a margin and a shadow: the background is larger than the box and shifted, so that the box
+   matches the visible area exactly */
 
 html[data-texture="cartoon"] .shopMenu .menuSubtitle {
   width: 18cqw;
@@ -90,7 +90,7 @@ html[data-texture="cartoon"] .shopMenu .shopItems {
   gap: 1.67cqw;
 }
 
-/* Karte: Markise und Wüste stecken im Bild card_base.png */
+/* card: awning and desert are part of the image card_base.png */
 html[data-texture="cartoon"] .shopMenu .shopItem {
   justify-content: flex-start;
   gap: 0;
@@ -128,7 +128,7 @@ html[data-texture="cartoon"] .shopMenu .shopItemName {
   font-size: 2.8cqw;
 }
 
-/* Zustand unten auf der Karte: Ausgerüstet (grün), gesperrt (lila), Kaufen/Auswählen (hell) */
+/* state at the bottom of the card: equipped (green), locked (purple), buy/select (bright) */
 html[data-texture="cartoon"] .shopMenu .shopOwned,
 html[data-texture="cartoon"] .shopMenu .shopLocked,
 html[data-texture="cartoon"] .shopMenu .shopBuyButton {
@@ -189,13 +189,13 @@ html[data-texture="cartoon"] .shopMenu .backButton {
   font-size: 2.8cqw;
 }
 
-/* Buttons erben die Schriftstärke nicht automatisch */
+/* buttons do not inherit the font weight automatically */
 html[data-texture="cartoon"] :is(.levelMenu, .optionsMenu, .shopMenu) button {
   font-weight: bold;
 }
 
-/* Shop: feste Zeilenhöhen, damit der Text nicht verrutscht:
-   Text mittig auf der Button-Fläche (über dem dunklen Rand), Name und Zustand direkt unter dem Bild */
+/* shop: fixed line heights, so that the text does not move: text centered on the button area (above the dark edge),
+   name and state right below the image */
 html[data-texture="cartoon"] .shopMenu :is(.shopTab, .shopBalanceItem, .shopOwned, .shopLocked, .shopBuyButton) {
   display: flex;
   align-items: center;
@@ -213,8 +213,8 @@ html[data-texture="cartoon"] .shopMenu .shopItemName {
   line-height: 1.1;
 }
 
-/* Mitte der hellen Button-Fläche (gemessen in idle.png/balance.png bzw. equipped.png/locked.png),
-   der dunkle Rand unten zählt nicht mit. Symbole kleiner als die Fläche, damit nichts übersteht */
+/* center of the bright button area (measured in idle.png/balance.png and equipped.png/locked.png), the dark bottom
+   edge does not count. Icons are smaller than the area, so that nothing sticks out */
 html[data-texture="cartoon"] .shopMenu :is(.shopTab, .shopBalanceItem, .shopBuyButton) {
   padding-bottom: 1.25cqw;
 }
@@ -240,7 +240,7 @@ html[data-texture="cartoon"] .shopMenu :is(.shopOwned, .shopLocked) img {
   height: 3.3cqw;
 }
 
-/* ---------- Media Queries ---------- */
+/* ---------- Media queries ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html[data-texture="cartoon"] .shopMenu .shopTab,

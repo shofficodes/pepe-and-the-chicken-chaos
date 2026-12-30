@@ -1,6 +1,6 @@
 /**
- * Übernimmt Sprache und Grafikstil aus dem Spiel. Der Zurück-Link behält die URL-Parameter,
- * z. B. ?from=arcade (dann erscheint im Spiel wieder "Beenden").
+ * Takes over the language and the texture style of the game. The back link keeps the URL parameters, e.g.
+ * ?from=arcade, so that the game still shows the quit button.
  */
 function initImprint() {
   const language = loadLanguage() || 'de';

@@ -1,6 +1,6 @@
-/* ---------- Impressum ---------- */
+/* ---------- Imprint ---------- */
 
-/* eigene Seite: darf scrollen, Inhalt oben statt mittig */
+/* separate page: can scroll, content at the top instead of centered */
 .imprintPage {
   justify-content: flex-start;
   box-sizing: border-box;

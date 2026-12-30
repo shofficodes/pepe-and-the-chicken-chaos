@@ -1,12 +1,12 @@
-/** Musik starten, stummschalten und Ton anhalten, wenn die Seite im Hintergrund ist. */
+/** Starts the music, mutes the sound and pauses it while the page is in the background. */
 
-/** Taste zum Stummschalten */
+/** Key to mute the sound. */
 const MUTE_KEY = 'm';
-/** Browser erlauben Töne erst nach einer dieser Eingaben */
+/** Browsers only allow sounds after one of these inputs. */
 const MUSIC_START_EVENTS = ['click', 'keydown', 'touchend'];
 
 
-/** Schaltet den Ton aus oder wieder an und speichert das. */
+/** Mutes or unmutes the sound and saves the setting. */
 function toggleMute() {
   saveSetting('isMuted', !loadSettings().isMuted);
   applySoundSettings(loadSettings());
@@ -14,9 +14,9 @@ function toggleMute() {
 
 
 /**
- * Wendet Lautstärke und Stummschaltung an. Schalter und Regler in den Optionen und die Mute-Buttons im Spiel
- * zeigen danach denselben Stand.
- * @param {Object} settings - Einstellungen wie in DEFAULT_SETTINGS
+ * Applies the volume and mute setting. The controls in the options and the mute buttons in the game show the same
+ * state afterwards.
+ * @param {Object} settings - The settings as in DEFAULT_SETTINGS.
  */
 function applySoundSettings(settings) {
   soundManager.applySettings(settings);
@@ -29,8 +29,9 @@ function applySoundSettings(settings) {
 
 
 /**
- * Mute-Button über dem Spielfeld. Er gibt den Fokus wieder ab, sonst würde die Leertaste beim Springen den Ton umschalten.
- * @param {HTMLButtonElement} button - der Mute-Button
+ * Handles a click on the mute button. The button loses its focus, otherwise the space key would toggle the sound
+ * while jumping.
+ * @param {HTMLButtonElement} button - The mute button.
  */
 function clickMuteButton(button) {
   toggleMute();
@@ -39,8 +40,8 @@ function clickMuteButton(button) {
 
 
 /**
- * Taste M schaltet den Ton um, Tastenkürzel des Browsers (z. B. Cmd + M) bleiben frei.
- * @param {KeyboardEvent} event - der Tastendruck
+ * Toggles the sound with the M key, browser shortcuts (e.g. Cmd + M) still work.
+ * @param {KeyboardEvent} event - The key press.
  */
 function handleMuteKey(event) {
   const isShortcut = event.metaKey || event.ctrlKey || event.altKey;
@@ -48,7 +49,7 @@ function handleMuteKey(event) {
 }
 
 
-/** Startet die Musik mit der ersten Eingabe. Lehnt der Browser ab, versucht es die nächste Eingabe wieder. */
+/** Starts the music with the first input. If the browser refuses, the next input tries again. */
 function startMusic() {
   soundManager
     .unlock()
@@ -57,7 +58,7 @@ function startMusic() {
 }
 
 
-/** Entfernt die Startereignisse, sobald die Musik läuft. */
+/** Removes the start events as soon as the music is playing. */
 function removeMusicStartEvents() {
   for (const name of MUSIC_START_EVENTS) {
     window.removeEventListener(name, startMusic);
@@ -65,7 +66,10 @@ function removeMusicStartEvents() {
 }
 
 
-/** Pausiert ein laufendes Level und den Ton, sobald die Seite im Hintergrund ist. Das Level setzt man selbst fort. */
+/**
+ * Pauses a running level and the sound as soon as the page is in the background. The player continues the level
+ * manually.
+ */
 function handleVisibilityChange() {
   if (document.hidden) {
     if (canTogglePause() && !isPaused) pauseGame();

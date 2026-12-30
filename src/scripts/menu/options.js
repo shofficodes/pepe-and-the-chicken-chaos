@@ -1,6 +1,6 @@
 /**
- * Auswahl mit Pfeilen im Optionsmenü, Name = Einstellung (IDs im HTML: <name>Label, <name>Prev, <name>Next)
- * i18n: Übersetzungsschlüssel, label: fester Text (Zahlen)
+ * Options with arrows, the name is the setting (ids in the HTML: <name>Label, <name>Prev, <name>Next).
+ * i18n: translation key, label: fixed text (numbers)
  */
 const OPTION_STEPS = {
   difficulty: [
@@ -23,7 +23,7 @@ const OPTION_STEPS = {
 };
 
 
-/** Setzt die Schalter im Optionsmenü auf die gespeicherten Einstellungen. */
+/** Sets the controls of the options menu to the saved settings. */
 function initOptions() {
   const settings = loadSettings();
   for (const input of document.querySelectorAll('[data-setting]')) {
@@ -39,7 +39,7 @@ function initOptions() {
 }
 
 
-/** Meldet die Lautstärke-Regler und Schalter des Optionsmenüs an. */
+/** Registers the events of the volume sliders and toggles in the options menu. */
 function initOptionEvents() {
   for (const slider of getVolumeSliders()) {
     slider.addEventListener('input', () => changeVolume(slider));
@@ -53,9 +53,9 @@ function initOptionEvents() {
 
 
 /**
- * Setzt den Schalter eines Eingabefelds auf den gespeicherten Wert.
- * @param {HTMLInputElement} input - Feld mit data-setting="name"
- * @param {string|number|boolean} value - gespeicherter Wert
+ * Sets an input field to the saved value.
+ * @param {HTMLInputElement} input - The field with data-setting="name".
+ * @param {string|number|boolean} value - The saved value.
  */
 function setInputValue(input, value) {
   if (input.type === 'checkbox') {
@@ -67,7 +67,8 @@ function setInputValue(input, value) {
 
 
 /**
- * @returns {NodeListOf<HTMLInputElement>} die Lautstärke-Regler im Optionsmenü
+ * Returns the sliders for music and sound effects.
+ * @returns {NodeListOf<HTMLInputElement>} The volume sliders of the options menu.
  */
 function getVolumeSliders() {
   return document.querySelectorAll('.optionControl input[type="range"]');
@@ -75,8 +76,8 @@ function getVolumeSliders() {
 
 
 /**
- * Zeigt den Wert eines Lautstärke-Reglers in Prozent an und füllt den Balken bis zum Regler (CSS --value).
- * @param {HTMLInputElement} input - Regler im Optionsmenü
+ * Shows the value of a volume slider in percent and fills the bar up to the handle (CSS --value).
+ * @param {HTMLInputElement} input - The slider in the options menu.
  */
 function updateRangeValue(input) {
   input.style.setProperty('--value', `${input.value}%`);
@@ -85,8 +86,8 @@ function updateRangeValue(input) {
 
 
 /**
- * Speichert die Lautstärke und wendet sie sofort an, noch während der Regler gezogen wird.
- * @param {HTMLInputElement} input - Regler mit data-setting="musicVolume" oder "soundVolume"
+ * Saves the volume and applies it immediately while the slider is moved.
+ * @param {HTMLInputElement} input - The slider with data-setting="musicVolume" or "soundVolume".
  */
 function changeVolume(input) {
   updateRangeValue(input);
@@ -95,15 +96,15 @@ function changeVolume(input) {
 }
 
 
-/** Spielt nach dem Loslassen des Effekt-Reglers einen Sound als Hörprobe. */
+/** Plays a sound as a preview after the effects slider is released. */
 function playVolumePreview() {
   soundManager.play('coin');
 }
 
 
 /**
- * Sperrt die Lautstärke-Regler beim Stummschalten.
- * @param {boolean} isMuted - true, wenn der Ton aus ist
+ * Disables the volume sliders while the sound is muted.
+ * @param {boolean} isMuted - True if the sound is off.
  */
 function updateVolumeSliders(isMuted) {
   for (const input of getVolumeSliders()) {
@@ -113,9 +114,9 @@ function updateVolumeSliders(isMuted) {
 
 
 /**
- * Zeigt den gewählten Wert an und sperrt den Pfeil am Anfang bzw. Ende der Liste.
- * @param {string} name - Einstellung, z. B. difficulty
- * @param {string|number} value - gespeicherter Wert
+ * Shows the selected value and disables the arrow at the start or end of the list.
+ * @param {string} name - The setting, e.g. difficulty.
+ * @param {string|number} value - The saved value.
  */
 function renderOptionStep(name, value) {
   const steps = OPTION_STEPS[name];
@@ -130,9 +131,9 @@ function renderOptionStep(name, value) {
 
 
 /**
- * Beschriftet einen Wert. Übersetzte Werte bekommen data-i18n, damit sie beim Sprachwechsel mitwechseln.
- * @param {HTMLElement} label - Element für den Text
- * @param {{i18n: string, label: string}} step - Eintrag aus OPTION_STEPS
+ * Labels a value. Translated values get data-i18n, so that they change with the language.
+ * @param {HTMLElement} label - The element for the text.
+ * @param {{i18n: string, label: string}} step - The entry from OPTION_STEPS.
  */
 function renderOptionLabel(label, step) {
   if (step.i18n) {
@@ -146,9 +147,9 @@ function renderOptionLabel(label, step) {
 
 
 /**
- * Geht in der Liste einen Wert weiter oder zurück, speichert ihn und wendet ihn sofort an.
- * @param {string} name - Einstellung
- * @param {number} direction - -1 zurück, 1 weiter
+ * Moves one value forward or back in the list, saves it and applies it immediately.
+ * @param {string} name - The setting.
+ * @param {number} direction - -1 for back, 1 for forward.
  */
 function stepOption(name, direction) {
   const steps = OPTION_STEPS[name];
@@ -161,8 +162,8 @@ function stepOption(name, direction) {
 
 
 /**
- * Speichert eine geänderte Einstellung und wendet sie sofort an.
- * @param {HTMLInputElement|HTMLSelectElement} input - Schalter mit data-setting="name"
+ * Saves a changed setting and applies it immediately.
+ * @param {HTMLInputElement|HTMLSelectElement} input - The control with data-setting="name".
  */
 function changeSetting(input) {
   const value = input.type === 'checkbox' ? input.checked : input.value;
@@ -172,9 +173,9 @@ function changeSetting(input) {
 
 
 /**
- * Wendet alle Einstellungen an. Menübilder, Texte und Auflösung ändern sich sofort, die Bilder im Spiel
- * ab dem nächsten Levelstart.
- * @param {Object} settings - Einstellungen wie in DEFAULT_SETTINGS
+ * Applies all settings. Menu images, texts and the resolution change immediately, the images in the game with the
+ * next level start.
+ * @param {Object} settings - The settings as in DEFAULT_SETTINGS.
  */
 function applySettings(settings) {
   areHitboxesVisible = settings.showHitboxes;

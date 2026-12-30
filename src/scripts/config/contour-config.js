@@ -1,24 +1,27 @@
-/** Kontur um Spielelemente im Cartoon-Stil: innen dunkel, außen hell, damit sie sich vom Hintergrund abheben */
+/**
+ * Contour around game elements in the cartoon style: dark inside and bright outside, so that they stand out from the
+ * background.
+ */
 
-/** Nur diese Grafikstile bekommen Konturen */
+/** Only these texture styles get contours. */
 const CONTOUR_STYLES = ['cartoon'];
-/** Platz (px) für die Kontur rund um das Bild */
+/** Space (px) for the contour around the image. */
 const CONTOUR_PADDING = 4;
-/** Konturen werden doppelt so groß berechnet, damit sie bei hoher Auflösung scharf bleiben */
+/** Contours are calculated at double size, so that they stay sharp at high resolutions. */
 const CONTOUR_RESOLUTION = 2;
-/** so oft wird die Form im Kreis versetzt gezeichnet, mehr Schritte ergeben eine rundere Kontur */
+/** Number of times the shape is drawn in a circle, more steps result in a rounder contour. */
 const CONTOUR_STEPS = 16;
 const CONTOUR_DARK_COLOR = '#412337e6';
 const CONTOUR_LIGHT_COLOR = '#fff0c4d9';
-/** so viel breiter (px) als der dunkle Ring ist der helle */
+/** The bright ring is this much wider (px) than the dark one. */
 const CONTOUR_LIGHT_EXTRA = 0.95;
-/** Breite (px) der dunklen Kontur um Gegner und Gegenstände: Bildhöhe / DIVISOR, begrenzt auf MIN bis MAX */
+/** Width (px) of the dark contour around enemies and items: image height / DIVISOR, limited to MIN and MAX. */
 const CONTOUR_HEIGHT_DIVISOR = 44;
 const CONTOUR_MIN_RADIUS = 1;
 const CONTOUR_MAX_RADIUS = 1.65;
-/** Breite der dunklen Kontur um Plattformen (px) */
+/** Width of the dark contour around platforms (px). */
 const CONTOUR_PLATFORM_RADIUS = 1.1;
-/** Pepe bekommt eine schmalere, halbtransparente Kontur */
+/** Pepe gets a thinner, semi-transparent contour. */
 const CONTOUR_CHARACTER_RINGS = {
   dark: { radius: 0.9, color: '#41233780' },
   light: { radius: 1.4, color: '#fff0c466' }

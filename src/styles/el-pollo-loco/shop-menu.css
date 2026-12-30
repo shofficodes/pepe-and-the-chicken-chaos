@@ -1,6 +1,6 @@
-/* ---------- El Pollo Loco: Shop ---------- */
+/* ---------- El Pollo Loco: shop ---------- */
 
-/* El Pollo Loco – Shop */
+/* El Pollo Loco - shop */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopMenu {
   gap: 14px;
   padding: 0;

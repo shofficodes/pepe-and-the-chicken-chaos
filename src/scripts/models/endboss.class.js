@@ -1,9 +1,9 @@
-/** Endboss: entscheidet, was er als Nächstes tut. */
+/** Represents the endboss and decides what it does next. */
 class Endboss extends EndbossAttack {
   /**
-   * Verstärkt die Kapitelwerte für den Boss im letzten Level des Kapitels.
-   * @param {Object} settings - Werte aus ENDBOSS_CHAPTER_SETTINGS
-   * @returns {Object} neue, verstärkte Werte (das Original bleibt unverändert)
+   * Increases the chapter values for the boss in the last level of the chapter.
+   * @param {Object} settings - The values from ENDBOSS_CHAPTER_SETTINGS.
+   * @returns {Object} The new, stronger values (the original stays unchanged).
    */
   static boostForFinale(settings) {
     const boost = ENDBOSS_FINALE_BOOST;
@@ -21,10 +21,11 @@ class Endboss extends EndbossAttack {
 
 
   /**
-   * Passt Lauftempo und Pausen an die Schwierigkeit an (Schaden regelt World über den Schadensfaktor).
-   * @param {Object} settings - Kapitelwerte, ggf. schon fürs Finale verstärkt
-   * @param {number} speedFactor - Tempo-Faktor der Schwierigkeit (1 = Normal)
-   * @returns {Object} neue Werte (das Original bleibt unverändert)
+   * Adjusts the walking speed and the pauses to the difficulty. The damage is handled by World with the damage
+   * factor.
+   * @param {Object} settings - The chapter values, already increased in the final.
+   * @param {number} speedFactor - The speed factor of the difficulty (1 = normal).
+   * @returns {Object} The new values (the original stays unchanged).
    */
   static scaleForDifficulty(settings, speedFactor) {
     return {
@@ -38,10 +39,11 @@ class Endboss extends EndbossAttack {
 
 
   /**
-   * @param {number} x - Startposition (linke Kante der Hitbox)
-   * @param {number} chapterIndex - Kapitel ab 0, bestimmt Tempo, Pausen und Schaden
-   * @param {boolean} isFinale - letztes Level des Kapitels: Boss wird verstärkt
-   * @param {number} [speedFactor] - Tempo-Faktor der Schwierigkeit (1 = Normal)
+   * Creates the endboss with the values of its chapter.
+   * @param {number} x - The starting position (left edge of the hitbox).
+   * @param {number} chapterIndex - The chapter from 0, it defines speed, pauses and damage.
+   * @param {boolean} isFinale - True for the last level of the chapter with a stronger boss.
+   * @param {number} [speedFactor] - The speed factor of the difficulty (1 = normal).
    */
   constructor(x, chapterIndex = 0, isFinale = false, speedFactor = 1) {
     super().loadImage(this.walkImages[0]);
@@ -54,11 +56,11 @@ class Endboss extends EndbossAttack {
 
 
   /**
-   * Stellt die Werte des Kapitels zusammen, im Finale verstärkt und an die Schwierigkeit angepasst.
-   * @param {number} chapterIndex - Kapitel ab 0
-   * @param {boolean} isFinale - letztes Level des Kapitels
-   * @param {number} speedFactor - Tempo-Faktor der Schwierigkeit (1 = Normal)
-   * @returns {Object} Werte wie in ENDBOSS_CHAPTER_SETTINGS
+   * Combines the values of the chapter, stronger in the final and adjusted to the difficulty.
+   * @param {number} chapterIndex - The chapter from 0.
+   * @param {boolean} isFinale - True for the last level of the chapter.
+   * @param {number} speedFactor - The speed factor of the difficulty (1 = normal).
+   * @returns {Object} The values as in ENDBOSS_CHAPTER_SETTINGS.
    */
   static createSettings(chapterIndex, isFinale, speedFactor) {
     const chapterSettings = ENDBOSS_CHAPTER_SETTINGS[chapterIndex];
@@ -67,7 +69,7 @@ class Endboss extends EndbossAttack {
   }
 
 
-  /** Startet Verhalten und Animation. */
+  /** Starts the behavior and the animation. */
   animate() {
     setStoppableInterval(() => this.updateBehavior(), FRAME_INTERVAL);
     setStoppableInterval(() => this.updateAnimation(), ANIMATION_INTERVAL);
@@ -75,8 +77,8 @@ class Endboss extends EndbossAttack {
 
 
   /**
-   * Entscheidet, was der Endboss als Nächstes tut. Wurde er im Sprung getroffen,
-   * fällt er während der Hurt- oder Tod-Animation zu Boden.
+   * Decides what the endboss does next. If it was hit in the air, it falls to the ground during the hurt or death
+   * animation.
    */
   updateBehavior() {
     if (this.state !== 'jump' && this.positionY < ENDBOSS_GROUND_Y) this.fall();
@@ -92,7 +94,7 @@ class Endboss extends EndbossAttack {
   }
 
 
-  /** Wartet am Startpunkt, bis der Character in Sichtweite kommt, und schlägt dann Alarm. */
+  /** Waits at the starting point until the character is in sight and then raises the alarm. */
   watchForCharacter() {
     if (!this.seesCharacter()) return;
     this.setState('alert');
@@ -101,8 +103,8 @@ class Endboss extends EndbossAttack {
 
 
   /**
-   * Dreht sich zum Character und läuft auf ihn zu, bis er direkt vor ihm steht. Ist er nah genug, greift er an.
-   * Verlässt der Character das Revier, kehrt der Endboss zum Startpunkt zurück.
+   * Turns to the character and walks towards him. The boss attacks when it is close enough and returns to its
+   * starting point when the character leaves the territory.
    */
   walkTowardsCharacter() {
     const characterX = this.getCenterX(this.world.character);
@@ -119,7 +121,7 @@ class Endboss extends EndbossAttack {
   }
 
 
-  /** Läuft auf den Character zu, bis er direkt vor ihm steht. */
+  /** Walks towards the character until the boss is right in front of him. */
   approachCharacter() {
     if (this.getGapToCharacter() < ENDBOSS_STOP_GAP) return;
     this.speed = this.settings.walkSpeed;
@@ -129,8 +131,8 @@ class Endboss extends EndbossAttack {
 
 
   /**
-   * Startet die erste mögliche Aktion: ausweichen, hacken, Sprungangriff oder Ei werfen.
-   * @returns {boolean} true, wenn eine Aktion begonnen hat
+   * Starts the first possible action: dodge, peck, jump attack or throw an egg.
+   * @returns {boolean} True if an action was started.
    */
   startNextAction() {
     if (this.canDodge()) {
@@ -148,7 +150,7 @@ class Endboss extends EndbossAttack {
   }
 
 
-  /** Steht er im Character (z. B. nach einem Sprungangriff), weicht er schnell zurück, damit kein Dauerschaden entsteht. */
+  /** Steps back quickly if the boss stands inside the character, e.g. after a jump attack, to avoid permanent damage. */
   backOff() {
     this.speed = ENDBOSS_CHARGE_SPEED;
     this.otherDirection ? this.moveLeft() : this.moveRight();
@@ -157,8 +159,8 @@ class Endboss extends EndbossAttack {
 
 
   /**
-   * Läuft schnell zum Startpunkt zurück. Dort schaut er wieder nach links und wartet,
-   * bis der Character erneut in Sichtweite kommt.
+   * Returns quickly to the starting point. There the boss looks to the left again and waits until the character is in
+   * sight.
    */
   returnHome() {
     const distance = this.homeX - this.getBodyLeft();
@@ -175,9 +177,9 @@ class Endboss extends EndbossAttack {
 
 
   /**
-   * Chili-Treffer: zieht Leben ab und spielt die Hurt-Animation. Der letzte Treffer startet
-   * die Tod-Animation; hp wird erst danach 0, damit er bis zum Ende sichtbar bleibt.
-   * @param {number} damage - abgezogene Lebenspunkte
+   * Handles a chili hit: reduces the hp and plays the hurt animation. The last hit starts the death animation, hp
+   * drops to 0 afterwards, so that the boss stays visible until the end.
+   * @param {number} damage - The hp to remove.
    */
   hit(damage) {
     if (this.isInvulnerable()) return;
@@ -192,7 +194,7 @@ class Endboss extends EndbossAttack {
   }
 
 
-  /** Letzter Tod-Frame bleibt kurz liegen, danach wird der Endboss entfernt und der Sieg ausgelöst. */
+  /** Keeps the last death frame for a moment, then removes the endboss and triggers the win. */
   scheduleRemove() {
     if (this.isRemoveScheduled) return;
     this.isRemoveScheduled = true;
@@ -200,7 +202,7 @@ class Endboss extends EndbossAttack {
   }
 
 
-  /** Zeigt die Animation zum aktuellen Zustand, im Zustand idle steht er still. */
+  /** Shows the animation of the current state, in the state idle the boss stands still. */
   updateAnimation() {
     const animations = {
       dead: () => this.playOnce(this.deadImages, () => this.scheduleRemove()),

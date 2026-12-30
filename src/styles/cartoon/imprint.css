@@ -1,7 +1,7 @@
-/* ---------- Cartoon: Impressum ---------- */
-/* zwei Spalten auf einer Karte, unter 890 px eine Spalte (Handy) */
+/* ---------- Cartoon: imprint ---------- */
+/* two columns on one card, one column below 890 px (phones) */
 
-/* eine Spalte über die volle Breite, sonst sitzt die Karte links */
+/* one column with full width, otherwise the card is on the left */
 html[data-texture="cartoon"] body.imprintPage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -31,7 +31,7 @@ html[data-texture="cartoon"] .imprintBox {
   box-shadow: none;
 }
 
-/* helle Karte hinter den Abschnitten, Titel und Zurück-Button liegen außerhalb */
+/* bright card behind the sections, title and back button are outside */
 html[data-texture="cartoon"] .imprintBox::before {
   content: '';
   position: absolute;
@@ -128,7 +128,7 @@ html[data-texture="cartoon"] .imprintBack:is(:hover, :focus-visible) {
   transform: scale(1.06);
 }
 
-/* ---------- Media Queries ---------- */
+/* ---------- Media queries ---------- */
 
 @media (max-width: 890px) {
   html[data-texture="cartoon"] body.imprintPage {

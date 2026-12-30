@@ -1,4 +1,4 @@
-/** Inhalt der Spielwelt und alles, was gezeichnet wird. */
+/** Holds the contents of the game world and draws everything. */
 class WorldView {
   character = new Character();
   level = currentLevel;
@@ -12,24 +12,24 @@ class WorldView {
   endbossBar = new EndbossStatusBar();
   coinCounter = new CoinCounter(this.level.coinsTotal);
   thrownObjects = [];
-  /** Eier von Endboss, HunterChickens und Geiern */
+  /** Eggs of the endboss, HunterChickens and vultures. */
   eggs = [];
   damageFactor = DIFFICULTY_DAMAGE_FACTORS[loadSettings().difficulty];
   throwKeyWasPressed = false;
   isWon = false;
-  /** Pepe ist seit dem Spawn einmal losgelaufen */
+  /** Pepe has moved once since the spawn. */
   hasStartedRunning = false;
-  /** zählt erst ab dem Loslaufen herunter, in der Pause steht der Zähler */
+  /** Only counts down after the first step, it stops during a pause. */
   graceFramesLeft = SPAWN_GRACE_FRAMES;
   masterCoin = null;
   masterCoinTriggerX = null;
   endbossX;
   contourPainter = new ContourPainter(this);
-  /** true, solange Figuren und Gegenstände gezeichnet werden, Hintergrund und Anzeigen bekommen keine Kontur */
+  /** True while figures and items are drawn, the background and the status bars get no contour. */
   hasContours = false;
 
 
-  /** Zeichnet das ganze Bild und fordert das nächste an. */
+  /** Draws the whole image and requests the next one. */
   draw() {
     this.prepareCanvas();
     this.ctx.translate(this.cameraX, 0);
@@ -42,8 +42,8 @@ class WorldView {
 
 
   /**
-   * Leert den Canvas und stellt ihn auf Spiel-Pixel um (Option "Auflösung").
-   * Pixel-Art bleibt beim Vergrößern scharf, die anderen Grafikstile werden geglättet.
+   * Clears the canvas and scales it to game pixels (option "Resolution"). Pixel art stays sharp when enlarged, the
+   * other texture styles are smoothed.
    */
   prepareCanvas() {
     this.ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
@@ -54,8 +54,8 @@ class WorldView {
 
 
   /**
-   * Zeichnet alles hinter den Figuren. Wolken verdecken so weder Geier noch Endboss,
-   * und Hühner springen sichtbar über die Kakteen.
+   * Draws everything behind the figures. This way clouds hide neither vultures nor the endboss and chickens jump
+   * visibly over the cacti.
    */
   drawScenery() {
     this.addObjectsToMap(this.level.backgroundObjects);
@@ -69,7 +69,7 @@ class WorldView {
   }
 
 
-  /** Zeichnet die Plattformen, je nach Grafikstil mit Kontur. */
+  /** Draws the platforms, with a contour depending on the texture style. */
   drawPlatforms() {
     for (const platform of this.level.platforms) {
       if (this.contourPainter.isEnabled()) this.contourPainter.drawAroundPlatform(platform);
@@ -78,7 +78,7 @@ class WorldView {
   }
 
 
-  /** Zeichnet Character, Gegner samt Vorwarnung und alles, was fliegt. */
+  /** Draws the character, the enemies with their warning and everything that flies. */
   drawFigures() {
     this.addToMap(this.character);
     this.addObjectsToMap(this.level.enemies);
@@ -91,7 +91,7 @@ class WorldView {
   }
 
 
-  /** Zeichnet die Anzeigen am oberen Rand, sie bewegen sich nicht mit der Kamera. */
+  /** Draws the status bars at the top edge, they do not move with the camera. */
   drawHud() {
     if (!this.statusBar.isHiddenByBlink()) this.addToMap(this.statusBar);
     this.chiliBar.draw(this.ctx);
@@ -101,7 +101,7 @@ class WorldView {
   }
 
 
-  /** Die Lebensanzeige des Endbosses erscheint erst, wenn der Kampf beginnt. */
+  /** Draws the health bar of the endboss as soon as the fight starts. */
   drawEndbossBar() {
     const endboss = this.level.enemies.find(enemy => enemy instanceof Endboss);
     if (!endboss || !endboss.isFighting()) return;
@@ -112,8 +112,8 @@ class WorldView {
 
 
   /**
-   * Zeichnet mehrere Objekte.
-   * @param {DrawableObject[]} objects - die Objekte
+   * Draws several objects.
+   * @param {DrawableObject[]} objects - The objects.
    */
   addObjectsToMap(objects) {
     for (const object of objects) {
@@ -123,8 +123,8 @@ class WorldView {
 
 
   /**
-   * Zeichnet ein Objekt, bei otherDirection gespiegelt.
-   * @param {DrawableObject} object - das Objekt
+   * Draws an object, mirrored if otherDirection is set.
+   * @param {DrawableObject} object - The object.
    */
   addToMap(object) {
     if (object.otherDirection) this.flipImage(object);
@@ -135,8 +135,8 @@ class WorldView {
 
 
   /**
-   * Zeichnet das Bild eines Objekts, Waffen in der Farbe aus dem Shop.
-   * @param {DrawableObject} object - das Objekt
+   * Draws the image of an object, weapons in the color from the shop.
+   * @param {DrawableObject} object - The object.
    */
   drawImage(object) {
     if (this.hasContours) this.contourPainter.drawAroundObject(object);
@@ -148,8 +148,8 @@ class WorldView {
 
 
   /**
-   * Spiegelt die Zeichenfläche waagerecht.
-   * @param {DrawableObject} object - das Objekt, das danach gezeichnet wird
+   * Mirrors the canvas horizontally.
+   * @param {DrawableObject} object - The object that is drawn afterwards.
    */
   flipImage(object) {
     this.ctx.save();
@@ -160,8 +160,8 @@ class WorldView {
 
 
   /**
-   * Nimmt die Spiegelung wieder zurück.
-   * @param {DrawableObject} object - das gezeichnete Objekt
+   * Reverts the mirroring.
+   * @param {DrawableObject} object - The drawn object.
    */
   flipImageBack(object) {
     object.positionX = object.positionX * -1;

@@ -1,7 +1,7 @@
-/* ---------- El Pollo Loco: Hauptmenü ---------- */
-/* --menuScenery ist die Kulisse hinter den Menüs */
+/* ---------- El Pollo Loco: main menu ---------- */
+/* --menuScenery is the scenery behind the menus */
 
-/* El Pollo Loco – gemeinsame Wüstenkulisse für Spielseite, Impressum und Menü */
+/* El Pollo Loco - shared desert scenery for game page, imprint and menu */
 html[data-texture="el_pollo_loco"] {
   --menuScenery:
     url('../../../assets/el_pollo_loco/imgs/backgrounds/desert/layers/5_ground.png'),
@@ -26,7 +26,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .menu {
   background-repeat: no-repeat;
 }
 
-/* El Pollo Loco – Hauptmenü auf der 480 px hohen Spielfläche */
+/* El Pollo Loco - main menu on the 480 px high playing field */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .menu[data-screen="mainMenu"] {
   background-image: var(--menuScenery);
   background-size: 100% 100%;
@@ -154,7 +154,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .mainMenu .men
   color: #ffcb45;
 }
 
-/* Sprachauswahl bleibt auch in den Untermenüs verfügbar. */
+/* the language selection is also available in the submenus */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .languageSwitch {
   z-index: 1;
   gap: 6px;
@@ -187,7 +187,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .flagButton:is
   opacity: 1;
 }
 
-/* ---------- Media Queries ---------- */
+/* ---------- Media queries ---------- */
 
 @media (hover: hover), (pointer: fine) {
   html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .gameFrame {

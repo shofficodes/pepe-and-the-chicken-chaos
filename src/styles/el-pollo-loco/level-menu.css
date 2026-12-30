@@ -1,6 +1,6 @@
-/* ---------- El Pollo Loco: Levelauswahl und Kapitelabschluss ---------- */
+/* ---------- El Pollo Loco: level menu and completed chapter ---------- */
 
-/* El Pollo Loco – Kapitelkarten und Level-Fortschritt */
+/* El Pollo Loco - chapter cards and level progress */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapterList {
   flex-direction: row;
   gap: 14px;
@@ -117,7 +117,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .levelMasterCo
   filter: drop-shadow(0 1px 1px #662705);
 }
 
-/* Kapitelabschluss mit einmaligem Münzbonus */
+/* completed chapter with the one-time coin bonus */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .chapterCompleteDialog {
   background: #311305ab;
 }

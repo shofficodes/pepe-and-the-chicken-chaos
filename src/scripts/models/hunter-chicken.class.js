@@ -1,6 +1,6 @@
 /**
- * Huhn im Jägeroutfit: patrouilliert auf Plattformen wie das Huhn und wirft Eier auf Pepe.
- * Besiegen wie beim Huhn: 2x draufspringen oder 1 Chili.
+ * Represents a chicken in a hunter outfit. It patrols on platforms and throws eggs at Pepe. It is defeated like a
+ * chicken: two stomps or one chili.
  */
 class HunterChicken extends Chicken {
   chickenImages = [
@@ -45,9 +45,9 @@ class HunterChicken extends Chicken {
 
 
   /**
-   * Die Felder dieser Klasse werden erst nach super() gesetzt, darum werden ihre Bilder hier geladen.
-   * @param {number} x - Startposition
-   * @param {number} speedFactor - Tempo-Faktor des Levels (wirft auch entsprechend öfter)
+   * Loads the images here, because the fields of this class are only set after super().
+   * @param {number} x - The starting position.
+   * @param {number} speedFactor - The speed factor of the level (also throws more often).
    */
   constructor(x, speedFactor = 1) {
     super(x, speedFactor);
@@ -58,7 +58,7 @@ class HunterChicken extends Chicken {
   }
 
 
-  /** Ein Bewegungsschritt: läuft wie das Huhn, bleibt in Wurfreichweite aber stehen und wirft. */
+  /** Runs one movement step: walks like a chicken, but stops and throws within range. */
   updateMovement() {
     if (this.isTakingHit || this.isDefeated()) return;
     if (this.canStartThrow()) this.startThrow();
@@ -71,7 +71,7 @@ class HunterChicken extends Chicken {
   }
 
 
-  /** Laufen wie das Huhn, aber in Wurfreichweite bleibt der Jäger stehen und wirft */
+  /** Walks like a chicken, but stops within range and throws. */
   animate() {
     setStoppableInterval(() => {
       if (this.isTakingHit || this.isDefeated()) return;
@@ -88,8 +88,8 @@ class HunterChicken extends Chicken {
 
 
   /**
-   * Prüft, ob der Jäger ein Ei werfen darf: Pepe lebt, ist nah genug und die Pause ist vorbei.
-   * @returns {boolean} true, wenn er werfen darf
+   * Checks whether the hunter can throw an egg: Pepe is alive and close enough and the pause is over.
+   * @returns {boolean} True if it can throw.
    */
   canStartThrow() {
     if (!this.world || this.isThrowing || this.world.isWon || !this.world.canEnemiesAttack()) return false;
@@ -99,7 +99,7 @@ class HunterChicken extends Chicken {
   }
 
 
-  /** Dreht sich zu Pepe und holt aus (otherDirection = true: schaut nach rechts) */
+  /** Turns to Pepe and winds up (otherDirection = true: looks to the right). */
   startThrow() {
     this.otherDirection = this.getCharacterCenterX() > this.getCenterX();
     this.isThrowing = true;
@@ -108,7 +108,7 @@ class HunterChicken extends Chicken {
   }
 
 
-  /** Zeigt das nächste Bild. Beim Werfen lässt er das Ei im passenden Bild los. */
+  /** Shows the next image. While throwing, the egg is released in the matching image. */
   updateAnimation() {
     if (this.isThrowing && !this.isTakingHit && !this.isDefeated()) {
       this.playOnce(this.throwImages, () => this.finishThrow());
@@ -120,7 +120,7 @@ class HunterChicken extends Chicken {
   }
 
 
-  /** Ei startet vorne auf Flügelhöhe und zielt auf Pepes aktuelle Mitte */
+  /** Throws an egg from the height of the wing to the current center of Pepe. */
   releaseEgg() {
     this.hasReleasedEgg = true;
     const x = this.otherDirection
@@ -131,14 +131,14 @@ class HunterChicken extends Chicken {
   }
 
 
-  /** Beendet den Wurf und legt den Zeitpunkt des nächsten fest. */
+  /** Ends the throw and sets the time of the next one. */
   finishThrow() {
     this.isThrowing = false;
     this.nextThrowTime = new Date().getTime() + this.throwCooldown + Math.random() * HUNTER_THROW_COOLDOWN_RANDOM;
   }
 
 
-  /** Treffer während des Ausholens: Wurf fällt aus, die Pause beginnt trotzdem */
+  /** Cancels the throw if the hunter gets hit while winding up, the pause starts anyway. */
   cancelThrow() {
     this.finishThrow();
     this.onceFrame = 0;
@@ -146,8 +146,8 @@ class HunterChicken extends Chicken {
 
 
   /**
-   * Liefert die Mitte des Jägers.
-   * @returns {number} x in px
+   * Returns the center of the hunter.
+   * @returns {number} The x position in px.
    */
   getCenterX() {
     return this.positionX + this.width / 2;
@@ -155,8 +155,8 @@ class HunterChicken extends Chicken {
 
 
   /**
-   * Liefert die Mitte des Characters.
-   * @returns {number} x in px
+   * Returns the center of the character.
+   * @returns {number} The x position in px.
    */
   getCharacterCenterX() {
     const character = this.world.character;

@@ -1,11 +1,11 @@
-/** alle Menü-Texte in beiden Sprachen, Schlüssel werden über data-i18n im HTML zugeordnet */
+/** All menu texts in both languages, the keys are assigned with data-i18n in the HTML. */
 const TRANSLATIONS = {
   de: {
     start: 'Start',
     level: 'Level',
     shop: 'Shop',
     options: 'Optionen',
-    /** Beschriftungen für Screenreader */
+    /** Labels for screen readers. */
     gameCanvas: 'Spielfeld',
     mainMenu: 'Hauptmenü',
     previousValue: 'Vorheriger Wert',
@@ -102,7 +102,7 @@ const TRANSLATIONS = {
     level: 'Level',
     shop: 'Shop',
     options: 'Options',
-    /** Beschriftungen für Screenreader */
+    /** Labels for screen readers. */
     gameCanvas: 'Game area',
     mainMenu: 'Main menu',
     previousValue: 'Previous value',
@@ -195,7 +195,7 @@ const TRANSLATIONS = {
   }
 };
 
-/** Texte, die in einem Grafikstil anders lauten als in TRANSLATIONS (gleiche Schlüssel, bei Shop-Artikeln ohne nameKey die id) */
+/** Texts that differ from TRANSLATIONS in a texture style (same keys, shop items without nameKey use their id). */
 const STYLE_TRANSLATIONS = {
   pixart: {
     de: {

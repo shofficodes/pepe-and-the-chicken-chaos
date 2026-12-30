@@ -1,6 +1,6 @@
-/* ---------- Seite, Canvas und Hilfsklassen ---------- */
+/* ---------- Page, canvas and helper classes ---------- */
 
-/* sanfter Übergang zwischen Spiel und Impressum (Chrome, Edge, Safari; andere Browser wechseln wie bisher) */
+/* smooth transition between game and imprint (Chrome, Edge, Safari, other browsers change without it) */
 @view-transition {
   navigation: auto;
 }
@@ -25,7 +25,7 @@
   src: url('../../assets/pixart/fonts/Jersey10-Regular.ttf') format('truetype');
 }
 
-/* Cartoon-Schriften: size-adjust gleicht die Breite an, damit alle Texte in ihre Schilder und Buttons passen */
+/* cartoon fonts: size-adjust matches the width, so that all texts fit into their signs and buttons */
 @font-face {
   font-family: 'Balsamiq Sans';
   src: url('../../assets/cartoon/fonts/BalsamiqSans-Regular.ttf') format('truetype');
@@ -45,7 +45,7 @@
   src: url('../../assets/cartoon/fonts/Nunito-Variable.ttf') format('truetype');
 }
 
-/* italic: die Schrift ist schon geneigt, der Browser soll sie nicht noch einmal schräg stellen */
+/* italic: the font is already slanted, the browser should not slant it again */
 @font-face {
   font-family: 'Damion';
   font-style: italic;
@@ -72,7 +72,7 @@ canvas {
   image-rendering: pixelated;
 }
 
-/* gameFrame bekommt per JS die skalierte Größe, gameContainer bleibt intern 720x480 und wird skaliert */
+/* gameFrame gets the scaled size from the JS, gameContainer keeps 720x480 internally and is scaled */
 .gameFrame {
   position: relative;
   flex-shrink: 0;

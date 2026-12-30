@@ -1,7 +1,7 @@
 let currentLanguage = loadLanguage() || 'de';
 
 
-/** Bereitet das Menü beim Laden der Seite vor. URL-Parameter wie ?from=arcade bleiben im Link zum Impressum erhalten. */
+/** Prepares the menu when the page is loaded. URL parameters like ?from=arcade are kept in the link to the imprint. */
 function initMenu() {
   setLanguage(currentLanguage);
   initOptions();
@@ -13,26 +13,24 @@ function initMenu() {
 
 
 /**
- * Prüft, ob das Spiel aus dem Arcade-Automaten gestartet wurde (URL enthält ?from=arcade).
- * @returns {boolean} true, wenn der Beenden-Button zurück zum Arcade führen kann
+ * Checks whether the game was started from the arcade machine (the URL contains ?from=arcade).
+ * @returns {boolean} True if the quit button can lead back to the arcade.
  */
 function isStartedFromArcade() {
   return new URLSearchParams(window.location.search).get('from') === 'arcade';
 }
 
 
-/**
- * Verlässt das Spiel und kehrt zum Arcade-Automaten zurück (Repo arcade-machine, Spiel liegt in games/).
- */
+/** Leaves the game and returns to the arcade machine (repo arcade-machine, the game is located in games/). */
 function quitToArcade() {
   window.location.href = '../../index.html';
 }
 
 
 /**
- * Zeigt einen Bildschirm des Menüs. Levelauswahl und Shop werden dabei neu gezeichnet, damit Haken,
- * MasterCoins und Kontostand aktuell sind. data-screen braucht das CSS für das Cartoon-Hauptmenü.
- * @param {string} screenId - id des Bildschirms, z. B. mainMenu
+ * Shows a screen of the menu. The level menu and the shop are rendered again, so that check marks, MasterCoins and
+ * the balance are up to date. The CSS of the cartoon main menu needs data-screen.
+ * @param {string} screenId - The id of the screen, e.g. mainMenu.
  */
 function showMenuScreen(screenId) {
   for (const screen of document.querySelectorAll('.menuScreen')) {
@@ -46,10 +44,10 @@ function showMenuScreen(screenId) {
 
 
 /**
- * Rechnet Kapitel und Level in die fortlaufende Nummer um (Kapitel 2 Level 1 = 5).
- * @param {number} chapterNumber - Kapitel ab 1
- * @param {number} level - Level im Kapitel ab 1
- * @returns {number} Levelnummer ab 1
+ * Converts the chapter and the level to the continuous level number (chapter 2 level 1 = 5).
+ * @param {number} chapterNumber - The chapter from 1.
+ * @param {number} level - The level within the chapter from 1.
+ * @returns {number} The level number from 1.
  */
 function getLevelNumber(chapterNumber, level) {
   const levelsBefore = CHAPTERS.slice(0, chapterNumber - 1).reduce((sum, chapter) => sum + chapter.levels, 0);
@@ -58,9 +56,9 @@ function getLevelNumber(chapterNumber, level) {
 
 
 /**
- * Liefert den Kapitel-Index, wenn levelNumber das letzte Level eines Kapitels ist (Level 4, 8, 12), sonst null.
- * @param {number} levelNumber - Levelnummer ab 1
- * @returns {number|null} Kapitel ab 0
+ * Returns the chapter index if levelNumber is the last level of a chapter (level 4, 8, 12), otherwise null.
+ * @param {number} levelNumber - The level number from 1.
+ * @returns {number|null} The chapter from 0.
  */
 function getCompletedChapterIndex(levelNumber) {
   let lastLevelOfChapter = 0;
@@ -73,10 +71,10 @@ function getCompletedChapterIndex(levelNumber) {
 
 
 /**
- * Liefert den Schlüssel, unter dem ein Level gespeichert wird.
- * @param {number} chapterNumber - Kapitel ab 1
- * @param {number} level - Level im Kapitel ab 1
- * @returns {string} z. B. level5
+ * Returns the key that is used to save a level.
+ * @param {number} chapterNumber - The chapter from 1.
+ * @param {number} level - The level within the chapter from 1.
+ * @returns {string} The key, e.g. level5.
  */
 function getLevelId(chapterNumber, level) {
   return `level${getLevelNumber(chapterNumber, level)}`;
@@ -84,9 +82,9 @@ function getLevelId(chapterNumber, level) {
 
 
 /**
- * Level 1 ist immer offen, jedes weitere erst, wenn das Level davor abgeschlossen ist (Boss besiegt)
- * @param {number} levelNumber - Levelnummer ab 1
- * @returns {boolean} true, wenn das Level gespielt werden darf
+ * Checks whether a level is unlocked. Level 1 is always open, every other level once the previous one is completed.
+ * @param {number} levelNumber - The level number from 1.
+ * @returns {boolean} True if the level can be played.
  */
 function isLevelUnlocked(levelNumber) {
   return levelNumber === 1 || isLevelCompleted(`level${levelNumber - 1}`);
@@ -94,8 +92,8 @@ function isLevelUnlocked(levelNumber) {
 
 
 /**
- * Höchstes freigeschaltetes und angelegtes Level (Start-Button im Hauptmenü)
- * @returns {number} Levelnummer ab 1
+ * Returns the highest unlocked level (start button in the main menu).
+ * @returns {number} The level number from 1.
  */
 function getHighestUnlockedLevel() {
   let highest = 1;
@@ -107,8 +105,8 @@ function getHighestUnlockedLevel() {
 
 
 /**
- * Schließt das Menü und startet ein Level.
- * @param {number} [levelNumber] - Levelnummer ab 1
+ * Closes the menu and starts a level.
+ * @param {number} [levelNumber] - The level number from 1.
  */
 function startGame(levelNumber = 1) {
   document.getElementById('menu').classList.add('d-none');
@@ -117,9 +115,9 @@ function startGame(levelNumber = 1) {
 
 
 /**
- * Liefert den Text zum Schlüssel in der aktuellen Sprache, eigene Texte des Grafikstils gehen vor.
- * @param {string} key - Übersetzungsschlüssel
- * @returns {string|undefined} Text, undefined ohne Eintrag
+ * Returns the text for a key in the current language. Texts of the texture style come first.
+ * @param {string} key - The translation key.
+ * @returns {string|undefined} The text, undefined without an entry.
  */
 function t(key) {
   return STYLE_TRANSLATIONS[currentTextureStyle]?.[currentLanguage][key] ?? TRANSLATIONS[currentLanguage][key];
@@ -127,8 +125,8 @@ function t(key) {
 
 
 /**
- * Wechselt die Sprache, speichert sie und erneuert alle Texte.
- * @param {string} language - Sprachkürzel, de oder en
+ * Changes the language, saves it and updates all texts.
+ * @param {string} language - The language code, de or en.
  */
 function setLanguage(language) {
   currentLanguage = language;
@@ -142,8 +140,8 @@ function setLanguage(language) {
 
 
 /**
- * Zeichnet alle Texte neu, nötig nach einem Wechsel von Sprache oder Grafikstil.
- * data-i18n füllt den Text eines Elements, data-i18n-label seine Beschriftung für Screenreader.
+ * Renders all texts again, e.g. after changing the language or the texture style. data-i18n fills the text of an
+ * element, data-i18n-label its label for screen readers.
  */
 function renderTexts() {
   for (const element of document.querySelectorAll('[data-i18n]')) {
@@ -157,7 +155,7 @@ function renderTexts() {
 }
 
 
-/** Zeichnet die Levelauswahl neu. */
+/** Renders the level menu. */
 function renderLevelMenu() {
   let html = '';
   for (const [i, chapter] of CHAPTERS.entries()) {
@@ -167,19 +165,19 @@ function renderLevelMenu() {
 }
 
 
-/** Öffnet die Anleitung. */
+/** Opens the guide. */
 function openGuideDialog() {
   document.getElementById('guideDialog').classList.remove('d-none');
 }
 
 
-/** Schließt die Anleitung. */
+/** Closes the guide. */
 function closeGuideDialog() {
   document.getElementById('guideDialog').classList.add('d-none');
 }
 
 
-/** Esc schließt die Anleitung (im Menü gibt es keine Pause, die Esc sonst belegt) */
+/** Escape closes the guide (there is no pause in the menu that uses the key). */
 window.addEventListener('keydown', function (event) {
   if (event.key === 'Escape') closeGuideDialog();
 });

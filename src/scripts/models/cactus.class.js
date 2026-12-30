@@ -1,9 +1,9 @@
-/** Kaktus: Hindernis am Boden, verletzt bei Berührung. */
+/** Represents a cactus: an obstacle on the ground that hurts on contact. */
 class Cactus extends DrawableObject {
   /**
-   * Erstellt einen Kaktus am Boden.
-   * @param {number} x - linke Kante
-   * @param {Object} type - Eintrag aus CACTUS_TYPES
+   * Creates a cactus on the ground.
+   * @param {number} x - The left edge.
+   * @param {Object} type - The entry from CACTUS_TYPES.
    */
   constructor(x, type = CACTUS_TYPES[0]) {
     super().loadImage(type.path);
@@ -16,8 +16,8 @@ class Cactus extends DrawableObject {
 
 
   /**
-   * Liefert die linke Kante der Hitbox.
-   * @returns {number} x in px
+   * Returns the left edge of the hitbox.
+   * @returns {number} The x position in px.
    */
   getHitboxLeft() {
     return this.positionX + this.offset.left;
@@ -25,8 +25,8 @@ class Cactus extends DrawableObject {
 
 
   /**
-   * Liefert die rechte Kante der Hitbox.
-   * @returns {number} x in px
+   * Returns the right edge of the hitbox.
+   * @returns {number} The x position in px.
    */
   getHitboxRight() {
     return this.positionX + this.width - this.offset.right;
@@ -34,8 +34,8 @@ class Cactus extends DrawableObject {
 
 
   /**
-   * Liefert die obere Kante der Hitbox.
-   * @returns {number} y in px
+   * Returns the top edge of the hitbox.
+   * @returns {number} The y position in px.
    */
   getHitboxTop() {
     return this.positionY + this.offset.top;
@@ -43,10 +43,10 @@ class Cactus extends DrawableObject {
 
 
   /**
-   * Sucht den nächsten Kaktus links.
-   * @param {Cactus[]} cacti - Kakteen des Levels
-   * @param {number} x - linke Kante der Hitbox des Läufers
-   * @returns {{cactus: Cactus, gap: number}|null} nächster Kaktus links von x und die Luft bis dorthin
+   * Finds the next cactus on the left.
+   * @param {Cactus[]} cacti - The cacti of the level.
+   * @param {number} x - The left edge of the hitbox of the walking enemy.
+   * @returns {{cactus: Cactus, gap: number}|null} The next cactus to the left of x and the gap to it.
    */
   static findLeft(cacti, x) {
     let next = null;
@@ -59,10 +59,10 @@ class Cactus extends DrawableObject {
 
 
   /**
-   * Sucht den nächsten Kaktus rechts.
-   * @param {Cactus[]} cacti - Kakteen des Levels
-   * @param {number} x - rechte Kante der Hitbox des Läufers
-   * @returns {{cactus: Cactus, gap: number}|null} nächster Kaktus rechts von x und die Luft bis dorthin
+   * Finds the next cactus on the right.
+   * @param {Cactus[]} cacti - The cacti of the level.
+   * @param {number} x - The right edge of the hitbox of the walking enemy.
+   * @returns {{cactus: Cactus, gap: number}|null} The next cactus to the right of x and the gap to it.
    */
   static findRight(cacti, x) {
     let next = null;
@@ -75,12 +75,12 @@ class Cactus extends DrawableObject {
 
 
   /**
-   * Prüft, ob ein Bereich einen Kaktus berührt.
-   * @param {Cactus[]} cacti - Kakteen des Levels
-   * @param {number} left - linke Kante eines Bereichs
-   * @param {number} right - rechte Kante
-   * @param {number} [margin] - zusätzlicher Abstand
-   * @returns {boolean} true, wenn der Bereich einen Kaktus berührt
+   * Checks whether an area touches a cactus.
+   * @param {Cactus[]} cacti - The cacti of the level.
+   * @param {number} left - The left edge of the area.
+   * @param {number} right - The right edge.
+   * @param {number} [margin] - The additional distance.
+   * @returns {boolean} True if the area touches a cactus.
    */
   static touchesAny(cacti, left, right, margin = 0) {
     return cacti.some(cactus => right + margin > cactus.getHitboxLeft() && left - margin < cactus.getHitboxRight());
@@ -88,11 +88,11 @@ class Cactus extends DrawableObject {
 
 
   /**
-   * Schiebt Objekte am Boden (Coins, Chilis, Gegner), die beim Spawn im Kaktus oder direkt dahinter stecken, nach rechts weg
-   * (Gegner laufen nach links: so haben sie Anlauf zum Drüberspringen).
-   * Was hoch genug darüber schwebt, bleibt (Belohnung fürs Drüberspringen).
-   * @param {DrawableObject[]} objects - Objekte am Boden
-   * @param {Cactus[]} cacti - Kakteen des Levels
+   * Moves objects on the ground (coins, chilis, enemies) to the right if they spawn inside or right behind a cactus.
+   * Enemies walk to the left, so they get a run-up for the jump. Objects that float high enough above it stay as a
+   * reward for jumping.
+   * @param {DrawableObject[]} objects - The objects on the ground.
+   * @param {Cactus[]} cacti - The cacti of the level.
    */
   static moveOutOfCacti(objects, cacti) {
     for (const object of objects) {
@@ -111,10 +111,10 @@ class Cactus extends DrawableObject {
 
 
   /**
-   * Verteilt Kakteen zufällig mit Mindestabstand CACTUS_MIN_GAP (reicht der Platz nicht, entsprechend weniger).
-   * @param {number} amount - gewünschte Anzahl
-   * @param {number} minX - frühester Spawn
-   * @param {number} maxX - spätester Spawn
+   * Places cacti randomly with the minimum distance CACTUS_MIN_GAP, or fewer if there is not enough space.
+   * @param {number} amount - The desired number.
+   * @param {number} minX - The first possible position.
+   * @param {number} maxX - The last possible position.
    * @returns {Cactus[]}
    */
   static spawnRandom(amount, minX, maxX) {
@@ -127,8 +127,8 @@ class Cactus extends DrawableObject {
 
 
   /**
-   * Wählt zufällig eine Kaktus-Art.
-   * @returns {Object} Eintrag aus CACTUS_TYPES
+   * Picks a random type of cactus.
+   * @returns {Object} The entry from CACTUS_TYPES.
    */
   static randomType() {
     return Math.random() < CACTUS_TYPES[0].share ? CACTUS_TYPES[0] : CACTUS_TYPES[1];

@@ -1,60 +1,63 @@
-/** Level-Regeln für alle Level (zum Optimieren) */
+/** Level rules for all levels. */
 
-/** Breite eines Hintergrund-Abschnitts */
+/** Width of a background segment. */
 const BACKGROUND_WIDTH = 719;
-/** 1/3 Abschnitt links vom Start zum Ausweichen */
+/** 1/3 of a segment to the left of the start, so that Pepe can step back. */
 const LEVEL_START_X = -Math.round(BACKGROUND_WIDTH / 3);
-/** Startposition des Characters (DrawableObject) */
+/** Starting position of the character (DrawableObject). */
 const CHARACTER_START_X = 50;
-/** Character steht 100 px vom linken Canvas-Rand (character.class.js) */
+/** The character is 100 px away from the left canvas edge (character.class.js). */
 const CAMERA_OFFSET_X = 100;
-/** rechte Kante der Pause-Buttons im Canvas ((720 + 260) / 2) */
+/** Right edge of the pause buttons in the canvas ((720 + 260) / 2). */
 const ENEMY_SPAWN_CANVAS_X = 490;
-/** = 440, kein Gegner direkt vor den Füßen */
+/** = 440, no enemy spawns right in front of the character. */
 const ENEMY_SPAWN_MIN_X = CHARACTER_START_X - CAMERA_OFFSET_X + ENEMY_SPAWN_CANVAS_X;
-/** Standardwerte, pro Level in level-N.js überschreibbar (segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures, cacti) */
+/**
+ * Default values, each level can override them in level-N.js (segments, chickens, chicks, chilis, speed, platforms,
+ * platformChickens, vultures, cacti).
+ */
 
-/** Levellänge in Hintergrund-Abschnitten */
+/** Level length in background segments. */
 const DEFAULT_LEVEL_SEGMENTS = 6;
-/** 3 Chickens pro Abschnitt */
+/** 3 chickens per segment. */
 const DEFAULT_CHICKENS_PER_SEGMENT = 3;
-/** ca. 1,2 Küken pro Abschnitt (schnell, durch Draufspringen oder Chili besiegbar) */
+/** About 1.2 chicks per segment (fast, defeated by a stomp or a chili). */
 const DEFAULT_CHICKS_PER_SEGMENT = 1.2;
-/** Boden-Chilis: 4 Munition pro 3 Chickens */
+/** Ground chilis: 4 pieces of ammo per 3 chickens. */
 const DEFAULT_CHILIS_PER_CHICKEN = 4 / 3;
-/** Gegnertempo je nach Option "Schwierigkeit" (Schaden: world.class.js) */
+/** Enemy speed for each difficulty option (damage: world.class.js). */
 const DIFFICULTY_SPEED_FACTORS = { easy: 0.8, normal: 1, hard: 1.2 };
-/** Faktor auf das Grundtempo von Chickens und Küken */
+/** Factor for the base speed of chickens and chicks. */
 const DEFAULT_ENEMY_SPEED = 1;
-/** Plattformen (zweite Ebene) pro Abschnitt */
+/** Platforms (second layer) per segment. */
 const DEFAULT_PLATFORMS_PER_SEGMENT = 1;
-/** vor dem Endboss bleibt der Boden frei von Plattformen */
+/** No platforms in this area in front of the endboss. */
 const PLATFORM_BOSS_DISTANCE = 400;
-/** Jäger nur auf Plattformen ab 3 Kacheln (schmale Treppenstufen sind zu eng) */
+/** Hunters only appear on platforms with 3 or more tiles, the narrow steps of stairs are too small. */
 const HUNTER_MIN_PLATFORM_WIDTH = 192;
-/** so viele HunterChickens patrouillieren pro Level auf Plattformen (höchstens 1 pro Plattform) */
+/** Number of HunterChickens per level that patrol on platforms (at most 1 per platform). */
 const PLATFORM_HUNTERS_PER_LEVEL = 3;
-/** Geier pro Level je Kapitel */
+/** Vultures per level for each chapter. */
 const VULTURES_PER_CHAPTER = [1, 2, 2];
-/** erster Geier erst ein Stück nach dem Start */
+/** The first vulture appears a bit after the start. */
 const VULTURE_SPAWN_MIN_X = 900;
-/** Abstand des Reviers zum Endboss */
+/** Distance between the territory and the endboss. */
 const VULTURE_BOSS_DISTANCE = 700;
-/** Kakteen pro Abschnitt je Kapitel (nur die Wüste hat welche) */
+/** Cacti per segment for each chapter (only the desert has any). */
 const CACTI_PER_SEGMENT = [0.8, 0, 0];
-/** erster Kaktus erst ein Stück nach dem Start */
+/** The first cactus appears a bit after the start. */
 const CACTUS_SPAWN_MIN_X = 600;
-/** vor dem Endboss bleibt der Boden frei von Kakteen */
+/** No cacti in this area in front of the endboss. */
 const CACTUS_BOSS_DISTANCE = 700;
-/** Kapitel ab 0: schon ab Kapitel 1 Hühner auf Plattformen */
+/** Chapter from 0: chickens stand on platforms from chapter 1 on. */
 const PLATFORM_CHICKENS_FROM_CHAPTER = 0;
-/** bis zu 40 % der Coins liegen als Belohnung auf Plattformen */
+/** Up to 40 % of the coins are placed on platforms as a reward. */
 const PLATFORM_COIN_SHARE = 0.4;
-/** höchstens 4 Wolken pro Bildschirm */
+/** At most 4 clouds per screen. */
 const LEVEL_CLOUDS_PER_SCREEN = 4;
-/** Coins im ganzen Level */
+/** Coins in the whole level. */
 const LEVEL_COINS = 10;
-/** Dateinamen sind in jedem Level-Ordner gleich, nur der Ordner unterscheidet sich */
+/** The file names are the same in every level folder, only the folder differs. */
 const BACKGROUND_LAYER_FILES = [
   'layers/1_sky.png',
   'layers/2_mountains_far.png',
@@ -63,25 +66,25 @@ const BACKGROUND_LAYER_FILES = [
   'layers/5_ground.png'
 ];
 const CLOUD_FILES = ['clouds/cloud_1.png', 'clouds/cloud_2.png', 'clouds/cloud_3.png'];
-/** Reihenfolge = Levelnummer (Index 0 = Level 1) */
+/** Order = level number (index 0 = level 1). */
 const LEVEL_CONFIGS = [
-  /** Kapitel 1: Die Wüste */
+  /** Chapter 1: The desert. */
   LEVEL1_CONFIG,
   LEVEL2_CONFIG,
   LEVEL3_CONFIG,
   LEVEL4_CONFIG,
-  /** Kapitel 2: Die Hügel */
+  /** Chapter 2: The hills. */
   LEVEL5_CONFIG,
   LEVEL6_CONFIG,
   LEVEL7_CONFIG,
   LEVEL8_CONFIG,
-  /** Kapitel 3: Der Mond */
+  /** Chapter 3: The moon. */
   LEVEL9_CONFIG,
   LEVEL10_CONFIG,
   LEVEL11_CONFIG,
   LEVEL12_CONFIG
 ];
-/** Coins und Chilis erscheinen frühestens hier */
+/** Coins and chilis appear from here on. */
 const ITEM_SPAWN_MIN_X = 200;
-/** so weit vor dem Levelende erscheint nichts mehr */
+/** Nothing appears this close to the end of the level. */
 const LEVEL_END_MARGIN = 19;

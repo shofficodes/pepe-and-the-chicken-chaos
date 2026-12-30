@@ -1,4 +1,4 @@
-/* ---------- Sharkie: Optionen und Reset-Dialog ---------- */
+/* ---------- Sharkie: options and reset dialog ---------- */
 
 html[data-texture="sharkie"] :is(.optionsMenu, .resetDialog, .shopMenu, .levelMenu, .chapterCompleteDialog) {
   font-family: 'Luckiest Guy', var(--fontBungee);

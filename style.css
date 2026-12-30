@@ -1,6 +1,6 @@
-/* Einstieg für alle Styles. Die Reihenfolge ist wichtig: spätere Dateien überschreiben frühere. */
+/* Entry point for all styles. The order is important: later files override earlier ones. */
 
-/* Grundlagen (Grafikstil Pixart) */
+/* Basics (texture style Pixart) */
 @import url('src/styles/variables.css');
 @import url('src/styles/base.css');
 @import url('src/styles/end-screens.css');
@@ -11,7 +11,7 @@
 @import url('src/styles/controls.css');
 @import url('src/styles/imprint.css');
 
-/* Grafikstil Cartoon */
+/* Texture style cartoon */
 @import url('src/styles/cartoon/main-menu.css');
 @import url('src/styles/cartoon/level-menu.css');
 @import url('src/styles/cartoon/options-menu.css');
@@ -20,7 +20,7 @@
 @import url('src/styles/cartoon/dialogs.css');
 @import url('src/styles/cartoon/end-screens.css');
 
-/* Grafikstil El Pollo Loco (Aufbau gilt auch für Sharkie) */
+/* Texture style El Pollo Loco (the layout also applies to Sharkie) */
 @import url('src/styles/el-pollo-loco/main-menu.css');
 @import url('src/styles/el-pollo-loco/options-menu.css');
 @import url('src/styles/el-pollo-loco/shop-menu.css');
@@ -28,7 +28,7 @@
 @import url('src/styles/el-pollo-loco/in-game.css');
 @import url('src/styles/el-pollo-loco/info-pages.css');
 
-/* Grafikstil Sharkie */
+/* Texture style Sharkie */
 @import url('src/styles/sharkie/main-menu.css');
 @import url('src/styles/sharkie/options-menu.css');
 @import url('src/styles/sharkie/shop-menu.css');

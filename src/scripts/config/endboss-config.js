@@ -1,9 +1,9 @@
-/** so viele Chili-Treffer braucht der Endboss (in jedem Kapitel, passend zur Statusbar) */
+/** Number of chili hits to defeat the endboss (same in every chapter, matches the status bar). */
 const ENDBOSS_HP = 5;
 
-/** Werte, die pro Kapitel steigen (Index 0 = Kapitel 1). Pepe hat 100 Leben, Gegnerkontakt kostet 10. */
+/** Values that increase per chapter (index 0 = chapter 1). Pepe has 100 hp, contact with an enemy costs 10. */
 const ENDBOSS_CHAPTER_SETTINGS = [
-  /** Die Wüste */
+  /** The desert. */
   {
     walkSpeed: 1.5,
     attackCooldown: 1500,
@@ -14,7 +14,7 @@ const ENDBOSS_CHAPTER_SETTINGS = [
     eggDamage: 15,
     jumpDamage: 30
   },
-  /** Die Hügel */
+  /** The hills. */
   {
     walkSpeed: 2,
     attackCooldown: 1250,
@@ -25,7 +25,7 @@ const ENDBOSS_CHAPTER_SETTINGS = [
     eggDamage: 20,
     jumpDamage: 35
   },
-  /** Der Mond */
+  /** The moon. */
   {
     walkSpeed: 2.5,
     attackCooldown: 1000,
@@ -37,61 +37,64 @@ const ENDBOSS_CHAPTER_SETTINGS = [
     jumpDamage: 40
   }
 ];
-/** Finale: im letzten Level eines Kapitels ist der Boss spürbar härter (HP bleiben 5, passend zur Statusbar) */
+/** Final: in the last level of a chapter the boss is noticeably harder (hp stay at 5 to match the status bar). */
 
-/** schneller, mehr Schaden, kürzere Pausen */
+/** Faster, more damage, shorter pauses. */
 const ENDBOSS_FINALE_BOOST = 1.3;
-/** weicht öfter aus */
+/** Dodges more often. */
 const ENDBOSS_FINALE_DODGE_BONUS = 0.15;
-/** nie unbesiegbar */
+/** Never invincible. */
 const ENDBOSS_MAX_DODGE_CHANCE = 0.9;
-/** leerer Rand links im Frame (Platz für Ausfallschritte), wird beim Platzieren ausgeglichen */
+/** Empty left margin of the frame (space for lunges), it is compensated when placing the boss. */
 const ENDBOSS_FRAME_PADDING = 47;
-/** schneller als Pepe: er kann den Boss auf dem Rückweg nicht einholen */
+/** Faster than Pepe, so he can not catch the boss on its way back. */
 const ENDBOSS_RETURN_SPEED = 8;
-/** Revier: 1,5 Canvasbreiten links vom Startpunkt */
+/** Territory: 1.5 canvas widths to the left of the starting point. */
 const ENDBOSS_TERRITORY = GAME_WIDTH * 1.5;
-/** so weit darf er beim Ausweichen hinter seinen Startpunkt springen */
+/** The boss may jump this far behind its starting point when dodging. */
 const ENDBOSS_TERRITORY_BACK = 150;
-/** ab diesem Abstand (Hitbox-Kante zu Hitbox-Kante) greift er an */
+/** The boss attacks from this distance on (hitbox edge to hitbox edge). */
 const ENDBOSS_ATTACK_RANGE = 120;
-/** Ansturm während der Angriffs-Frames 3-5 */
+/** Lunge during the attack frames 3-5. */
 const ENDBOSS_CHARGE_SPEED = 6;
-/** der Kopf schnellt beim Hacken so weit über die Hitbox hinaus */
+/** The head reaches this far beyond the hitbox while pecking. */
 const ENDBOSS_PECK_REACH = 45;
-/** so dicht läuft er an den Character heran und wartet dann auf den nächsten Angriff */
+/** The boss walks this close to the character and then waits for the next attack. */
 const ENDBOSS_STOP_GAP = 20;
-/** auf mittlere Distanz (zwischen Angriffs- und Wurfreichweite) wirft er Eier */
+/** The boss throws eggs at medium distance (between attack and throw range). */
 const ENDBOSS_THROW_RANGE = 450;
-/** in diesem Wurf-Frame verlässt das Ei den Schnabel */
+/** The egg leaves the beak in this throw frame. */
 const ENDBOSS_EGG_RELEASE_FRAME = 5;
-/** positionY, wenn er auf dem Boden steht */
+/** positionY of the boss on the ground. */
 const ENDBOSS_GROUND_Y = 200;
-/** Absprunggeschwindigkeit nach oben (ca. 160 px Sprunghöhe, ca. 0,8 s in der Luft) */
+/** Upward jump speed (about 160 px high, about 0.8 s in the air). */
 const ENDBOSS_JUMP_SPEED = 14;
 const ENDBOSS_GRAVITY = 0.6;
-/** Mindestabstand für den Sprungangriff: er landet höchstens auf dem Character, nie dahinter, und man kann nicht unter ihm durchlaufen */
+/**
+ * Minimum distance for the jump attack: the boss lands on the character at most, never behind, and nobody can run
+ * through below.
+ */
 const ENDBOSS_JUMP_MIN_RANGE = 150;
-/** weiter weg springt er nicht */
+/** The boss does not jump from further away. */
 const ENDBOSS_JUMP_RANGE = 350;
-/** schneller fliegt er nicht nach vorne, auch wenn der Character weiter weg steht */
+/** Maximum forward speed in the air, even if the character is further away. */
 const ENDBOSS_JUMP_MAX_SPEED_X = 9;
-/** so nah muss eine Chili sein, damit er ausweicht (aus nächster Nähe trifft sie trotzdem) */
+/** A chili has to be this close before the boss dodges (at point-blank range it still hits). */
 const ENDBOSS_DODGE_DISTANCE = 150;
-/** beim Ausweichen springt er nach hinten weg, damit die Chili samt Splash vor ihm landet */
+/** When dodging the boss jumps backwards, so that the chili and its splash land in front of it. */
 const ENDBOSS_DODGE_SPEED_X = 6;
-/** Pause nach einem Sprung, bevor er wieder ausweicht */
+/** Pause after a jump before the boss dodges again. */
 const ENDBOSS_DODGE_COOLDOWN = 3000;
-/** so lange bleibt der letzte Tod-Frame liegen, dann kommt der Sieg */
+/** The last death frame stays visible for this long, then the level is won. */
 const ENDBOSS_CORPSE_TIME = 1000;
-/** so nah muss der Character kommen, damit der Endboss ihn bemerkt (Abstand Character bis Schnabel) */
+/** The endboss notices the character at this distance (character to beak). */
 const ENDBOSS_SIGHT_DISTANCE = 420;
-/** in diesen Frames der Angriffs-Animation stürmt er vor und hackt */
+/** The boss lunges and pecks in these frames of the attack animation. */
 const ENDBOSS_CHARGE_FIRST_FRAME = 3;
 const ENDBOSS_PECK_FIRST_FRAME = 4;
 const ENDBOSS_ATTACK_LAST_FRAME = 5;
-/** langsamer als das (nach oben oder unten) zeigt er das Bild vom höchsten Punkt des Sprungs */
+/** Below this speed (up or down) the image of the highest point of the jump is shown. */
 const ENDBOSS_JUMP_TOP_SPEED = 4;
-/** beim Eierwurf: so weit ragt der Kopf über die Hitbox hinaus, so tief sitzt der Schnabel */
+/** Egg throw: how far the head reaches beyond the hitbox and how low the beak is. */
 const ENDBOSS_HEAD_FORWARD = 40;
 const ENDBOSS_BEAK_OFFSET_Y = 85;

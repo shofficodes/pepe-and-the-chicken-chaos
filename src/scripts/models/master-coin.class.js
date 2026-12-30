@@ -1,18 +1,18 @@
-/** Besonderer Coin, einer pro Level. */
+/** Represents a special coin, one per level. */
 class MasterCoin extends MovableObjects {
-  /** MasterCoin-Einstellungen (zum Optimieren) */
+  /** MasterCoin settings. */
 
-  /** normale Größe (etwas größer als ein Coin) */
+  /** Normal size (slightly larger than a coin). */
   size = 60;
-  /** so groß wird er kurz beim Aufploppen */
+  /** Size at the peak of the pop-up. */
   popScale = 1.6;
-  /** Dauer des Aufploppens in ms */
+  /** Duration of the pop-up in ms. */
   popDuration = 400;
-  /** Anteil der Zeit, in dem er wächst, danach schrumpft er */
+  /** Share of the time in which the coin grows, afterwards it shrinks. */
   popPeak = 0.6;
-  /** Geschwindigkeit der Drehung */
+  /** Speed of the rotation. */
   animationFps = 10;
-  /** Geschwindigkeit der Einsammel-Animation */
+  /** Speed of the collect animation. */
   collectFps = 15;
   offset = {
     top: 8,
@@ -20,14 +20,14 @@ class MasterCoin extends MovableObjects {
     right: 8,
     bottom: 8
   };
-  /** halbe Bildschirmbreite vor dem Character */
+  /** Half a screen width in front of the character. */
   static SPAWN_DISTANCE = 360;
-  /** mindestens 3 Coin-Breiten Abstand zum Endboss */
+  /** At least 3 coin widths away from the endboss. */
   static BOSS_DISTANCE = 3 * Coin.WIDTH;
   static SIZE = 60;
-  /** Plattformen näher am Character zählen nicht */
+  /** Platforms closer to the character do not count. */
   static PLATFORM_MIN_DISTANCE = 200;
-  /** auf einer Plattform: so weit schwebt er über der Oberkante */
+  /** On a platform: distance to the top edge. */
   static PLATFORM_GAP = 14;
   spinImages = [
     'assets/pixart/imgs/coin_complete/spin/coin_1.png',
@@ -54,9 +54,9 @@ class MasterCoin extends MovableObjects {
 
 
   /**
-   * Der Mittelpunkt bleibt fest, damit der Coin beim Aufploppen aus der Mitte heraus wächst.
-   * @param {number} x - linke Kante bei normaler Größe
-   * @param {number} [y] - obere Kante bei normaler Größe
+   * Creates the MasterCoin. Its center stays fixed, so that it grows from the middle.
+   * @param {number} x - The left edge at normal size.
+   * @param {number} [y] - The top edge at normal size.
    */
   constructor(x, y = 300) {
     super().loadImage(this.spinImages[0]);
@@ -69,14 +69,14 @@ class MasterCoin extends MovableObjects {
   }
 
 
-  /** Dreht den MasterCoin und lässt ihn aufploppen. */
+  /** Rotates the MasterCoin and lets it pop up. */
   animate() {
     this.spinIntervalId = setStoppableInterval(() => this.playAnimation(this.spinImages), SECOND / this.animationFps);
     this.popIntervalId = setStoppableInterval(() => this.updatePop(), FRAME_INTERVAL);
   }
 
 
-  /** Lässt den Coin von 0 über popScale zurück auf die normale Größe wachsen. */
+  /** Lets the coin grow from 0 to popScale and back to its normal size. */
   updatePop() {
     this.popTime += FRAME_INTERVAL;
     const progress = Math.min(this.popTime / this.popDuration, 1);
@@ -86,9 +86,9 @@ class MasterCoin extends MovableObjects {
 
 
   /**
-   * Berechnet die Größe beim Aufploppen: bis popPeak wachsen, danach auf normale Größe schrumpfen.
-   * @param {number} progress - Fortschritt von 0 bis 1
-   * @returns {number} Größenfaktor (1 = normal)
+   * Calculates the size during the pop-up: grow until popPeak, then shrink to the normal size.
+   * @param {number} progress - The progress from 0 to 1.
+   * @returns {number} The size factor (1 = normal).
    */
   getPopScale(progress) {
     if (progress < this.popPeak) return (progress / this.popPeak) * this.popScale;
@@ -98,16 +98,16 @@ class MasterCoin extends MovableObjects {
 
 
   /**
-   * Prüft, ob der Character den MasterCoin einsammelt.
-   * @param {Character} character - der Spieler
-   * @returns {boolean} true bei Berührung
+   * Checks whether the character collects the MasterCoin.
+   * @param {Character} character - The player character.
+   * @returns {boolean} True on contact.
    */
   canBeCollectedBy(character) {
     return !this.isCollected && character.isColliding(this);
   }
 
 
-  /** Stoppt Drehung und Aufploppen und spielt die Einsammel-Animation einmal ab. */
+  /** Stops the rotation and the pop-up and plays the collect animation once. */
   collect() {
     this.isCollected = true;
     clearInterval(this.spinIntervalId);
@@ -117,7 +117,7 @@ class MasterCoin extends MovableObjects {
   }
 
 
-  /** Zeigt das nächste Bild der Einsammel-Animation und beendet sie nach dem letzten. */
+  /** Shows the next image of the collect animation and ends it after the last one. */
   playCollectAnimation() {
     if (this.collectFrame < this.collectImages.length) {
       this.img = this.imageCache[this.collectImages[this.collectFrame]];
@@ -130,8 +130,8 @@ class MasterCoin extends MovableObjects {
 
 
   /**
-   * Ändert die Größe, die Mitte bleibt an derselben Stelle.
-   * @param {number} size - Größe in px
+   * Changes the size, the center stays in the same place.
+   * @param {number} size - The size in px.
    */
   setSize(size) {
     this.width = size;
@@ -142,10 +142,11 @@ class MasterCoin extends MovableObjects {
 
 
   /**
-   * Berechnet die Position: halbe Bildschirmbreite vor dem Character, aber nie näher als BOSS_DISTANCE am Endboss.
-   * @param {number} characterX - Position des Characters
-   * @param {number} endbossX - Position des Endbosses
-   * @returns {number} x in px
+   * Calculates the position: half a screen width in front of the character, but never closer than BOSS_DISTANCE to
+   * the endboss.
+   * @param {number} characterX - The position of the character.
+   * @param {number} endbossX - The position of the endboss.
+   * @returns {number} The x position in px.
    */
   static spawnX(characterX, endbossX) {
     return Math.min(characterX + MasterCoin.SPAWN_DISTANCE, MasterCoin.getMaxX(endbossX));
@@ -153,11 +154,11 @@ class MasterCoin extends MovableObjects {
 
 
   /**
-   * Liegt vor dem Character eine Plattform im Bildschirm (und vor dem Endboss), erscheint der MasterCoin oben drauf.
-   * @param {number} characterX - Position des Characters
-   * @param {number} endbossX - Position des Endbosses
-   * @param {Platform[]} platforms - Plattformen des Levels
-   * @returns {{x: number, y: number} | null} Position über der Plattform oder null, wenn keine passt
+   * Finds a spot on a platform that is on the screen in front of the character and in front of the endboss.
+   * @param {number} characterX - The position of the character.
+   * @param {number} endbossX - The position of the endboss.
+   * @param {Platform[]} platforms - The platforms of the level.
+   * @returns {{x: number, y: number} | null} The position above the platform or null if none fits.
    */
   static findPlatformSpot(characterX, endbossX, platforms) {
     const maxX = MasterCoin.getMaxX(endbossX);
@@ -175,11 +176,11 @@ class MasterCoin extends MovableObjects {
 
 
   /**
-   * Zufälliger Punkt, an dem der Spawn ausgelöst wird, so dass der Coin immer volle
-   * SPAWN_DISTANCE vor dem Character und trotzdem vor dem Endboss landet.
-   * @param {number} minX - linker Rand
-   * @param {number} endbossX - Position des Endbosses
-   * @returns {number} x in px
+   * Picks a random point that triggers the spawn, so that the coin always appears at full SPAWN_DISTANCE in front of
+   * the character and still in front of the endboss.
+   * @param {number} minX - The left limit.
+   * @param {number} endbossX - The position of the endboss.
+   * @returns {number} The x position in px.
    */
   static randomTriggerX(minX, endbossX) {
     const maxX = MasterCoin.getMaxX(endbossX) - MasterCoin.SPAWN_DISTANCE;
@@ -188,9 +189,9 @@ class MasterCoin extends MovableObjects {
 
 
   /**
-   * Berechnet, wie weit rechts der MasterCoin höchstens liegen darf.
-   * @param {number} endbossX - Position des Endbosses
-   * @returns {number} späteste linke Kante, BOSS_DISTANCE vor dem Endboss
+   * Calculates how far to the right the MasterCoin can be.
+   * @param {number} endbossX - The position of the endboss.
+   * @returns {number} The last possible left edge, BOSS_DISTANCE in front of the endboss.
    */
   static getMaxX(endbossX) {
     return endbossX - MasterCoin.BOSS_DISTANCE - MasterCoin.SIZE;

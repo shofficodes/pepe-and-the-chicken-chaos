@@ -1,4 +1,4 @@
-/* ---------- Pause, Kapitel-Dialog, Reset-Dialog und Anleitung ---------- */
+/* ---------- Pause, chapter dialog, reset dialog and guide ---------- */
 
 .pauseScreen {
   z-index: 2;
@@ -23,7 +23,7 @@
   font-weight: normal;
 }
 
-/* Kapitel-Dialog */
+/* chapter dialog */
 .chapterDialog {
   position: absolute;
   inset: 0;
@@ -67,7 +67,7 @@
   color: var(--colorCream);
 }
 
-/* Kapitel-Bonus: ploppt nach dem Dialog auf, Coin hüpft, Zahl zählt hoch */
+/* chapter bonus: pops up after the dialog, the coin hops, the number counts up */
 .chapterBonus {
   display: flex;
   align-items: center;
@@ -132,7 +132,7 @@
   }
 }
 
-/* Spielstand zurücksetzen */
+/* reset save state */
 .resetProgressButton {
   margin-top: 4px;
   padding: 4px 12px;
@@ -188,7 +188,7 @@
   background-color: #d9503f;
 }
 
-/* Hauptmenü mit 5 Buttons kompakter, damit alles ins Spielfenster passt */
+/* main menu with 5 buttons is more compact, so that everything fits into the game window */
 .mainMenu {
   gap: 8px;
 }
@@ -205,7 +205,7 @@
   padding: 0;
 }
 
-/* Überschriften und Tabs in Großbuchstaben (Jersey 10 hat auch Kleinbuchstaben) */
+/* titles and tabs in capital letters (Jersey 10 also has small letters) */
 .menuSubtitle,
 .shopTab,
 .resetDialogBox h2,
@@ -213,7 +213,7 @@
   text-transform: uppercase;
 }
 
-/* Anleitung */
+/* guide */
 .guideDialogBox {
   position: relative;
   gap: 14px;

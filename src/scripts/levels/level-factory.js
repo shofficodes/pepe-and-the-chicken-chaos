@@ -4,9 +4,9 @@ let currentLevelNumber = 1;
 
 
 /**
- * Prüft, ob ein Level angelegt ist.
- * @param {number} levelNumber - Levelnummer ab 1
- * @returns {boolean} true, wenn es in LEVEL_CONFIGS steht
+ * Checks whether a level exists.
+ * @param {number} levelNumber - The level number from 1.
+ * @returns {boolean} True if it is part of LEVEL_CONFIGS.
  */
 function hasLevel(levelNumber) {
   return levelNumber >= 1 && levelNumber <= LEVEL_CONFIGS.length;
@@ -14,8 +14,8 @@ function hasLevel(levelNumber) {
 
 
 /**
- * Baut das gewählte Level neu auf.
- * @param {number} levelNumber - Levelnummer ab 1
+ * Builds the selected level.
+ * @param {number} levelNumber - The level number from 1.
  */
 function initLevel(levelNumber) {
   currentLevel = createLevel(
@@ -27,8 +27,9 @@ function initLevel(levelNumber) {
 
 
 /**
- * @param {number} levelNumber - Levelnummer ab 1
- * @returns {boolean} true, wenn es das letzte Level seines Kapitels ist (dort wartet ein härterer Boss)
+ * Checks whether a level is the final of its chapter.
+ * @param {number} levelNumber - The level number from 1.
+ * @returns {boolean} True if it is the last level of its chapter, where a harder boss is waiting.
  */
 function isChapterFinale(levelNumber) {
   return getCompletedChapterIndex(levelNumber) !== null;
@@ -36,8 +37,9 @@ function isChapterFinale(levelNumber) {
 
 
 /**
- * @param {number} levelNumber - Levelnummer ab 1
- * @returns {number} Kapitel ab 0, zu dem das Level gehört (Kapitel und Levelanzahl stehen in CHAPTERS)
+ * Returns the chapter of a level.
+ * @param {number} levelNumber - The level number from 1.
+ * @returns {number} The chapter of the level from 0. The chapters and their number of levels are defined in CHAPTERS.
  */
 function getChapterIndex(levelNumber) {
   let lastLevelOfChapter = 0;
@@ -50,10 +52,10 @@ function getChapterIndex(levelNumber) {
 
 
 /**
- * Füllt die Level-Regeln aus level-N.js mit den Standardwerten auf und passt das Tempo an die Schwierigkeit an.
- * @param {Object} config - LEVELn_CONFIG
- * @param {number} chapterIndex - Kapitel ab 0
- * @returns {Object} alle Regeln des Levels, endX ist das Ende der Laufstrecke (dahinter wartet der Endboss)
+ * Fills the level rules from level-N.js with the default values and adjusts the speed to the difficulty.
+ * @param {Object} config - The LEVELn_CONFIG.
+ * @param {number} chapterIndex - The chapter from 0.
+ * @returns {Object} All rules of the level, endX is the end of the track where the endboss is waiting.
  */
 function resolveLevelRules(config, chapterIndex) {
   const segments = config.segments ?? DEFAULT_LEVEL_SEGMENTS;
@@ -71,12 +73,12 @@ function resolveLevelRules(config, chapterIndex) {
 
 
 /**
- * Ergänzt die Anzahlen, die von Levellänge, Hühnern und Plattformen abhängen.
- * Hühner auf Plattformen gibt es erst ab PLATFORM_CHICKENS_FROM_CHAPTER.
- * @param {Object} config - LEVELn_CONFIG
- * @param {Object} rules - Ergebnis von resolveLevelRules
- * @param {number} chapterIndex - Kapitel ab 0
- * @returns {Object} chicks, chilis, platformChickens, vultures und cacti
+ * Adds the amounts that depend on the level length, the chickens and the platforms. Chickens stand on platforms from
+ * PLATFORM_CHICKENS_FROM_CHAPTER on.
+ * @param {Object} config - The LEVELn_CONFIG.
+ * @param {Object} rules - The result of resolveLevelRules.
+ * @param {number} chapterIndex - The chapter from 0.
+ * @returns {Object} The values for chicks, chilis, platformChickens, vultures and cacti.
  */
 function resolveSpawnCounts(config, rules, chapterIndex) {
   const hasPlatformChickens = chapterIndex >= PLATFORM_CHICKENS_FROM_CHAPTER;
@@ -92,11 +94,11 @@ function resolveSpawnCounts(config, rules, chapterIndex) {
 
 
 /**
- * Baut ein Level aus seinen Regeln auf.
- * @param {Object} config - LEVELn_CONFIG
- * @param {number} chapterIndex - Kapitel ab 0
- * @param {boolean} [isFinale] - letztes Level des Kapitels: härterer Endboss
- * @returns {Level} das fertige Level
+ * Builds a level from its rules.
+ * @param {Object} config - The LEVELn_CONFIG.
+ * @param {number} chapterIndex - The chapter from 0.
+ * @param {boolean} [isFinale] - True for the last level of the chapter with the harder endboss.
+ * @returns {Level} The finished level.
  */
 function createLevel(config, chapterIndex, isFinale = false) {
   const rules = resolveLevelRules(config, chapterIndex);
@@ -112,12 +114,12 @@ function createLevel(config, chapterIndex, isFinale = false) {
 
 
 /**
- * Erstellt alles, was im Level steht, läuft oder fliegt. Der Endboss wartet hinter der Laufstrecke.
- * @param {Object} config - LEVELn_CONFIG
- * @param {Object} rules - Regeln des Levels
- * @param {number} chapterIndex - Kapitel ab 0
- * @param {boolean} isFinale - letztes Level des Kapitels: härterer Endboss
- * @returns {Object} Plattformen, Kakteen, Coins, Gegner, Chilis und Hintergrund
+ * Creates everything that stands, walks or flies in the level. The endboss waits behind the track.
+ * @param {Object} config - The LEVELn_CONFIG.
+ * @param {Object} rules - The rules of the level.
+ * @param {number} chapterIndex - The chapter from 0.
+ * @param {boolean} isFinale - True for the last level of the chapter with the harder endboss.
+ * @returns {Object} The platforms, cacti, coins, enemies, chilis and the background.
  */
 function createLevelObjects(config, rules, chapterIndex, isFinale) {
   const platforms = createPlatforms(rules, chapterIndex);
@@ -130,10 +132,10 @@ function createLevelObjects(config, rules, chapterIndex, isFinale) {
 
 
 /**
- * Verteilt die Plattformen, in den Hügeln werden manche zu Treppen.
- * @param {Object} rules - Regeln des Levels
- * @param {number} chapterIndex - Kapitel ab 0
- * @returns {Platform[]} die Plattformen von links nach rechts
+ * Places the platforms. In the hills some of them become stairs.
+ * @param {Object} rules - The rules of the level.
+ * @param {number} chapterIndex - The chapter from 0.
+ * @returns {Platform[]} The platforms from left to right.
  */
 function createPlatforms(rules, chapterIndex) {
   const style = PLATFORM_STYLES[chapterIndex];
@@ -146,13 +148,13 @@ function createPlatforms(rules, chapterIndex) {
 
 
 /**
- * Verteilt Coins, Boden-Gegner und Chilis. Nichts davon steckt im Kaktus, und verschobene Hühner stehen nicht aufeinander.
- * Coins, die schon gespeichert sind, erscheinen nicht noch einmal.
- * @param {Object} config - LEVELn_CONFIG
- * @param {Object} rules - Regeln des Levels
- * @param {Platform[]} platforms - Plattformen des Levels
- * @param {Cactus[]} cacti - Kakteen des Levels
- * @returns {{coins: Coin[], enemies: MovableObjects[], throwableObjects: ThrowableObject[]}} die neuen Objekte
+ * Places coins, ground enemies and chilis. None of them is inside a cactus and moved chickens do not overlap. Coins
+ * that are already saved do not appear again.
+ * @param {Object} config - The LEVELn_CONFIG.
+ * @param {Object} rules - The rules of the level.
+ * @param {Platform[]} platforms - The platforms of the level.
+ * @param {Cactus[]} cacti - The cacti of the level.
+ * @returns {{coins: Coin[], enemies: MovableObjects[], throwableObjects: ThrowableObject[]}} The new objects.
  */
 function createGroundObjects(config, rules, platforms, cacti) {
   const maxX = rules.endX - LEVEL_END_MARGIN;
@@ -169,10 +171,10 @@ function createGroundObjects(config, rules, platforms, cacti) {
 
 
 /**
- * Setzt Jäger auf Plattformen, die breit genug sind.
- * @param {Object} rules - Regeln des Levels
- * @param {Platform[]} platforms - Plattformen des Levels
- * @returns {HunterChicken[]} die neuen Jäger
+ * Places hunters on platforms that are wide enough.
+ * @param {Object} rules - The rules of the level.
+ * @param {Platform[]} platforms - The platforms of the level.
+ * @returns {HunterChicken[]} The new hunters.
  */
 function createHunters(rules, platforms) {
   const widePlatforms = platforms.filter(platform => platform.width >= HUNTER_MIN_PLATFORM_WIDTH);
@@ -181,9 +183,9 @@ function createHunters(rules, platforms) {
 
 
 /**
- * Verteilt die Geier zwischen Start und Endboss.
- * @param {Object} rules - Regeln des Levels
- * @returns {Vulture[]} die neuen Geier
+ * Spreads the vultures between the start and the endboss.
+ * @param {Object} rules - The rules of the level.
+ * @returns {Vulture[]} The new vultures.
  */
 function createVultures(rules) {
   return Vulture.spawnRandom(rules.vultures, VULTURE_SPAWN_MIN_X, rules.endX - VULTURE_BOSS_DISTANCE, rules.speed);
@@ -191,10 +193,11 @@ function createVultures(rules) {
 
 
 /**
- * Erstellt Wolken und Hintergrund. Ein Abschnitt mehr als nötig, damit breite Touch-Bildschirme am Levelende keine Lücke zeigen.
- * @param {Object} config - LEVELn_CONFIG
- * @param {Object} rules - Regeln des Levels
- * @returns {{clouds: Clouds[], backgroundObjects: BackgroundObject[]}} die neuen Objekte
+ * Creates the clouds and the background. There is one extra segment, so that wide touch screens show no gap at the
+ * end of the level.
+ * @param {Object} config - The LEVELn_CONFIG.
+ * @param {Object} rules - The rules of the level.
+ * @returns {{clouds: Clouds[], backgroundObjects: BackgroundObject[]}} The new objects.
  */
 function createBackground(config, rules) {
   const layers = BACKGROUND_LAYER_FILES.map(file => `${config.backgroundFolder}/${file}`);
@@ -208,11 +211,11 @@ function createBackground(config, rules) {
 
 
 /**
- * Ein Teil der Coins liegt auf Plattformen, der Rest zufällig im Level (aber nie in einer Plattform).
- * @param {number} amount - so viele Coins fehlen noch in diesem Level
- * @param {Platform[]} platforms - Plattformen des Levels
- * @param {number} maxX - späteste Position
- * @returns {Coin[]} die neuen Coins
+ * Places some of the coins on platforms and the rest randomly in the level, but never inside a platform.
+ * @param {number} amount - The number of coins that are still missing in this level.
+ * @param {Platform[]} platforms - The platforms of the level.
+ * @param {number} maxX - The last possible position.
+ * @returns {Coin[]} The new coins.
  */
 function createCoins(amount, platforms, maxX) {
   const onPlatforms = Math.min(platforms.length, Math.floor(amount * PLATFORM_COIN_SHARE));
@@ -224,11 +227,11 @@ function createCoins(amount, platforms, maxX) {
 
 
 /**
- * Legt alle Ebenen für jeden Abschnitt von firstSegment bis lastSegment nebeneinander.
- * @param {string[]} layers - Bilder der Ebenen von hinten nach vorne
- * @param {number} firstSegment - erster Abschnitt
- * @param {number} lastSegment - letzter Abschnitt
- * @returns {BackgroundObject[]} alle Hintergrundbilder
+ * Lines up all layers for each segment from firstSegment to lastSegment.
+ * @param {string[]} layers - The images of the layers from back to front.
+ * @param {number} firstSegment - The first segment.
+ * @param {number} lastSegment - The last segment.
+ * @returns {BackgroundObject[]} All background images.
  */
 function createBackgroundObjects(layers, firstSegment, lastSegment) {
   const backgroundObjects = [];

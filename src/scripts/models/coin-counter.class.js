@@ -1,31 +1,31 @@
-/** Zähler für gesammelte Coins, auf das Canvas gezeichnet. */
+/** Represents the counter for collected coins on the canvas. */
 class CoinCounter extends DrawableObject {
   collected = 0;
   total = 0;
   hasMasterCoin = false;
   masterCoinImg;
-  /** Anzeige-Einstellungen (zum Optimieren) */
+  /** Display settings. */
   fontSize = 22;
   cartoonFontSize = 24;
   outlineWidth = 5;
   fontWeight = 'normal';
-  /** Pixel-Schrift aus assets/pixart/fonts */
+  /** Pixel font from assets/pixart/fonts. */
   fontFamily = "'Silkscreen', monospace";
-  /** wie die Cartoon-Menüs */
+  /** Same as in the cartoon menus. */
   cartoonFontFamily = "'Balsamiq Sans', sans-serif";
   textColor = '#ffffff';
-  /** gleiche Outline-Farbe wie die Sprites */
+  /** Same outline color as the sprites. */
   outlineColor = '#222034';
-  /** Abstand zwischen Coin und Text */
+  /** Distance between the coin and the text. */
   textGap = 4;
-  /** Abstand zwischen Text und MasterCoin */
+  /** Distance between the text and the MasterCoin. */
   masterCoinGap = 6;
 
 
   /**
-   * Die Schrift wird vorgeladen, sonst zeichnet das Canvas zuerst die Ersatzschrift.
-   * @param {number} total - Coins im ganzen Level
-   * @param {number} [positionY] - Höhe der Anzeige
+   * Creates the counter and preloads the font, otherwise the canvas draws the fallback font first.
+   * @param {number} total - Coins in the whole level.
+   * @param {number} [positionY] - The height of the display.
    */
   constructor(total, positionY = 115) {
     super().loadImage('assets/pixart/imgs/coin/spin/coin_1.png');
@@ -41,7 +41,7 @@ class CoinCounter extends DrawableObject {
   }
 
 
-  /** Schrift wie in den Cartoon-Menüs. */
+  /** Uses the font of the cartoon menus. */
   useCartoonFont() {
     this.fontFamily = this.cartoonFontFamily;
     this.fontWeight = 'bold';
@@ -50,8 +50,8 @@ class CoinCounter extends DrawableObject {
 
 
   /**
-   * Setzt Stärke, Größe und Familie der Schrift zusammen.
-   * @returns {string} Schrift für ctx.font
+   * Combines weight, size and family of the font.
+   * @returns {string} The font for ctx.font.
    */
   getFont() {
     return `${this.fontWeight} ${this.fontSize}px ${this.fontFamily}`;
@@ -59,8 +59,8 @@ class CoinCounter extends DrawableObject {
 
 
   /**
-   * Setzt die Anzahl der gesammelten Coins.
-   * @param {number} collected - gesammelte Coins
+   * Sets the number of collected coins.
+   * @param {number} collected - The collected coins.
    */
   setCollected(collected) {
     this.collected = collected;
@@ -68,8 +68,8 @@ class CoinCounter extends DrawableObject {
 
 
   /**
-   * Legt fest, ob der MasterCoin neben dem Zähler erscheint.
-   * @param {boolean} hasMasterCoin - true, wenn er gesammelt ist
+   * Sets whether the MasterCoin appears next to the counter.
+   * @param {boolean} hasMasterCoin - True if it is collected.
    */
   setMasterCoin(hasMasterCoin) {
     this.hasMasterCoin = hasMasterCoin;
@@ -77,8 +77,8 @@ class CoinCounter extends DrawableObject {
 
 
   /**
-   * Zeichnet "gesammelt/gesamt" neben den Coin und dahinter den MasterCoin.
-   * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
+   * Draws "collected/total" next to the coin and the MasterCoin behind it.
+   * @param {CanvasRenderingContext2D} ctx - The canvas context.
    */
   drawText(ctx) {
     const text = `${this.collected}/${this.total}`;
@@ -89,12 +89,12 @@ class CoinCounter extends DrawableObject {
 
 
   /**
-   * Zeichnet einen Text mit Umrandung.
-   * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
-   * @param {string} text - der Text
-   * @param {number} x - linke Kante
-   * @param {number} y - Mitte des Textes
-   * @returns {number} Breite des Textes in px
+   * Draws a text with an outline.
+   * @param {CanvasRenderingContext2D} ctx - The canvas context.
+   * @param {string} text - The text.
+   * @param {number} x - The left edge.
+   * @param {number} y - The center of the text.
+   * @returns {number} The width of the text in px.
    */
   drawOutlinedText(ctx, text, x, y) {
     ctx.save();
@@ -113,9 +113,9 @@ class CoinCounter extends DrawableObject {
 
 
   /**
-   * Zeichnet den MasterCoin, wenn er gesammelt ist (in diesem Durchlauf oder gespeichert).
-   * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
-   * @param {number} x - linke Kante
+   * Draws the MasterCoin if it is collected (in this run or saved).
+   * @param {CanvasRenderingContext2D} ctx - The canvas context.
+   * @param {number} x - The left edge.
    */
   drawMasterCoin(ctx, x) {
     if (!this.hasMasterCoin) return;

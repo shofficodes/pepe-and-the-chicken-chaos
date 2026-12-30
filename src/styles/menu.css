@@ -1,6 +1,6 @@
-/* ---------- Menü, Sprachauswahl und Levelauswahl ---------- */
+/* ---------- Menu, language selection and level menu ---------- */
 
-/* Abschnitte nebeneinander, falls das Spiel auf Touch-Geräten breiter ist */
+/* sections side by side if the game is wider on touch devices */
 .menu {
   position: absolute;
   inset: 0;
@@ -39,7 +39,7 @@
   padding: 16px 0;
 }
 
-/* .menu und .menuScreen setzen display: flex und stehen unter .d-none, daher hier nochmal ausblenden */
+/* .menu and .menuScreen set display: flex and come after .d-none, so they are hidden here again */
 .menu.d-none,
 .menuScreen.d-none {
   display: none;
@@ -104,7 +104,7 @@
   background-color: #a44b26;
 }
 
-/* Sprachauswahl */
+/* language selection */
 .languageSwitch {
   position: absolute;
   top: 12px;
@@ -136,7 +136,7 @@
   transform: translateY(-2px);
 }
 
-/* Level-Auswahl */
+/* level menu */
 .chapterList {
   display: flex;
   flex-direction: column;

@@ -1,6 +1,6 @@
-/* ---------- El Pollo Loco: Pause, Touch-Leiste, Game Over und Gewonnen ---------- */
+/* ---------- El Pollo Loco: pause, touch bar, game over and you win ---------- */
 
-/* El Pollo Loco – Spielpause */
+/* El Pollo Loco - pause */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .pauseScreen {
   gap: 0;
   font-family: var(--fontBungee);
@@ -89,7 +89,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .pauseScreen .
   transform: translateY(3px);
 }
 
-/* Touch-Leiste und FPS-Anzeige */
+/* touch bar and FPS display */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touchControls {
   background: linear-gradient(#87401a, #532108);
   border-top-color: #4a1908;
@@ -135,7 +135,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touchButton:i
   transform: translateY(3px);
 }
 
-/* Mute-Button */
+/* mute button */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .muteButton {
   background: #b23513;
   border-color: #461d09;
@@ -161,7 +161,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .fpsCounter {
   border-radius: 8px;
 }
 
-/* Der vorhandene Hochformat-Hinweis wird weiterhin nur auf Touch-Geräten eingeblendet. */
+/* the portrait hint is still only shown on touch devices */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .rotateHint {
   font-family: var(--fontBungee);
   letter-spacing: normal;
@@ -193,14 +193,14 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .rotatePhone {
   box-shadow: 0 0 0 4px #57250e;
 }
 
-/* El Pollo Loco – Niederlage und Sieg */
+/* El Pollo Loco - game over and you win */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.gameOver, .youWin) {
   gap: 24px;
   font-family: var(--fontBungee);
   background: radial-gradient(ellipse, #76240894, #290c05ed);
 }
 
-/* Das vorhandene Motiv enthält bereits den in beiden Sprachen gleichen Titel. */
+/* the image already contains the title, which is the same in both languages */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .gameOver h2 {
   width: 460px;
   height: 272px;

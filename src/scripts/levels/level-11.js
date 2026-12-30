@@ -1,15 +1,16 @@
 /**
- * Kapitel 3, Level 11: Der Mond, Sonnenaufgang, Felsnadeln
- * Standardregeln stehen in level-config.js; hier optional überschreibbar: segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures
+ * Chapter 3, level 11: the moon, sunrise, rock needles.
+ * The default rules are defined in level-config.js, a level can override:
+ * segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures, cacti
  */
 const LEVEL11_CONFIG = {
-  /** Schlüssel für gespeicherte Coins und Fortschritt */
+  /** Key for the saved coins and the progress. */
   id: 'level11',
   backgroundFolder: 'assets/pixart/imgs/backgrounds/level11',
-  /** Levellänge in Hintergrund-Abschnitten */
+  /** Level length in background segments. */
   segments: 7,
   chickens: 19,
   chicks: 6,
-  /** Tempo-Faktor für Chickens und Küken */
+  /** Speed factor for chickens and chicks. */
   speed: 1.35
 };

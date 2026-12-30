@@ -1,13 +1,13 @@
-/** nur im Grafikstil Cartoon, kein Pixart-Gegenstück */
+/** Only in the cartoon style, there is no Pixart version. */
 const LEVEL_MENU_ASSETS = 'assets/cartoon/imgs/ui/level_menu/';
 const CHAPTER_ARTS = ['desert', 'hills', 'moon'];
 
 
 /**
- * Kapitel mit Überschrift und seinen Level-Buttons.
- * @param {Object} chapter - Eintrag aus CHAPTERS
- * @param {number} chapterIndex - Kapitel ab 0
- * @returns {string} HTML
+ * Creates a chapter with its title and level buttons.
+ * @param {Object} chapter - The entry from CHAPTERS.
+ * @param {number} chapterIndex - The chapter from 0.
+ * @returns {string} The HTML.
  */
 function chapterTemplate(chapter, chapterIndex) {
   let buttons = '';
@@ -26,11 +26,11 @@ function chapterTemplate(chapter, chapterIndex) {
 
 
 /**
- * Karte mit Landschaftsbild, Kapitel-Schild und Name, darunter die Level im 2x2-Raster.
- * @param {Object} chapter - Eintrag aus CHAPTERS
- * @param {number} chapterIndex - Kapitel ab 0
- * @param {string} buttons - HTML der Level-Buttons
- * @returns {string} HTML
+ * Creates a card with a landscape image, chapter badge and name, the levels are below in a 2x2 grid.
+ * @param {Object} chapter - The entry from CHAPTERS.
+ * @param {number} chapterIndex - The chapter from 0.
+ * @param {string} buttons - The HTML of the level buttons.
+ * @returns {string} The HTML.
  */
 function cartoonChapterTemplate(chapter, chapterIndex, buttons) {
   return `
@@ -44,11 +44,11 @@ function cartoonChapterTemplate(chapter, chapterIndex, buttons) {
 
 
 /**
- * Button eines Levels. Spielbar sind Level, die in LEVEL_CONFIGS angelegt und freigeschaltet sind, die anderen
- * sind gesperrt.
- * @param {number} chapterNumber - Kapitel ab 1
- * @param {number} level - Level im Kapitel ab 1
- * @returns {string} HTML
+ * Creates the button of a level. Levels are playable if they are part of LEVEL_CONFIGS and unlocked, the others are
+ * locked.
+ * @param {number} chapterNumber - The chapter from 1.
+ * @param {number} level - The level within the chapter from 1.
+ * @returns {string} The HTML.
  */
 function levelButtonTemplate(chapterNumber, level) {
   const levelNumber = getLevelNumber(chapterNumber, level);
@@ -66,11 +66,10 @@ function levelButtonTemplate(chapterNumber, level) {
 
 
 /**
- * Prüft, ob es das nächste zu spielende Level ist: das höchste freigeschaltete, solange es noch nicht geschafft
- * ist.
- * @param {number} levelNumber - Levelnummer ab 1
- * @param {string} levelId - Schlüssel des Levels, z. B. level1
- * @returns {boolean} true für das nächste Level
+ * Checks whether it is the next level to play: the highest unlocked one that is not completed yet.
+ * @param {number} levelNumber - The level number from 1.
+ * @param {string} levelId - The key of the level, e.g. level1.
+ * @returns {boolean} True for the next level.
  */
 function isCurrentLevel(levelNumber, levelId) {
   return levelNumber === getHighestUnlockedLevel() && !isLevelCompleted(levelId);
@@ -78,9 +77,9 @@ function isCurrentLevel(levelNumber, levelId) {
 
 
 /**
- * Zeigt den Fortschritt auf einem Level-Button: Haken für abgeschlossen, MasterCoin oben rechts, wenn er gesammelt ist.
- * @param {string} levelId - Schlüssel des Levels, z. B. level1
- * @returns {string} HTML
+ * Creates the progress on a level button: a check mark if completed and the MasterCoin at the top right if collected.
+ * @param {string} levelId - The key of the level, e.g. level1.
+ * @returns {string} The HTML.
  */
 function levelProgressTemplate(levelId) {
   let html = '';
@@ -95,12 +94,12 @@ function levelProgressTemplate(levelId) {
 
 
 /**
- * Bild auf einem Level-Button, im Cartoon-Stil mit eigener Grafik.
- * @param {string} className - CSS-Klasse
- * @param {string} cartoonFile - Datei unter level_menu/badges
- * @param {string} file - Datei unter assets/pixart/imgs für alle anderen Stile
- * @param {string} altKey - Übersetzungsschlüssel für den Alternativtext
- * @returns {string} HTML
+ * Creates an image on a level button, with its own graphic in the cartoon style.
+ * @param {string} className - The CSS class.
+ * @param {string} cartoonFile - The file in level_menu/badges.
+ * @param {string} file - The file in assets/pixart/imgs for all other styles.
+ * @param {string} altKey - The translation key of the alternative text.
+ * @returns {string} The HTML.
  */
 function levelBadgeTemplate(className, cartoonFile, file, altKey) {
   if (currentTextureStyle === 'cartoon') {
@@ -111,8 +110,8 @@ function levelBadgeTemplate(className, cartoonFile, file, altKey) {
 
 
 /**
- * Schloss auf gesperrten Leveln. Gibt es nur im Cartoon-Stil, die anderen zeigen gesperrte Level nur grau.
- * @returns {string} HTML
+ * Creates the lock on locked levels. It only exists in the cartoon style, the others show locked levels in grey.
+ * @returns {string} The HTML.
  */
 function levelLockTemplate() {
   if (currentTextureStyle !== 'cartoon') return '';

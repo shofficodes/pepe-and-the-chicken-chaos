@@ -1,4 +1,4 @@
-/* ---------- Game Over und Gewonnen ---------- */
+/* ---------- Game over and you win ---------- */
 
 .endScreen {
   position: absolute;
@@ -46,7 +46,7 @@
   transform: translate(5px, 5px);
 }
 
-/* Buttons der End-Screens wie die Menü-Buttons */
+/* buttons of the end screens like the menu buttons */
 .endScreen .retryButton {
   padding: 4px 0;
   font-size: 32px;
@@ -55,7 +55,7 @@
   text-shadow: 2px 2px 0 var(--colorOutline);
 }
 
-/* zwei gleich breite Buttons nebeneinander, Next Level darunter über die volle Breite */
+/* two buttons of the same width side by side, next level below with full width */
 .endScreenButtons {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -67,7 +67,7 @@
   grid-column: 1 / -1;
 }
 
-/* im Raster füllt jeder Button seine Spalte; die feste Breite von .pauseButton (260px) wäre zu zweit breiter als 440px */
+/* every button fills its column in the grid, two buttons with the fixed width of .pauseButton (260px) would be wider than 440px */
 .endScreenButtons .pauseButton {
   width: auto;
 }

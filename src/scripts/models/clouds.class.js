@@ -1,4 +1,4 @@
-/** Wolke, die nach links zieht. */
+/** Represents a cloud that moves to the left. */
 class Clouds extends MovableObjects {
   width = CLOUD_WIDTH;
   height = 80;
@@ -6,9 +6,9 @@ class Clouds extends MovableObjects {
 
 
   /**
-   * Lädt eine Wolke, setzt sie an ihre Position und lässt sie ziehen.
-   * @param {string} path - Pfad des Bilds
-   * @param {number} x - Startposition
+   * Loads a cloud, sets its position and lets it move.
+   * @param {string} path - The path of the image.
+   * @param {number} x - The starting position.
    */
   constructor(path, x) {
     super().loadImage(path);
@@ -17,19 +17,19 @@ class Clouds extends MovableObjects {
   }
 
 
-  /** Bewegt die Wolke gleichmäßig nach links. */
+  /** Moves the cloud steadily to the left. */
   animate() {
     setStoppableInterval(() => this.moveLeft(), FRAME_INTERVAL);
   }
 
 
   /**
-   * Setzt so viele Wolken wie in den Bereich passen, maximal maxPerScreen pro Bildschirm.
-   * @param {string[]} paths - Bilder zur Auswahl
-   * @param {number} minX - linker Rand
-   * @param {number} maxX - rechter Rand
-   * @param {number} maxPerScreen - höchstens so viele pro Bildschirm
-   * @returns {Clouds[]} die neuen Wolken
+   * Places as many clouds as fit into the area, maxPerScreen per screen at most.
+   * @param {string[]} paths - The images to choose from.
+   * @param {number} minX - The left limit.
+   * @param {number} maxX - The right limit.
+   * @param {number} maxPerScreen - The maximum number per screen.
+   * @returns {Clouds[]} The new clouds.
    */
   static spawnRandom(paths, minX, maxX, maxPerScreen) {
     const positions = [];
@@ -43,10 +43,10 @@ class Clouds extends MovableObjects {
 
 
   /**
-   * Wählt die Position der nächsten Wolke: zufälliger Abstand, aber nie mehr als maxPerScreen auf einem Bildschirm.
-   * @param {number[]} positions - Positionen der bisherigen Wolken
-   * @param {number} maxPerScreen - höchstens so viele Wolken pro Bildschirm
-   * @returns {number} Position der nächsten Wolke
+   * Finds the position of the next cloud: random distance, but never more than maxPerScreen on one screen.
+   * @param {number[]} positions - The positions of the previous clouds.
+   * @param {number} maxPerScreen - The maximum number of clouds per screen.
+   * @returns {number} The position of the next cloud.
    */
   static findNextX(positions, maxPerScreen) {
     const lastX = positions[positions.length - 1];

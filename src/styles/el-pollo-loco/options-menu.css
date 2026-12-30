@@ -1,6 +1,6 @@
-/* ---------- El Pollo Loco: Optionen und Reset-Dialog ---------- */
+/* ---------- El Pollo Loco: options and reset dialog ---------- */
 
-/* El Pollo Loco – Optionen und Spielstand zurücksetzen */
+/* El Pollo Loco - options and reset of the save state */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.optionsMenu, .resetDialog, .shopMenu, .levelMenu, .chapterCompleteDialog) {
   font-family: var(--fontBungee);
   letter-spacing: normal;

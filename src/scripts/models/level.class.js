@@ -1,4 +1,4 @@
-/** Alle Objekte und Regeln eines Levels. */
+/** Holds all objects and rules of a level. */
 class Level {
   enemies;
   clouds;
@@ -10,14 +10,15 @@ class Level {
   coinsTotal = 0;
   id = '';
   platforms = [];
-  /** Kakteen (nur Wüste) */
+  /** Cacti (desert only). */
   obstacles = [];
-  /** wird von createLevel gesetzt (Sprung-Physik, Plattform-Lücken) */
+  /** Set by createLevel (jump physics, gaps between platforms). */
   chapterIndex = 0;
 
 
   /**
-   * @param {Partial<Level>} settings - Werte für die Felder dieser Klasse (siehe createLevel)
+   * Creates a level from its settings.
+   * @param {Partial<Level>} settings - The values for the fields of this class (see createLevel).
    */
   constructor(settings) {
     Object.assign(this, settings);

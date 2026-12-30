@@ -1,6 +1,6 @@
-/** Coins, MasterCoin und Chilis der Spielwelt. */
+/** Handles the coins, the MasterCoin and the chilis of the game world. */
 class WorldItems extends WorldView {
-  /** Entfernt verbrauchte Chilis und prüft alles, was eingesammelt werden kann. */
+  /** Removes used chilis and checks everything that can be collected. */
   updateItems() {
     this.thrownObjects = this.thrownObjects.filter(chili => !chili.isFinished);
     this.checkCollectChilis();
@@ -10,14 +10,14 @@ class WorldItems extends WorldView {
   }
 
 
-  /** Zeigt den Chili-Vorrat in der Leiste an. */
+  /** Shows the chili ammo in the status bar. */
   updateChiliBar() {
     const percentage = (this.character.chiliAmmo / this.character.maxChiliAmmo) * STATUS_BAR_FULL;
     this.chiliBar.setPercentage(percentage);
   }
 
 
-  /** Startet mit den Coins, die in diesem Level schon gesichert wurden. */
+  /** Starts with the coins that are already saved in this level. */
   restoreSavedCoins() {
     this.character.coins = loadSavedCoins(this.level.id);
     this.coinCounter.setCollected(this.character.coins);
@@ -25,8 +25,8 @@ class WorldItems extends WorldView {
 
 
   /**
-   * Alle Coins schon gesichert: MasterCoin wird an einem zufälligen Punkt im Level ausgelöst
-   * ist der MasterCoin schon gesichert, spawnt er gar nicht mehr.
+   * Prepares the MasterCoin if all coins are already saved: it is triggered at a random point in the level. If it is
+   * already saved too, it does not spawn anymore.
    */
   prepareMasterCoin() {
     this.endbossX = this.level.enemies.find(enemy => enemy instanceof Endboss).positionX;
@@ -38,7 +38,7 @@ class WorldItems extends WorldView {
   }
 
 
-  /** Lässt den MasterCoin erscheinen, sobald Pepe die ausgeloste Stelle erreicht. */
+  /** Lets the MasterCoin appear as soon as Pepe reaches the random point. */
   checkMasterCoinTrigger() {
     const isTriggered = this.masterCoinTriggerX !== null && this.character.positionX >= this.masterCoinTriggerX;
     if (isTriggered && !this.masterCoin) {
@@ -47,7 +47,7 @@ class WorldItems extends WorldView {
   }
 
 
-  /** Prüft, ob Pepe den MasterCoin einsammelt. */
+  /** Checks whether Pepe collects the MasterCoin. */
   checkCollectMasterCoin() {
     if (!this.masterCoin) return;
     if (!this.character.isDead() && this.masterCoin.canBeCollectedBy(this.character)) {
@@ -64,7 +64,7 @@ class WorldItems extends WorldView {
 
 
   /**
-   * Bevorzugt oben auf einer Plattform vor dem Character, sonst wie bisher halbe Bildschirmbreite voraus.
+   * Creates the MasterCoin, preferably on a platform in front of the character, otherwise half a screen width ahead.
    */
   spawnMasterCoin() {
     const spot = MasterCoin.findPlatformSpot(this.character.positionX, this.endbossX, this.level.platforms);
@@ -76,7 +76,7 @@ class WorldItems extends WorldView {
   }
 
 
-  /** Sammelt alle Coins ein, die der Character berührt. */
+  /** Collects all coins that the character touches. */
   checkCollectCoins() {
     for (const coin of this.level.coins) {
       if (!this.character.isDead() && coin.canBeCollectedBy(this.character)) this.collectCoin(coin);
@@ -86,8 +86,8 @@ class WorldItems extends WorldView {
 
 
   /**
-   * Zählt einen Coin. Sind alle gesammelt, erscheint der MasterCoin.
-   * @param {Coin} coin - der eingesammelte Coin
+   * Counts a coin. The MasterCoin appears once all coins are collected.
+   * @param {Coin} coin - The collected coin.
    */
   collectCoin(coin) {
     coin.collect();
@@ -99,7 +99,7 @@ class WorldItems extends WorldView {
   }
 
 
-  /** Sammelt Chilis ein, solange im Vorrat Platz ist. */
+  /** Collects chilis while there is space for more ammo. */
   checkCollectChilis() {
     this.level.throwableObjects = this.level.throwableObjects.filter(chili => {
       const canCollect = this.character.chiliAmmo < this.character.maxChiliAmmo;
@@ -114,7 +114,7 @@ class WorldItems extends WorldView {
   }
 
 
-  /** Wirft pro Tastendruck eine Chili, Gedrückthalten wirft nicht weiter. */
+  /** Throws one chili per key press, holding the key does not throw again. */
   handleThrowInput() {
     const isThrowKeyPressed = this.keyboard.d;
     if (isThrowKeyPressed && !this.throwKeyWasPressed && !this.character.isDead()) {
@@ -124,7 +124,7 @@ class WorldItems extends WorldView {
   }
 
 
-  /** Wirft eine Chili in Blickrichtung, wenn Munition da ist. */
+  /** Throws a chili in the viewing direction if there is ammo left. */
   throwChili() {
     if (this.character.chiliAmmo <= 0) return;
     this.character.chiliAmmo--;
@@ -139,7 +139,7 @@ class WorldItems extends WorldView {
   }
 
 
-  /** Ist nur noch der Endboss übrig und keine Chili mehr da, erscheinen ein bis drei neue. */
+  /** Creates one to three new chilis if only the endboss is left and there are no chilis anymore. */
   checkChiliRefill() {
     if (!this.isOnlyBossLeft() || !this.isOutOfChilis() || this.character.isDead()) return;
     const amount = 1 + Math.floor(Math.random() * MAX_REFILL_CHILIS);
@@ -149,7 +149,8 @@ class WorldItems extends WorldView {
 
 
   /**
-   * @returns {boolean} true, wenn alle anderen Gegner besiegt sind
+   * Checks whether the endboss is the only enemy left.
+   * @returns {boolean} True if all other enemies are defeated.
    */
   isOnlyBossLeft() {
     return this.level.enemies.length > 0 && this.level.enemies.every(enemy => enemy instanceof Endboss);
@@ -157,7 +158,8 @@ class WorldItems extends WorldView {
 
 
   /**
-   * @returns {boolean} true, wenn es weder Munition noch liegende oder fliegende Chilis gibt
+   * Checks whether all chilis are used up.
+   * @returns {boolean} True if there is neither ammo nor a chili on the ground or in the air.
    */
   isOutOfChilis() {
     const isLevelEmpty = this.level.throwableObjects.length === 0 && this.thrownObjects.length === 0;

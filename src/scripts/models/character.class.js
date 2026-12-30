@@ -1,6 +1,6 @@
-/** Pepe, die Spielfigur: Steuerung und Animationen. */
+/** Represents Pepe, the player character, with his controls and animations. */
 class Character extends CharacterPhysics {
-  /** Lädt den ausgewählten Skin und startet Schwerkraft und Animation. */
+  /** Loads the selected skin and starts the gravity and the animation. */
   constructor() {
     super();
     this.applySkin(getEquippedItem('character'));
@@ -13,8 +13,8 @@ class Character extends CharacterPhysics {
 
 
   /**
-   * Springt mit der Sprungkraft des Kapitels. Bei gehaltener Taste läuft das mehrmals, bis die Schwerkraft greift,
-   * der Sound soll dabei nur einmal starten.
+   * Jumps with the jump speed of the chapter. While the key is held down, this runs several times until the gravity
+   * takes effect, but the sound only starts once.
    */
   jump() {
     if (this.speedY !== this.jumpSpeed) soundManager.play('jump');
@@ -22,14 +22,14 @@ class Character extends CharacterPhysics {
   }
 
 
-  /** Startet die beiden Intervalle für Bewegung und Animation. */
+  /** Starts the two intervals for movement and animation. */
   animate() {
     setStoppableInterval(() => this.updateMovement(), FRAME_INTERVAL);
     setStoppableInterval(() => this.updateAnimation(), ANIMATION_INTERVAL);
   }
 
 
-  /** Ein Bewegungsschritt: Rückstoß oder Steuerung, danach folgt die Kamera. */
+  /** Runs one movement step: knockback or controls, then the camera follows. */
   updateMovement() {
     if (this.isDead()) return;
     if (this.isActive()) this.wakeUp();
@@ -43,7 +43,7 @@ class Character extends CharacterPhysics {
   }
 
 
-  /** Läuft nach links oder rechts, solange die Taste gedrückt und die Richtung nicht gesperrt ist. */
+  /** Walks to the left or right while the key is pressed and the direction is not blocked. */
   handleWalkInput() {
     const { keyboard, level } = this.world;
     if (keyboard.left && this.positionX > level.levelStartX && !this.isMoveLocked(-1)) {
@@ -58,8 +58,8 @@ class Character extends CharacterPhysics {
 
 
   /**
-   * Springt vom Boden, von einer Plattform oder direkt nach dem Durchspringen einer Plattform.
-   * Ein neuer Sprung aus dem Stand macht den Anschlusssprung wieder möglich.
+   * Jumps from the ground, from a platform or right after jumping through a platform. A new jump from standing allows
+   * the follow-up jump again.
    */
   handleJumpInput() {
     if (!this.world.keyboard.up && !this.world.keyboard.space) return;
@@ -72,7 +72,7 @@ class Character extends CharacterPhysics {
   }
 
 
-  /** Zeigt die Animation zum aktuellen Zustand, nach der Tod-Animation ist das Spiel vorbei. */
+  /** Shows the animation of the current state. The game is over after the death animation. */
   updateAnimation() {
     if (this.isDeadAnimationFinished()) {
       gameOver();
@@ -86,7 +86,7 @@ class Character extends CharacterPhysics {
   }
 
 
-  /** Springen, Laufen, Schlafen oder Stehen. */
+  /** Shows the animation for jumping, walking, sleeping or standing. */
   playMovementAnimation() {
     if (this.isAboveGround()) {
       this.playAnimation(this.characterImgsJump);

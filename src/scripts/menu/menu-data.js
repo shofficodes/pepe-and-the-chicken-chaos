@@ -1,4 +1,4 @@
-/** Menü-Inhalte (zum Optimieren) */
+/** Contents of the menu. */
 const CHAPTERS = [
   { titleKey: 'chapter1', levels: 4 },
   { titleKey: 'chapter2', levels: 4 },
@@ -6,15 +6,17 @@ const CHAPTERS = [
 ];
 
 /**
- * id wird zum Speichern der Freischaltung genutzt, darf sich also nicht mehr ändern
- * skins: Ordner des Skins je Grafikstil (assets/<stil>/imgs/character/<ordner>/), fehlt ein Stil, gibt es den Skin dort nicht
- * ein Kauf gilt für alle Stile, die Namen je Stil stehen in STYLE_TRANSLATIONS (Schlüssel = id)
- * Preise: insgesamt gibt es höchstens 270 Coins (12 Level x 10 + 3 Kapitel-Boni x 50), alles zusammen kostet 265
- * filter färbt eine Waffe als Platzhalter um, bis es eigene Sprites gibt (gilt auch im Spiel)
- * requiredMasterCoins: so viele MasterCoins braucht man, bevor der Gegenstand kaufbar ist (werden nicht verbraucht)
- * nameKey: Name wird übersetzt (t(nameKey)), sonst gilt name als Eigenname in beiden Sprachen
- * throwImg ersetzt im Spiel die Chili-Rotation durch ein eigenes Bild
- * cartoonArt: eigenes Bild im Cartoon-Shop (assets/cartoon/imgs/ui/shop_menu/art/<name>.png), dort ohne CSS-Filter; Skins zeigen ihre Spielgrafik
+ * The id is used to save an unlocked item, so it must not change anymore.
+ * skins: folder of the skin per texture style (assets/<style>/imgs/character/<folder>/), a skin does not exist in
+ * missing styles
+ * A purchase counts for all styles, the names per style are defined in STYLE_TRANSLATIONS (key = id)
+ * Prices: there are at most 270 coins (12 levels x 10 + 3 chapter bonuses x 50), everything together costs 265
+ * filter recolors a weapon until it has its own sprites (also in the game)
+ * requiredMasterCoins: number of MasterCoins to be able to buy the item (they are not used up)
+ * nameKey: the name is translated (t(nameKey)), otherwise name is a proper name in both languages
+ * throwImg replaces the chili rotation in the game with an own image
+ * cartoonArt: own image in the cartoon shop (assets/cartoon/imgs/ui/shop_menu/art/<name>.png) without a CSS filter,
+ * skins show their game graphic
  */
 const SHOP_CHARACTERS = [
   {
@@ -96,8 +98,8 @@ const SHOP_WEAPONS = [
   }
 ];
 
-/** Standard-Gegenstände, solange nichts anderes ausgewählt ist */
+/** Default items until something else is selected. */
 const DEFAULT_EQUIPPED_ITEMS = { character: 'pepe', weapon: 'chili' };
 
-/** Bonus-Coins beim ersten Abschluss eines Kapitels (einmalig pro Kapitel) */
+/** Bonus coins for completing a chapter (only once per chapter). */
 const CHAPTER_BONUS_COINS = 50;
