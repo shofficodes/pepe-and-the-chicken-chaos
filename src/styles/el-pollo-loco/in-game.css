@@ -207,7 +207,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .gameOver h2 {
   font-size: 0;
   color: transparent;
   text-shadow: none;
-  background: url('../../../assets/el_pollo_loco/img/You won, you lost/Game Over.png') center / contain no-repeat;
+  background: url('../../../assets/el_pollo_loco/imgs/ui/results/game-over.png') center / contain no-repeat;
   filter: drop-shadow(0 6px 2px #451805aa);
 }
 
