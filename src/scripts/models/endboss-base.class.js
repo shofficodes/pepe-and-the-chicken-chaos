@@ -1,5 +1,5 @@
 /** Holds the images, state and position of the endboss. */
-class EndbossBase extends MovableObjects {
+class EndbossBase extends MovableObject {
   height = 250;
   /** Frames are 320x256 px, same aspect ratio as 250x250 for 256x256. */
   width = 312;
@@ -151,7 +151,7 @@ class EndbossBase extends MovableObjects {
 
   /**
    * Returns the center of the hitbox on the x axis.
-   * @param {MovableObjects} object - The character or the endboss.
+   * @param {MovableObject} object - The character or the endboss.
    * @returns {number} The x position of the center of the hitbox.
    */
   getCenterX(object) {

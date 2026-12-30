@@ -1,5 +1,5 @@
 /** Represents an egg that enemies throw or drop. */
-class Egg extends MovableObjects {
+class Egg extends MovableObject {
   width = 56;
   height = 56;
   /** The bottom edge is on the ground then (same as the chilis). */

@@ -1,5 +1,5 @@
 /** Represents a chili that lies on the ground, gets collected and thrown. */
-class ThrowableObject extends MovableObjects {
+class ThrowableObject extends MovableObject {
   width = 60;
   height = 60;
   positionY = 390;
@@ -139,7 +139,7 @@ class ThrowableObject extends MovableObjects {
 
   /**
    * Checks whether the chili hits an enemy. Every enemy is only hit once.
-   * @param {MovableObjects} enemy - The enemy.
+   * @param {MovableObject} enemy - The enemy.
    * @returns {boolean} True on a hit.
    */
   canHit(enemy) {
@@ -150,7 +150,7 @@ class ThrowableObject extends MovableObjects {
 
   /**
    * Hits an enemy: the chili bursts and removes one hp.
-   * @param {MovableObjects} enemy - The enemy.
+   * @param {MovableObject} enemy - The enemy.
    */
   hitEnemy(enemy) {
     if (this.isFlying) {

@@ -61,7 +61,7 @@ class CharacterPhysics extends CharacterBase {
   /**
    * Checks whether Pepe falls onto an enemy from above. If the feet were already below the top edge of the enemy
    * before the last step, Pepe only touched it from the side.
-   * @param {MovableObjects} target - The enemy below.
+   * @param {MovableObject} target - The enemy below.
    * @returns {boolean} True if Pepe lands on the enemy from above.
    */
   isFallingOn(target) {

@@ -1,5 +1,5 @@
 /** Represents a chick: a small, fast enemy that hops now and then. */
-class Chick extends MovableObjects {
+class Chick extends MovableObject {
   walkImages = [
     'assets/pixart/imgs/enemies/chick/walk/1.png',
     'assets/pixart/imgs/enemies/chick/walk/2.png',

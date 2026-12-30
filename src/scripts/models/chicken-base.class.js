@@ -1,5 +1,5 @@
 /** Holds the images, values and hits of the chickens. */
-class ChickenBase extends MovableObjects {
+class ChickenBase extends MovableObject {
   chickenImages = [
     'assets/pixart/imgs/enemies/chicken/chicken_normal/1.png',
     'assets/pixart/imgs/enemies/chicken/chicken_normal/2.png',

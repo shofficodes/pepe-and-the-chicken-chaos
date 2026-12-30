@@ -154,7 +154,7 @@ function createPlatforms(rules, chapterIndex) {
  * @param {Object} rules - The rules of the level.
  * @param {Platform[]} platforms - The platforms of the level.
  * @param {Cactus[]} cacti - The cacti of the level.
- * @returns {{coins: Coin[], enemies: MovableObjects[], throwableObjects: ThrowableObject[]}} The new objects.
+ * @returns {{coins: Coin[], enemies: MovableObject[], throwableObjects: ThrowableObject[]}} The new objects.
  */
 function createGroundObjects(config, rules, platforms, cacti) {
   const maxX = rules.endX - LEVEL_END_MARGIN;
@@ -197,14 +197,14 @@ function createVultures(rules) {
  * end of the level.
  * @param {Object} config - The LEVELn_CONFIG.
  * @param {Object} rules - The rules of the level.
- * @returns {{clouds: Clouds[], backgroundObjects: BackgroundObject[]}} The new objects.
+ * @returns {{clouds: Cloud[], backgroundObjects: BackgroundObject[]}} The new objects.
  */
 function createBackground(config, rules) {
   const layers = BACKGROUND_LAYER_FILES.map(file => `${config.backgroundFolder}/${file}`);
   const cloudImages = CLOUD_FILES.map(file => `${config.backgroundFolder}/${file}`);
   const maxX = rules.endX + BACKGROUND_WIDTH;
   return {
-    clouds: Clouds.spawnRandom(cloudImages, -BACKGROUND_WIDTH, maxX, LEVEL_CLOUDS_PER_SCREEN),
+    clouds: Cloud.spawnRandom(cloudImages, -BACKGROUND_WIDTH, maxX, LEVEL_CLOUDS_PER_SCREEN),
     backgroundObjects: createBackgroundObjects(layers, -1, rules.segments + 1)
   };
 }

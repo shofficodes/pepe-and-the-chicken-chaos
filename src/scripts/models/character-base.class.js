@@ -1,5 +1,5 @@
 /** Holds the images, values and the skin of Pepe. */
-class CharacterBase extends MovableObjects {
+class CharacterBase extends MovableObject {
   characterImgs = [
     'assets/pixart/imgs/character/walk/walk_1.png',
     'assets/pixart/imgs/character/walk/walk_2.png',

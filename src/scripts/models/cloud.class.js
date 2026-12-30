@@ -1,5 +1,5 @@
 /** Represents a cloud that moves to the left. */
-class Clouds extends MovableObjects {
+class Cloud extends MovableObject {
   width = CLOUD_WIDTH;
   height = 80;
   positionY = 75;
@@ -29,16 +29,16 @@ class Clouds extends MovableObjects {
    * @param {number} minX - The left limit.
    * @param {number} maxX - The right limit.
    * @param {number} maxPerScreen - The maximum number per screen.
-   * @returns {Clouds[]} The new clouds.
+   * @returns {Cloud[]} The new clouds.
    */
   static spawnRandom(paths, minX, maxX, maxPerScreen) {
     const positions = [];
     let x = minX + Math.random() * CLOUD_WIDTH;
     while (x <= maxX) {
       positions.push(x);
-      x = Clouds.findNextX(positions, maxPerScreen);
+      x = Cloud.findNextX(positions, maxPerScreen);
     }
-    return positions.map((x, i) => new Clouds(paths[i % paths.length], x));
+    return positions.map((x, i) => new Cloud(paths[i % paths.length], x));
   }
 
 

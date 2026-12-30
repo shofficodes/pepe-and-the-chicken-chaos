@@ -7,7 +7,7 @@
 class ChickenQueue {
   /**
    * Checks the gaps of all ground chickens and lets them react.
-   * @param {MovableObjects[]} enemies - All enemies of the level.
+   * @param {MovableObject[]} enemies - All enemies of the level.
    * @param {Cactus[]} [cacti] - The cacti of the level.
    */
   static update(enemies, cacti = []) {
@@ -24,7 +24,7 @@ class ChickenQueue {
 
   /**
    * Finds all chickens that currently walk or patrol on the ground.
-   * @param {MovableObjects[]} enemies - All enemies of the level.
+   * @param {MovableObject[]} enemies - All enemies of the level.
    * @returns {Chicken[]} The chickens, sorted from left to right.
    */
   static findWalkers(enemies) {

@@ -1,5 +1,5 @@
 /** Represents a coin to collect. */
-class Coin extends MovableObjects {
+class Coin extends MovableObject {
   width = 50;
   height = 50;
   /** Coin settings. */

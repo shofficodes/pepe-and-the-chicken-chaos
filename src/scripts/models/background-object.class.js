@@ -1,5 +1,5 @@
 /** Represents a layer of the background. */
-class BackgroundObject extends MovableObjects {
+class BackgroundObject extends MovableObject {
   width = GAME_WIDTH;
   height = GAME_HEIGHT;
 

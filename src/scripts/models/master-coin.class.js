@@ -1,5 +1,5 @@
 /** Represents a special coin, one per level. */
-class MasterCoin extends MovableObjects {
+class MasterCoin extends MovableObject {
   /** MasterCoin settings. */
 
   /** Normal size (slightly larger than a coin). */

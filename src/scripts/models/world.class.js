@@ -148,7 +148,7 @@ class World extends WorldItems {
 
   /**
    * Checks whether an enemy is harmless, because it was just hit or defeated or the character falls onto it.
-   * @param {MovableObjects} enemy - The enemy.
+   * @param {MovableObject} enemy - The enemy.
    * @returns {boolean} True if the enemy does not hurt.
    */
   isHarmless(enemy) {
@@ -171,7 +171,7 @@ class World extends WorldItems {
   /**
    * Damages the character and updates the health bar.
    * @param {number} damage - The hp to remove (default as for contact with an enemy).
-   * @param {MovableObjects} [source] - The source from which Pepe is pushed away.
+   * @param {MovableObject} [source] - The source from which Pepe is pushed away.
    */
   hurtCharacter(damage = CONTACT_DAMAGE, source) {
     if (this.isWon || this.character.isDead()) return;
@@ -198,7 +198,7 @@ class World extends WorldItems {
 
   /**
    * Returns the horizontal center of a hitbox.
-   * @param {MovableObjects} object - The enemy, egg etc.
+   * @param {MovableObject} object - The enemy, egg etc.
    * @returns {number} The center of the hitbox (some images have empty margins).
    */
   getHitboxCenterX(object) {

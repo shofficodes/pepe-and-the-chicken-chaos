@@ -1,5 +1,5 @@
 /** Base class for everything that moves: hp, collision and animations. */
-class MovableObjects extends DrawableObject {
+class MovableObject extends DrawableObject {
   speed = 0.15;
   otherDirection = false;
   hp = 100;

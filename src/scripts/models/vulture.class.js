@@ -2,7 +2,7 @@
  * Represents a vulture that circles above the level and drops eggs on Pepe. It is defeated by a chili or a stomp,
  * then it crashes.
  */
-class Vulture extends MovableObjects {
+class Vulture extends MovableObject {
   /** 48 x 32 logical pixels, same scale as the chickens. */
   width = 150;
   height = 100;

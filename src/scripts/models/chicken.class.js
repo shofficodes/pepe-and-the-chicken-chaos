@@ -208,7 +208,7 @@ class Chicken extends ChickenMovement {
   /**
    * Separates chickens that overlap after they were moved out of the cacti (Cactus.moveOutOfCacti). Each one is moved
    * to the right until the gap CHICKEN_FOLLOW_GAP is free, but never into a cactus.
-   * @param {MovableObjects[]} enemies - The ground enemies (chicks are skipped).
+   * @param {MovableObject[]} enemies - The ground enemies (chicks are skipped).
    * @param {Cactus[]} cacti - The cacti of the level.
    */
   static keepApart(enemies, cacti) {
