@@ -120,7 +120,7 @@ class WorldItems extends WorldView {
     this.updateChiliBar();
     let throwLeft = this.character.otherDirection;
     let x = this.character.positionX + (throwLeft ? 0 : this.character.width / 2);
-    let y = this.character.positionY + this.character.height * THROW_HEIGHT_SHARE;
+    let y = this.character.positionY + this.character.getImageDrop() + this.character.height * THROW_HEIGHT_SHARE;
     let chili = new ThrowableObject(x, y);
     chili.throw(throwLeft);
     this.thrownObjects.push(chili);

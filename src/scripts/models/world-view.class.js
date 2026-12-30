@@ -113,7 +113,8 @@ class WorldView {
    */
   drawImage(object) {
     this.ctx.filter = object.filter || 'none';
-    this.ctx.drawImage(object.img, object.positionX, object.positionY, object.width, object.height);
+    let y = object.positionY + object.getImageDrop();
+    this.ctx.drawImage(object.img, object.positionX, y, object.width, object.height);
     this.ctx.filter = 'none';
   }
 

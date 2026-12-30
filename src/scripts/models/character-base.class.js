@@ -135,12 +135,24 @@ class CharacterBase extends MovableObjects {
   applyStyleScale() {
     let scale = getCharacterScale();
     if (scale == 1) return;
+    this.offset.top = CHARACTER_OFFSET_TOPS[currentTextureStyle] ?? this.offset.top;
     let bottomY = this.groundY + this.height;
     this.width *= scale;
     this.height *= scale;
     Object.keys(this.offset).forEach(side => (this.offset[side] *= scale));
     this.groundY = bottomY - this.height;
     this.positionY = this.groundY;
+  }
+
+  /**
+   * Gleicht den leeren Rand unter der Figur aus (CHARACTER_IMAGE_DROPS), damit sie den Boden berührt.
+   * @returns {number} Abstand in px
+   */
+  getImageDrop() {
+    let drops = CHARACTER_IMAGE_DROPS[currentTextureStyle];
+    if (!drops) return 0;
+    let file = this.img.src.split('/').pop();
+    return (drops.frames[file] ?? drops.normal) * this.height;
   }
 
   /**

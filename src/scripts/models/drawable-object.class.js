@@ -30,6 +30,14 @@ class DrawableObject {
   }
 
   /**
+   * So weit wird das Bild unter positionY gezeichnet.
+   * @returns {number} Abstand in px, normalerweise 0
+   */
+  getImageDrop() {
+    return 0;
+  }
+
+  /**
    * Zeichnet die Hitbox als blauen Rahmen (Option "Hitboxen anzeigen").
    * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
    */

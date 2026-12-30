@@ -32,3 +32,34 @@ const CHARACTER_GROUND_Y = 350;
 const PLATFORM_EDGE_INSET = 8;
 /** nach dem Durchspringen von unten: so weit über der Oberkante darf direkt weitergesprungen werden */
 const PLATFORM_JUMP_WINDOW = 60;
+
+/**
+ * Sharkies Bilder haben unten einen leeren Rand, ohne Ausgleich schwebt er über Boden und Plattformen.
+ * So weit (Anteil der Bildhöhe) wird das Bild tiefer gezeichnet, frames gilt für Bilder mit kleinerem Rand.
+ */
+const CHARACTER_IMAGE_DROPS = {
+  sharkie: {
+    normal: 0.17,
+    frames: {
+      'jump_2.png': 0.06,
+      'jump_3.png': 0.05,
+      'jump_4.png': 0.14,
+      'jump_5.png': 0.14,
+      'hurt_2.png': 0.12,
+      'hurt_3.png': 0.05,
+      'fall_asleep_2.png': 0.14,
+      'fall_asleep_3.png': 0.01,
+      'sleep_1.png': 0,
+      'sleep_2.png': 0,
+      'sleep_3.png': 0,
+      'sleep_4.png': 0,
+      'dead_1.png': 0.07,
+      'dead_2.png': 0.03,
+      'dead_3.png': 0.01,
+      'dead_4.png': 0,
+      'dead_5.png': 0
+    }
+  }
+};
+/** oberer Hitbox-Rand (vor der Vergrößerung) in Stilen, deren Figur nicht bis oben ins Bild reicht */
+const CHARACTER_OFFSET_TOPS = { sharkie: 35 };
