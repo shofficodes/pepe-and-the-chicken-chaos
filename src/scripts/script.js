@@ -171,7 +171,10 @@ function backToMenu() {
 }
 
 
-/** Releases all keys, so that a key pressed during the pause does not get stuck. */
+/**
+ * Releases all keys. Otherwise a key gets stuck if it is let go during the pause or in another window, because the
+ * game does not notice that.
+ */
 function releaseAllKeys() {
   for (const key of Object.keys(keyboard)) {
     keyboard[key] = false;
@@ -192,3 +195,4 @@ function setKey(event, isPressed) {
 
 window.addEventListener('keydown', handleKeyDown);
 window.addEventListener('keyup', event => setKey(event, false));
+window.addEventListener('blur', releaseAllKeys);
