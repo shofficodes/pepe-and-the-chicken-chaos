@@ -178,7 +178,7 @@ function renderShop() {
   }
   renderShopBalance();
   document.getElementById('shopItems').innerHTML = html;
-  for (const tabButton of document.querySelectorAll('.shop-tab')) {
+  for (const tabButton of document.querySelectorAll('.shopTab')) {
     tabButton.classList.toggle('active', tabButton.dataset.tab === currentShopTab);
   }
 }

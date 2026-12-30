@@ -1,6 +1,6 @@
 /* ---------- FPS-Anzeige, Pfeil-Schalter, Mute-Button, Touch-Steuerung und Hochformat-Hinweis ---------- */
 
-.fps-counter {
+.fpsCounter {
   position: absolute;
   top: 2px;
   right: 8px;
@@ -8,34 +8,34 @@
   font-family: 'Jersey 10', monospace;
   font-size: 28px;
   color: #39ff14;
-  text-shadow: 2px 0 0 var(--color-fps-outline), -2px 0 0 var(--color-fps-outline), 0 2px 0 var(--color-fps-outline), 0 -2px 0 var(--color-fps-outline);
+  text-shadow: 2px 0 0 var(--colorFpsOutline), -2px 0 0 var(--colorFpsOutline), 0 2px 0 var(--colorFpsOutline), 0 -2px 0 var(--colorFpsOutline);
   pointer-events: none;
 }
 
 /* im Menü rutschen die Sprach-Flaggen unter die FPS-Anzeige */
-.fps-counter:not(.d-none) ~ .menu .language-switch {
+.fpsCounter:not(.d-none) ~ .menu .languageSwitch {
   top: 36px;
 }
 
 /* Auswahl mit Pfeilen (Schwierigkeit, Grafikstil, Auflösung) */
-.option-stepper {
+.optionStepper {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.stepper-btn {
+.stepperButton {
   width: 30px;
   padding: 2px 0;
-  color: var(--color-gold);
+  color: var(--colorGold);
 }
 
-.stepper-btn:disabled {
+.stepperButton:disabled {
   color: #6b6b78;
   cursor: default;
 }
 
-.stepper-value {
+.stepperValue {
   min-width: 110px;
   font-size: 18px;
   text-align: center;
@@ -44,7 +44,7 @@
 
 /* Mute-Button */
 /* rechts oben unter der Endboss-Leiste, nur bei geschlossenem Menü sichtbar */
-.mute-btn {
+.muteButton {
   position: absolute;
   top: 76px;
   right: 20px;
@@ -56,27 +56,27 @@
   height: 36px;
   padding: 0;
   background-color: #8a4b24;
-  border: 3px solid var(--color-outline);
+  border: 3px solid var(--colorOutline);
   cursor: pointer;
 }
 
-.menu.d-none ~ .mute-btn {
+.menu.d-none ~ .muteButton {
   display: flex;
 }
 
-.mute-btn:is(:hover, :focus-visible) {
+.muteButton:is(:hover, :focus-visible) {
   filter: brightness(1.2);
 }
 
 /* Lautsprecher-Symbol in beiden Mute-Buttons (Spielfeld und Touch-Leiste) */
-.mute-toggle::before {
+.muteToggle::before {
   content: "";
   width: 24px;
   height: 24px;
   background: url('../../assets/pixart/imgs/ui/icons/sound_on.svg') center / contain no-repeat;
 }
 
-.mute-toggle[aria-pressed="true"]::before {
+.muteToggle[aria-pressed="true"]::before {
   background-image: url('../../assets/pixart/imgs/ui/icons/sound_off.svg');
 }
 
@@ -84,7 +84,7 @@
 /* Leiste direkt unter dem Canvas (top: 480px), damit kein Button über dem Spielgeschehen liegt.
    Standardmäßig aus, nur auf Touch-Geräten (kein Hover, grober Zeiger) und nur bei geschlossenem Menü sichtbar.
    responsive.js rechnet die Höhe der Leiste (TOUCH_BAR_HEIGHT) beim Skalieren mit ein. Auch zwischen den Buttons kein Scrollen oder Zoomen */
-.touch-controls {
+.touchControls {
   position: absolute;
   top: 480px;
   left: 0;
@@ -96,27 +96,27 @@
   height: 88px;
   padding: 0 16px;
   background-color: #2a160a;
-  border-top: 4px solid var(--color-outline);
+  border-top: 4px solid var(--colorOutline);
   touch-action: none;
 }
 
-.touch-group {
+.touchGroup {
   display: flex;
   gap: 16px;
 }
 
 /* kein Kontextmenü, keine Textauswahl, kein Zoom und kein Tipp-Highlight beim Drücken */
-.touch-btn {
+.touchButton {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 68px;
   height: 68px;
-  font-family: var(--font-pixel);
+  font-family: var(--fontPixel);
   font-size: 36px;
-  color: var(--color-cream);
+  color: var(--colorCream);
   background-color: #8a4b24;
-  border: 4px solid var(--color-outline);
+  border: 4px solid var(--colorOutline);
   box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.25);
   touch-action: none;
   -webkit-user-select: none;
@@ -125,19 +125,19 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.touch-btn.is-pressed {
+.touchButton.isPressed {
   background-color: #6b3a1c;
   box-shadow: inset 4px 4px 0 rgba(0, 0, 0, 0.25);
 }
 
 /* langes Drücken auf das Chili-Bild öffnet sonst das Bild-Menü */
-.touch-btn img {
+.touchButton img {
   width: 48px;
   image-rendering: pixelated;
   pointer-events: none;
 }
 
-.touch-small-btn {
+.touchSmallButton {
   width: 56px;
   height: 48px;
   font-size: 28px;
@@ -145,7 +145,7 @@
 
 /* Hochformat-Hinweis */
 /* liegt über der ganzen Seite, nur auf Touch-Geräten im Hochformat sichtbar */
-.rotate-hint {
+.rotateHint {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -155,35 +155,35 @@
   justify-content: center;
   gap: 16px;
   padding: 24px;
-  font-family: var(--font-pixel);
+  font-family: var(--fontPixel);
   letter-spacing: 1px;
   text-align: center;
-  color: var(--color-cream);
+  color: var(--colorCream);
   background-color: rgba(40, 20, 10, 0.92);
 }
 
-.rotate-hint h2 {
+.rotateHint h2 {
   margin: 0;
   font-size: 36px;
-  color: var(--color-gold);
+  color: var(--colorGold);
 }
 
-.rotate-hint p {
+.rotateHint p {
   margin: 0;
   font-size: 22px;
 }
 
 /* Handy-Umriss, der sich immer wieder ins Querformat dreht */
-.rotate-phone {
+.rotatePhone {
   width: 44px;
   height: 72px;
   margin-bottom: 16px;
-  border: 6px solid var(--color-cream);
-  box-shadow: 4px 4px 0 var(--color-outline);
-  animation: rotate-phone 2s steps(1) infinite;
+  border: 6px solid var(--colorCream);
+  box-shadow: 4px 4px 0 var(--colorOutline);
+  animation: rotatePhone 2s steps(1) infinite;
 }
 
-@keyframes rotate-phone {
+@keyframes rotatePhone {
   0% {
     transform: rotate(0deg);
   }
@@ -198,26 +198,26 @@
 @media (hover: none) and (pointer: coarse) {
   /* nur im laufenden Spiel: im Menü wird per Touch direkt getippt, da braucht es keine Leiste */
   /* das Spiel füllt auf Touch-Geräten den Bildschirm, ein Rahmen würde abgeschnitten */
-  .game-frame {
+  .gameFrame {
     box-shadow: none;
   }
 
-  .menu.d-none ~ .touch-controls {
+  .menu.d-none ~ .touchControls {
     display: flex;
   }
 
-  .menu.d-none ~ .mute-btn {
+  .menu.d-none ~ .muteButton {
     display: none;
   }
 
-  .mute-toggle::before {
+  .muteToggle::before {
     width: 32px;
     height: 32px;
   }
 }
 
 @media (orientation: portrait) and (hover: none) and (pointer: coarse) {
-  .rotate-hint {
+  .rotateHint {
     display: flex;
   }
 }

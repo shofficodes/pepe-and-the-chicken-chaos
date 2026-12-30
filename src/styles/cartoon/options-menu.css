@@ -1,6 +1,6 @@
 /* ---------- Cartoon: Optionen ---------- */
 
-html[data-texture="cartoon"] .options-menu .menu-subtitle {
+html[data-texture="cartoon"] .optionsMenu .menuSubtitle {
   width: 40%;
   height: 9cqw;
   margin: 1cqw auto 1cqw;
@@ -11,11 +11,11 @@ html[data-texture="cartoon"] .options-menu .menu-subtitle {
   filter: drop-shadow(0 0.3cqw 0.22cqw #73222c44);
 }
 
-html[lang="en"][data-texture="cartoon"] .options-menu .menu-subtitle {
+html[lang="en"][data-texture="cartoon"] .optionsMenu .menuSubtitle {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/art/title_en.png');
 }
 
-html[data-texture="cartoon"] .options-menu .options-list {
+html[data-texture="cartoon"] .optionsMenu .optionsList {
   display: block;
   width: 74%;
   max-height: none;
@@ -23,12 +23,12 @@ html[data-texture="cartoon"] .options-menu .options-list {
   padding: 1cqw 3cqw;
   overflow: visible;
   background: linear-gradient(#fff3d9, #ffdfb5);
-  border: 0.6cqw solid var(--color-parchment);
+  border: 0.6cqw solid var(--colorParchment);
   border-radius: 3cqw;
   box-shadow: 0 0.55cqw #c86c37, 0 1.1cqw 1cqw #75342f55;
 }
 
-html[data-texture="cartoon"] .options-menu .option-row {
+html[data-texture="cartoon"] .optionsMenu .optionRow {
   justify-content: flex-start;
   gap: 1.55cqw;
   height: 4.85cqw;
@@ -37,18 +37,18 @@ html[data-texture="cartoon"] .options-menu .option-row {
 }
 
 /* Trennlinien vor Schwierigkeit und Vollbild */
-html[data-texture="cartoon"] .options-menu .option-row.option-group {
+html[data-texture="cartoon"] .optionsMenu .optionRow.optionGroup {
   margin-top: 0.23cqw;
   padding-top: 0.28cqw;
   border-top: 0.18cqw solid #da874d66;
 }
 
 /* Steuerung und Spielstand gibt es im Cartoon-Hauptmenü schon (Anleitung, Fußzeile) */
-html[data-texture="cartoon"] .options-menu .option-row.option-extra {
+html[data-texture="cartoon"] .optionsMenu .optionRow.optionExtra {
   display: none;
 }
 
-html[data-texture="cartoon"] .options-menu .option-icon {
+html[data-texture="cartoon"] .optionsMenu .optionIcon {
   display: block;
   flex-shrink: 0;
   width: 3.45cqw;
@@ -56,45 +56,45 @@ html[data-texture="cartoon"] .options-menu .option-icon {
   background: center / contain no-repeat;
 }
 
-html[data-texture="cartoon"] .options-menu .option-icon[data-icon="music"] {
+html[data-texture="cartoon"] .optionsMenu .optionIcon[data-icon="music"] {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/music.png');
 }
 
-html[data-texture="cartoon"] .options-menu .option-icon[data-icon="sounds"] {
+html[data-texture="cartoon"] .optionsMenu .optionIcon[data-icon="sounds"] {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/sounds.png');
 }
 
-html[data-texture="cartoon"] .options-menu .option-icon[data-icon="mute"] {
+html[data-texture="cartoon"] .optionsMenu .optionIcon[data-icon="mute"] {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/mute.png');
 }
 
-html[data-texture="cartoon"] .options-menu .option-icon[data-icon="difficulty"] {
+html[data-texture="cartoon"] .optionsMenu .optionIcon[data-icon="difficulty"] {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/difficulty.png');
 }
 
-html[data-texture="cartoon"] .options-menu .option-icon[data-icon="graphics"] {
+html[data-texture="cartoon"] .optionsMenu .optionIcon[data-icon="graphics"] {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/graphics.png');
 }
 
-html[data-texture="cartoon"] .options-menu .option-icon[data-icon="resolution"] {
+html[data-texture="cartoon"] .optionsMenu .optionIcon[data-icon="resolution"] {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/resolution.png');
 }
 
-html[data-texture="cartoon"] .options-menu .option-icon[data-icon="fullscreen"] {
+html[data-texture="cartoon"] .optionsMenu .optionIcon[data-icon="fullscreen"] {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/fullscreen.png');
 }
 
-html[data-texture="cartoon"] .options-menu .option-icon[data-icon="fps"] {
+html[data-texture="cartoon"] .optionsMenu .optionIcon[data-icon="fps"] {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/fps.png');
 }
 
-html[data-texture="cartoon"] .options-menu .option-icon[data-icon="hitboxes"] {
+html[data-texture="cartoon"] .optionsMenu .optionIcon[data-icon="hitboxes"] {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/hitboxes.png');
 }
 
 /* rechte Spalte: Regler, Pfeil-Schalter und Schalter stehen bündig rechts */
-html[data-texture="cartoon"] .options-menu .option-control,
-html[data-texture="cartoon"] .options-menu .option-stepper {
+html[data-texture="cartoon"] .optionsMenu .optionControl,
+html[data-texture="cartoon"] .optionsMenu .optionStepper {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -106,13 +106,13 @@ html[data-texture="cartoon"] .options-menu .option-stepper {
   color: #9e3f21;
 }
 
-html[data-texture="cartoon"] .options-menu .range-value {
+html[data-texture="cartoon"] .optionsMenu .rangeValue {
   display: block;
   width: 6.5cqw;
   text-align: right;
 }
 
-html[data-texture="cartoon"] .options-menu input[type="range"] {
+html[data-texture="cartoon"] .optionsMenu input[type="range"] {
   flex: 1;
   width: auto;
   min-width: 0;
@@ -125,7 +125,7 @@ html[data-texture="cartoon"] .options-menu input[type="range"] {
   appearance: none;
 }
 
-html[data-texture="cartoon"] .options-menu input[type="range"]::-webkit-slider-thumb {
+html[data-texture="cartoon"] .optionsMenu input[type="range"]::-webkit-slider-thumb {
   width: 3cqw;
   height: 3cqw;
   background: url('../../../assets/cartoon/imgs/ui/options_menu/controls/knob.png') center / cover;
@@ -135,7 +135,7 @@ html[data-texture="cartoon"] .options-menu input[type="range"]::-webkit-slider-t
   appearance: none;
 }
 
-html[data-texture="cartoon"] .options-menu input[type="range"]::-moz-range-thumb {
+html[data-texture="cartoon"] .optionsMenu input[type="range"]::-moz-range-thumb {
   width: 2.65cqw;
   height: 2.65cqw;
   background: url('../../../assets/cartoon/imgs/ui/options_menu/controls/knob.png') center / cover;
@@ -143,13 +143,13 @@ html[data-texture="cartoon"] .options-menu input[type="range"]::-moz-range-thumb
   border-radius: 50%;
 }
 
-html[data-texture="cartoon"] .options-menu input[type="range"]:disabled {
+html[data-texture="cartoon"] .optionsMenu input[type="range"]:disabled {
   opacity: 0.55;
   filter: grayscale(0.8);
   cursor: default;
 }
 
-html[data-texture="cartoon"] .options-menu .stepper-btn {
+html[data-texture="cartoon"] .optionsMenu .stepperButton {
   flex-shrink: 0;
   width: 4cqw;
   height: 4.15cqw;
@@ -162,28 +162,28 @@ html[data-texture="cartoon"] .options-menu .stepper-btn {
   transition: transform 0.15s, filter 0.15s;
 }
 
-html[data-texture="cartoon"] .options-menu .stepper-prev {
+html[data-texture="cartoon"] .optionsMenu .stepperPrev {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/controls/prev.png');
 }
 
-html[data-texture="cartoon"] .options-menu .stepper-btn:disabled {
+html[data-texture="cartoon"] .optionsMenu .stepperButton:disabled {
   opacity: 0.42;
   filter: grayscale(1);
 }
 
-html[data-texture="cartoon"] .options-menu .stepper-btn:enabled:is(:hover, :focus-visible),
-html[data-texture="cartoon"] .options-menu .toggle:is(:hover, :focus-visible) {
+html[data-texture="cartoon"] .optionsMenu .stepperButton:enabled:is(:hover, :focus-visible),
+html[data-texture="cartoon"] .optionsMenu .toggle:is(:hover, :focus-visible) {
   filter: brightness(1.08);
   transform: scale(1.07);
 }
 
-html[data-texture="cartoon"] .options-menu .stepper-value {
+html[data-texture="cartoon"] .optionsMenu .stepperValue {
   flex: 1;
   min-width: 0;
   font-size: inherit;
 }
 
-html[data-texture="cartoon"] .options-menu .toggle {
+html[data-texture="cartoon"] .optionsMenu .toggle {
   flex-shrink: 0;
   width: 7.1cqw;
   height: 4cqw;
@@ -194,26 +194,26 @@ html[data-texture="cartoon"] .options-menu .toggle {
   transition: transform 0.15s, filter 0.15s;
 }
 
-html[data-texture="cartoon"] .options-menu .toggle:checked {
+html[data-texture="cartoon"] .optionsMenu .toggle:checked {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/controls/on.png');
 }
 
-html[data-texture="cartoon"] .options-menu .back-btn {
+html[data-texture="cartoon"] .optionsMenu .backButton {
   bottom: 2.2%;
   height: 9.6%;
   font-size: 3.1cqw;
 }
 
 /* FPS-Anzeige oben rechts: runde Flaggen rutschen darunter */
-html[data-texture="cartoon"] .fps-counter:not(.d-none) ~ .menu[data-screen] .language-switch {
+html[data-texture="cartoon"] .fpsCounter:not(.d-none) ~ .menu[data-screen] .languageSwitch {
   margin-top: 28px;
 }
 
 /* ---------- Media Queries ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-texture="cartoon"] .options-menu .stepper-btn,
-  html[data-texture="cartoon"] .options-menu .toggle {
+  html[data-texture="cartoon"] .optionsMenu .stepperButton,
+  html[data-texture="cartoon"] .optionsMenu .toggle {
     transition: none;
   }
 }

@@ -10,9 +10,9 @@ const SHOP_MENU_ASSETS = 'assets/cartoon/imgs/ui/shop_menu/';
 function shopItemTemplate(item) {
   const name = getItemName(item);
   return `
-        <div class="shop-item">
+        <div class="shopItem">
             ${shopItemImageTemplate(item, name)}
-            <span class="shop-item-name">${name}</span>
+            <span class="shopItemName">${name}</span>
             ${shopActionTemplate(item)}
         </div>`;
 }
@@ -29,11 +29,11 @@ function shopItemImageTemplate(item, name) {
   if (currentTextureStyle === 'cartoon') {
     const src = item.cartoonArt ? `${SHOP_MENU_ASSETS}art/${item.cartoonArt}.png` : skinImg;
     return `
-            <div class="shop-item-scene">
-                <img class="shop-item-img" data-cartoon-only src="${src}" alt="${name}">
+            <div class="shopItemScene">
+                <img class="shopItemImage" data-cartoon-only src="${src}" alt="${name}">
             </div>`;
   }
-  return `<img class="shop-item-img" src="${skinImg}" style="filter: ${item.filter || 'none'}" alt="${name}">`;
+  return `<img class="shopItemImage" src="${skinImg}" style="filter: ${item.filter || 'none'}" alt="${name}">`;
 }
 
 
@@ -57,12 +57,12 @@ function shopActionTemplate(item) {
 function shopOwnedTemplate(item) {
   const checkIcon = shopIconTemplate('level_menu/badges/check.png');
   if (isItemEquipped(item)) {
-    return `<span class="shop-owned">${checkIcon}${t('equipped')}</span>`;
+    return `<span class="shopOwned">${checkIcon}${t('equipped')}</span>`;
   }
   if (item.id === justUnlockedItemId) {
-    return `<span class="shop-owned shop-unlocked">${checkIcon}${t('unlocked')}</span>`;
+    return `<span class="shopOwned shopUnlocked">${checkIcon}${t('unlocked')}</span>`;
   }
-  return `<button class="shop-buy-btn shop-select-btn" data-action="equipItem" data-item-id="${item.id}">${t('select')}</button>`;
+  return `<button class="shopBuyButton shopSelectButton" data-action="equipItem" data-item-id="${item.id}">${t('select')}</button>`;
 }
 
 
@@ -74,7 +74,7 @@ function shopOwnedTemplate(item) {
 function shopBuyTemplate(item) {
   const disabledClass = canAfford(item) ? '' : 'disabled';
   return `
-        <button class="shop-buy-btn ${disabledClass}" data-action="unlockItem" data-item-id="${item.id}">
+        <button class="shopBuyButton ${disabledClass}" data-action="unlockItem" data-item-id="${item.id}">
             <img ${shopCoinImageAttributes()} alt="${t('buy')}: ">${item.price}
         </button>`;
 }
@@ -89,7 +89,7 @@ function shopLockedTemplate(item) {
   const collected = Math.min(getMasterCoinCount(), item.requiredMasterCoins);
   if (currentTextureStyle === 'cartoon') return cartoonShopLockedTemplate(item, collected);
   return `
-        <span class="shop-locked">
+        <span class="shopLocked">
             ${collected}/${item.requiredMasterCoins}
             <img src="${styledAsset('assets/pixart/imgs/coin_complete/spin/coin_1.png')}" alt="MasterCoins">
         </span>`;
@@ -104,7 +104,7 @@ function shopLockedTemplate(item) {
  */
 function cartoonShopLockedTemplate(item, collected) {
   return `
-            <span class="shop-locked">
+            <span class="shopLocked">
                 ${shopIconTemplate('level_menu/badges/lock.png')}
                 ${collected} / ${item.requiredMasterCoins}
                 ${shopIconTemplate('level_menu/badges/star_coin.png', 'MasterCoins')}
@@ -120,7 +120,7 @@ function cartoonShopLockedTemplate(item, collected) {
  */
 function shopIconTemplate(path, alt = '') {
   if (currentTextureStyle !== 'cartoon') return '';
-  return `<img class="shop-icon" data-cartoon-only src="assets/cartoon/imgs/ui/${path}" alt="${alt}">`;
+  return `<img class="shopIcon" data-cartoon-only src="assets/cartoon/imgs/ui/${path}" alt="${alt}">`;
 }
 
 
@@ -130,7 +130,7 @@ function shopIconTemplate(path, alt = '') {
  */
 function shopCoinImageAttributes() {
   if (currentTextureStyle === 'cartoon') {
-    return `class="shop-icon" data-cartoon-only src="${SHOP_MENU_ASSETS}art/coin.png"`;
+    return `class="shopIcon" data-cartoon-only src="${SHOP_MENU_ASSETS}art/coin.png"`;
   }
   return `src="${styledAsset('assets/pixart/imgs/coin/spin/coin_1.png')}"`;
 }

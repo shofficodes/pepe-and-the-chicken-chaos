@@ -1,7 +1,7 @@
 /* ---------- Optionen ---------- */
 
 /* Optionen */
-.options-list {
+.optionsList {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -10,10 +10,10 @@
   padding: 10px 16px;
   overflow-y: auto;
   background-color: rgba(59, 31, 14, 0.75);
-  border: 4px solid var(--color-outline);
+  border: 4px solid var(--colorOutline);
 }
 
-.option-row {
+.optionRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -21,40 +21,40 @@
   font-size: 20px;
 }
 
-.option-row input[type="range"] {
+.optionRow input[type="range"] {
   width: 160px;
-  accent-color: var(--color-orange);
+  accent-color: var(--colorOrange);
   cursor: pointer;
 }
 
 .toggle {
   width: 22px;
   height: 22px;
-  accent-color: var(--color-orange);
+  accent-color: var(--colorOrange);
   cursor: pointer;
 }
 
 /* die ganze Zeile schaltet den Haken um (label), also auch dort die Hand zeigen */
-.option-row:has(.toggle) {
+.optionRow:has(.toggle) {
   cursor: pointer;
 }
 
-.option-btn {
+.optionButton {
   padding: 2px 8px;
   font-family: inherit;
   font-size: 18px;
-  color: var(--color-cream);
-  background-color: var(--color-slate);
-  border: 3px solid var(--color-outline);
+  color: var(--colorCream);
+  background-color: var(--colorSlate);
+  border: 3px solid var(--colorOutline);
   cursor: pointer;
 }
 
-.option-btn.danger {
+.optionButton.danger {
   background-color: #b03030;
 }
 
 /* nur im Cartoon-Optionsmenü sichtbar (Icons, Prozentanzeige) */
-.option-icon,
-.range-value {
+.optionIcon,
+.rangeValue {
   display: none;
 }

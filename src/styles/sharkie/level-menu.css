@@ -1,8 +1,8 @@
 /* ---------- Sharkie: Levelauswahl und Kapitelabschluss ---------- */
 
 html[data-texture="sharkie"] .chapter {
-  background: var(--color-ice);
-  border: 4px solid var(--color-navy-soft);
+  background: var(--colorIce);
+  border: 4px solid var(--colorNavySoft);
   box-shadow: inset 0 0 0 3px #44e0db, 0 5px #12153b;
 }
 
@@ -23,64 +23,64 @@ html[data-texture="sharkie"] .chapter:nth-child(3)::before {
     url('../../../assets/sharkie/imgs/backgrounds/deep/layers/1_sky.png');
 }
 
-html[data-texture="sharkie"] .chapter-title {
-  color: var(--color-ice);
+html[data-texture="sharkie"] .chapterTitle {
+  color: var(--colorIce);
   background: #1c205a;
 }
 
-html[data-texture="sharkie"] .level-btn {
+html[data-texture="sharkie"] .levelButton {
   color: #161945;
-  background: linear-gradient(var(--color-ice), #71e8e4);
-  border: 3px solid var(--color-navy-light);
-  box-shadow: inset 0 0 0 2px var(--color-ice), 0 3px #1a1e53;
+  background: linear-gradient(var(--colorIce), #71e8e4);
+  border: 3px solid var(--colorNavyLight);
+  box-shadow: inset 0 0 0 2px var(--colorIce), 0 3px #1a1e53;
 }
 
-html[data-texture="sharkie"] .level-btn.locked {
-  color: var(--color-ice);
+html[data-texture="sharkie"] .levelButton.locked {
+  color: var(--colorIce);
   background: #2a3084;
-  box-shadow: inset 0 0 0 2px #1fc1bb, 0 3px var(--color-navy-dark);
+  box-shadow: inset 0 0 0 2px #1fc1bb, 0 3px var(--colorNavyDark);
 }
 
-html[data-texture="sharkie"] .level-btn:is(.current, .locked)::before {
+html[data-texture="sharkie"] .levelButton:is(.current, .locked)::before {
   background-image: url('../../../assets/sharkie/imgs/ui/shop/lock.svg');
 }
 
-html[data-texture="sharkie"] .level-btn.current::before {
+html[data-texture="sharkie"] .levelButton.current::before {
   background-image: url('../../../assets/sharkie/imgs/ui/levels/play.svg');
 }
 
-html[data-texture="sharkie"] .level-btn:has(.level-check) {
-  color: var(--color-ice);
+html[data-texture="sharkie"] .levelButton:has(.levelCheck) {
+  color: var(--colorIce);
   background: linear-gradient(#279a87, #175d51);
   box-shadow: inset 0 0 0 2px #2bab96, 0 3px #151841;
 }
 
-html[data-texture="sharkie"] .level-check {
+html[data-texture="sharkie"] .levelCheck {
   content: url('../../../assets/sharkie/imgs/ui/shop/check.svg');
 }
 
-html[data-texture="sharkie"] .level-master-coin {
+html[data-texture="sharkie"] .levelMasterCoin {
   filter: drop-shadow(0 1px 1px #1a1d51);
 }
 
-html[data-texture="sharkie"] .chapter-complete-dialog {
+html[data-texture="sharkie"] .chapterCompleteDialog {
   background: #0d0f29ab;
 }
 
-html[data-texture="sharkie"] .chapter-complete-dialog h2 {
+html[data-texture="sharkie"] .chapterCompleteDialog h2 {
   color: #2a3085;
   text-shadow: 0 2px #d1f6fb;
 }
 
-html[data-texture="sharkie"] .chapter-complete-dialog h2::before {
+html[data-texture="sharkie"] .chapterCompleteDialog h2::before {
   background-image: url('../../../assets/sharkie/imgs/ui/levels/trophy.svg');
 }
 
-html[data-texture="sharkie"] .chapter-dialog-text {
-  color: var(--color-navy-text);
+html[data-texture="sharkie"] .chapterDialogText {
+  color: var(--colorNavyText);
 }
 
-html[data-texture="sharkie"] .chapter-bonus {
+html[data-texture="sharkie"] .chapterBonus {
   text-shadow: 0 2px #2c338d;
-  background: var(--color-navy);
+  background: var(--colorNavy);
 }

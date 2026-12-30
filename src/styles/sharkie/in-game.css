@@ -1,116 +1,116 @@
 /* ---------- Sharkie: Pause, Touch-Leiste, Game Over und Gewonnen ---------- */
 
-html[data-texture="sharkie"] .pause-screen {
-  font-family: 'Luckiest Guy', var(--font-bungee);
+html[data-texture="sharkie"] .pauseScreen {
+  font-family: 'Luckiest Guy', var(--fontBungee);
   background: radial-gradient(ellipse, #11133479, #0b0d24d9);
 }
 
-html[data-texture="sharkie"] .pause-screen h2 {
-  color: var(--color-ice);
-  -webkit-text-stroke: 4px var(--color-navy);
-  text-shadow: 0 3px var(--color-navy);
+html[data-texture="sharkie"] .pauseScreen h2 {
+  color: var(--colorIce);
+  -webkit-text-stroke: 4px var(--colorNavy);
+  text-shadow: 0 3px var(--colorNavy);
   background-image: url('../../../assets/sharkie/imgs/ui/main/title-banner.svg');
 }
 
-html[data-texture="sharkie"] .pause-buttons {
-  background: linear-gradient(110deg, var(--color-aqua), var(--color-ice) 48%, var(--color-aqua));
+html[data-texture="sharkie"] .pauseButtons {
+  background: linear-gradient(110deg, var(--colorAqua), var(--colorIce) 48%, var(--colorAqua));
   border: 5px solid #1a1e53;
-  box-shadow: inset 0 0 0 4px #3ee0da, inset 0 0 0 7px var(--color-ice), 0 6px var(--color-navy-deep);
+  box-shadow: inset 0 0 0 4px #3ee0da, inset 0 0 0 7px var(--colorIce), 0 6px var(--colorNavyDeep);
 }
 
-html[data-texture="sharkie"] .pause-buttons::before {
+html[data-texture="sharkie"] .pauseButtons::before {
   background:
     url('../../../assets/sharkie/imgs/character/sleep/sleep_1.png') center / contain no-repeat,
     radial-gradient(ellipse 66px 8px at 50% 97%, #31389aa6, transparent);
 }
 
-html[data-texture="sharkie"] .pause-screen .pause-btn {
-  color: var(--color-navy-dark);
-  text-shadow: 0 1px var(--color-aqua);
+html[data-texture="sharkie"] .pauseScreen .pauseButton {
+  color: var(--colorNavyDark);
+  text-shadow: 0 1px var(--colorAqua);
   background-image: url('../../../assets/sharkie/imgs/ui/main/plank.svg');
 }
 
-html[data-texture="sharkie"] .pause-screen .pause-btn::before {
+html[data-texture="sharkie"] .pauseScreen .pauseButton::before {
   background-image: url('../../../assets/sharkie/imgs/ui/controls/actions.svg');
 }
 
-html[data-texture="sharkie"] .pause-screen .next-btn {
+html[data-texture="sharkie"] .pauseScreen .nextButton {
   filter: hue-rotate(-25deg) brightness(1.05);
 }
 
-html[data-texture="sharkie"] .touch-controls {
+html[data-texture="sharkie"] .touchControls {
   background: linear-gradient(#272c7a, #161945);
   border-top-color: #14173e;
   box-shadow: inset 0 3px #54e3de;
 }
 
-html[data-texture="sharkie"] .touch-btn {
-  background: linear-gradient(var(--color-aqua), #4ce2dd 65%, #37ded9);
-  border: 3px solid var(--color-navy-deep);
-  box-shadow: inset 0 3px var(--color-ice), inset 0 -4px #1fbdb8, 0 3px #101233;
+html[data-texture="sharkie"] .touchButton {
+  background: linear-gradient(var(--colorAqua), #4ce2dd 65%, #37ded9);
+  border: 3px solid var(--colorNavyDeep);
+  box-shadow: inset 0 3px var(--colorIce), inset 0 -4px #1fbdb8, 0 3px #101233;
 }
 
-html[data-texture="sharkie"] .touch-btn:not([data-key="d"], .mute-toggle)::before {
+html[data-texture="sharkie"] .touchButton:not([data-key="d"], .muteToggle)::before {
   background-image: url('../../../assets/sharkie/imgs/ui/controls/arrow.svg');
 }
 
-html[data-texture="sharkie"] :is(.touch-btn.touch-small-btn, .mute-btn) {
+html[data-texture="sharkie"] :is(.touchButton.touchSmallButton, .muteButton) {
   background: #a52043;
   box-shadow: inset 0 2px #de4f75, 0 3px #380b17;
 }
 
-html[data-texture="sharkie"] .mute-btn {
-  border-color: var(--color-navy-deep);
+html[data-texture="sharkie"] .muteButton {
+  border-color: var(--colorNavyDeep);
 }
 
-html[data-texture="sharkie"] .touch-btn[data-key="pause"]::before {
+html[data-texture="sharkie"] .touchButton[data-key="pause"]::before {
   background-image: url('../../../assets/sharkie/imgs/ui/controls/pause.svg');
 }
 
-html[data-texture="sharkie"] .touch-btn:is(.is-pressed, :active) {
+html[data-texture="sharkie"] .touchButton:is(.isPressed, :active) {
   box-shadow: inset 0 4px #22266a88;
 }
 
-html[data-texture="sharkie"] .fps-counter {
-  font: 16px/21px 'Luckiest Guy', var(--font-bungee);
+html[data-texture="sharkie"] .fpsCounter {
+  font: 16px/21px 'Luckiest Guy', var(--fontBungee);
   color: #ffde71;
   background: #12153be6;
 }
 
-html[data-texture="sharkie"] .rotate-hint {
-  font-family: 'Luckiest Guy', var(--font-bungee);
-  background-image: linear-gradient(#0d0f2855, #0d0f28aa), var(--menu-scenery);
+html[data-texture="sharkie"] .rotateHint {
+  font-family: 'Luckiest Guy', var(--fontBungee);
+  background-image: linear-gradient(#0d0f2855, #0d0f28aa), var(--menuScenery);
 }
 
-html[data-texture="sharkie"] .rotate-hint h2 {
-  -webkit-text-stroke: 4px var(--color-navy);
-  text-shadow: 0 3px var(--color-navy);
+html[data-texture="sharkie"] .rotateHint h2 {
+  -webkit-text-stroke: 4px var(--colorNavy);
+  text-shadow: 0 3px var(--colorNavy);
 }
 
-html[data-texture="sharkie"] .rotate-hint p {
+html[data-texture="sharkie"] .rotateHint p {
   text-shadow: 0 2px 4px #111436;
 }
 
-html[data-texture="sharkie"] .rotate-phone {
-  background: var(--color-navy-soft);
+html[data-texture="sharkie"] .rotatePhone {
+  background: var(--colorNavySoft);
   border-color: #ffd54d;
-  box-shadow: 0 0 0 4px var(--color-navy-soft);
+  box-shadow: 0 0 0 4px var(--colorNavySoft);
 }
 
-html[data-texture="sharkie"] :is(.game-over, .you-win) {
-  font-family: 'Luckiest Guy', var(--font-bungee);
+html[data-texture="sharkie"] :is(.gameOver, .youWin) {
+  font-family: 'Luckiest Guy', var(--fontBungee);
   background: radial-gradient(ellipse, #1e236094, #0b0d23ed);
 }
 
-html[data-texture="sharkie"] .game-over h2 {
+html[data-texture="sharkie"] .gameOver h2 {
   filter: drop-shadow(0 6px 2px #121438aa);
 }
 
-html[data-texture="sharkie"] .you-win {
+html[data-texture="sharkie"] .youWin {
   background: radial-gradient(ellipse, #2e349185, #0e102ce6);
 }
 
-html[data-texture="sharkie"] .you-win h2 {
+html[data-texture="sharkie"] .youWin h2 {
   color: #ffd036;
   -webkit-text-stroke: 7px #1a1e54;
   text-shadow: 0 5px #24dbd5, 0 9px #1a1e54;
@@ -119,20 +119,20 @@ html[data-texture="sharkie"] .you-win h2 {
     url('../../../assets/sharkie/imgs/ui/results/celebration.svg') center top / contain no-repeat;
 }
 
-html[data-texture="sharkie"] :is(.game-over, .you-win) .retry-btn {
-  color: var(--color-navy-dark);
-  text-shadow: 0 1px var(--color-aqua);
+html[data-texture="sharkie"] :is(.gameOver, .youWin) .retryButton {
+  color: var(--colorNavyDark);
+  text-shadow: 0 1px var(--colorAqua);
   background-image: url('../../../assets/sharkie/imgs/ui/main/plank.svg');
 }
 
-html[data-texture="sharkie"] .you-win .next-btn {
+html[data-texture="sharkie"] .youWin .nextButton {
   filter: hue-rotate(-25deg) brightness(1.05);
 }
 
-html[data-texture="sharkie"] :is(.game-over, .you-win) .retry-btn::before {
+html[data-texture="sharkie"] :is(.gameOver, .youWin) .retryButton::before {
   background-image: url('../../../assets/sharkie/imgs/ui/controls/actions.svg');
 }
 
-html[data-texture="sharkie"] :is(.game-over, .you-win) [data-icon="menu"]::before {
+html[data-texture="sharkie"] :is(.gameOver, .youWin) [data-icon="menu"]::before {
   background-image: url('../../../assets/sharkie/imgs/ui/results/home.svg');
 }

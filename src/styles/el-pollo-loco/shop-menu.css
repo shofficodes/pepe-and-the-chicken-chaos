@@ -1,17 +1,17 @@
 /* ---------- El Pollo Loco: Shop ---------- */
 
 /* El Pollo Loco – Shop */
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-menu {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopMenu {
   gap: 14px;
   padding: 0;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-header {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopHeader {
   width: 660px;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-tab,
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-balance-item {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopTab,
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopBalanceItem {
   box-sizing: border-box;
   height: 40px;
   padding: 0 13px;
@@ -24,20 +24,20 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-balance-
   box-shadow: inset 0 0 0 2px #c7702a, 0 3px #461b09;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-balance-item {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopBalanceItem {
   padding-left: 5px;
   font-size: 19px;
   background: #51200c;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-tab.active,
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-buy-btn {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopTab.active,
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopBuyButton {
   color: #51200c;
   text-shadow: 0 1px #ffecab;
   background: linear-gradient(#ffe481, #ffab2f 65%, #f48a21);
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-item {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopItem {
   position: relative;
   width: 156px;
   height: 262px;
@@ -49,7 +49,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-item {
   box-shadow: inset 0 0 0 3px #ed9137, 0 5px #441c09;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-item::before {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopItem::before {
   content: "";
   width: 100%;
   height: 152px;
@@ -57,26 +57,26 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-item::be
   border-bottom: 3px solid #762e10;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-item-img {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopItemImage {
   position: absolute;
   top: 0;
   width: 140px;
   height: 140px;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-menu:has([data-tab="weapons"].active) .shop-item-img {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopMenu:has([data-tab="weapons"].active) .shopItemImage {
   top: 0;
   width: 112px;
   height: 112px;
   margin-top: 20px;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-item-name {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopItemName {
   font-size: 18px;
   text-shadow: 0 2px #fff3bf;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.shop-owned, .shop-buy-btn, .shop-locked) {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.shopOwned, .shopBuyButton, .shopLocked) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -91,36 +91,36 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.shop-owne
   box-shadow: 0 2px #64290c;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-select-btn {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopSelectButton {
   font-size: 16px;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.shop-locked, .shop-buy-btn.disabled) {
-  color: var(--color-parchment);
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.shopLocked, .shopBuyButton.disabled) {
+  color: var(--colorParchment);
   text-shadow: none;
   background: #624736;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-locked::before {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopLocked::before {
   content: "";
   width: 20px;
   height: 20px;
   background: url('../../../assets/el_pollo_loco/imgs/ui/shop/lock.svg') center / contain no-repeat;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-item:has(.shop-owned) {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopItem:has(.shopOwned) {
   border-color: #16482a;
   box-shadow: 0 0 0 3px #ffdb66, 0 6px #55230a;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-owned {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopOwned {
   font-size: 13px;
   color: #fff6cf;
   background: #21643b;
   border-color: #153a20;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shop-owned:not(.shop-unlocked)::before {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopOwned:not(.shopUnlocked)::before {
   content: "";
   width: 17px;
   height: 17px;

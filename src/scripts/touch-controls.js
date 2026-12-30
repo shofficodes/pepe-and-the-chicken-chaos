@@ -14,7 +14,7 @@ const TOUCH_ACTIONS = {
  * Hängt an jeden Touch-Button die Touch-Events und schaltet das Kontextmenü (langes Drücken) ab.
  */
 function initTouchControls() {
-  for (const button of document.querySelectorAll('#touchControls .touch-btn')) {
+  for (const button of document.querySelectorAll('#touchControls .touchButton')) {
     button.addEventListener('touchstart', event => pressTouchButton(event, button), { passive: false });
     button.addEventListener('touchend', event => releaseTouchButton(event, button), { passive: false });
     button.addEventListener('touchcancel', event => releaseTouchButton(event, button), { passive: false });
@@ -37,7 +37,7 @@ function pressTouchButton(event, button) {
   }
   if (isPaused) return;
   keyboard[key] = true;
-  button.classList.add('is-pressed');
+  button.classList.add('isPressed');
 }
 
 
@@ -50,7 +50,7 @@ function releaseTouchButton(event, button) {
   e.preventDefault();
   const key = button.dataset.key;
   if (!TOUCH_ACTIONS[key]) keyboard[key] = false;
-  button.classList.remove('is-pressed');
+  button.classList.remove('isPressed');
 }
 
 

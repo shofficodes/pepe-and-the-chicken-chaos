@@ -1,19 +1,19 @@
 /* ---------- El Pollo Loco: Anleitung und Impressum ---------- */
 
 /* El Pollo Loco – Anleitung */
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-dialog {
-  font-family: var(--font-bungee);
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideDialog {
+  font-family: var(--fontBungee);
   letter-spacing: normal;
   background: #311305ab;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-dialog-box {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideDialogBox {
   gap: 12px;
   width: 528px;
   padding: 18px 26px 20px;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .dialog-close-btn {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .dialogCloseButton {
   top: 16px;
   right: 16px;
   font-size: 19px;
@@ -23,29 +23,29 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .dialog-close-
   box-shadow: inset 0 2px #ef7436, 0 2px #642409;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-controls {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideControls {
   gap: 10px 24px;
   font-size: 17px;
-  color: var(--color-brown-light);
+  color: var(--colorBrownLight);
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-dialog-box kbd {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideDialogBox kbd {
   min-width: 24px;
   padding: 0 7px;
   font-size: 16px;
   line-height: 28px;
-  color: var(--color-brown);
+  color: var(--colorBrown);
   background: linear-gradient(#ffe588, #ffa22c);
   border: 2px solid #63270d;
   border-radius: 7px;
   box-shadow: 0 3px #8f3c10;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-keys:nth-child(-n+3) kbd:not([data-i18n]) {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideKeys:nth-child(-n+3) kbd:not([data-i18n]) {
   font: bold 24px/28px Arial, sans-serif;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-tips {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideTips {
   align-self: stretch;
   padding-top: 7px;
   font: bold 16px/1.3 Arial, sans-serif;
@@ -54,42 +54,42 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-tips {
   border-top: 2px solid #bc661e80;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-tips li {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideTips li {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 36px;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-tips li::before {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideTips li::before {
   content: "";
   flex: 0 0 36px;
   height: 34px;
   background: center / contain no-repeat;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-tips [data-i18n="guideTipStomp"]::before {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideTips [data-i18n="guideTipStomp"]::before {
   background-image: url('../../../assets/el_pollo_loco/imgs/enemies/chick/walk/1.png');
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-tips [data-i18n="guideTipChili"]::before {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideTips [data-i18n="guideTipChili"]::before {
   background-image: url('../../../assets/el_pollo_loco/imgs/throwable/ground/ground.png');
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guide-tips [data-i18n="guideTipCoins"]::before {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideTips [data-i18n="guideTipCoins"]::before {
   background-image: url('../../../assets/el_pollo_loco/imgs/coin/spin/coin_1.png');
 }
 
 /* El Pollo Loco – Impressum */
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-box {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBox {
   position: relative;
   padding: 20px clamp(18px, 5vw, 40px) 25px;
-  font-family: var(--font-bungee);
+  font-family: var(--fontBungee);
   letter-spacing: normal;
   color: #4a1f0c;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-box::before {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBox::before {
   content: "";
   position: absolute;
   top: 96px;
@@ -100,31 +100,31 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-box::
   transform: rotate(12deg);
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-box .menu-title {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBox .menuTitle {
   max-width: 100%;
   margin: 0 auto 12px;
   font-size: clamp(16px, 5.5vw, 26px);
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-box section + section {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBox section + section {
   margin-top: 14px;
   padding-top: 14px;
   border-top: 1px solid #b9632299;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-box h2 {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBox h2 {
   margin: 0 0 4px;
   font-size: 17px;
   line-height: 1.35;
   color: #902c0d;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-box p {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBox p {
   font: clamp(16px, 4vw, 17px)/1.45 Arial, sans-serif;
   overflow-wrap: anywhere;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-back {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBack {
   box-sizing: border-box;
   width: 216px;
   max-width: 100%;
@@ -134,69 +134,69 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-back 
   font-weight: normal;
   line-height: 40px;
   text-align: center;
-  color: var(--color-brown-dark);
-  text-shadow: 0 1px var(--color-sand-light);
+  color: var(--colorBrownDark);
+  text-shadow: 0 1px var(--colorSandLight);
   background: url('../../../assets/el_pollo_loco/imgs/ui/main/plank.svg') center / contain no-repeat;
   border: none;
   box-shadow: none;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.imprint-back, .dialog-close-btn):is(:hover, :focus-visible) {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.imprintBack, .dialogCloseButton):is(:hover, :focus-visible) {
   filter: brightness(1.16);
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-back:active {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBack:active {
   transform: translateY(3px);
 }
 
 /* Im Menü bleibt bei sichtbarer FPS-Anzeige Platz zwischen Flaggen und Titel. */
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .fps-counter:has(~ .menu:not(.d-none)) {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .fpsCounter:has(~ .menu:not(.d-none)) {
   right: auto;
   left: 8px;
 }
 
-html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .fps-counter:not(.d-none) ~ .menu .language-switch {
+html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .fpsCounter:not(.d-none) ~ .menu .languageSwitch {
   top: 12px;
 }
 
 /* ---------- Media Queries ---------- */
 
 @media (max-width: 600px) {
-  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprint-box::before {
+  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBox::before {
     display: none;
   }
 }
 
 @media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 480px) {
   /* El Pollo Loco – kompakte Touch-Ansicht im Querformat */
-  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .language-switch {
+  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .languageSwitch {
     gap: 10px;
   }
 
-  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .flag-btn img {
+  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .flagButton img {
     width: 42px;
     height: 28px;
   }
 
-  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .main-menu :is(.imprint-link, .reset-progress-btn) {
+  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .mainMenu :is(.imprintLink, .resetProgressButton) {
     padding: 8px 4px;
     font-size: 16px;
   }
 
-  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .dialog-close-btn {
+  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .dialogCloseButton {
     width: 46px;
     height: 46px;
   }
 
-  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .stepper-btn {
+  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .stepperButton {
     width: 41px;
   }
 
-  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .stepper-value {
+  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .stepperValue {
     font-size: 16px;
   }
 
-  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touch-small-btn {
+  html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .touchSmallButton {
     width: 68px;
     height: 62px;
   }

@@ -19,8 +19,8 @@ function chapterTemplate(chapter, chapterIndex) {
   }
   return `
         <div class="chapter">
-            <h3 class="chapter-title">${t('chapter')} ${chapterIndex + 1}: ${t(chapter.titleKey)}</h3>
-            <div class="chapter-levels">${buttons}</div>
+            <h3 class="chapterTitle">${t('chapter')} ${chapterIndex + 1}: ${t(chapter.titleKey)}</h3>
+            <div class="chapterLevels">${buttons}</div>
         </div>`;
 }
 
@@ -35,10 +35,10 @@ function chapterTemplate(chapter, chapterIndex) {
 function cartoonChapterTemplate(chapter, chapterIndex, buttons) {
   return `
         <div class="chapter">
-            <img class="chapter-art" data-cartoon-only src="${LEVEL_MENU_ASSETS}art/${CHAPTER_ARTS[chapterIndex]}.png" alt="">
-            <span class="chapter-badge">${t('chapter')} ${chapterIndex + 1}</span>
-            <h3 class="chapter-title">${t(chapter.titleKey)}</h3>
-            <div class="chapter-levels">${buttons}</div>
+            <img class="chapterArt" data-cartoon-only src="${LEVEL_MENU_ASSETS}art/${CHAPTER_ARTS[chapterIndex]}.png" alt="">
+            <span class="chapterBadge">${t('chapter')} ${chapterIndex + 1}</span>
+            <h3 class="chapterTitle">${t(chapter.titleKey)}</h3>
+            <div class="chapterLevels">${buttons}</div>
         </div>`;
 }
 
@@ -56,12 +56,12 @@ function levelButtonTemplate(chapterNumber, level) {
   if (hasLevel(levelNumber) && isLevelUnlocked(levelNumber)) {
     const current = isCurrentLevel(levelNumber, levelId) ? ' current' : '';
     return `
-            <button class="level-btn${current}" data-action="startLevel" data-level="${levelNumber}">
+            <button class="levelButton${current}" data-action="startLevel" data-level="${levelNumber}">
                 ${level}
                 ${levelProgressTemplate(levelId)}
             </button>`;
   }
-  return `<button class="level-btn locked">${level}${levelLockTemplate()}</button>`;
+  return `<button class="levelButton locked">${level}${levelLockTemplate()}</button>`;
 }
 
 
@@ -85,10 +85,10 @@ function isCurrentLevel(levelNumber, levelId) {
 function levelProgressTemplate(levelId) {
   let html = '';
   if (isLevelCompleted(levelId)) {
-    html += levelBadgeTemplate('level-check', 'check.png', 'ui/icons/check.png', 'levelCompleted');
+    html += levelBadgeTemplate('levelCheck', 'check.png', 'ui/icons/check.png', 'levelCompleted');
   }
   if (hasSavedMasterCoin(levelId)) {
-    html += levelBadgeTemplate('level-master-coin', 'star_coin.png', 'coin_complete/spin/coin_1.png', 'masterCoin');
+    html += levelBadgeTemplate('levelMasterCoin', 'star_coin.png', 'coin_complete/spin/coin_1.png', 'masterCoin');
   }
   return html;
 }
@@ -116,5 +116,5 @@ function levelBadgeTemplate(className, cartoonFile, file, altKey) {
  */
 function levelLockTemplate() {
   if (currentTextureStyle !== 'cartoon') return '';
-  return `<img class="level-lock" data-cartoon-only src="${LEVEL_MENU_ASSETS}badges/lock.png" alt="${t('locked')}">`;
+  return `<img class="levelLock" data-cartoon-only src="${LEVEL_MENU_ASSETS}badges/lock.png" alt="${t('locked')}">`;
 }

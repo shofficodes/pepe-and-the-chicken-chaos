@@ -1,6 +1,6 @@
 /* ---------- Game Over und Gewonnen ---------- */
 
-.end-screen {
+.endScreen {
   position: absolute;
   inset: 0;
   display: flex;
@@ -8,12 +8,12 @@
   align-items: center;
   justify-content: center;
   gap: 40px;
-  font-family: var(--font-pixel);
+  font-family: var(--fontPixel);
   letter-spacing: 1px;
   background-color: rgba(40, 20, 10, 0.75);
 }
 
-.end-screen h2 {
+.endScreen h2 {
   margin: 0;
   font-size: 88px;
   font-weight: normal;
@@ -21,77 +21,77 @@
   letter-spacing: 6px;
   text-transform: uppercase;
   color: #f4c542;
-  text-shadow: 5px 5px 0 var(--color-rust);
+  text-shadow: 5px 5px 0 var(--colorRust);
 }
 
-.retry-btn {
+.retryButton {
   padding: 12px 36px;
   font-family: inherit;
   font-size: 28px;
   font-weight: bold;
   text-transform: uppercase;
-  color: var(--color-cream);
-  background-color: var(--color-orange);
-  border: 4px solid var(--color-outline);
-  box-shadow: 5px 5px 0 var(--color-outline);
+  color: var(--colorCream);
+  background-color: var(--colorOrange);
+  border: 4px solid var(--colorOutline);
+  box-shadow: 5px 5px 0 var(--colorOutline);
   cursor: pointer;
 }
 
-.retry-btn:hover {
+.retryButton:hover {
   background-color: #d9702c;
 }
 
-.retry-btn:active {
+.retryButton:active {
   box-shadow: none;
   transform: translate(5px, 5px);
 }
 
 /* Buttons der End-Screens wie die Menü-Buttons */
-.end-screen .retry-btn {
+.endScreen .retryButton {
   padding: 4px 0;
   font-size: 32px;
   font-weight: normal;
   letter-spacing: 3px;
-  text-shadow: 2px 2px 0 var(--color-outline);
+  text-shadow: 2px 2px 0 var(--colorOutline);
 }
 
 /* zwei gleich breite Buttons nebeneinander, Next Level darunter über die volle Breite */
-.end-screen-buttons {
+.endScreenButtons {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   width: 440px;
 }
 
-.end-screen-buttons .next-btn {
+.endScreenButtons .nextButton {
   grid-column: 1 / -1;
 }
 
-/* im Raster füllt jeder Button seine Spalte; die feste Breite von .pause-btn (260px) wäre zu zweit breiter als 440px */
-.end-screen-buttons .pause-btn {
+/* im Raster füllt jeder Button seine Spalte; die feste Breite von .pauseButton (260px) wäre zu zweit breiter als 440px */
+.endScreenButtons .pauseButton {
   width: auto;
 }
 
-.you-win {
+.youWin {
   background-color: rgba(255, 200, 90, 0.2);
 }
 
-.you-win h2 {
+.youWin h2 {
   font-size: 104px;
-  color: var(--color-gold);
+  color: var(--colorGold);
   text-shadow:
-    -2px -2px 0 var(--color-outline),
-    2px -2px 0 var(--color-outline),
-    -2px 2px 0 var(--color-outline),
-    2px 2px 0 var(--color-outline),
+    -2px -2px 0 var(--colorOutline),
+    2px -2px 0 var(--colorOutline),
+    -2px 2px 0 var(--colorOutline),
+    2px 2px 0 var(--colorOutline),
     6px 6px 0 rgba(0, 0, 0, 0.45);
 }
 
-.next-btn {
+.nextButton {
   background-color: #3c9640;
 }
 
-.next-btn:hover {
+.nextButton:hover {
   background-color: #43a047;
 }
 

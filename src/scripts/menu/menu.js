@@ -8,7 +8,7 @@ function initMenu() {
   initOptionEvents();
   showMenuScreen('mainMenu');
   document.getElementById('quitItem').classList.toggle('d-none', !isStartedFromArcade());
-  document.querySelector('.imprint-link').href = 'imprint.html' + window.location.search;
+  document.querySelector('.imprintLink').href = 'imprint.html' + window.location.search;
 }
 
 
@@ -35,7 +35,7 @@ function quitToArcade() {
  * @param {string} screenId - id des Bildschirms, z. B. mainMenu
  */
 function showMenuScreen(screenId) {
-  for (const screen of document.querySelectorAll('.menu-screen')) {
+  for (const screen of document.querySelectorAll('.menuScreen')) {
     screen.classList.add('d-none');
   }
   document.getElementById(screenId).classList.remove('d-none');
@@ -134,7 +134,7 @@ function setLanguage(language) {
   currentLanguage = language;
   saveLanguage(language);
   document.documentElement.lang = language;
-  for (const flag of document.querySelectorAll('.flag-btn')) {
+  for (const flag of document.querySelectorAll('.flagButton')) {
     flag.classList.toggle('active', flag.dataset.language === language);
   }
   renderTexts();

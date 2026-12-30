@@ -1,42 +1,42 @@
 /* ---------- Cartoon: Anleitung und Reset-Dialog ---------- */
 
-html[data-texture="cartoon"] .guide-dialog {
-  --u: calc(var(--stage-width, 100cqw) / 100);
-  font: bold calc(2.4 * var(--u)) / 1.25 var(--font-chalk);
+html[data-texture="cartoon"] .guideDialog {
+  --unit: calc(var(--stageWidth, 100cqw) / 100);
+  font: bold calc(2.4 * var(--unit)) / 1.25 var(--fontChalk);
   letter-spacing: normal;
   color: #78341d;
   background-color: #35182e85;
   backdrop-filter: blur(2px);
 }
 
-html[data-texture="cartoon"] .guide-dialog * {
+html[data-texture="cartoon"] .guideDialog * {
   box-sizing: border-box;
 }
 
-html[data-texture="cartoon"] .guide-dialog-box {
+html[data-texture="cartoon"] .guideDialogBox {
   display: block;
-  width: calc(79 * var(--u));
+  width: calc(79 * var(--unit));
   max-width: none;
   padding: 0.7em 1.65em 0.8em;
   background: linear-gradient(#fff5dc, #ffdfb4);
-  border: 0.22em solid var(--color-parchment);
+  border: 0.22em solid var(--colorParchment);
   border-radius: 1.35em;
   box-shadow: 0 0.25em #c76b37, 0 0.6em 0.7em #38152866;
 }
 
-html[data-texture="cartoon"] .guide-dialog-box h2 {
+html[data-texture="cartoon"] .guideDialogBox h2 {
   margin: -0.88em 0 0.28em;
-  font: bold italic 3.25em / 1 var(--font-script);
+  font: bold italic 3.25em / 1 var(--fontScript);
   text-align: center;
   text-transform: none;
-  color: var(--color-chili);
+  color: var(--colorChili);
   -webkit-text-stroke: 0.11em #fff7da;
   paint-order: stroke;
   text-shadow: none;
   filter: drop-shadow(0 0.05em #dc853e);
 }
 
-html[data-texture="cartoon"] .guide-dialog-box .dialog-close-btn {
+html[data-texture="cartoon"] .guideDialogBox .dialogCloseButton {
   top: 0.42em;
   right: 0.44em;
   width: 1.82em;
@@ -51,23 +51,23 @@ html[data-texture="cartoon"] .guide-dialog-box .dialog-close-btn {
   transition: transform 0.18s, filter 0.18s;
 }
 
-html[data-texture="cartoon"] .guide-dialog-box .dialog-close-btn:is(:hover, :focus-visible) {
+html[data-texture="cartoon"] .guideDialogBox .dialogCloseButton:is(:hover, :focus-visible) {
   filter: brightness(1.07);
   transform: scale(1.08);
 }
 
-html[data-texture="cartoon"] .guide-controls {
+html[data-texture="cartoon"] .guideControls {
   grid-template-columns: 52% auto;
   gap: 0.56em 1.4em;
   font-size: 1.13em;
   color: inherit;
 }
 
-html[data-texture="cartoon"] .guide-keys {
+html[data-texture="cartoon"] .guideKeys {
   gap: 0.45em;
 }
 
-html[data-texture="cartoon"] .guide-dialog-box kbd {
+html[data-texture="cartoon"] .guideDialogBox kbd {
   display: grid;
   place-items: center;
   min-width: 2.6em;
@@ -82,7 +82,7 @@ html[data-texture="cartoon"] .guide-dialog-box kbd {
   box-shadow: inset 0 0 0 0.08em #fff3d6, 0 0.15em #ce7035, 0 0.23em 0.18em #ad57293d;
 }
 
-html[data-texture="cartoon"] .guide-tips {
+html[data-texture="cartoon"] .guideTips {
   margin: 1em 0 0;
   padding: 0.52em 0 0;
   font-size: 0.82em;
@@ -92,14 +92,14 @@ html[data-texture="cartoon"] .guide-tips {
   border-top: 1px solid #e8a56a;
 }
 
-html[data-texture="cartoon"] .guide-tips li {
+html[data-texture="cartoon"] .guideTips li {
   display: flex;
   align-items: center;
   gap: 0.8em;
   min-height: 2.34em;
 }
 
-html[data-texture="cartoon"] .guide-tips li::before {
+html[data-texture="cartoon"] .guideTips li::before {
   content: '';
   flex: none;
   width: 2.4em;
@@ -107,53 +107,53 @@ html[data-texture="cartoon"] .guide-tips li::before {
   background: center / contain no-repeat url('../../../assets/cartoon/imgs/ui/instructions/art/chicken.png');
 }
 
-html[data-texture="cartoon"] .guide-tips li:nth-child(2)::before {
+html[data-texture="cartoon"] .guideTips li:nth-child(2)::before {
   background-image: url('../../../assets/cartoon/imgs/ui/instructions/art/chili.png');
 }
 
-html[data-texture="cartoon"] .guide-tips li:last-child::before {
+html[data-texture="cartoon"] .guideTips li:last-child::before {
   background-image: url('../../../assets/cartoon/imgs/ui/instructions/art/coin.png');
 }
 
 /* Cartoon-Reset-Dialog (Vorlage: assets/cartoon/imgs/ui/reset_dialogs/reset.css) */
-html[data-texture="cartoon"] .reset-dialog {
-  --u: calc(var(--stage-width, 100cqw) / 100);
-  font: bold calc(2.4 * var(--u)) / 1.25 var(--font-chalk);
+html[data-texture="cartoon"] .resetDialog {
+  --unit: calc(var(--stageWidth, 100cqw) / 100);
+  font: bold calc(2.4 * var(--unit)) / 1.25 var(--fontChalk);
   letter-spacing: normal;
   color: #78341d;
   background-color: #35182e85;
   backdrop-filter: blur(2px);
 }
 
-html[data-texture="cartoon"] .reset-dialog * {
+html[data-texture="cartoon"] .resetDialog * {
   box-sizing: border-box;
 }
 
-html[data-texture="cartoon"] .reset-dialog-box {
+html[data-texture="cartoon"] .resetDialogBox {
   display: block;
-  width: calc(79 * var(--u));
+  width: calc(79 * var(--unit));
   max-width: none;
   padding: 0.7em 1.65em 0.8em;
   text-align: center;
   background: linear-gradient(#fff5dc, #ffdfb4);
-  border: 0.22em solid var(--color-parchment);
+  border: 0.22em solid var(--colorParchment);
   border-radius: 1.35em;
   box-shadow: 0 0.25em #c76b37, 0 0.6em 0.7em #38152866;
 }
 
-html[data-texture="cartoon"] .reset-dialog-box h2 {
+html[data-texture="cartoon"] .resetDialogBox h2 {
   margin: -0.88em 0 0.28em;
-  font: bold italic 2.5em / 1 var(--font-script);
+  font: bold italic 2.5em / 1 var(--fontScript);
   text-align: center;
   text-transform: none;
-  color: var(--color-chili);
+  color: var(--colorChili);
   -webkit-text-stroke: 0.11em #fff7da;
   paint-order: stroke;
   text-shadow: none;
   filter: drop-shadow(0 0.05em #dc853e);
 }
 
-html[data-texture="cartoon"] .reset-dialog-box p {
+html[data-texture="cartoon"] .resetDialogBox p {
   margin: 1.5em auto 1em;
   font-size: 0.95em;
   line-height: 1.55;
@@ -161,11 +161,11 @@ html[data-texture="cartoon"] .reset-dialog-box p {
   color: inherit;
 }
 
-html[data-texture="cartoon"] .reset-dialog.final-step p {
+html[data-texture="cartoon"] .resetDialog.finalStep p {
   font-size: 1.04em;
 }
 
-html[data-texture="cartoon"] .reset-dialog-box .end-screen-buttons {
+html[data-texture="cartoon"] .resetDialogBox .endScreenButtons {
   display: flex;
   justify-content: center;
   gap: 1em;
@@ -173,7 +173,7 @@ html[data-texture="cartoon"] .reset-dialog-box .end-screen-buttons {
   padding: 0.35em 0 0.75em;
 }
 
-html[data-texture="cartoon"] .reset-dialog-box .retry-btn {
+html[data-texture="cartoon"] .resetDialogBox .retryButton {
   width: 46%;
   height: 2.55em;
   padding: 0;
@@ -187,30 +187,30 @@ html[data-texture="cartoon"] .reset-dialog-box .retry-btn {
   transition: transform 0.18s, filter 0.18s;
 }
 
-html[data-texture="cartoon"] .reset-dialog-box .danger-btn {
+html[data-texture="cartoon"] .resetDialogBox .dangerButton {
   color: #611e09;
   background: linear-gradient(#ffab35, #ee681d);
   border-color: #ffc664;
 }
 
 /* Schritt 2: rot, damit klar ist, dass jetzt wirklich gelöscht wird */
-html[data-texture="cartoon"] .reset-dialog.final-step .danger-btn {
+html[data-texture="cartoon"] .resetDialog.finalStep .dangerButton {
   color: #fff;
   background: linear-gradient(#e54425, #b51a0c);
   border-color: #ff8c58;
   box-shadow: 0 0.2em #8e2718;
 }
 
-html[data-texture="cartoon"] .reset-dialog-box .retry-btn:is(:hover, :focus-visible) {
+html[data-texture="cartoon"] .resetDialogBox .retryButton:is(:hover, :focus-visible) {
   filter: brightness(1.07);
   transform: translateY(-3%) scale(1.03);
 }
 
-html[data-texture="cartoon"] .reset-dialog-box .retry-btn:active {
+html[data-texture="cartoon"] .resetDialogBox .retryButton:active {
   transform: scale(0.97);
 }
 
-html[data-texture="cartoon"] .reset-dialog-box .retry-btn:focus-visible {
+html[data-texture="cartoon"] .resetDialogBox .retryButton:focus-visible {
   outline: 0.11em solid #733519;
   outline-offset: 0.14em;
 }
@@ -218,11 +218,11 @@ html[data-texture="cartoon"] .reset-dialog-box .retry-btn:focus-visible {
 /* ---------- Media Queries ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-texture="cartoon"] .guide-dialog-box .dialog-close-btn {
+  html[data-texture="cartoon"] .guideDialogBox .dialogCloseButton {
     transition: none;
   }
 
-  html[data-texture="cartoon"] .reset-dialog-box .retry-btn {
+  html[data-texture="cartoon"] .resetDialogBox .retryButton {
     transition: none;
   }
 }

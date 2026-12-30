@@ -73,15 +73,15 @@ canvas {
 }
 
 /* gameFrame bekommt per JS die skalierte Größe, gameContainer bleibt intern 720x480 und wird skaliert */
-.game-frame {
+.gameFrame {
   position: relative;
   flex-shrink: 0;
   box-shadow:
-    0 0 0 4px var(--color-outline),
+    0 0 0 4px var(--colorOutline),
     8px 8px 0 4px rgba(59, 31, 14, 0.5);
 }
 
-.game-container {
+.gameContainer {
   position: absolute;
   top: 0;
   left: 0;

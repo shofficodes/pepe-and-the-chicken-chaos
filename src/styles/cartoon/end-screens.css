@@ -1,28 +1,28 @@
 /* ---------- Cartoon: Pause, Game Over, Gewonnen und Kapitelabschluss ---------- */
 
-html[data-texture="cartoon"] .end-screen {
+html[data-texture="cartoon"] .endScreen {
   container-type: size;
   gap: 0;
-  font-family: var(--font-chalk);
+  font-family: var(--fontChalk);
   font-weight: bold;
   letter-spacing: normal;
   background-color: #31183085;
   backdrop-filter: blur(1.5px);
 }
 
-html[data-texture="cartoon"] .end-screen.you-win {
+html[data-texture="cartoon"] .endScreen.youWin {
   background-color: #ffe48625;
   backdrop-filter: none;
 }
 
-html[data-texture="cartoon"] .end-screen h2 {
+html[data-texture="cartoon"] .endScreen h2 {
   display: flex;
   align-items: center;
   margin: 0 0 4cqw;
-  font: bold italic 12cqw / 1 var(--font-script);
+  font: bold italic 12cqw / 1 var(--fontScript);
   letter-spacing: normal;
   text-transform: none;
-  color: var(--color-chili);
+  color: var(--colorChili);
   -webkit-text-stroke: 1.35cqw #fff1cd;
   paint-order: stroke;
   text-shadow: none;
@@ -30,8 +30,8 @@ html[data-texture="cartoon"] .end-screen h2 {
 }
 
 /* Gewonnen: Stern-Coins links und rechts vom Titel */
-html[data-texture="cartoon"] .you-win h2::before,
-html[data-texture="cartoon"] .you-win h2::after {
+html[data-texture="cartoon"] .youWin h2::before,
+html[data-texture="cartoon"] .youWin h2::after {
   content: '';
   width: 7cqw;
   height: 7cqw;
@@ -40,22 +40,22 @@ html[data-texture="cartoon"] .you-win h2::after {
   transform: rotate(-15deg);
 }
 
-html[data-texture="cartoon"] .you-win h2::after {
+html[data-texture="cartoon"] .youWin h2::after {
   transform: rotate(15deg);
 }
 
-html[data-texture="cartoon"] .end-screen-buttons {
+html[data-texture="cartoon"] .endScreenButtons {
   grid-template-columns: repeat(2, 25cqw);
   gap: 2.2cqw;
   width: auto;
 }
 
-html[data-texture="cartoon"] .pause-buttons {
+html[data-texture="cartoon"] .pauseButtons {
   gap: 2.2cqw;
   width: 34cqw;
 }
 
-html[data-texture="cartoon"] .end-screen .retry-btn {
+html[data-texture="cartoon"] .endScreen .retryButton {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -70,66 +70,66 @@ html[data-texture="cartoon"] .end-screen .retry-btn {
   color: #853318;
   text-shadow: none;
   background: linear-gradient(#fff6dd, #ffd499);
-  border: 0.4cqw solid var(--color-parchment);
+  border: 0.4cqw solid var(--colorParchment);
   border-radius: 5cqw;
   box-shadow: 0 0.55cqw #c66a36, 0 1cqw 0.7cqw #52243166;
   transition: transform 0.16s, filter 0.16s;
 }
 
-html[data-texture="cartoon"] .end-screen .retry-btn::before {
+html[data-texture="cartoon"] .endScreen .retryButton::before {
   content: '↻';
   font: bold 3.5cqw Arial, sans-serif;
   color: #d23b15;
 }
 
-html[data-texture="cartoon"] .end-screen .retry-btn[data-icon="menu"]::before {
+html[data-texture="cartoon"] .endScreen .retryButton[data-icon="menu"]::before {
   content: '⌂';
 }
 
-html[data-texture="cartoon"] .end-screen .retry-btn[data-icon="quit"]::before {
+html[data-texture="cartoon"] .endScreen .retryButton[data-icon="quit"]::before {
   content: '↩';
 }
 
 /* Weiter / Nächstes Level: grün und über die volle Breite */
-html[data-texture="cartoon"] .end-screen .next-btn {
+html[data-texture="cartoon"] .endScreen .nextButton {
   grid-column: 1 / -1;
   color: #fff;
   text-shadow: 0 0.2cqw #416c12;
   background: linear-gradient(#acd642, #60951c);
   border-color: #e7f69a;
-  box-shadow: 0 0.55cqw var(--color-cactus), 0 1cqw 0.7cqw #52243166;
+  box-shadow: 0 0.55cqw var(--colorCactus), 0 1cqw 0.7cqw #52243166;
 }
 
-html[data-texture="cartoon"] .end-screen .next-btn::before {
+html[data-texture="cartoon"] .endScreen .nextButton::before {
   content: '▶';
   font-size: 2.7cqw;
   color: #fff;
 }
 
-html[data-texture="cartoon"] .end-screen .retry-btn:is(:hover, :focus-visible) {
+html[data-texture="cartoon"] .endScreen .retryButton:is(:hover, :focus-visible) {
   filter: brightness(1.08);
   transform: translateY(-3%) scale(1.045);
 }
 
-html[data-texture="cartoon"] .end-screen .retry-btn:active {
+html[data-texture="cartoon"] .endScreen .retryButton:active {
   box-shadow: 0 0.2cqw #c66a36;
   transform: scale(0.97);
 }
 
-html[data-texture="cartoon"] .end-screen .next-btn:active {
-  box-shadow: 0 0.2cqw var(--color-cactus);
+html[data-texture="cartoon"] .endScreen .nextButton:active {
+  box-shadow: 0 0.2cqw var(--colorCactus);
 }
 
 /* Cartoon-Kapitelabschluss (Vorlage: assets/cartoon/imgs/ui/chapter_complete/chapter.css) */
-html[data-texture="cartoon"] .chapter-complete-dialog {
+html[data-texture="cartoon"] .chapterCompleteDialog {
   container-type: size;
-  font-family: var(--font-chalk);
+  font-family: var(--fontChalk);
   font-weight: bold;
   letter-spacing: normal;
   background-color: #20123780;
 }
 
-html[data-texture="cartoon"] .chapter-complete-dialog .chapter-dialog-box {
+html[data-texture="cartoon"] .chapterCompleteDialog .chapterDialogBox {
   display: block;
   width: 68cqw;
   margin-top: 5cqw;
@@ -138,29 +138,29 @@ html[data-texture="cartoon"] .chapter-complete-dialog .chapter-dialog-box {
   text-align: center;
   color: #80351c;
   background: linear-gradient(#fff5dc, #ffdfb4);
-  border: 0.6cqw solid var(--color-parchment);
+  border: 0.6cqw solid var(--colorParchment);
   border-radius: 4cqw;
   box-shadow: 0 0.7cqw #c76b37, 0 1.5cqw 2cqw #38152866;
 }
 
-html[data-texture="cartoon"] .chapter-complete-dialog h2 {
+html[data-texture="cartoon"] .chapterCompleteDialog h2 {
   margin: -7cqw 0 0;
-  font: bold italic 12cqw / 1 var(--font-script);
+  font: bold italic 12cqw / 1 var(--fontScript);
   text-transform: none;
-  color: var(--color-chili);
+  color: var(--colorChili);
   -webkit-text-stroke: 1.3cqw #fff7da;
   paint-order: stroke;
   text-shadow: none;
   filter: drop-shadow(0 0.55cqw #dc853e);
 }
 
-html[data-texture="cartoon"] .chapter-complete-dialog p {
+html[data-texture="cartoon"] .chapterCompleteDialog p {
   margin: 3.5cqw 0 1.5cqw;
   font-size: 1em;
   color: inherit;
 }
 
-html[data-texture="cartoon"] .chapter-complete-dialog .chapter-bonus:not(.d-none) {
+html[data-texture="cartoon"] .chapterCompleteDialog .chapterBonus:not(.d-none) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -170,8 +170,8 @@ html[data-texture="cartoon"] .chapter-complete-dialog .chapter-bonus:not(.d-none
   text-shadow: none;
 }
 
-html[data-texture="cartoon"] .chapter-complete-dialog .chapter-bonus::before,
-html[data-texture="cartoon"] .chapter-complete-dialog .chapter-bonus::after {
+html[data-texture="cartoon"] .chapterCompleteDialog .chapterBonus::before,
+html[data-texture="cartoon"] .chapterCompleteDialog .chapterBonus::after {
   content: '✦';
   margin: 0 1cqw;
   font-size: 4cqw;
@@ -179,7 +179,7 @@ html[data-texture="cartoon"] .chapter-complete-dialog .chapter-bonus::after {
 }
 
 /* Stevens Coin statt des Spiel-Coins (das img behält seinen Pixart-Pfad für den anderen Stil) */
-html[data-texture="cartoon"] .chapter-complete-dialog .chapter-bonus img {
+html[data-texture="cartoon"] .chapterCompleteDialog .chapterBonus img {
   content: url('../../../assets/cartoon/imgs/ui/chapter_complete/coin.png');
   width: 10cqw;
   height: 10cqw;
@@ -188,7 +188,7 @@ html[data-texture="cartoon"] .chapter-complete-dialog .chapter-bonus img {
   image-rendering: auto;
 }
 
-html[data-texture="cartoon"] .chapter-complete-dialog .retry-btn {
+html[data-texture="cartoon"] .chapterCompleteDialog .retryButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -205,60 +205,60 @@ html[data-texture="cartoon"] .chapter-complete-dialog .retry-btn {
   background: linear-gradient(#acd642, #60951c);
   border: 0.4cqw solid #e7f69a;
   border-radius: 5cqw;
-  box-shadow: 0 0.55cqw var(--color-cactus), 0 1cqw 0.7cqw #52243144;
+  box-shadow: 0 0.55cqw var(--colorCactus), 0 1cqw 0.7cqw #52243144;
   transition: transform 0.15s, filter 0.15s;
 }
 
-html[data-texture="cartoon"] .chapter-complete-dialog .retry-btn::before {
+html[data-texture="cartoon"] .chapterCompleteDialog .retryButton::before {
   content: '▶';
   font-size: 0.8em;
 }
 
-html[data-texture="cartoon"] .chapter-complete-dialog .retry-btn:is(:hover, :focus-visible) {
+html[data-texture="cartoon"] .chapterCompleteDialog .retryButton:is(:hover, :focus-visible) {
   filter: brightness(1.08);
   transform: scale(1.06);
 }
 
-html[data-texture="cartoon"] .chapter-complete-dialog .retry-btn:active {
-  box-shadow: 0 0.2cqw var(--color-cactus);
+html[data-texture="cartoon"] .chapterCompleteDialog .retryButton:active {
+  box-shadow: 0 0.2cqw var(--colorCactus);
   transform: scale(0.97);
 }
 
 /* Cartoon: keine Pixel-Schrift (Jersey 10) in Texten, die nicht über ein Bild laufen */
-html[data-texture="cartoon"] :is(.menu, .rotate-hint, .touch-btn) {
-  font-family: var(--font-chalk);
+html[data-texture="cartoon"] :is(.menu, .rotateHint, .touchButton) {
+  font-family: var(--fontChalk);
   font-weight: bold;
   letter-spacing: normal;
 }
 
 /* Cartoon: Mute-Button mit den Symbolen aus dem Optionsmenü */
-html[data-texture="cartoon"] .mute-btn {
-  background: var(--color-parchment);
-  border-color: var(--color-brown);
+html[data-texture="cartoon"] .muteButton {
+  background: var(--colorParchment);
+  border-color: var(--colorBrown);
   border-radius: 10px;
 }
 
-html[data-texture="cartoon"] .touch-btn.mute-toggle {
-  background-color: var(--color-parchment);
+html[data-texture="cartoon"] .touchButton.muteToggle {
+  background-color: var(--colorParchment);
 }
 
-html[data-texture="cartoon"] .mute-toggle::before {
+html[data-texture="cartoon"] .muteToggle::before {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/sounds.png');
   image-rendering: auto;
 }
 
-html[data-texture="cartoon"] .mute-toggle[aria-pressed="true"]::before {
+html[data-texture="cartoon"] .muteToggle[aria-pressed="true"]::before {
   background-image: url('../../../assets/cartoon/imgs/ui/options_menu/icons/mute.png');
 }
 
 /* ---------- Media Queries ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-texture="cartoon"] .end-screen .retry-btn {
+  html[data-texture="cartoon"] .endScreen .retryButton {
     transition: none;
   }
 
-  html[data-texture="cartoon"] .chapter-complete-dialog .retry-btn {
+  html[data-texture="cartoon"] .chapterCompleteDialog .retryButton {
     transition: none;
   }
 }

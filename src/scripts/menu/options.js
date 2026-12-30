@@ -70,7 +70,7 @@ function setInputValue(input, value) {
  * @returns {NodeListOf<HTMLInputElement>} die Lautstärke-Regler im Optionsmenü
  */
 function getVolumeSliders() {
-  return document.querySelectorAll('.option-control input[type="range"]');
+  return document.querySelectorAll('.optionControl input[type="range"]');
 }
 
 

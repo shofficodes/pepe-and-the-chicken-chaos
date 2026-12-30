@@ -1,49 +1,49 @@
 /* ---------- Sharkie: Shop ---------- */
 
-html[data-texture="sharkie"] .shop-balance-item {
+html[data-texture="sharkie"] .shopBalanceItem {
   background: #161a47;
 }
 
-html[data-texture="sharkie"] .shop-item {
-  background: var(--color-ice);
-  border-color: var(--color-navy-soft);
+html[data-texture="sharkie"] .shopItem {
+  background: var(--colorIce);
+  border-color: var(--colorNavySoft);
   box-shadow: inset 0 0 0 3px #44e0db, 0 5px #12153b;
 }
 
-html[data-texture="sharkie"] .shop-item::before {
+html[data-texture="sharkie"] .shopItem::before {
   background-image: url('../../../assets/sharkie/imgs/ui/shop/reef-card.svg');
   border-bottom: 3px solid #202566;
 }
 
-html[data-texture="sharkie"] .shop-item-name {
-  text-shadow: 0 2px var(--color-ice);
+html[data-texture="sharkie"] .shopItemName {
+  text-shadow: 0 2px var(--colorIce);
 }
 
-html[data-texture="sharkie"] :is(.shop-owned, .shop-buy-btn, .shop-locked) {
+html[data-texture="sharkie"] :is(.shopOwned, .shopBuyButton, .shopLocked) {
   border: 2px solid #1b1f55;
   box-shadow: 0 2px #1b1f55;
 }
 
-html[data-texture="sharkie"] :is(.shop-locked, .shop-buy-btn.disabled) {
+html[data-texture="sharkie"] :is(.shopLocked, .shopBuyButton.disabled) {
   color: #d7f7fc;
   background: #242a74;
 }
 
-html[data-texture="sharkie"] .shop-locked::before {
+html[data-texture="sharkie"] .shopLocked::before {
   background-image: url('../../../assets/sharkie/imgs/ui/shop/lock.svg');
 }
 
-html[data-texture="sharkie"] .shop-item:has(.shop-owned) {
+html[data-texture="sharkie"] .shopItem:has(.shopOwned) {
   border-color: #134b42;
-  box-shadow: 0 0 0 3px #ffdb66, 0 6px var(--color-navy-text);
+  box-shadow: 0 0 0 3px #ffdb66, 0 6px var(--colorNavyText);
 }
 
-html[data-texture="sharkie"] .shop-owned {
+html[data-texture="sharkie"] .shopOwned {
   color: #d3f6fb;
   background: #1b6a5d;
   border-color: #103f37;
 }
 
-html[data-texture="sharkie"] .shop-owned:not(.shop-unlocked)::before {
+html[data-texture="sharkie"] .shopOwned:not(.shopUnlocked)::before {
   background-image: url('../../../assets/sharkie/imgs/ui/shop/check.svg');
 }

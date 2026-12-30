@@ -33,10 +33,10 @@ function confirmReset() {
 /** Texte über data-i18n setzen, damit sie auch beim Sprachwechsel stimmen */
 function renderResetDialog() {
   const isFinalStep = resetStep === 2;
-  document.getElementById('resetDialog').classList.toggle('final-step', isFinalStep);
+  document.getElementById('resetDialog').classList.toggle('finalStep', isFinalStep);
   setI18nText('resetDialogTitle', isFinalStep ? 'resetFinalTitle' : 'resetTitle');
   setI18nText('resetDialogText', isFinalStep ? 'resetFinalInfo' : 'resetInfo');
-  setI18nText('resetConfirmBtn', isFinalStep ? 'deleteForever' : 'continue');
+  setI18nText('resetConfirmButton', isFinalStep ? 'deleteForever' : 'continue');
 }
 
 

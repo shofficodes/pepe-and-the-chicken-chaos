@@ -1,7 +1,7 @@
 /* ---------- Sharkie: Anpassungen an Schrift und Figuren ---------- */
 
 /* Sharkie – kein Titelbild vorhanden: Schriftzug mit besiegtem Sharkie darüber */
-html[data-texture="sharkie"] .game-over h2 {
+html[data-texture="sharkie"] .gameOver h2 {
   box-sizing: border-box;
   width: 460px;
   height: auto;
@@ -17,7 +17,7 @@ html[data-texture="sharkie"] .game-over h2 {
 }
 
 /* Sharkie – Hauptmenü: Figuren passen neben die Buttons */
-html[data-texture="sharkie"] .main-menu::before {
+html[data-texture="sharkie"] .mainMenu::before {
   bottom: 112px;
   left: 2px;
   width: 238px;
@@ -25,61 +25,61 @@ html[data-texture="sharkie"] .main-menu::before {
   background-image: url('../../../assets/sharkie/imgs/character/jump/jump_2.png');
 }
 
-html[data-texture="sharkie"] .main-menu::after {
+html[data-texture="sharkie"] .mainMenu::after {
   right: -6px;
   width: 248px;
   height: 248px;
 }
 
 /* Sharkie – Luckiest Guy ist eine Großbuchstaben-Schrift und sitzt höher in der Zeile als Bungee */
-html[data-texture="sharkie"] .menu-title {
-  font-family: 'Luckiest Guy', var(--font-bungee);
+html[data-texture="sharkie"] .menuTitle {
+  font-family: 'Luckiest Guy', var(--fontBungee);
 }
 
-html[data-texture="sharkie"] :is(.menu, .end-screen, .chapter-dialog, .rotate-hint, .imprint-box) {
+html[data-texture="sharkie"] :is(.menu, .endScreen, .chapterDialog, .rotateHint, .imprintBox) {
   text-transform: uppercase;
 }
 
-html[data-texture="sharkie"] :is(.reset-dialog-text, .guide-tips, .rotate-hint p, .imprint-box p) {
+html[data-texture="sharkie"] :is(.resetDialogText, .guideTips, .rotateHint p, .imprintBox p) {
   text-transform: none;
 }
 
-html[data-texture="sharkie"] :is(.main-menu .menu-btn, .imprint-back),
-html[data-texture="sharkie"] .pause-screen .pause-btn,
-html[data-texture="sharkie"] :is(.game-over, .you-win) .retry-btn,
-html[data-texture="sharkie"] :is(.options-menu, .reset-dialog, .shop-menu, .level-menu, .chapter-complete-dialog) .retry-btn {
+html[data-texture="sharkie"] :is(.mainMenu .menuButton, .imprintBack),
+html[data-texture="sharkie"] .pauseScreen .pauseButton,
+html[data-texture="sharkie"] :is(.gameOver, .youWin) .retryButton,
+html[data-texture="sharkie"] :is(.optionsMenu, .resetDialog, .shopMenu, .levelMenu, .chapterCompleteDialog) .retryButton {
   padding: 3px 0 0;
 }
 
-html[data-texture="sharkie"] :is(.shop-tab, .shop-balance-item, .option-btn, .level-btn) {
+html[data-texture="sharkie"] :is(.shopTab, .shopBalanceItem, .optionButton, .levelButton) {
   padding-top: 4px;
 }
 
 /* Sharkie – Symbole der Tipps: die Figuren füllen ihre Bilder nicht aus */
-html[data-texture="sharkie"] .guide-tips [data-i18n="guideTipStomp"]::before {
+html[data-texture="sharkie"] .guideTips [data-i18n="guideTipStomp"]::before {
   background-image: url('../../../assets/sharkie/imgs/enemies/chicken/chicken_normal/1.png');
 }
 
-html[data-texture="sharkie"] .guide-tips [data-i18n="guideTipChili"]::before {
+html[data-texture="sharkie"] .guideTips [data-i18n="guideTipChili"]::before {
   background-size: auto 125%;
 }
 
 /* Sharkie – Zeilenumbruch im Spieltitel wie bei El Pollo Loco, die Schrift ist schmaler */
-html[data-texture="sharkie"] .main-menu .menu-title {
+html[data-texture="sharkie"] .mainMenu .menuTitle {
   padding-right: 1.7em;
   padding-left: 1.7em;
 }
 
 /* Buttons erben die Großschreibung nicht */
-html[data-texture="sharkie"] :is(.menu, .chapter-dialog, .imprint-box) :is(button, a) {
+html[data-texture="sharkie"] :is(.menu, .chapterDialog, .imprintBox) :is(button, a) {
   text-transform: uppercase;
 }
 
-html[data-texture="sharkie"] .imprint-box p a {
+html[data-texture="sharkie"] .imprintBox p a {
   text-transform: none;
 }
 
 /* Sharkie – Pause: das "Z" bleibt neben den Buttons */
-html[data-texture="sharkie"] .pause-buttons::before {
+html[data-texture="sharkie"] .pauseButtons::before {
   left: -62px;
 }

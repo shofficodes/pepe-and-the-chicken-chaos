@@ -22,7 +22,7 @@ function applySoundSettings(settings) {
   soundManager.applySettings(settings);
   document.getElementById('muteToggle').checked = settings.isMuted;
   updateVolumeSliders(settings.isMuted);
-  for (const button of document.querySelectorAll('.mute-toggle')) {
+  for (const button of document.querySelectorAll('.muteToggle')) {
     button.setAttribute('aria-pressed', settings.isMuted);
   }
 }

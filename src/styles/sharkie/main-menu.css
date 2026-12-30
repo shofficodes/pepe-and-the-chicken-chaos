@@ -2,7 +2,7 @@
 
 /* Sharkie – gemeinsame Unterwasserkulisse für Spielseite, Impressum und Menü */
 html[data-texture="sharkie"] {
-  --menu-scenery:
+  --menuScenery:
     url('../../../assets/sharkie/imgs/backgrounds/reef/layers/4_dunes_near.png'),
     url('../../../assets/sharkie/imgs/backgrounds/reef/layers/3_mesas_mid.png'),
     url('../../../assets/sharkie/imgs/backgrounds/reef/layers/2_mountains_far.png'),
@@ -13,84 +13,84 @@ html[data-texture="sharkie"] body {
   background-color: #69e7e2;
   background-image:
     radial-gradient(ellipse at center, transparent 30%, rgba(19, 22, 61, 0.38)),
-    var(--menu-scenery);
+    var(--menuScenery);
 }
 
 html[data-texture="sharkie"] .menu {
-  background-image: linear-gradient(#171a4952, #171a4980), var(--menu-scenery);
+  background-image: linear-gradient(#171a4952, #171a4980), var(--menuScenery);
 }
 
-html[data-texture="sharkie"] .main-menu {
-  font-family: 'Luckiest Guy', var(--font-bungee);
+html[data-texture="sharkie"] .mainMenu {
+  font-family: 'Luckiest Guy', var(--fontBungee);
 }
 
-html[data-texture="sharkie"] .main-menu::before,
-html[data-texture="sharkie"] .main-menu::after {
+html[data-texture="sharkie"] .mainMenu::before,
+html[data-texture="sharkie"] .mainMenu::after {
   filter: drop-shadow(0 5px 1px #1a1e5340);
 }
 
-html[data-texture="sharkie"] .main-menu::before {
+html[data-texture="sharkie"] .mainMenu::before {
   background-image: url('../../../assets/sharkie/imgs/character/jump/jump_3.png');
 }
 
-html[data-texture="sharkie"] .main-menu::after {
+html[data-texture="sharkie"] .mainMenu::after {
   background-image: url('../../../assets/sharkie/imgs/enemies/endboss/attack/2.png');
 }
 
-html[data-texture="sharkie"] .main-menu .menu-title {
-  color: var(--color-ice);
+html[data-texture="sharkie"] .mainMenu .menuTitle {
+  color: var(--colorIce);
   -webkit-text-stroke: 5px #171b4a;
   text-shadow: 0 4px #171b4a;
   background-image: url('../../../assets/sharkie/imgs/ui/main/title-banner.svg');
 }
 
-html[data-texture="sharkie"] .main-menu .menu-title::first-line {
+html[data-texture="sharkie"] .mainMenu .menuTitle::first-line {
   color: #ffd036;
 }
 
-html[data-texture="sharkie"] .main-menu .menu-btn {
-  color: var(--color-navy-dark);
-  text-shadow: 0 1.5px var(--color-aqua);
+html[data-texture="sharkie"] .mainMenu .menuButton {
+  color: var(--colorNavyDark);
+  text-shadow: 0 1.5px var(--colorAqua);
   background-image: url('../../../assets/sharkie/imgs/ui/main/plank.svg');
 }
 
-html[data-texture="sharkie"] .main-menu .menu-btn[data-i18n="start"] {
+html[data-texture="sharkie"] .mainMenu .menuButton[data-i18n="start"] {
   filter: hue-rotate(-25deg) brightness(1.05);
 }
 
-html[data-texture="sharkie"] .main-menu .menu-links {
+html[data-texture="sharkie"] .mainMenu .menuLinks {
   background: #181c4e;
   border: 2px solid #69e7e2;
 }
 
-html[data-texture="sharkie"] .main-menu :is(.imprint-link, .reset-progress-btn) {
+html[data-texture="sharkie"] .mainMenu :is(.imprintLink, .resetProgressButton) {
   color: #cbf4fb;
 }
 
-html[data-texture="sharkie"] .main-menu .menu-links-divider {
+html[data-texture="sharkie"] .mainMenu .menuLinksDivider {
   background: #ffd344;
 }
 
-html[data-texture="sharkie"] .main-menu .menu-links :is(button, a):is(:hover, :focus-visible) {
+html[data-texture="sharkie"] .mainMenu .menuLinks :is(button, a):is(:hover, :focus-visible) {
   color: #ffd445;
 }
 
-html[data-texture="sharkie"] .flag-btn {
-  background: var(--color-navy-light);
-  border: 2px solid var(--color-navy-light);
-  box-shadow: 0 2px var(--color-navy-light);
+html[data-texture="sharkie"] .flagButton {
+  background: var(--colorNavyLight);
+  border: 2px solid var(--colorNavyLight);
+  box-shadow: 0 2px var(--colorNavyLight);
 }
 
-html[data-texture="sharkie"] .flag-btn:is(.active, :hover, :focus-visible) {
-  box-shadow: 0 0 0 2px #ffd446, 0 4px var(--color-navy-light);
+html[data-texture="sharkie"] .flagButton:is(.active, :hover, :focus-visible) {
+  box-shadow: 0 0 0 2px #ffd446, 0 4px var(--colorNavyLight);
 }
 
 /* ---------- Media Queries ---------- */
 
 @media (hover: hover), (pointer: fine) {
-  html[data-texture="sharkie"] .game-frame {
+  html[data-texture="sharkie"] .gameFrame {
     box-shadow:
-      0 0 0 3px var(--color-navy),
+      0 0 0 3px var(--colorNavy),
       0 0 0 6px #71e8e4,
       0 0 0 9px #202566,
       0 14px 0 4px #141740,
