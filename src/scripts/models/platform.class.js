@@ -75,23 +75,12 @@ class Platform extends DrawableObject {
 
 
   /**
-   * Loads an image in the selected texture style.
-   * @param {string} path - The path of the image.
-   * @returns {HTMLImageElement} The image.
-   */
-  createImage(path) {
-    const img = new Image();
-    img.src = styledAsset(path);
-    return img;
-  }
-
-
-  /**
    * Draws all tiles side by side.
    * @param {CanvasRenderingContext2D} ctx - The canvas context.
    */
   draw(ctx) {
     for (const [i, tile] of this.tiles.entries()) {
+      if (!tile.naturalWidth) continue;
       ctx.drawImage(
         tile,
         this.positionX + i * PLATFORM_TILE_SIZE,

@@ -71,6 +71,7 @@
   <script src="src/scripts/menu/shop.js"></script>
   <script src="src/scripts/menu/menu.js"></script>
   <script src="src/scripts/script.js"></script>
+  <script src="src/scripts/loading-screen.js"></script>
   <script src="src/scripts/end-screens.js"></script>
   <script src="src/scripts/responsive.js"></script>
   <script src="src/scripts/sound-control.js"></script>
@@ -267,6 +268,11 @@
           </div>
         </div>
       </div>
+
+      <section id="loadingScreen" class="loadingScreen d-none">
+        <p class="loadingText" data-i18n="loading">Lädt ...</p>
+        <progress id="loadingProgress" class="loadingProgress" max="1" value="0" aria-label="Ladefortschritt" data-i18n-label="loadingProgress"></progress>
+      </section>
 
       <section id="pauseScreen" class="endScreen pauseScreen d-none">
         <h2 data-i18n="pause">Pause</h2>

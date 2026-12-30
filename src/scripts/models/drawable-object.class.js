@@ -14,8 +14,7 @@ class DrawableObject {
    * @param {string} path - The path as in the code (assets/pixart/...).
    */
   loadImage(path) {
-    this.img = new Image();
-    this.img.src = styledAsset(path);
+    this.img = this.createImage(path);
   }
 
 
@@ -25,10 +24,21 @@ class DrawableObject {
    */
   loadImages(paths) {
     for (const path of paths) {
-      const img = new Image();
-      img.src = styledAsset(path);
-      this.imageCache[path] = img;
+      this.imageCache[path] = this.createImage(path);
     }
+  }
+
+
+  /**
+   * Creates an image in the selected texture style. The loading screen waits for the images of a new level.
+   * @param {string} path - The path as in the code (assets/pixart/...).
+   * @returns {HTMLImageElement} The image.
+   */
+  createImage(path) {
+    const img = new Image();
+    img.src = styledAsset(path);
+    if (isLoading) levelImages.push(img);
+    return img;
   }
 
 

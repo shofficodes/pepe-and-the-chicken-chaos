@@ -3,6 +3,7 @@
 /* Basics (texture style Pixart) */
 @import url('src/styles/variables.css');
 @import url('src/styles/base.css');
+@import url('src/styles/loading-screen.css');
 @import url('src/styles/end-screens.css');
 @import url('src/styles/menu.css');
 @import url('src/styles/shop.css');

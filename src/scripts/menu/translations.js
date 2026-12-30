@@ -17,6 +17,7 @@ const TRANSLATIONS = {
     levelCompleted: 'Level abgeschlossen',
     masterCoin: 'MasterCoin gesammelt',
     locked: 'Gesperrt',
+    loadingProgress: 'Ladefortschritt',
 
     back: 'Zurück',
     chapter: 'Kapitel',
@@ -59,6 +60,7 @@ const TRANSLATIONS = {
     guideTipCoins: 'Sammle Coins und kauf dir im Shop neue Skins und Waffen.',
     resetProgress: 'Spielstand',
     reset: 'Zurücksetzen',
+    loading: 'Lädt ...',
     pause: 'Pause',
     continue: 'Weiter',
     retry: 'Neustart',
@@ -114,6 +116,7 @@ const TRANSLATIONS = {
     levelCompleted: 'Level completed',
     masterCoin: 'Master coin collected',
     locked: 'Locked',
+    loadingProgress: 'Loading progress',
 
     back: 'Back',
     chapter: 'Chapter',
@@ -156,6 +159,7 @@ const TRANSLATIONS = {
     guideTipCoins: 'Collect coins and buy new skins and weapons in the shop.',
     resetProgress: 'Save game',
     reset: 'Reset',
+    loading: 'Loading ...',
     pause: 'Pause',
     continue: 'Continue',
     retry: 'Retry',

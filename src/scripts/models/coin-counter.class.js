@@ -34,8 +34,7 @@ class CoinCounter extends DrawableObject {
     this.positionY = positionY;
     this.width = Coin.WIDTH;
     this.height = Coin.HEIGHT;
-    this.masterCoinImg = new Image();
-    this.masterCoinImg.src = styledAsset('assets/pixart/imgs/coin_complete/spin/coin_1.png');
+    this.masterCoinImg = this.createImage('assets/pixart/imgs/coin_complete/spin/coin_1.png');
     if (document.documentElement.dataset.texture === 'cartoon') this.useCartoonFont();
     document.fonts.load(this.getFont());
   }

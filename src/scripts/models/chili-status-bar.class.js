@@ -18,10 +18,7 @@ class ChiliStatusBar extends StatusBar {
   constructor() {
     super('chili', CHILI_BAR_POSITION_Y, CHILI_BAR_START);
     this.weapon = getEquippedItem('weapon');
-    if (this.weapon.throwImg) {
-      this.weaponIcon = new Image();
-      this.weaponIcon.src = styledAsset(this.weapon.throwImg);
-    }
+    if (this.weapon.throwImg) this.weaponIcon = this.createImage(this.weapon.throwImg);
   }
 
 

@@ -29,8 +29,10 @@ let areHitboxesVisible = false;
 function init(levelNumber = currentLevelNumber) {
   canvas = document.getElementById('canvas');
   currentLevelNumber = levelNumber;
+  startLoading();
   initLevel(levelNumber);
   world = new World(canvas, keyboard);
+  waitForLevelImages();
 }
 
 
@@ -42,7 +44,7 @@ function init(levelNumber = currentLevelNumber) {
  */
 function setStoppableInterval(callback, time) {
   const id = setInterval(function () {
-    if (!isPaused) callback();
+    if (!isPaused && !isLoading) callback();
   }, time);
   intervalIds.push(id);
   return id;
@@ -97,7 +99,7 @@ function isScreenVisible(id) {
  * @returns {boolean} True if the game can be paused.
  */
 function canTogglePause() {
-  const blockingScreens = ['menu', 'gameOverScreen', 'youWinScreen', 'chapterDialog'];
+  const blockingScreens = ['menu', 'loadingScreen', 'gameOverScreen', 'youWinScreen', 'chapterDialog'];
   return !!world && !blockingScreens.some(isScreenVisible);
 }
 

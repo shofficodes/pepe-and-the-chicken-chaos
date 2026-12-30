@@ -1,0 +1,96 @@
+/* ---------- Loading screen in front of a level ---------- */
+
+.loadingScreen {
+  --loadingBackground: var(--colorOutline);
+  --loadingText: var(--colorGold);
+  --loadingBar: var(--colorOrange);
+  --loadingBarBackground: var(--colorCream);
+  --loadingBorder: var(--colorGold);
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-family: var(--fontPixel);
+  color: var(--loadingText);
+  background-color: var(--loadingBackground);
+}
+
+.loadingScreen.d-none {
+  display: none;
+}
+
+/* text and bar appear a bit later, so that they do not flash if the images are already in the cache */
+.loadingText,
+.loadingProgress {
+  animation: loadingFadeIn 0.2s 0.3s both;
+}
+
+.loadingText {
+  margin: 0;
+  font-size: 48px;
+}
+
+.loadingProgress {
+  appearance: none;
+  box-sizing: border-box;
+  width: 320px;
+  height: 28px;
+  overflow: hidden;
+  background-color: var(--loadingBarBackground);
+  border: 4px solid var(--loadingBorder);
+}
+
+/* the bar has its own selector in every browser, they must not be combined */
+.loadingProgress::-webkit-progress-bar {
+  background-color: var(--loadingBarBackground);
+}
+
+.loadingProgress::-webkit-progress-value {
+  background-color: var(--loadingBar);
+}
+
+.loadingProgress::-moz-progress-bar {
+  background-color: var(--loadingBar);
+}
+
+@keyframes loadingFadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Cartoon */
+html[data-texture="cartoon"] .loadingScreen {
+  --loadingBackground: #ffe3b8;
+  --loadingText: var(--colorChili);
+  --loadingBar: var(--colorChili);
+  --loadingBorder: var(--colorOrange);
+  font-family: var(--fontChalk);
+  font-weight: bold;
+}
+
+/* El Pollo Loco */
+html[data-texture="el_pollo_loco"] .loadingScreen {
+  --loadingBackground: var(--colorBrownDark);
+  --loadingText: var(--colorSandLight);
+  --loadingBorder: var(--colorSandLight);
+  font-family: var(--fontBungee);
+}
+
+/* Sharkie */
+html[data-texture="sharkie"] .loadingScreen {
+  --loadingBackground: var(--colorNavy);
+  --loadingText: var(--colorAqua);
+  --loadingBar: var(--colorAqua);
+  --loadingBarBackground: var(--colorNavyLight);
+  --loadingBorder: var(--colorIce);
+  font-family: 'Luckiest Guy', var(--fontBungee);
+}
+
+html:is([data-texture="cartoon"], [data-texture="el_pollo_loco"], [data-texture="sharkie"]) .loadingProgress {
+  border-radius: 14px;
+}
