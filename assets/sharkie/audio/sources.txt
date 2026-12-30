@@ -1,0 +1,16 @@
+jump.wav, erzeugt mit ChatGPT, 29.12.2026
+coin.wav, erzeugt mit ChatGPT, 29.12.2026
+chicken_hit.wav, erzeugt mit ChatGPT, 29.12.2026
+endboss_hurt.wav, erzeugt mit ChatGPT, 29.12.2026
+hurt.wav, erzeugt mit ChatGPT, 30.12.2026
+dead.wav, erzeugt mit ChatGPT, 30.12.2026
+snore.wav, erzeugt mit ChatGPT, 30.12.2026
+throw.wav, erzeugt mit ChatGPT, 30.12.2026
+splash.wav, erzeugt mit ChatGPT, 30.12.2026
+chick_hit.wav, erzeugt mit ChatGPT, 30.12.2026
+vulture_hit.wav, erzeugt mit ChatGPT, 30.12.2026
+endboss_alert.wav, erzeugt mit ChatGPT, 30.12.2026
+endboss_dead.wav, erzeugt mit ChatGPT, 30.12.2026
+win.wav, erzeugt mit ChatGPT, 30.12.2026
+game_over.wav, erzeugt mit ChatGPT, 30.12.2026
+game_music.wav, erzeugt mit ChatGPT, 30.12.2026
