@@ -1,11 +1,14 @@
 /** Musik und Soundeffekte. Gespielt werden sie vom SoundManager. */
 
-const AUDIO_FOLDER = 'assets/pixart/audio/';
+/** Sounds für alle Grafikstile ohne eigenen Eintrag in STYLE_AUDIO_FOLDERS */
+const DEFAULT_AUDIO_FOLDER = 'assets/pixart/audio/';
+/** Grafikstile mit eigenen Sounds, der Ordner enthält alle Dateien aus SOUNDS */
+const STYLE_AUDIO_FOLDERS = { sharkie: 'assets/sharkie/audio/' };
 /** Die Regler im Optionsmenü gehen von 0 bis 100, die Lautstärke im Browser von 0 bis 1 */
 const FULL_VOLUME_PERCENT = 100;
 
 /**
- * Alle Sounds: file = Datei im AUDIO_FOLDER, volume = Grundlautstärke von 0 bis 1,
+ * Alle Sounds: file = Datei im Sound-Ordner, volume = Grundlautstärke von 0 bis 1,
  * setting = zuständiger Regler (Standard: soundVolume), loop = läuft in Dauerschleife
  */
 const SOUNDS = {

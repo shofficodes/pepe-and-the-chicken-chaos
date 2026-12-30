@@ -1,24 +1,39 @@
-/** Lädt alle Sounds aus SOUNDS einmal und spielt sie mit den Einstellungen aus dem Optionsmenü ab. */
+/** Lädt alle Sounds aus SOUNDS passend zum Grafikstil und spielt sie mit den Einstellungen aus dem Optionsmenü ab. */
 class SoundManager {
   audios = {};
   /** Sounds, die beim Pausieren liefen und danach weiterlaufen */
   pausedAudios = [];
+  /** Ordner der geladenen Sounds */
+  folder = '';
 
-  /** Legt für jeden Sound ein Audio-Element an. */
+  /** Legt für jeden Sound ein Audio-Element an, die Dateien lädt loadStyle. */
   constructor() {
     Object.keys(SOUNDS).forEach(name => (this.audios[name] = this.createAudio(SOUNDS[name])));
   }
 
   /**
    * Erstellt das Audio-Element zu einem Sound.
-   * @param {{file: string, loop: boolean}} sound - Eintrag aus SOUNDS
-   * @returns {HTMLAudioElement} das geladene Audio-Element
+   * @param {{loop: boolean}} sound - Eintrag aus SOUNDS
+   * @returns {HTMLAudioElement} Audio-Element, noch ohne Datei
    */
   createAudio(sound) {
-    let audio = new Audio(AUDIO_FOLDER + sound.file);
+    let audio = new Audio();
     audio.preload = 'auto';
     audio.loop = !!sound.loop;
     return audio;
+  }
+
+  /**
+   * Lädt die Sounds des Grafikstils, falls sie noch nicht geladen sind. Läuft die Musik gerade, spielt die neue weiter.
+   * @param {string} style - Grafikstil, z. B. sharkie
+   */
+  loadStyle(style) {
+    let folder = STYLE_AUDIO_FOLDERS[style] || DEFAULT_AUDIO_FOLDER;
+    if (folder == this.folder) return;
+    let isMusicPlaying = !this.audios.music.paused;
+    this.folder = folder;
+    Object.keys(SOUNDS).forEach(name => (this.audios[name].src = folder + SOUNDS[name].file));
+    if (isMusicPlaying) this.play('music');
   }
 
   /**
@@ -100,10 +115,12 @@ class SoundManager {
   }
 
   /**
-   * Übernimmt Lautstärke und Stummschaltung. iOS ignoriert volume, deshalb schaltet ein Regler auf 0 den Ton ganz ab.
-   * @param {{musicVolume: number, soundVolume: number, isMuted: boolean}} settings - Einstellungen aus dem Speicher
+   * Übernimmt Grafikstil, Lautstärke und Stummschaltung. iOS ignoriert volume, deshalb schaltet ein Regler auf 0
+   * den Ton ganz ab.
+   * @param {Object} settings - Einstellungen wie in DEFAULT_SETTINGS
    */
   applySettings(settings) {
+    this.loadStyle(settings.textureStyle);
     Object.entries(SOUNDS).forEach(([name, sound]) => {
       let percent = settings[sound.setting || 'soundVolume'];
       this.audios[name].volume = (sound.volume * percent) / FULL_VOLUME_PERCENT;
