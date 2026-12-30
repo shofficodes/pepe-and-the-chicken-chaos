@@ -1,3 +1,7 @@
+/** Minimum distance between two chilis when they are placed (1.5 widths). */
+const THROWABLE_MIN_DISTANCE = 90;
+
+
 /** Represents a chili that lies on the ground, gets collected and thrown. */
 class ThrowableObject extends MovableObject {
   width = 60;

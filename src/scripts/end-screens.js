@@ -1,3 +1,9 @@
+/** Chapter bonus in the dialog: start after the pop-up, speed and step of the count (ms, ms, coins). */
+const BONUS_COUNT_DELAY = 600;
+const BONUS_COUNT_INTERVAL = 30;
+const BONUS_COUNT_STEP = 2;
+
+
 /** Shows the game over screen. Pepe calls this in every animation step, but the sound only starts the first time. */
 function gameOver() {
   if (isScreenVisible('gameOverScreen')) return;

@@ -27,14 +27,6 @@ const RANDOM_SORT_OFFSET = 0.5;
 /** Chance that a figure walks to the right first. */
 const START_RIGHT_CHANCE = 0.5;
 
-/** Clouds: width, minimum distance and random extra distance in cloud widths. */
-const CLOUD_WIDTH = 120;
-const CLOUD_MIN_DISTANCE = 90;
-const CLOUD_RANDOM_WIDTHS = 3;
-
-/** Minimum distance between two chilis when they are placed (1.5 widths). */
-const THROWABLE_MIN_DISTANCE = 90;
-
 /** Status bars: images per bar in percent, full value and distance to the edge. */
 const STATUS_BAR_STEPS = [0, 20, 40, 60, 80, 100];
 const STATUS_BAR_FULL = 100;
@@ -43,11 +35,3 @@ const STATUS_BAR_MARGIN = 20;
 const STATUS_BAR_STEP = 20;
 /** Duration of a blink phase of the empty health bar in ms. */
 const STATUS_BAR_BLINK_INTERVAL = 250;
-
-/** Chapter bonus in the dialog: start after the pop-up, speed and step of the count (ms, ms, coins). */
-const BONUS_COUNT_DELAY = 600;
-const BONUS_COUNT_INTERVAL = 30;
-const BONUS_COUNT_STEP = 2;
-/** Chili bar: height on the canvas and initial fill level in percent. */
-const CHILI_BAR_POSITION_Y = 70;
-const CHILI_BAR_START = 60;

@@ -1,3 +1,9 @@
+/** Clouds: width, minimum distance and random extra distance in cloud widths. */
+const CLOUD_WIDTH = 120;
+const CLOUD_MIN_DISTANCE = 90;
+const CLOUD_RANDOM_WIDTHS = 3;
+
+
 /** Represents a cloud that moves to the left. */
 class Cloud extends MovableObject {
   width = CLOUD_WIDTH;

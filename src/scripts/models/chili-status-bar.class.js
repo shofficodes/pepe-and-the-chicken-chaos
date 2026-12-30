@@ -1,3 +1,8 @@
+/** Chili bar: height on the canvas and initial fill level in percent. */
+const CHILI_BAR_POSITION_Y = 70;
+const CHILI_BAR_START = 60;
+
+
 /** Shows the chili ammo with the icon of the selected weapon. */
 class ChiliStatusBar extends StatusBar {
   /** Dimensions in the status bar image (240x56): chili icon on the left, the bar starts at x=48. */
