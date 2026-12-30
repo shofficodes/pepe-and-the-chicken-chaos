@@ -11,3 +11,6 @@ function initImprint() {
   }
   document.getElementById('imprintBack').href = 'index.html' + window.location.search;
 }
+
+
+window.addEventListener('load', initImprint);

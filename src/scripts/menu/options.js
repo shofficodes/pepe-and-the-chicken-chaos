@@ -39,6 +39,19 @@ function initOptions() {
 }
 
 
+/** Meldet die Lautstärke-Regler und Schalter des Optionsmenüs an. */
+function initOptionEvents() {
+  for (const slider of getVolumeSliders()) {
+    slider.addEventListener('input', () => changeVolume(slider));
+  }
+  for (const toggle of document.querySelectorAll('.toggle[data-setting]')) {
+    toggle.addEventListener('change', () => changeSetting(toggle));
+  }
+  document.querySelector('[data-setting="soundVolume"]').addEventListener('change', playVolumePreview);
+  document.getElementById('fullscreenToggle').addEventListener('change', event => setFullscreen(event.target.checked));
+}
+
+
 /**
  * Setzt den Schalter eines Eingabefelds auf den gespeicherten Wert.
  * @param {HTMLInputElement} input - Feld mit data-setting="name"

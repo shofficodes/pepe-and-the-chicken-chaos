@@ -5,6 +5,7 @@ let currentLanguage = loadLanguage() || 'de';
 function initMenu() {
   setLanguage(currentLanguage);
   initOptions();
+  initOptionEvents();
   showMenuScreen('mainMenu');
   document.getElementById('quitItem').classList.toggle('d-none', !isStartedFromArcade());
   document.querySelector('.imprint-link').href = 'imprint.html' + window.location.search;
@@ -182,3 +183,4 @@ function closeGuideDialog() {
 window.addEventListener('keydown', function (event) {
   if (event.key === 'Escape') closeGuideDialog();
 });
+window.addEventListener('load', initMenu);

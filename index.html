@@ -87,9 +87,10 @@
   <script src="src/scripts/sound-control.js"></script>
   <script src="src/scripts/touch-controls.js"></script>
   <script src="src/scripts/orientation.js"></script>
+  <script src="src/scripts/menu/button-events.js"></script>
   <script src="src/scripts/fps-counter.js"></script>
 </head>
-<body onload="initMenu()">
+<body>
   <main id="gameFrame" class="game-frame">
     <div id="gameContainer" class="game-container">
       <canvas id="canvas" width="720" height="480" role="img" aria-label="Spielfeld" data-i18n-label="gameCanvas"></canvas>
@@ -99,10 +100,10 @@
 
       <div id="menu" class="menu" data-screen="mainMenu">
         <div class="language-switch">
-          <button class="flag-btn" data-language="de" aria-label="Deutsch" onclick="setLanguage('de')">
+          <button class="flag-btn" data-language="de" aria-label="Deutsch" data-action="setLanguage">
             <img src="assets/pixart/imgs/ui/flags/de.png" alt="">
           </button>
-          <button class="flag-btn" data-language="en" aria-label="English" onclick="setLanguage('en')">
+          <button class="flag-btn" data-language="en" aria-label="English" data-action="setLanguage">
             <img src="assets/pixart/imgs/ui/flags/us.png" alt="">
           </button>
         </div>
@@ -119,16 +120,16 @@
           <h1 class="menu-title">Pepe &amp; the Chicken Chaos</h1>
           <nav aria-label="Hauptmenü" data-i18n-label="mainMenu">
             <ul class="menu-buttons">
-              <li><button class="retry-btn menu-btn" onclick="startGame(getHighestUnlockedLevel())" data-i18n="start">Start</button></li>
-              <li><button class="retry-btn menu-btn" onclick="showMenuScreen('levelMenu')" data-i18n="level">Level</button></li>
-              <li><button class="retry-btn menu-btn" onclick="showMenuScreen('shopMenu')" data-i18n="shop">Shop</button></li>
-              <li><button class="retry-btn menu-btn" onclick="showMenuScreen('optionsMenu')" data-i18n="options">Optionen</button></li>
-              <li><button class="retry-btn menu-btn" onclick="openGuideDialog()" data-i18n="guide">Anleitung</button></li>
-              <li id="quitItem" class="quit-item d-none"><button class="retry-btn menu-btn back-btn quit-btn" onclick="quitToArcade()" data-i18n="quit">Beenden</button></li>
+              <li><button class="retry-btn menu-btn" data-action="startHighestLevel" data-i18n="start">Start</button></li>
+              <li><button class="retry-btn menu-btn" data-action="showMenuScreen" data-target="levelMenu" data-i18n="level">Level</button></li>
+              <li><button class="retry-btn menu-btn" data-action="showMenuScreen" data-target="shopMenu" data-i18n="shop">Shop</button></li>
+              <li><button class="retry-btn menu-btn" data-action="showMenuScreen" data-target="optionsMenu" data-i18n="options">Optionen</button></li>
+              <li><button class="retry-btn menu-btn" data-action="openGuideDialog" data-i18n="guide">Anleitung</button></li>
+              <li id="quitItem" class="quit-item d-none"><button class="retry-btn menu-btn back-btn quit-btn" data-action="quitToArcade" data-i18n="quit">Beenden</button></li>
             </ul>
           </nav>
           <div class="menu-links">
-            <button class="reset-progress-btn" onclick="openResetDialog()" data-i18n="resetSaveGame">Spielstand zurücksetzen</button>
+            <button class="reset-progress-btn" data-action="openResetDialog" data-i18n="resetSaveGame">Spielstand zurücksetzen</button>
             <span class="menu-links-divider" aria-hidden="true"></span>
             <a class="imprint-link" href="imprint.html" data-i18n="imprint">Impressum</a>
           </div>
@@ -137,15 +138,15 @@
         <section id="levelMenu" class="menu-screen level-menu d-none">
           <h2 class="menu-subtitle" data-i18n="level">Level</h2>
           <div id="chapterList" class="chapter-list"></div>
-          <button class="retry-btn back-btn" onclick="showMenuScreen('mainMenu')" data-i18n="back">Zurück</button>
+          <button class="retry-btn back-btn" data-action="showMenuScreen" data-target="mainMenu" data-i18n="back">Zurück</button>
         </section>
 
         <section id="shopMenu" class="menu-screen shop-menu d-none">
           <h2 class="menu-subtitle" data-i18n="shop">Shop</h2>
           <div class="shop-header">
             <div class="shop-tabs">
-              <button class="shop-tab" data-tab="characters" onclick="showShopTab('characters')" data-i18n="characters">Charaktere</button>
-              <button class="shop-tab" data-tab="weapons" onclick="showShopTab('weapons')" data-i18n="weapons">Waffen</button>
+              <button class="shop-tab" data-tab="characters" data-action="showShopTab" data-i18n="characters">Charaktere</button>
+              <button class="shop-tab" data-tab="weapons" data-action="showShopTab" data-i18n="weapons">Waffen</button>
             </div>
             <div class="shop-balance">
               <span class="shop-balance-item" data-icon="coin">
@@ -159,7 +160,7 @@
             </div>
           </div>
           <div id="shopItems" class="shop-items"></div>
-          <button class="retry-btn back-btn" onclick="showMenuScreen('mainMenu')" data-i18n="back">Zurück</button>
+          <button class="retry-btn back-btn" data-action="showMenuScreen" data-target="mainMenu" data-i18n="back">Zurück</button>
         </section>
 
         <section id="optionsMenu" class="menu-screen options-menu d-none">
@@ -169,7 +170,7 @@
               <span class="option-icon" data-icon="music"></span>
               <span data-i18n="music">Musik</span>
               <span class="option-control">
-                <input type="range" min="0" max="100" value="70" data-setting="musicVolume" oninput="changeVolume(this)">
+                <input type="range" min="0" max="100" value="70" data-setting="musicVolume">
                 <span class="range-value">70%</span>
               </span>
             </label>
@@ -177,73 +178,73 @@
               <span class="option-icon" data-icon="sounds"></span>
               <span data-i18n="sounds">Soundeffekte</span>
               <span class="option-control">
-                <input type="range" min="0" max="100" value="80" data-setting="soundVolume" oninput="changeVolume(this)" onchange="playVolumePreview()">
+                <input type="range" min="0" max="100" value="80" data-setting="soundVolume">
                 <span class="range-value">80%</span>
               </span>
             </label>
             <label class="option-row">
               <span class="option-icon" data-icon="mute"></span>
               <span data-i18n="mute">Stummschalten</span>
-              <input type="checkbox" class="toggle" id="muteToggle" data-setting="isMuted" onchange="changeSetting(this)">
+              <input type="checkbox" class="toggle" id="muteToggle" data-setting="isMuted">
             </label>
             <div class="option-row option-group">
               <span class="option-icon" data-icon="difficulty"></span>
               <span id="difficultyName" data-i18n="difficulty">Schwierigkeit</span>
               <div class="option-stepper" role="group" aria-labelledby="difficultyName">
-                <button id="difficultyPrev" class="option-btn stepper-btn stepper-prev" onclick="stepOption('difficulty', -1)" aria-label="Vorheriger Wert" data-i18n-label="previousValue">&#9664;</button>
+                <button id="difficultyPrev" class="option-btn stepper-btn stepper-prev" data-action="stepOption" data-option="difficulty" data-direction="-1" aria-label="Vorheriger Wert" data-i18n-label="previousValue">&#9664;</button>
                 <span id="difficultyLabel" class="stepper-value" data-i18n="normal">Normal</span>
-                <button id="difficultyNext" class="option-btn stepper-btn" onclick="stepOption('difficulty', 1)" aria-label="Nächster Wert" data-i18n-label="nextValue">&#9654;</button>
+                <button id="difficultyNext" class="option-btn stepper-btn" data-action="stepOption" data-option="difficulty" data-direction="1" aria-label="Nächster Wert" data-i18n-label="nextValue">&#9654;</button>
               </div>
             </div>
             <div class="option-row">
               <span class="option-icon" data-icon="graphics"></span>
               <span id="textureStyleName" data-i18n="textureStyle">Grafikstil</span>
               <div class="option-stepper" role="group" aria-labelledby="textureStyleName">
-                <button id="textureStylePrev" class="option-btn stepper-btn stepper-prev" onclick="stepOption('textureStyle', -1)" aria-label="Vorheriger Wert" data-i18n-label="previousValue">&#9664;</button>
+                <button id="textureStylePrev" class="option-btn stepper-btn stepper-prev" data-action="stepOption" data-option="textureStyle" data-direction="-1" aria-label="Vorheriger Wert" data-i18n-label="previousValue">&#9664;</button>
                 <span id="textureStyleLabel" class="stepper-value" data-i18n="cartoon">Cartoon</span>
-                <button id="textureStyleNext" class="option-btn stepper-btn" onclick="stepOption('textureStyle', 1)" aria-label="Nächster Wert" data-i18n-label="nextValue">&#9654;</button>
+                <button id="textureStyleNext" class="option-btn stepper-btn" data-action="stepOption" data-option="textureStyle" data-direction="1" aria-label="Nächster Wert" data-i18n-label="nextValue">&#9654;</button>
               </div>
             </div>
             <div class="option-row">
               <span class="option-icon" data-icon="resolution"></span>
               <span id="renderScaleName" data-i18n="renderScale">Auflösung</span>
               <div class="option-stepper" role="group" aria-labelledby="renderScaleName">
-                <button id="renderScalePrev" class="option-btn stepper-btn stepper-prev" onclick="stepOption('renderScale', -1)" aria-label="Vorheriger Wert" data-i18n-label="previousValue">&#9664;</button>
+                <button id="renderScalePrev" class="option-btn stepper-btn stepper-prev" data-action="stepOption" data-option="renderScale" data-direction="-1" aria-label="Vorheriger Wert" data-i18n-label="previousValue">&#9664;</button>
                 <span id="renderScaleLabel" class="stepper-value">2160 x 1440</span>
-                <button id="renderScaleNext" class="option-btn stepper-btn" onclick="stepOption('renderScale', 1)" aria-label="Nächster Wert" data-i18n-label="nextValue">&#9654;</button>
+                <button id="renderScaleNext" class="option-btn stepper-btn" data-action="stepOption" data-option="renderScale" data-direction="1" aria-label="Nächster Wert" data-i18n-label="nextValue">&#9654;</button>
               </div>
             </div>
             <label class="option-row option-group">
               <span class="option-icon" data-icon="fullscreen"></span>
               <span data-i18n="fullscreen">Vollbild</span>
-              <input type="checkbox" class="toggle" id="fullscreenToggle" onchange="setFullscreen(this.checked)">
+              <input type="checkbox" class="toggle" id="fullscreenToggle">
             </label>
             <label class="option-row">
               <span class="option-icon" data-icon="fps"></span>
               <span data-i18n="showFps">FPS anzeigen</span>
-              <input type="checkbox" class="toggle" data-setting="showFps" onchange="changeSetting(this)">
+              <input type="checkbox" class="toggle" data-setting="showFps">
             </label>
             <label class="option-row">
               <span class="option-icon" data-icon="hitboxes"></span>
               <span data-i18n="showHitboxes">Hitboxen anzeigen</span>
-              <input type="checkbox" class="toggle" data-setting="showHitboxes" onchange="changeSetting(this)">
+              <input type="checkbox" class="toggle" data-setting="showHitboxes">
             </label>
             <div class="option-row option-extra">
               <span data-i18n="controls">Steuerung</span>
-              <button class="option-btn" onclick="openGuideDialog()" data-i18n="show">Anzeigen</button>
+              <button class="option-btn" data-action="openGuideDialog" data-i18n="show">Anzeigen</button>
             </div>
             <div class="option-row option-extra">
               <span data-i18n="resetProgress">Spielstand</span>
-              <button class="option-btn danger" onclick="openResetDialog()" data-i18n="reset">Zurücksetzen</button>
+              <button class="option-btn danger" data-action="openResetDialog" data-i18n="reset">Zurücksetzen</button>
             </div>
           </div>
-          <button class="retry-btn back-btn" onclick="showMenuScreen('mainMenu')" data-i18n="back">Zurück</button>
+          <button class="retry-btn back-btn" data-action="showMenuScreen" data-target="mainMenu" data-i18n="back">Zurück</button>
         </section>
 
         <!-- Anleitung: schließt per X, Klick neben die Box oder Esc -->
-        <div id="guideDialog" class="chapter-dialog guide-dialog d-none" role="dialog" aria-modal="true" aria-labelledby="guideDialogTitle" onclick="closeGuideDialog()">
-          <div class="chapter-dialog-box guide-dialog-box" onclick="event.stopPropagation()">
-            <button class="dialog-close-btn" onclick="closeGuideDialog()" aria-label="Anleitung schließen" data-i18n-label="closeGuide">X</button>
+        <div id="guideDialog" class="chapter-dialog guide-dialog d-none" role="dialog" aria-modal="true" aria-labelledby="guideDialogTitle">
+          <div class="chapter-dialog-box guide-dialog-box">
+            <button class="dialog-close-btn" data-action="closeGuideDialog" aria-label="Anleitung schließen" data-i18n-label="closeGuide">X</button>
             <h2 id="guideDialogTitle" data-i18n="guide">Anleitung</h2>
             <dl class="guide-controls">
               <dt class="guide-keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd></dt>
@@ -271,8 +272,8 @@
             <h2 id="resetDialogTitle" class="reset-dialog-title" data-i18n="resetTitle">Spielstand zurücksetzen?</h2>
             <p id="resetDialogText" class="reset-dialog-text" data-i18n="resetInfo"></p>
             <div class="end-screen-buttons">
-              <button class="retry-btn pause-btn" onclick="closeResetDialog()" data-i18n="cancel">Abbrechen</button>
-              <button id="resetConfirmBtn" class="reset-confirm-btn retry-btn pause-btn danger-btn" onclick="confirmReset()" data-i18n="continue">Weiter</button>
+              <button class="retry-btn pause-btn" data-action="closeResetDialog" data-i18n="cancel">Abbrechen</button>
+              <button id="resetConfirmBtn" class="reset-confirm-btn retry-btn pause-btn danger-btn" data-action="confirmReset" data-i18n="continue">Weiter</button>
             </div>
           </div>
         </div>
@@ -281,31 +282,31 @@
       <section id="pauseScreen" class="end-screen pause-screen d-none">
         <h2 data-i18n="pause">Pause</h2>
         <div class="pause-buttons">
-          <button class="retry-btn pause-btn next-btn" onclick="continueGame()" data-icon="play" data-i18n="continue">Weiter</button>
-          <button class="retry-btn pause-btn" onclick="retryFromPause()" data-icon="retry" data-i18n="retry">Neustart</button>
-          <button class="retry-btn pause-btn" onclick="quitGame()" data-icon="quit" data-i18n="quit">Beenden</button>
+          <button class="retry-btn pause-btn next-btn" data-action="continueGame" data-icon="play" data-i18n="continue">Weiter</button>
+          <button class="retry-btn pause-btn" data-action="retryFromPause" data-icon="retry" data-i18n="retry">Neustart</button>
+          <button class="retry-btn pause-btn" data-action="quitGame" data-icon="quit" data-i18n="quit">Beenden</button>
         </div>
       </section>
 
       <section id="gameOverScreen" class="end-screen game-over d-none">
         <h2 data-i18n="gameOver">Game Over</h2>
         <div class="end-screen-buttons">
-          <button class="retry-btn" onclick="backToMenu()" data-icon="menu" data-i18n="menu">Menü</button>
-          <button class="retry-btn" onclick="restartGame()" data-icon="retry" data-i18n="retry">Neustart</button>
+          <button class="retry-btn" data-action="backToMenu" data-icon="menu" data-i18n="menu">Menü</button>
+          <button class="retry-btn" data-action="restartGame" data-icon="retry" data-i18n="retry">Neustart</button>
         </div>
       </section>
 
       <section id="youWinScreen" class="end-screen you-win d-none">
         <h2 data-i18n="youWin">Gewonnen!</h2>
         <div class="end-screen-buttons">
-          <button class="retry-btn" onclick="backToMenu()" data-icon="menu" data-i18n="menu">Menü</button>
-          <button class="retry-btn" onclick="restartGame()" data-icon="retry" data-i18n="retry">Neustart</button>
-          <button class="retry-btn next-btn" onclick="nextLevel()" data-icon="play" data-i18n="nextLevel">Nächstes Level</button>
+          <button class="retry-btn" data-action="backToMenu" data-icon="menu" data-i18n="menu">Menü</button>
+          <button class="retry-btn" data-action="restartGame" data-icon="retry" data-i18n="retry">Neustart</button>
+          <button class="retry-btn next-btn" data-action="nextLevel" data-icon="play" data-i18n="nextLevel">Nächstes Level</button>
         </div>
       </section>
 
       <!-- Mute-Button über dem Spielfeld, auf Touch-Geräten liegt er stattdessen in der Touch-Leiste -->
-      <button class="mute-btn mute-toggle" onclick="clickMuteButton(this)" aria-label="Ton stummschalten" data-i18n-label="muteSound" aria-pressed="false"></button>
+      <button class="mute-btn mute-toggle" data-action="toggleMute" aria-label="Ton stummschalten" data-i18n-label="muteSound" aria-pressed="false"></button>
 
       <!-- Touch-Steuerung: Leiste unter dem Spielfeld, nur auf Touch-Geräten (Media Query in src/styles/controls.css) -->
       <div id="touchControls" class="touch-controls" role="group" aria-label="Steuerung" data-i18n-label="controls">
@@ -333,7 +334,7 @@
             <img src="assets/pixart/imgs/coin/spin/coin_1.png" alt="">
             <span id="chapterBonusCount">+0</span>
           </div>
-          <button class="retry-btn pause-btn next-btn" onclick="closeChapterDialog()" data-i18n="continue">Weiter</button>
+          <button class="retry-btn pause-btn next-btn" data-action="closeChapterDialog" data-i18n="continue">Weiter</button>
         </div>
       </div>
     </div>

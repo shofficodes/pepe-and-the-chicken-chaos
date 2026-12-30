@@ -62,7 +62,7 @@ function shopOwnedTemplate(item) {
   if (item.id === justUnlockedItemId) {
     return `<span class="shop-owned shop-unlocked">${checkIcon}${t('unlocked')}</span>`;
   }
-  return `<button class="shop-buy-btn shop-select-btn" onclick="equipItem('${item.id}')">${t('select')}</button>`;
+  return `<button class="shop-buy-btn shop-select-btn" data-action="equipItem" data-item-id="${item.id}">${t('select')}</button>`;
 }
 
 
@@ -74,7 +74,7 @@ function shopOwnedTemplate(item) {
 function shopBuyTemplate(item) {
   const disabledClass = canAfford(item) ? '' : 'disabled';
   return `
-        <button class="shop-buy-btn ${disabledClass}" onclick="unlockItem('${item.id}')">
+        <button class="shop-buy-btn ${disabledClass}" data-action="unlockItem" data-item-id="${item.id}">
             <img ${shopCoinImageAttributes()} alt="${t('buy')}: ">${item.price}
         </button>`;
 }

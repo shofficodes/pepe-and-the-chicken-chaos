@@ -56,7 +56,7 @@ function levelButtonTemplate(chapterNumber, level) {
   if (hasLevel(levelNumber) && isLevelUnlocked(levelNumber)) {
     const current = isCurrentLevel(levelNumber, levelId) ? ' current' : '';
     return `
-            <button class="level-btn${current}" onclick="startGame(${levelNumber})">
+            <button class="level-btn${current}" data-action="startLevel" data-level="${levelNumber}">
                 ${level}
                 ${levelProgressTemplate(levelId)}
             </button>`;
