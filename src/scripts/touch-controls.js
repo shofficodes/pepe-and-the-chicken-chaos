@@ -25,11 +25,11 @@ function initTouchControls() {
 
 /**
  * Finger auf dem Button: Taste gedrückt halten bzw. Pause oder Ton umschalten.
- * @param {TouchEvent} e - die Berührung
+ * @param {TouchEvent} event - die Berührung
  * @param {HTMLButtonElement} button - der Touch-Button
  */
 function pressTouchButton(event, button) {
-  e.preventDefault();
+  event.preventDefault();
   const key = button.dataset.key;
   if (TOUCH_ACTIONS[key]) {
     TOUCH_ACTIONS[key]();
@@ -43,11 +43,11 @@ function pressTouchButton(event, button) {
 
 /**
  * Finger losgelassen (oder vom System abgebrochen): Taste wieder loslassen.
- * @param {TouchEvent} e - die Berührung
+ * @param {TouchEvent} event - die Berührung
  * @param {HTMLButtonElement} button - der Touch-Button
  */
 function releaseTouchButton(event, button) {
-  e.preventDefault();
+  event.preventDefault();
   const key = button.dataset.key;
   if (!TOUCH_ACTIONS[key]) keyboard[key] = false;
   button.classList.remove('isPressed');
