@@ -8,8 +8,8 @@ const LEVEL10_CONFIG = {
   backgroundFolder: 'assets/pixart/imgs/backgrounds/level10',
   /** Levellänge in Hintergrund-Abschnitten */
   segments: 7,
-  chickens: 23,
-  chicks: 7,
+  chickens: 18,
+  chicks: 5,
   /** Tempo-Faktor für Chickens und Küken */
   speed: 1.3
 };
