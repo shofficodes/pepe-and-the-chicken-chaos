@@ -111,6 +111,18 @@ function skinAsset(path, character) {
 
 
 /**
+ * Returns the path of a chili image for a weapon.
+ * @param {string} path - The chili path as in the code (assets/pixart/imgs/throwable/ground/ground.png).
+ * @param {Object} weapon - The entry from SHOP_WEAPONS.
+ * @returns {string} The same path in the folder of the weapon, e.g. .../throwable/jalapeno/ground/ground.png (unchanged
+ * for weapons without a folder).
+ */
+function weaponAsset(path, weapon) {
+  return weapon.folder ? path.replace('imgs/throwable/', `imgs/throwable/${weapon.folder}/`) : path;
+}
+
+
+/**
  * Returns how much larger the character is drawn.
  * @returns {number} The size factor for Pepe in the selected style (1 = normal).
  */

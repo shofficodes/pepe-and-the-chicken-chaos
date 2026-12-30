@@ -20,7 +20,7 @@ function shopItemTemplate(item) {
 
 /**
  * Creates the image of a shop item. Cartoon: own image (cartoonArt) or skin in front of the desert scene, otherwise
- * the game graphic (skin or weapon with a color filter).
+ * the game graphic (skin or weapon).
  * @param {Object} item - The entry from SHOP_CHARACTERS or SHOP_WEAPONS.
  * @param {string} name - The displayed name.
  * @returns {string} The HTML.
@@ -34,7 +34,7 @@ function shopItemImageTemplate(item, name) {
                 <img class="shopItemImage" data-cartoon-only src="${src}" alt="${name}">
             </div>`;
   }
-  return `<img class="shopItemImage" src="${skinImg}" style="filter: ${item.filter || 'none'}" alt="${name}">`;
+  return `<img class="shopItemImage" src="${skinImg}" alt="${name}">`;
 }
 
 

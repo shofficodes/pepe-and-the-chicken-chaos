@@ -1,5 +1,6 @@
 /** Minimum distance between two chilis when they are placed (1.5 widths). */
 const THROWABLE_MIN_DISTANCE = 90;
+const THROWABLE_GROUND_IMAGE = 'assets/pixart/imgs/throwable/ground/ground.png';
 
 
 /** Represents a chili that lies on the ground, gets collected and thrown. */
@@ -62,8 +63,7 @@ class ThrowableObject extends MovableObject {
    * @param {number} [y] - The top edge.
    */
   constructor(x, y = 390) {
-    super().loadImage('assets/pixart/imgs/throwable/ground/ground.png');
-
+    super();
     this.positionX = x;
     this.positionY = y;
     this.setWeapon(getEquippedItem('weapon'));
@@ -71,16 +71,14 @@ class ThrowableObject extends MovableObject {
 
 
   /**
-   * Applies the color and, if available, the own image of the weapon selected in the shop (on the ground and in the
-   * air).
+   * Loads the images of the weapon selected in the shop: its own image (throwImg) or the images from its folder.
    * @param {Object} weapon - The entry from SHOP_WEAPONS.
    */
   setWeapon(weapon) {
-    this.filter = weapon.filter;
-    if (weapon.throwImg) {
-      this.loadImage(weapon.throwImg);
-      this.rotationImages = [weapon.throwImg];
-    }
+    const toWeapon = path => weaponAsset(path, weapon);
+    this.loadImage(weapon.throwImg || toWeapon(THROWABLE_GROUND_IMAGE));
+    this.rotationImages = weapon.throwImg ? [weapon.throwImg] : this.rotationImages.map(toWeapon);
+    this.splashImages = this.splashImages.map(toWeapon);
   }
 
 

@@ -152,17 +152,15 @@ class WorldView {
 
 
   /**
-   * Draws the image of an object, weapons in the color from the shop. Images that could not be loaded are skipped,
-   * otherwise the drawing would stop with an error.
+   * Draws the image of an object. Images that could not be loaded are skipped, otherwise the drawing would stop with
+   * an error.
    * @param {DrawableObject} object - The object.
    */
   drawImage(object) {
     if (!object.img.naturalWidth) return;
     if (this.hasContours) this.contourPainter.drawAroundObject(object);
-    this.ctx.filter = object.filter || 'none';
     const y = object.positionY + object.getImageDrop();
     this.ctx.drawImage(object.img, object.positionX, y, object.width, object.height);
-    this.ctx.filter = 'none';
   }
 
 

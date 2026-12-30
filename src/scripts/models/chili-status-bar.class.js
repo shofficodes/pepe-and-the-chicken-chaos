@@ -9,16 +9,18 @@ class ChiliStatusBar extends StatusBar {
   static SOURCE_WIDTH = 240;
   static SOURCE_HEIGHT = 56;
   static ICON_SOURCE_WIDTH = 44;
-  weapon;
-  /** Own image of the weapon (e.g. cactus), otherwise the chili icon is recolored. */
+  /** Own image of the weapon (e.g. cactus) instead of the chili icon. */
   weaponIcon;
+  /** Chili icon in another color (e.g. jalapeno), otherwise the one from the status bar image is shown. */
+  chiliIcon;
 
 
   /** Creates the chili bar with the icon of the selected weapon. */
   constructor() {
     super('chili', CHILI_BAR_POSITION_Y, CHILI_BAR_START);
-    this.weapon = getEquippedItem('weapon');
-    if (this.weapon.throwImg) this.weaponIcon = this.createImage(this.weapon.throwImg);
+    const weapon = getEquippedItem('weapon');
+    if (weapon.throwImg) this.weaponIcon = this.createImage(weapon.throwImg);
+    if (weapon.iconImg) this.chiliIcon = this.createImage(weapon.iconImg);
   }
 
 
@@ -39,13 +41,11 @@ class ChiliStatusBar extends StatusBar {
     if (!this.img.complete || !this.img.naturalWidth) return;
     const iconWidth = (ChiliStatusBar.ICON_SOURCE_WIDTH * this.width) / ChiliStatusBar.SOURCE_WIDTH;
     this.drawBar(ctx, iconWidth);
-    ctx.filter = this.weapon.filter;
     if (this.weaponIcon) {
       this.drawWeaponIcon(ctx, iconWidth);
     } else {
       this.drawChiliIcon(ctx, iconWidth);
     }
-    ctx.filter = 'none';
   }
 
 
@@ -76,11 +76,15 @@ class ChiliStatusBar extends StatusBar {
 
 
   /**
-   * Draws the chili icon from the status bar image, recolored with the filter of the weapon.
+   * Draws the chili icon: the one of the weapon or the one from the status bar image.
    * @param {CanvasRenderingContext2D} ctx - The canvas context.
    * @param {number} iconWidth - The width of the icon in the game.
    */
   drawChiliIcon(ctx, iconWidth) {
+    if (this.chiliIcon?.naturalWidth) {
+      ctx.drawImage(this.chiliIcon, this.positionX, this.positionY, iconWidth, this.height);
+      return;
+    }
     const scale = this.getSourceScale();
     const sourceWidth = ChiliStatusBar.ICON_SOURCE_WIDTH * scale;
     const sourceHeight = ChiliStatusBar.SOURCE_HEIGHT * scale;

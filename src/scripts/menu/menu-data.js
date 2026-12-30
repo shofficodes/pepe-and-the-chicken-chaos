@@ -11,11 +11,12 @@ const CHAPTERS = [
  * missing styles
  * A purchase counts for all styles, the names per style are defined in STYLE_TRANSLATIONS (key = id)
  * Prices: there are at most 270 coins (12 levels x 10 + 3 chapter bonuses x 50), everything together costs 265
- * filter recolors a weapon until it has its own sprites (also in the game)
+ * folder: folder with the images of a weapon (assets/<style>/imgs/throwable/<folder>/), otherwise the chili is used
  * requiredMasterCoins: number of MasterCoins to be able to buy the item (they are not used up)
  * nameKey: the name is translated (t(nameKey)), otherwise name is a proper name in both languages
  * throwImg replaces the chili rotation in the game with an own image
- * cartoonArt: own image in the cartoon shop (assets/cartoon/imgs/ui/shop_menu/art/<name>.png) without a CSS filter,
+ * iconImg: chili icon of the weapon in the chili bar
+ * cartoonArt: own image in the cartoon shop (assets/cartoon/imgs/ui/shop_menu/art/<name>.png),
  * skins show their game graphic
  */
 const SHOP_CHARACTERS = [
@@ -71,7 +72,6 @@ const SHOP_WEAPONS = [
     name: 'Chili',
     price: 0,
     img: 'assets/pixart/imgs/throwable/rotation/rotation_1.png',
-    filter: 'none',
     owned: true,
     cartoonArt: 'chili'
   },
@@ -80,8 +80,9 @@ const SHOP_WEAPONS = [
     name: 'Jalapeño',
     requiredMasterCoins: 3,
     price: 30,
-    img: 'assets/pixart/imgs/throwable/rotation/rotation_1.png',
-    filter: 'hue-rotate(100deg)',
+    img: 'assets/pixart/imgs/throwable/jalapeno/rotation/rotation_1.png',
+    iconImg: 'assets/pixart/imgs/throwable/jalapeno/icon.png',
+    folder: 'jalapeno',
     owned: false,
     cartoonArt: 'jalapeno'
   },
@@ -92,7 +93,6 @@ const SHOP_WEAPONS = [
     price: 60,
     img: 'assets/pixart/imgs/backgrounds/objects/cactus_small.png',
     throwImg: 'assets/pixart/imgs/backgrounds/objects/cactus_small.png',
-    filter: 'none',
     owned: false,
     cartoonArt: 'cactus'
   }
