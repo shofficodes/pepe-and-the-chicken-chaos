@@ -1,6 +1,6 @@
 /**
  * Chapter 1, level 1: desert by day.
- * The default rules are defined in level-config.js, a level can override:
+ * The default rules are defined in level-factory.js, a level can override:
  * segments, chickens, chicks, chilis, speed, platforms, platformChickens, vultures, cacti
  */
 const LEVEL1_CONFIG = {

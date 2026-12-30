@@ -70,7 +70,6 @@ pepe-and-the-chicken-chaos/
 └── src/
     ├── styles/             Stylesheets, split by area and texture style
     └── scripts/
-        ├── config/         Values that several files share, levels and sounds
         ├── levels/         Levels 1 to 12 and the functions that build them
         ├── menu/           Menus, shop, options and translations
         ├── models/         Classes for figures, enemies, items and the game world
@@ -85,7 +84,7 @@ pepe-and-the-chicken-chaos/
 - Functions and variables in English and camelCase, classes in PascalCase, constants in UPPER_CASE
 - File names in kebab-case, one class per file with the ending `.class.js`
 - Large classes are split into a chain, e.g. `CharacterBase` → `CharacterPhysics` → `Character`
-- Fixed values are stored as named constants: shared ones in `src/scripts/config`, all others at the top of their file
+- Fixed values are stored as named constants: game-wide ones in `src/scripts/game-config.js`, all others at the top of their file
 - No inline event handlers: events are registered with `addEventListener`
 - CSS classes and custom properties in camelCase
 
