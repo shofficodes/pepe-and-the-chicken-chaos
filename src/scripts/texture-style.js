@@ -120,13 +120,14 @@ function styledBackgroundLayer(path, segment) {
 }
 
 /**
- * Merkt sich den Stil und tauscht alle Bilder im HTML aus. Bilder im Spiel werden beim nächsten Levelstart neu geladen.
+ * Merkt sich den Stil und tauscht alle Bilder im HTML aus. Bilder im Spiel werden beim nächsten Levelstart neu geladen,
+ * den Shop zeichnet renderTexts() neu (seine Skins gibt es nicht in jedem Stil).
  * @param {string} style - pixart | cartoon | el_pollo_loco | sharkie
  */
 function applyTextureStyle(style) {
   currentTextureStyle = TEXTURE_STYLES.includes(style) ? style : DEFAULT_TEXTURE_STYLE;
   document.documentElement.dataset.texture = currentTextureStyle;
-  document.querySelectorAll('img:not([data-cartoon-only])').forEach(img => {
+  document.querySelectorAll('img:not([data-cartoon-only], #shopItems img)').forEach(img => {
     let original = toPixartPath(img.getAttribute('src'));
     if (original) img.src = styledAsset(original);
   });
