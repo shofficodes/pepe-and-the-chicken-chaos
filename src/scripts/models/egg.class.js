@@ -32,6 +32,7 @@ class Egg extends MovableObjects {
   flightIntervalId;
   animationIntervalId;
 
+
   /**
    * Wirft ein Ei im Bogen auf eine Zielposition.
    * @param {number} x - Startposition (links)
@@ -55,18 +56,22 @@ class Egg extends MovableObjects {
     this.animationIntervalId = setStoppableInterval(() => this.updateAnimation(), FAST_ANIMATION_INTERVAL);
   }
 
+
   /**
    * Passt Bild, Hitbox, Platsch und Landehöhe an die Größe an.
    * @param {number} size - Breite und Höhe in px
    */
   setSize(size) {
-    let scale = size / EGG_DEFAULT_SIZE;
+    const scale = size / EGG_DEFAULT_SIZE;
     this.width = size;
     this.height = size;
     this.splashSize = size * 2;
     this.groundY = EGG_GROUND_BOTTOM - size;
-    Object.keys(this.offset).forEach(side => (this.offset[side] *= scale));
+    for (const side of Object.keys(this.offset)) {
+      this.offset[side] *= scale;
+    }
   }
+
 
   /**
    * Berechnet die Geschwindigkeit nach vorne, mit der das Ei bei targetX auf dem Boden landet.
@@ -75,13 +80,14 @@ class Egg extends MovableObjects {
    * @returns {number} Pixel pro Frame (negativ = nach links)
    */
   aimAt(targetX) {
-    let fallHeight = this.groundY - this.positionY;
-    let frames = (this.speedY + Math.sqrt(this.speedY ** 2 + 2 * EGG_GRAVITY * fallHeight)) / EGG_GRAVITY;
-    let distance = targetX - (this.positionX + this.width / 2);
-    let minSpeed = this.speedY > 0 ? EGG_MIN_SPEED_X : 0;
-    let speed = Math.min(EGG_MAX_SPEED_X, Math.max(minSpeed, Math.abs(distance) / frames));
+    const fallHeight = this.groundY - this.positionY;
+    const frames = (this.speedY + Math.sqrt(this.speedY ** 2 + 2 * EGG_GRAVITY * fallHeight)) / EGG_GRAVITY;
+    const distance = targetX - (this.positionX + this.width / 2);
+    const minSpeed = this.speedY > 0 ? EGG_MIN_SPEED_X : 0;
+    const speed = Math.min(EGG_MAX_SPEED_X, Math.max(minSpeed, Math.abs(distance) / frames));
     return Math.sign(distance) * speed;
   }
+
 
   /** Bewegt das Ei auf seiner Flugbahn, am Boden zerplatzt es. */
   updateFlight() {
@@ -94,6 +100,7 @@ class Egg extends MovableObjects {
     }
   }
 
+
   /**
    * Ei zerplatzt (am Boden oder am Character): größeres Bild, unten mittig verankert.
    */
@@ -101,14 +108,15 @@ class Egg extends MovableObjects {
     if (!this.isFlying) return;
     this.isFlying = false;
     clearInterval(this.flightIntervalId);
-    let centerX = this.positionX + this.width / 2;
-    let bottomY = this.positionY + this.height;
+    const centerX = this.positionX + this.width / 2;
+    const bottomY = this.positionY + this.height;
     this.width = this.splashSize;
     this.height = this.splashSize;
     this.positionX = centerX - this.width / 2;
     this.positionY = bottomY - this.height;
     this.onceFrame = 0;
   }
+
 
   /** Zeigt das nächste Bild: Drehen im Flug, danach Zerplatzen. */
   updateAnimation() {
@@ -119,11 +127,13 @@ class Egg extends MovableObjects {
     }
   }
 
+
   /** Markiert das Ei als fertig, damit die Welt es entfernt. */
   finish() {
     this.isFinished = true;
     clearInterval(this.animationIntervalId);
   }
+
 
   /**
    * @param {Character} character - der Character

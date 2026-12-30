@@ -14,6 +14,7 @@ class Cactus extends DrawableObject {
     this.offset = { ...type.offset };
   }
 
+
   /**
    * Liefert die linke Kante der Hitbox.
    * @returns {number} x in px
@@ -21,6 +22,7 @@ class Cactus extends DrawableObject {
   getHitboxLeft() {
     return this.positionX + this.offset.left;
   }
+
 
   /**
    * Liefert die rechte Kante der Hitbox.
@@ -30,6 +32,7 @@ class Cactus extends DrawableObject {
     return this.positionX + this.width - this.offset.right;
   }
 
+
   /**
    * Liefert die obere Kante der Hitbox.
    * @returns {number} y in px
@@ -37,6 +40,7 @@ class Cactus extends DrawableObject {
   getHitboxTop() {
     return this.positionY + this.offset.top;
   }
+
 
   /**
    * Sucht den nächsten Kaktus links.
@@ -46,12 +50,13 @@ class Cactus extends DrawableObject {
    */
   static findLeft(cacti, x) {
     let next = null;
-    cacti.forEach(cactus => {
-      let gap = x - cactus.getHitboxRight();
+    for (const cactus of cacti) {
+      const gap = x - cactus.getHitboxRight();
       if (gap >= 0 && (!next || gap < next.gap)) next = { cactus: cactus, gap: gap };
-    });
+    }
     return next;
   }
+
 
   /**
    * Sucht den nächsten Kaktus rechts.
@@ -61,12 +66,13 @@ class Cactus extends DrawableObject {
    */
   static findRight(cacti, x) {
     let next = null;
-    cacti.forEach(cactus => {
-      let gap = cactus.getHitboxLeft() - x;
+    for (const cactus of cacti) {
+      const gap = cactus.getHitboxLeft() - x;
       if (gap >= 0 && (!next || gap < next.gap)) next = { cactus: cactus, gap: gap };
-    });
+    }
     return next;
   }
+
 
   /**
    * Prüft, ob ein Bereich einen Kaktus berührt.
@@ -80,6 +86,7 @@ class Cactus extends DrawableObject {
     return cacti.some(cactus => right + margin > cactus.getHitboxLeft() && left - margin < cactus.getHitboxRight());
   }
 
+
   /**
    * Schiebt Objekte am Boden (Coins, Chilis, Gegner), die beim Spawn im Kaktus oder direkt dahinter stecken, nach rechts weg
    * (Gegner laufen nach links: so haben sie Anlauf zum Drüberspringen).
@@ -88,19 +95,20 @@ class Cactus extends DrawableObject {
    * @param {Cactus[]} cacti - Kakteen des Levels
    */
   static moveOutOfCacti(objects, cacti) {
-    objects.forEach(object => {
-      cacti.forEach(cactus => {
-        let isLow = object.positionY + object.height > cactus.getHitboxTop();
-        let overlaps =
+    for (const object of objects) {
+      for (const cactus of cacti) {
+        const isLow = object.positionY + object.height > cactus.getHitboxTop();
+        const overlaps =
           object.positionX + object.width > cactus.positionX &&
           object.positionX < cactus.positionX + cactus.width + CACTUS_ITEM_CLEARANCE;
-        if (!isLow || !overlaps) return;
-        let shift = cactus.positionX + cactus.width + CACTUS_ITEM_CLEARANCE - object.positionX;
+        if (!isLow || !overlaps) continue;
+        const shift = cactus.positionX + cactus.width + CACTUS_ITEM_CLEARANCE - object.positionX;
         object.positionX += shift;
         if (object.patrolHomeX !== undefined) object.patrolHomeX += shift;
-      });
-    });
+      }
+    }
   }
+
 
   /**
    * Verteilt Kakteen zufällig mit Mindestabstand CACTUS_MIN_GAP (reicht der Platz nicht, entsprechend weniger).
@@ -110,12 +118,13 @@ class Cactus extends DrawableObject {
    * @returns {Cactus[]}
    */
   static spawnRandom(amount, minX, maxX) {
-    let count = Math.min(amount, Math.floor((maxX - minX) / CACTUS_MIN_GAP) + 1);
+    const count = Math.min(amount, Math.floor((maxX - minX) / CACTUS_MIN_GAP) + 1);
     if (count <= 0) return [];
-    let freeSpace = maxX - minX - (count - 1) * CACTUS_MIN_GAP;
-    let offsets = Array.from({ length: count }, () => Math.random() * freeSpace).sort((a, b) => a - b);
+    const freeSpace = maxX - minX - (count - 1) * CACTUS_MIN_GAP;
+    const offsets = Array.from({ length: count }, () => Math.random() * freeSpace).sort((a, b) => a - b);
     return offsets.map((offset, i) => new Cactus(minX + offset + i * CACTUS_MIN_GAP, Cactus.randomType()));
   }
+
 
   /**
    * Wählt zufällig eine Kaktus-Art.

@@ -51,6 +51,7 @@ class Coin extends MovableObjects {
   spinIntervalId;
   collectIntervalId;
 
+
   /**
    * Erstellt einen Coin.
    * @param {number} x - linke Kante
@@ -66,6 +67,7 @@ class Coin extends MovableObjects {
     this.animate();
   }
 
+
   /**
    * Wählt eine zufällige Höhe.
    * @param {boolean} isGroundCoin - auf Laufhöhe statt nur per Sprung erreichbar
@@ -76,10 +78,12 @@ class Coin extends MovableObjects {
     return Coin.randomBetween(Coin.JUMP_MIN_Y, Coin.JUMP_MAX_Y);
   }
 
+
   /** Dreht den Coin. */
   animate() {
     this.spinIntervalId = setStoppableInterval(() => this.playAnimation(this.spinImages), SECOND / this.animationFps);
   }
+
 
   /**
    * Prüft, ob der Character den Coin einsammelt.
@@ -90,12 +94,14 @@ class Coin extends MovableObjects {
     return !this.isCollected && character.isColliding(this);
   }
 
+
   /** Stoppt die Drehung und spielt die Einsammel-Animation einmal ab. */
   collect() {
     this.isCollected = true;
     clearInterval(this.spinIntervalId);
     this.collectIntervalId = setStoppableInterval(() => this.playCollectAnimation(), SECOND / this.collectFps);
   }
+
 
   /** Zeigt das nächste Bild der Einsammel-Animation und beendet sie nach dem letzten. */
   playCollectAnimation() {
@@ -108,6 +114,7 @@ class Coin extends MovableObjects {
     }
   }
 
+
   /**
    * Wählt eine zufällige Zahl zwischen zwei Grenzen.
    * @param {number} min - untere Grenze
@@ -118,6 +125,7 @@ class Coin extends MovableObjects {
     return min + Math.random() * (max - min);
   }
 
+
   /**
    * Wählt höchstens MAX_GROUND_COINS zufällige Coins aus, die auf Laufhöhe liegen. Alle anderen sind nur per Sprung
    * erreichbar.
@@ -125,9 +133,10 @@ class Coin extends MovableObjects {
    * @returns {number[]} Stellen in der Reihe der Coins
    */
   static pickGroundCoinIndexes(amount) {
-    let indexes = [...Array(amount).keys()].sort(() => Math.random() - RANDOM_SORT_OFFSET);
+    const indexes = [...Array(amount).keys()].sort(() => Math.random() - RANDOM_SORT_OFFSET);
     return indexes.slice(0, Math.min(Coin.MAX_GROUND_COINS, amount));
   }
+
 
   /**
    * Verteilt die Coins zufällig, mit mindestens einer Coin-Breite Abstand zueinander.
@@ -137,16 +146,17 @@ class Coin extends MovableObjects {
    * @returns {Coin[]} die neuen Coins
    */
   static spawnRandom(amount, minX, maxX) {
-    let minDistance = Coin.WIDTH * 2;
-    let freeSpace = maxX - minX - (amount - 1) * minDistance - Coin.WIDTH;
-    let offsets = [];
+    const minDistance = Coin.WIDTH * 2;
+    const freeSpace = maxX - minX - (amount - 1) * minDistance - Coin.WIDTH;
+    const offsets = [];
     for (let i = 0; i < amount; i++) {
       offsets.push(Math.random() * freeSpace);
     }
     offsets.sort((a, b) => a - b);
-    let groundCoins = Coin.pickGroundCoinIndexes(amount);
+    const groundCoins = Coin.pickGroundCoinIndexes(amount);
     return offsets.map((offset, i) => new Coin(minX + offset + i * minDistance, groundCoins.includes(i)));
   }
+
 
   /**
    * Belohnung für das Risiko: je ein Coin mittig über zufällig gewählten Plattformen.
@@ -155,12 +165,13 @@ class Coin extends MovableObjects {
    * @returns {Coin[]}
    */
   static spawnOnPlatforms(platforms, amount) {
-    let chosen = [...platforms].sort(() => Math.random() - RANDOM_SORT_OFFSET).slice(0, amount);
-    return chosen.map(platform => {
-      let x = platform.positionX + platform.width / 2 - Coin.WIDTH / 2;
+    const chosen = [...platforms].sort(() => Math.random() - RANDOM_SORT_OFFSET).slice(0, amount);
+    return chosen.map(function (platform) {
+      const x = platform.positionX + platform.width / 2 - Coin.WIDTH / 2;
       return new Coin(x, false, Coin.getYOnPlatform(platform));
     });
   }
+
 
   /**
    * Zufällige Coins, die in einer Plattform stecken würden, werden auf die Plattform gesetzt.
@@ -168,11 +179,12 @@ class Coin extends MovableObjects {
    * @param {Platform[]} platforms - Plattformen des Levels
    */
   static moveOutOfPlatforms(coins, platforms) {
-    coins.forEach(coin => {
-      let platform = platforms.find(platform => coin.isInsidePlatform(platform));
+    for (const coin of coins) {
+      const platform = platforms.find(platform => coin.isInsidePlatform(platform));
       if (platform) coin.positionY = Coin.getYOnPlatform(platform);
-    });
+    }
   }
+
 
   /**
    * Prüft, ob der Coin in der Plattform oder im Platz direkt darüber steckt.
@@ -180,11 +192,12 @@ class Coin extends MovableObjects {
    * @returns {boolean} true, wenn er verschoben werden muss
    */
   isInsidePlatform(platform) {
-    let overlapsX =
+    const overlapsX =
       this.positionX + Coin.WIDTH > platform.positionX && this.positionX < platform.positionX + platform.width;
-    let isBelowTop = this.positionY > Coin.getYOnPlatform(platform);
+    const isBelowTop = this.positionY > Coin.getYOnPlatform(platform);
     return overlapsX && isBelowTop && this.positionY < platform.positionY + platform.height;
   }
+
 
   /**
    * Berechnet die Höhe eines Coins über einer Plattform.

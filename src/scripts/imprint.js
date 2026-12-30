@@ -3,11 +3,11 @@
  * z. B. ?from=arcade (dann erscheint im Spiel wieder "Beenden").
  */
 function initImprint() {
-  let language = loadLanguage() || 'de';
+  const language = loadLanguage() || 'de';
   document.documentElement.lang = language;
   applyTextureStyle(loadSettings().textureStyle);
-  document.querySelectorAll('[data-i18n]').forEach(element => {
+  for (const element of document.querySelectorAll('[data-i18n]')) {
     element.textContent = TRANSLATIONS[language][element.dataset.i18n];
-  });
+  }
   document.getElementById('imprintBack').href = 'index.html' + window.location.search;
 }

@@ -51,6 +51,7 @@ class ThrowableObject extends MovableObjects {
   flightIntervalId;
   animationIntervalId;
 
+
   /**
    * Erstellt eine Chili am Boden mit dem Aussehen der ausgewählten Waffe.
    * @param {number} x - linke Kante
@@ -64,6 +65,7 @@ class ThrowableObject extends MovableObjects {
     this.setWeapon(getEquippedItem('weapon'));
   }
 
+
   /**
    * Übernimmt Farbe und ggf. eigenes Bild (am Boden und im Flug) der im Shop ausgewählten Waffe.
    * @param {Object} weapon - Eintrag aus SHOP_WEAPONS
@@ -75,6 +77,7 @@ class ThrowableObject extends MovableObjects {
       this.rotationImages = [weapon.throwImg];
     }
   }
+
 
   /**
    * Wirft die Chili nach vorne.
@@ -92,10 +95,11 @@ class ThrowableObject extends MovableObjects {
     this.animationIntervalId = setStoppableInterval(() => this.updateAnimation(), SECOND / this.animationFps);
   }
 
+
   /** Bewegt die Chili auf ihrer Flugbahn, am Boden zerplatzt sie. */
   updateFlight() {
     if (!this.isFlying) return;
-    let direction = this.otherDirection ? -1 : 1;
+    const direction = this.otherDirection ? -1 : 1;
     this.positionX += this.throwSpeedX * direction;
     this.positionY -= this.speedY;
     this.speedY -= this.gravity;
@@ -106,20 +110,22 @@ class ThrowableObject extends MovableObjects {
     }
   }
 
+
   /** Startet das Zerplatzen, die Mitte bleibt an derselben Stelle. */
   startSplash() {
     this.isFlying = false;
     this.isSplashing = true;
     soundManager.play('splash');
     clearInterval(this.flightIntervalId);
-    let centerX = this.positionX + this.width / 2;
-    let bottomY = this.positionY + this.height;
+    const centerX = this.positionX + this.width / 2;
+    const bottomY = this.positionY + this.height;
     this.width = this.splashSize;
     this.height = this.splashSize;
     this.positionX = centerX - this.width / 2;
     this.positionY = bottomY - this.height * this.splashAnchorY;
     this.setOffset(this.splashOffset);
   }
+
 
   /**
    * Setzt den Abstand der Hitbox auf allen Seiten.
@@ -129,15 +135,17 @@ class ThrowableObject extends MovableObjects {
     this.offset = { top: size, left: size, right: size, bottom: size };
   }
 
+
   /**
    * Prüft, ob die Chili einen Gegner trifft. Jeder Gegner wird nur einmal getroffen.
    * @param {MovableObjects} enemy - der Gegner
    * @returns {boolean} true bei einem Treffer
    */
   canHit(enemy) {
-    let isActive = this.isFlying || this.isSplashing;
+    const isActive = this.isFlying || this.isSplashing;
     return isActive && !this.hitEnemies.includes(enemy) && this.isColliding(enemy);
   }
+
 
   /**
    * Trifft einen Gegner: Die Chili zerplatzt und zieht ein Leben ab.
@@ -151,6 +159,7 @@ class ThrowableObject extends MovableObjects {
     enemy.hit(1);
   }
 
+
   /** Zeigt das nächste Bild: Drehen im Flug, danach Zerplatzen. */
   updateAnimation() {
     if (this.isFlying) {
@@ -159,6 +168,7 @@ class ThrowableObject extends MovableObjects {
       this.playSplashAnimation();
     }
   }
+
 
   /** Zeigt das nächste Bild beim Zerplatzen und beendet die Animation nach dem letzten. */
   playSplashAnimation() {
@@ -172,6 +182,7 @@ class ThrowableObject extends MovableObjects {
     }
   }
 
+
   /**
    * Verteilt Chilis zufällig mit Mindestabstand THROWABLE_MIN_DISTANCE.
    * @param {number} amount - Anzahl
@@ -180,8 +191,8 @@ class ThrowableObject extends MovableObjects {
    * @returns {ThrowableObject[]} die neuen Chilis
    */
   static spawnRandom(amount, minX, maxX) {
-    let freeSpace = maxX - minX - (amount - 1) * THROWABLE_MIN_DISTANCE;
-    let offsets = [];
+    const freeSpace = maxX - minX - (amount - 1) * THROWABLE_MIN_DISTANCE;
+    const offsets = [];
     for (let i = 0; i < amount; i++) {
       offsets.push(Math.random() * freeSpace);
     }

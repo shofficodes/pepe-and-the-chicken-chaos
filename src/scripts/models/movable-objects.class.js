@@ -16,6 +16,7 @@ class MovableObjects extends DrawableObject {
   /** Absprung nach oben */
   jumpSpeed = 30;
 
+
   /**
    * Prüft, ob sich die Hitboxen zweier Objekte berühren.
    * @param {DrawableObject} other - das andere Objekt
@@ -29,6 +30,7 @@ class MovableObjects extends DrawableObject {
       this.positionY + this.offset.top < other.positionY + other.height - other.offset.bottom
     );
   }
+
 
   /**
    * Spielt eine Animation genau einmal ab und ruft danach onFinished auf.
@@ -44,15 +46,17 @@ class MovableObjects extends DrawableObject {
     }
   }
 
+
   /**
    * Zeigt das nächste Bild einer Animation, die sich endlos wiederholt.
    * @param {string[]} images - Bilder der Animation
    */
   playAnimation(images) {
-    let i = this.currentImage % images.length;
+    const i = this.currentImage % images.length;
     this.img = this.imageCache[images[i]];
     this.currentImage++;
   }
+
 
   /** Lässt das Objekt fallen, solange es in der Luft ist oder gerade nach oben springt. */
   applyGravity() {
@@ -64,12 +68,14 @@ class MovableObjects extends DrawableObject {
     }, GRAVITY_INTERVAL);
   }
 
+
   /**
    * @returns {boolean} true, wenn das Objekt über der Bodenlinie ist
    */
   isAboveGround() {
     return this.positionY < GROUND_Y;
   }
+
 
   /** Bewegt das Objekt einen Schritt in Blickrichtung (otherDirection = true: nach rechts). */
   moveInDirection() {
@@ -80,20 +86,24 @@ class MovableObjects extends DrawableObject {
     }
   }
 
+
   /** Bewegt das Objekt einen Schritt nach links. */
   moveLeft() {
     this.positionX -= this.speed;
   }
+
 
   /** Bewegt das Objekt einen Schritt nach rechts. */
   moveRight() {
     this.positionX += this.speed;
   }
 
+
   /** Springt nach oben. */
   jump() {
     this.speedY = this.jumpSpeed;
   }
+
 
   /**
    * Zieht Leben ab, höchstens bis 0.
@@ -108,13 +118,15 @@ class MovableObjects extends DrawableObject {
     }
   }
 
+
   /**
    * Prüft, ob keine Leben mehr übrig sind.
    * @returns {boolean} true bei 0 Leben
    */
   isDead() {
-    return this.hp == 0;
+    return this.hp === 0;
   }
+
 
   /**
    * Prüft, ob das Objekt links aus dem Level gelaufen ist.
@@ -123,6 +135,7 @@ class MovableObjects extends DrawableObject {
   hasLeftLevel() {
     return this.positionX + this.width < 0;
   }
+
 
   /**
    * Standard: Gegner lassen sich nicht zertreten und verletzen immer (Huhn und Küken überschreiben das)
@@ -133,6 +146,7 @@ class MovableObjects extends DrawableObject {
     return false;
   }
 
+
   /**
    * Prüft, ob eine Berührung ungefährlich ist (Gegner überschreiben das).
    * @returns {boolean} true, wenn der Gegner nicht verletzt
@@ -140,6 +154,7 @@ class MovableObjects extends DrawableObject {
   isHarmless() {
     return false;
   }
+
 
   /**
    * @returns {boolean} true kurz nach einem Treffer (HURT_DURATION)

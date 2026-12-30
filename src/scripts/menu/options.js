@@ -22,14 +22,22 @@ const OPTION_STEPS = {
   ]
 };
 
+
 /** Setzt die Schalter im Optionsmenü auf die gespeicherten Einstellungen. */
 function initOptions() {
-  let settings = loadSettings();
-  document.querySelectorAll('[data-setting]').forEach(input => setInputValue(input, settings[input.dataset.setting]));
-  Object.keys(OPTION_STEPS).forEach(name => renderOptionStep(name, settings[name]));
-  getVolumeSliders().forEach(updateRangeValue);
+  const settings = loadSettings();
+  for (const input of document.querySelectorAll('[data-setting]')) {
+    setInputValue(input, settings[input.dataset.setting]);
+  }
+  for (const name of Object.keys(OPTION_STEPS)) {
+    renderOptionStep(name, settings[name]);
+  }
+  for (const slider of getVolumeSliders()) {
+    updateRangeValue(slider);
+  }
   applySettings(settings);
 }
+
 
 /**
  * Setzt den Schalter eines Eingabefelds auf den gespeicherten Wert.
@@ -37,12 +45,13 @@ function initOptions() {
  * @param {string|number|boolean} value - gespeicherter Wert
  */
 function setInputValue(input, value) {
-  if (input.type == 'checkbox') {
+  if (input.type === 'checkbox') {
     input.checked = value;
   } else {
     input.value = value;
   }
 }
+
 
 /**
  * @returns {NodeListOf<HTMLInputElement>} die Lautstärke-Regler im Optionsmenü
@@ -50,6 +59,7 @@ function setInputValue(input, value) {
 function getVolumeSliders() {
   return document.querySelectorAll('.option-control input[type="range"]');
 }
+
 
 /**
  * Zeigt den Wert eines Lautstärke-Reglers in Prozent an und füllt den Balken bis zum Regler (CSS --value).
@@ -59,6 +69,7 @@ function updateRangeValue(input) {
   input.style.setProperty('--value', `${input.value}%`);
   input.nextElementSibling.textContent = `${input.value}%`;
 }
+
 
 /**
  * Speichert die Lautstärke und wendet sie sofort an, noch während der Regler gezogen wird.
@@ -70,18 +81,23 @@ function changeVolume(input) {
   soundManager.applySettings(loadSettings());
 }
 
+
 /** Spielt nach dem Loslassen des Effekt-Reglers einen Sound als Hörprobe. */
 function playVolumePreview() {
   soundManager.play('coin');
 }
+
 
 /**
  * Sperrt die Lautstärke-Regler beim Stummschalten.
  * @param {boolean} isMuted - true, wenn der Ton aus ist
  */
 function updateVolumeSliders(isMuted) {
-  getVolumeSliders().forEach(input => (input.disabled = isMuted));
+  for (const input of getVolumeSliders()) {
+    input.disabled = isMuted;
+  }
 }
+
 
 /**
  * Zeigt den gewählten Wert an und sperrt den Pfeil am Anfang bzw. Ende der Liste.
@@ -89,15 +105,16 @@ function updateVolumeSliders(isMuted) {
  * @param {string|number} value - gespeicherter Wert
  */
 function renderOptionStep(name, value) {
-  let steps = OPTION_STEPS[name];
-  let index = Math.max(
-    steps.findIndex(step => step.value == value),
+  const steps = OPTION_STEPS[name];
+  const index = Math.max(
+    steps.findIndex(step => step.value === value),
     0
   );
   renderOptionLabel(document.getElementById(`${name}Label`), steps[index]);
-  document.getElementById(`${name}Prev`).disabled = index == 0;
-  document.getElementById(`${name}Next`).disabled = index == steps.length - 1;
+  document.getElementById(`${name}Prev`).disabled = index === 0;
+  document.getElementById(`${name}Next`).disabled = index === steps.length - 1;
 }
+
 
 /**
  * Beschriftet einen Wert. Übersetzte Werte bekommen data-i18n, damit sie beim Sprachwechsel mitwechseln.
@@ -114,29 +131,32 @@ function renderOptionLabel(label, step) {
   }
 }
 
+
 /**
  * Geht in der Liste einen Wert weiter oder zurück, speichert ihn und wendet ihn sofort an.
  * @param {string} name - Einstellung
  * @param {number} direction - -1 zurück, 1 weiter
  */
 function stepOption(name, direction) {
-  let steps = OPTION_STEPS[name];
-  let index = steps.findIndex(step => step.value == loadSettings()[name]);
-  let next = steps[Math.min(Math.max(index + direction, 0), steps.length - 1)];
+  const steps = OPTION_STEPS[name];
+  const index = steps.findIndex(step => step.value === loadSettings()[name]);
+  const next = steps[Math.min(Math.max(index + direction, 0), steps.length - 1)];
   saveSetting(name, next.value);
   renderOptionStep(name, next.value);
   applySettings(loadSettings());
 }
+
 
 /**
  * Speichert eine geänderte Einstellung und wendet sie sofort an.
  * @param {HTMLInputElement|HTMLSelectElement} input - Schalter mit data-setting="name"
  */
 function changeSetting(input) {
-  let value = input.type == 'checkbox' ? input.checked : input.value;
+  const value = input.type === 'checkbox' ? input.checked : input.value;
   saveSetting(input.dataset.setting, value);
   applySettings(loadSettings());
 }
+
 
 /**
  * Wendet alle Einstellungen an. Menübilder, Texte und Auflösung ändern sich sofort, die Bilder im Spiel

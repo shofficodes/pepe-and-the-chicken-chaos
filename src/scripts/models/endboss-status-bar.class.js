@@ -5,6 +5,7 @@ class EndbossStatusBar extends StatusBar {
     super('endboss');
   }
 
+
   /**
    * Rechts oben, gespiegelt zur Lebensanzeige des Characters. Wird vor jedem Zeichnen gesetzt,
    * weil der Canvas auf Touch-Geräten breiter als 720 sein kann.
@@ -13,6 +14,7 @@ class EndbossStatusBar extends StatusBar {
   alignRight(canvasWidth) {
     this.positionX = canvasWidth - STATUS_BAR_MARGIN - this.width;
   }
+
 
   /**
    * Bestimmt das Bild zum Füllstand: ein Balken pro Lebenspunkt (5 Leben = 5 Balken).

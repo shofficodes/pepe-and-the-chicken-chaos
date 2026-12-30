@@ -36,6 +36,7 @@ class Chick extends MovableObjects {
     bottom: 0
   };
 
+
   /**
    * Erstellt ein Küken am Boden.
    * @param {number} x - Startposition
@@ -53,11 +54,13 @@ class Chick extends MovableObjects {
     this.animate();
   }
 
+
   /** Startet die beiden Intervalle für Bewegung und Animation. */
   animate() {
     setStoppableInterval(() => this.updateMovement(), FRAME_INTERVAL);
     setStoppableInterval(() => this.updateAnimation(), FAST_ANIMATION_INTERVAL);
   }
+
 
   /**
    * Ein Bewegungsschritt. Während der Schonfrist wird der nächste Hüpfer laufend verschoben,
@@ -74,17 +77,19 @@ class Chick extends MovableObjects {
     }
   }
 
+
   /** Läuft nach links, springt über Kakteen und hüpft zwischendurch zufällig. */
   walk() {
-    let cactus = this.findCactusAhead();
+    const cactus = this.findCactusAhead();
     if (cactus && cactus.gap < CHICK_CACTUS_LEAP_GAP && this.isOnGround()) {
       this.leapOver(cactus);
       return;
     }
     this.moveLeft();
-    let isCactusClose = cactus && cactus.gap < CHICK_NO_HOP_DISTANCE;
+    const isCactusClose = cactus && cactus.gap < CHICK_NO_HOP_DISTANCE;
     if (this.canHop() && !isCactusClose) this.hop();
   }
+
 
   /** Zeigt die Animation zum aktuellen Zustand. */
   updateAnimation() {
@@ -97,6 +102,7 @@ class Chick extends MovableObjects {
     }
   }
 
+
   /**
    * Schonfrist nach dem Spawn: Küken bleiben stehen, bis Pepe losgelaufen ist.
    * @returns {boolean} true während der Schonfrist
@@ -104,6 +110,7 @@ class Chick extends MovableObjects {
   isWaitingForPlayer() {
     return !this.world.canEnemiesAttack();
   }
+
 
   /**
    * Prüft, ob das Küken hüpfen darf: nur vom Boden aus und wenn die zufällige Pause vorbei ist.
@@ -113,6 +120,7 @@ class Chick extends MovableObjects {
     return this.isOnGround() && new Date().getTime() >= this.nextHopTime;
   }
 
+
   /**
    * Prüft, ob das Küken gelandet ist.
    * @returns {boolean} true am Boden
@@ -120,6 +128,7 @@ class Chick extends MovableObjects {
   isOnGround() {
     return !this.isAboveGround() && this.speedY <= 0;
   }
+
 
   /**
    * @returns {{cactus: Cactus, gap: number}|null} nächster Kaktus links vom Küken
@@ -129,17 +138,19 @@ class Chick extends MovableObjects {
     return Cactus.findLeft(this.world.level.obstacles, this.positionX + this.offset.left);
   }
 
+
   /**
    * Springt über den Kaktus und landet mit gleichem Abstand dahinter.
    * @param {{cactus: Cactus, gap: number}} ahead - Kaktus und die Luft bis dorthin
    */
   leapOver(ahead) {
-    let width = this.width - this.offset.left - this.offset.right;
-    let cactusWidth = ahead.cactus.getHitboxRight() - ahead.cactus.getHitboxLeft();
+    const width = this.width - this.offset.left - this.offset.right;
+    const cactusWidth = ahead.cactus.getHitboxRight() - ahead.cactus.getHitboxLeft();
     this.isLeaping = true;
     this.leapSpeedX = (2 * ahead.gap + cactusWidth + width) / CHICK_LEAP_FRAMES;
     this.speedY = CHICK_LEAP_SPEED_Y;
   }
+
 
   /** Gelandet ist es, sobald die Schwerkraft es wieder auf den Boden gesetzt hat. */
   updateLeap() {
@@ -151,6 +162,7 @@ class Chick extends MovableObjects {
     this.positionX -= this.leapSpeedX;
   }
 
+
   /**
    * Kleiner Hüpfer: das Küken läuft in der Luft weiter, Draufspringen klappt so nicht immer im gleichen Moment.
    */
@@ -159,10 +171,12 @@ class Chick extends MovableObjects {
     this.planNextHop();
   }
 
+
   /** Legt den Zeitpunkt des nächsten Hüpfers zufällig fest. */
   planNextHop() {
     this.nextHopTime = new Date().getTime() + CHICK_HOP_MIN_DELAY + Math.random() * CHICK_HOP_RANDOM_DELAY;
   }
+
 
   /**
    * Prüft, ob der Character gerade von oben auf das Küken fällt.
@@ -173,6 +187,7 @@ class Chick extends MovableObjects {
     return !this.isDefeated() && character.isFallingOn(this);
   }
 
+
   /**
    * Besiegte Küken verletzen nicht mehr.
    * @returns {boolean} true, wenn es besiegt ist
@@ -180,6 +195,7 @@ class Chick extends MovableObjects {
   isHarmless() {
     return this.isDefeated();
   }
+
 
   /**
    * Prüft, ob das Küken zertreten oder von einer Chili getroffen wurde.
@@ -189,6 +205,7 @@ class Chick extends MovableObjects {
     return this.isSquashed || this.isExploding;
   }
 
+
   /** Chili-Treffer: Küken explodiert */
   hit() {
     if (this.isDefeated()) return;
@@ -196,6 +213,7 @@ class Chick extends MovableObjects {
     this.isExploding = true;
     this.onceFrame = 0;
   }
+
 
   /**
    * Zerdrückt das Küken: bleibt kurz platt liegen und wird dann entfernt.
@@ -207,6 +225,7 @@ class Chick extends MovableObjects {
     setTimeout(() => (this.hp = 0), CHICK_SQUASH_DURATION);
   }
 
+
   /**
    * Verteilt Küken zufällig zwischen minX und maxX.
    * @param {number} amount - Anzahl der Küken
@@ -216,7 +235,7 @@ class Chick extends MovableObjects {
    * @returns {Chick[]} die neuen Küken
    */
   static spawnRandom(amount, minX, maxX, speedFactor = 1) {
-    let chicks = [];
+    const chicks = [];
     for (let i = 0; i < amount; i++) {
       chicks.push(new Chick(minX + Math.random() * (maxX - minX), speedFactor));
     }

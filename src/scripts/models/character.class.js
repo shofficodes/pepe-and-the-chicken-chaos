@@ -11,14 +11,16 @@ class Character extends CharacterPhysics {
     this.animate();
   }
 
+
   /**
    * Springt mit der Sprungkraft des Kapitels. Bei gehaltener Taste läuft das mehrmals, bis die Schwerkraft greift,
    * der Sound soll dabei nur einmal starten.
    */
   jump() {
-    if (this.speedY != this.jumpSpeed) soundManager.play('jump');
+    if (this.speedY !== this.jumpSpeed) soundManager.play('jump');
     this.speedY = this.jumpSpeed;
   }
+
 
   /** Startet die beiden Intervalle für Bewegung und Animation. */
   animate() {
@@ -26,11 +28,12 @@ class Character extends CharacterPhysics {
     setStoppableInterval(() => this.updateAnimation(), ANIMATION_INTERVAL);
   }
 
+
   /** Ein Bewegungsschritt: Rückstoß oder Steuerung, danach folgt die Kamera. */
   updateMovement() {
     if (this.isDead()) return;
     if (this.isActive()) this.wakeUp();
-    if (this.knockbackSpeedX != 0) {
+    if (this.knockbackSpeedX !== 0) {
       this.updateKnockback();
     } else {
       this.handleWalkInput();
@@ -39,9 +42,10 @@ class Character extends CharacterPhysics {
     this.world.cameraX = -this.positionX + CAMERA_OFFSET_X;
   }
 
+
   /** Läuft nach links oder rechts, solange die Taste gedrückt und die Richtung nicht gesperrt ist. */
   handleWalkInput() {
-    let { keyboard, level } = this.world;
+    const { keyboard, level } = this.world;
     if (keyboard.left && this.positionX > level.levelStartX && !this.isMoveLocked(-1)) {
       this.moveLeft();
       this.otherDirection = true;
@@ -51,6 +55,7 @@ class Character extends CharacterPhysics {
       this.otherDirection = false;
     }
   }
+
 
   /**
    * Springt vom Boden, von einer Plattform oder direkt nach dem Durchspringen einer Plattform.
@@ -66,6 +71,7 @@ class Character extends CharacterPhysics {
     }
   }
 
+
   /** Zeigt die Animation zum aktuellen Zustand, nach der Tod-Animation ist das Spiel vorbei. */
   updateAnimation() {
     if (this.isDeadAnimationFinished()) {
@@ -78,6 +84,7 @@ class Character extends CharacterPhysics {
       this.playMovementAnimation();
     }
   }
+
 
   /** Springen, Laufen, Schlafen oder Stehen. */
   playMovementAnimation() {

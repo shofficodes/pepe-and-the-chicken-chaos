@@ -11,15 +11,16 @@ class ChickenQueue {
    * @param {Cactus[]} [cacti] - Kakteen des Levels
    */
   static update(enemies, cacti = []) {
-    let walkers = ChickenQueue.findWalkers(enemies);
-    walkers.forEach((chicken, i) => {
-      let { ahead, behind } = ChickenQueue.lookAround(walkers, i, cacti);
+    const walkers = ChickenQueue.findWalkers(enemies);
+    for (const [i, chicken] of walkers.entries()) {
+      const { ahead, behind } = ChickenQueue.lookAround(walkers, i, cacti);
       chicken.gapAhead = Math.min(ahead.chickenGap, ahead.cactusGap);
       chicken.gapBehind = Math.min(behind.chickenGap, behind.cactusGap);
       chicken.isQueued = chicken.gapAhead - Math.max(chicken.speed, 1) < CHICKEN_FOLLOW_GAP;
       ChickenQueue.react(chicken, ahead, walkers, cacti);
-    });
+    }
   }
+
 
   /**
    * Sucht alle Hühner, die gerade am Boden laufen oder patrouillieren.
@@ -29,8 +30,9 @@ class ChickenQueue {
   static findWalkers(enemies) {
     return enemies
       .filter(enemy => enemy instanceof Chicken && !enemy.platform && !enemy.isDefeated() && !enemy.isLeaping)
-      .sort((a, b) => a.positionX - b.positionX);
+      .sort((chickenA, chickenB) => chickenA.positionX - chickenB.positionX);
   }
+
 
   /**
    * Bestimmt, was in Laufrichtung und was hinter dem Huhn liegt.
@@ -40,12 +42,13 @@ class ChickenQueue {
    * @returns {{ahead: Object, behind: Object}} Ergebnisse von lookLeft und lookRight, nach Laufrichtung sortiert
    */
   static lookAround(walkers, index, cacti) {
-    let chicken = walkers[index];
-    let left = ChickenQueue.lookLeft(chicken, walkers[index - 1], cacti);
-    let right = ChickenQueue.lookRight(chicken, walkers[index + 1], cacti);
-    let walksRight = chicken.isPatrolling && chicken.otherDirection;
+    const chicken = walkers[index];
+    const left = ChickenQueue.lookLeft(chicken, walkers[index - 1], cacti);
+    const right = ChickenQueue.lookRight(chicken, walkers[index + 1], cacti);
+    const walksRight = chicken.isPatrolling && chicken.otherDirection;
     return walksRight ? { ahead: right, behind: left } : { ahead: left, behind: right };
   }
+
 
   /**
    * Misst die Luft nach links.
@@ -55,10 +58,11 @@ class ChickenQueue {
    * @returns {{neighbor: Chicken, chickenGap: number, cactus: Object|null, cactusGap: number}} nächstes Huhn und nächster Kaktus mit Abstand
    */
   static lookLeft(chicken, neighbor, cacti) {
-    let chickenGap = neighbor ? chicken.getHitboxLeft() - neighbor.getHitboxRight() : Infinity;
-    let cactus = Cactus.findLeft(cacti, chicken.getHitboxLeft());
+    const chickenGap = neighbor ? chicken.getHitboxLeft() - neighbor.getHitboxRight() : Infinity;
+    const cactus = Cactus.findLeft(cacti, chicken.getHitboxLeft());
     return { neighbor, chickenGap, cactus, cactusGap: ChickenQueue.toCactusGap(cactus) };
   }
+
 
   /**
    * Misst die Luft nach rechts.
@@ -68,10 +72,11 @@ class ChickenQueue {
    * @returns {{neighbor: Chicken, chickenGap: number, cactus: Object|null, cactusGap: number}} nächstes Huhn und nächster Kaktus mit Abstand
    */
   static lookRight(chicken, neighbor, cacti) {
-    let chickenGap = neighbor ? neighbor.getHitboxLeft() - chicken.getHitboxRight() : Infinity;
-    let cactus = Cactus.findRight(cacti, chicken.getHitboxRight());
+    const chickenGap = neighbor ? neighbor.getHitboxLeft() - chicken.getHitboxRight() : Infinity;
+    const cactus = Cactus.findRight(cacti, chicken.getHitboxRight());
     return { neighbor, chickenGap, cactus, cactusGap: ChickenQueue.toCactusGap(cactus) };
   }
+
 
   /**
    * Ein Kaktus zählt wie ein Huhn im Weg, nur mit mehr Abstand: so stehen Hühner davor nie zu nah zum Absprung.
@@ -82,6 +87,7 @@ class ChickenQueue {
     return found ? found.gap - (CHICKEN_CACTUS_LEAP_GAP - CHICKEN_FOLLOW_GAP) : Infinity;
   }
 
+
   /**
    * Lässt ein wartendes Huhn über das Hindernis springen. Während der Schonfrist springt es nicht in Pepes Richtung.
    * @param {Chicken} chicken - das Huhn
@@ -90,7 +96,7 @@ class ChickenQueue {
    * @param {Cactus[]} cacti - Kakteen des Levels
    */
   static react(chicken, ahead, walkers, cacti) {
-    let isStuck = chicken.isQueued && !chicken.isPatrolling && !chicken.isTakingHit;
+    const isStuck = chicken.isQueued && !chicken.isPatrolling && !chicken.isTakingHit;
     if (!isStuck || chicken.isWaitingForPlayer()) {
       chicken.blockedSince = null;
     } else if (ahead.cactusGap <= ahead.chickenGap) {

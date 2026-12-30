@@ -4,6 +4,7 @@
  */
 const PORTRAIT_TOUCH_QUERY = window.matchMedia('(orientation: portrait) and (hover: none) and (pointer: coarse)');
 
+
 /**
  * Pausiert das Spiel, wenn das Gerät im Hochformat ist und gerade ein Level läuft.
  * Fortgesetzt wird bewusst nicht automatisch: nach dem Zurückdrehen tippt man selbst auf Weiter.
@@ -13,5 +14,6 @@ function pauseInPortrait() {
     pauseGame();
   }
 }
+
 
 PORTRAIT_TOUCH_QUERY.addEventListener('change', pauseInPortrait);

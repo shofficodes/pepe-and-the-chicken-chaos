@@ -15,11 +15,12 @@ const PAUSE_KEYS = ['Escape', 'Backspace'];
 let canvas;
 let world;
 let keyboard = new Keyboard();
-let soundManager = new SoundManager();
+const soundManager = new SoundManager();
 let intervalIds = [];
 let isPaused = false;
 /** Option "Hitboxen anzeigen" */
 let areHitboxesVisible = false;
+
 
 /**
  * Baut ein Level auf und startet die Spielwelt.
@@ -32,6 +33,7 @@ function init(levelNumber = currentLevelNumber) {
   world = new World(canvas, keyboard);
 }
 
+
 /**
  * Startet ein Intervall, das stopGame beendet. In der Pause läuft es weiter, führt aber nichts aus.
  * @param {Function} callback - wird in jedem Schritt aufgerufen
@@ -39,20 +41,24 @@ function init(levelNumber = currentLevelNumber) {
  * @returns {number} id des Intervalls
  */
 function setStoppableInterval(callback, time) {
-  let id = setInterval(() => {
+  const id = setInterval(function () {
     if (!isPaused) callback();
   }, time);
   intervalIds.push(id);
   return id;
 }
 
+
 /** Beendet alle Intervalle, das Zeichnen und die Soundeffekte. */
 function stopGame() {
-  intervalIds.forEach(id => clearInterval(id));
+  for (const id of intervalIds) {
+    clearInterval(id);
+  }
   intervalIds = [];
   cancelAnimationFrame(world.animationFrameId);
   soundManager.stopEffects();
 }
+
 
 /** Zeigt den Game-Over-Screen. Pepe ruft das in jedem Animationsschritt auf, der Sound startet nur beim ersten Mal. */
 function gameOver() {
@@ -61,12 +67,13 @@ function gameOver() {
   document.getElementById('gameOverScreen').classList.remove('d-none');
 }
 
+
 /**
  * Zeigt den You-Win-Screen. Beim ersten Abschluss eines Kapitels kommt zuerst der Kapitel-Dialog.
  * @param {boolean} [isFirstWin] - true beim ersten Abschluss des Levels
  */
 function youWin(isFirstWin = false) {
-  let chapterIndex = getCompletedChapterIndex(currentLevelNumber);
+  const chapterIndex = getCompletedChapterIndex(currentLevelNumber);
   soundManager.stop('music');
   soundManager.stop('snore');
   soundManager.playAfter('win', 'endbossDead');
@@ -77,31 +84,34 @@ function youWin(isFirstWin = false) {
   }
 }
 
+
 /** Zeigt den You-Win-Screen. */
 function showYouWinScreen() {
   document.getElementById('youWinScreen').classList.remove('d-none');
 }
+
 
 /**
  * Zeigt den Dialog zum abgeschlossenen Kapitel.
  * @param {number} chapterIndex - Kapitel ab 0
  */
 function showChapterDialog(chapterIndex) {
-  let chapter = CHAPTERS[chapterIndex];
+  const chapter = CHAPTERS[chapterIndex];
   document.getElementById('chapterDialogText').textContent =
     `${t('chapter')} ${chapterIndex + 1}: ${t(chapter.titleKey)} ${t('chapterCompleted')}`;
   document.getElementById('chapterDialog').classList.remove('d-none');
   showChapterBonus(chapterIndex);
 }
 
+
 /**
  * Schreibt den Kapitel-Bonus einmalig gut und zählt ihn im Dialog von 0 hoch, sobald er aufgeploppt ist.
  * @param {number} chapterIndex - Kapitel ab 0
  */
 function showChapterBonus(chapterIndex) {
-  let chapterId = `chapter${chapterIndex + 1}`;
-  let bonus = document.getElementById('chapterBonus');
-  let count = document.getElementById('chapterBonusCount');
+  const chapterId = `chapter${chapterIndex + 1}`;
+  const bonus = document.getElementById('chapterBonus');
+  const count = document.getElementById('chapterBonusCount');
   bonus.classList.add('d-none');
   if (hasChapterBonus(chapterId)) return;
   saveChapterBonus(chapterId, CHAPTER_BONUS_COINS);
@@ -109,6 +119,7 @@ function showChapterBonus(chapterIndex) {
   count.textContent = '+0';
   setTimeout(() => countUpBonus(count, CHAPTER_BONUS_COINS), BONUS_COUNT_DELAY);
 }
+
 
 /**
  * Zählt einen Wert Schritt für Schritt hoch.
@@ -118,18 +129,20 @@ function showChapterBonus(chapterIndex) {
 function countUpBonus(element, target) {
   let current = 0;
   element.textContent = '+0';
-  let intervalId = setInterval(() => {
+  const intervalId = setInterval(function () {
     current = Math.min(current + BONUS_COUNT_STEP, target);
     element.textContent = `+${current}`;
-    if (current == target) clearInterval(intervalId);
+    if (current === target) clearInterval(intervalId);
   }, BONUS_COUNT_INTERVAL);
 }
+
 
 /** Schließt den Kapitel-Dialog und zeigt den You-Win-Screen. */
 function closeChapterDialog() {
   document.getElementById('chapterDialog').classList.add('d-none');
   showYouWinScreen();
 }
+
 
 /** Startet das aktuelle Level neu. */
 function restartGame() {
@@ -141,6 +154,7 @@ function restartGame() {
   init();
 }
 
+
 /** Nach dem letzten Level geht es zurück ins Menü. */
 function nextLevel() {
   if (hasLevel(currentLevelNumber + 1)) {
@@ -151,6 +165,7 @@ function nextLevel() {
   }
 }
 
+
 /**
  * Prüft, ob ein Bildschirm gerade zu sehen ist.
  * @param {string} id - id des Bildschirms
@@ -160,14 +175,16 @@ function isScreenVisible(id) {
   return !document.getElementById(id).classList.contains('d-none');
 }
 
+
 /**
  * Prüft, ob gerade ein Level läuft (nicht im Menü, nicht auf Game Over, Gewonnen oder im Kapitel-Dialog).
  * @returns {boolean} true, wenn pausiert werden darf
  */
 function canTogglePause() {
-  let blockingScreens = ['menu', 'gameOverScreen', 'youWinScreen', 'chapterDialog'];
+  const blockingScreens = ['menu', 'gameOverScreen', 'youWinScreen', 'chapterDialog'];
   return !!world && !blockingScreens.some(isScreenVisible);
 }
+
 
 /**
  * Reagiert auf einen Tastendruck: Pause-Tasten schalten die Pause um, alles andere steuert Pepe.
@@ -182,6 +199,7 @@ function handleKeyDown(event) {
   if (!event.repeat && canTogglePause()) togglePause();
 }
 
+
 /** Schaltet die Pause um. */
 function togglePause() {
   if (isPaused) {
@@ -191,6 +209,7 @@ function togglePause() {
   }
 }
 
+
 /** Hält Spiel und Ton an und zeigt das Pausenmenü. */
 function pauseGame() {
   isPaused = true;
@@ -199,6 +218,7 @@ function pauseGame() {
   document.getElementById('pauseScreen').classList.remove('d-none');
 }
 
+
 /** Setzt Spiel und Ton nach der Pause fort. */
 function continueGame() {
   isPaused = false;
@@ -206,11 +226,13 @@ function continueGame() {
   document.getElementById('pauseScreen').classList.add('d-none');
 }
 
+
 /** Startet das aktuelle Level neu, ohne etwas zu speichern. */
 function retryFromPause() {
   continueGame();
   restartGame();
 }
+
 
 /** Beendet das laufende Level und zeigt das Hauptmenü. */
 function quitGame() {
@@ -222,6 +244,7 @@ function quitGame() {
   showMenuScreen('mainMenu');
 }
 
+
 /** Vom Game-Over- oder You-Win-Screen zurück ins Hauptmenü. */
 function backToMenu() {
   document.getElementById('gameOverScreen').classList.add('d-none');
@@ -229,10 +252,14 @@ function backToMenu() {
   quitGame();
 }
 
+
 /** Verhindert, dass eine beim Pausieren gedrückte Taste "hängen bleibt". */
 function releaseAllKeys() {
-  Object.keys(keyboard).forEach(key => (keyboard[key] = false));
+  for (const key of Object.keys(keyboard)) {
+    keyboard[key] = false;
+  }
 }
+
 
 /**
  * Überträgt eine Taste in das keyboard-Objekt.
@@ -243,6 +270,7 @@ function setKey(event, isPressed) {
   const action = KEY_MAP[event.key];
   if (action) keyboard[action] = isPressed;
 }
+
 
 window.addEventListener('keydown', handleKeyDown);
 window.addEventListener('keyup', event => setKey(event, false));

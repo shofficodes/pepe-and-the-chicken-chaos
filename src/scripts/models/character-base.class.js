@@ -102,12 +102,13 @@ class CharacterBase extends MovableObjects {
     bottom: 3
   };
 
+
   /**
    * Stellt alle Animationen auf den im Shop ausgewählten Skin um. Muss vor dem Laden der Bilder laufen.
    * @param {object} character - Eintrag aus SHOP_CHARACTERS
    */
   applySkin(character) {
-    let toSkin = path => skinAsset(path, character);
+    const toSkin = path => skinAsset(path, character);
     this.characterImgs = this.characterImgs.map(toSkin);
     this.characterImgsJump = this.characterImgsJump.map(toSkin);
     this.characterImgsIdle = this.characterImgsIdle.map(toSkin);
@@ -116,6 +117,7 @@ class CharacterBase extends MovableObjects {
     this.characterImgsHurt = this.characterImgsHurt.map(toSkin);
     this.characterImgsDead = this.characterImgsDead.map(toSkin);
   }
+
 
   /** Lädt die Bilder aller Animationen vor. */
   loadAnimations() {
@@ -128,40 +130,46 @@ class CharacterBase extends MovableObjects {
     this.loadImages(this.characterImgsDead);
   }
 
+
   /**
    * Vergrößert Pepe samt Hitbox, wenn der Grafikstil es vorsieht (getCharacterScale).
    * Die Unterkante bleibt auf der Bodenlinie, darum wandert groundY nach oben.
    */
   applyStyleScale() {
-    let scale = getCharacterScale();
-    if (scale == 1) return;
+    const scale = getCharacterScale();
+    if (scale === 1) return;
     this.offset.top = CHARACTER_OFFSET_TOPS[currentTextureStyle] ?? this.offset.top;
-    let bottomY = this.groundY + this.height;
+    const bottomY = this.groundY + this.height;
     this.width *= scale;
     this.height *= scale;
-    Object.keys(this.offset).forEach(side => (this.offset[side] *= scale));
+    for (const side of Object.keys(this.offset)) {
+      this.offset[side] *= scale;
+    }
     this.groundY = bottomY - this.height;
     this.positionY = this.groundY;
   }
+
 
   /**
    * Gleicht den leeren Rand unter der Figur aus (CHARACTER_IMAGE_DROPS), damit sie den Boden berührt.
    * @returns {number} Abstand in px
    */
   getImageDrop() {
-    let drops = CHARACTER_IMAGE_DROPS[currentTextureStyle];
+    const drops = CHARACTER_IMAGE_DROPS[currentTextureStyle];
     if (!drops) return 0;
-    let file = this.img.src.split('/').pop();
+    const file = this.img.src.split('/').pop();
     return (drops.frames[file] ?? drops.normal) * this.height;
   }
+
 
   /**
    * @returns {boolean} true, wenn der Spieler gerade etwas tut (laufen, springen, werfen) oder Pepe getroffen wird
    */
   isActive() {
-    let keyboard = this.world.keyboard;
+    const keyboard = this.world.keyboard;
     return keyboard.left || keyboard.right || keyboard.up || keyboard.space || keyboard.d || this.isHurt();
   }
+
 
   /**
    * Merkt sich die Zeit; schläft Pepe gerade, wacht er auf und die Einschlaf-Animation beginnt beim nächsten Mal von vorn.
@@ -173,6 +181,7 @@ class CharacterBase extends MovableObjects {
     this.onceFrame = 0;
   }
 
+
   /**
    * Prüft, ob Pepe lange genug nichts gemacht hat, um einzuschlafen.
    * @returns {boolean} true, wenn er schläft
@@ -180,6 +189,7 @@ class CharacterBase extends MovableObjects {
   isSleeping() {
     return new Date().getTime() - this.lastActionTime > CHARACTER_SLEEP_DELAY;
   }
+
 
   /** Erst einmal einschlafen, danach in der Schlafschleife bleiben. Nach dem Sieg schläft Pepe ohne Schnarchen. */
   playSleepAnimation() {
@@ -194,6 +204,7 @@ class CharacterBase extends MovableObjects {
     }
   }
 
+
   /**
    * Prüft, ob alle Bilder der Todesanimation gezeigt wurden.
    * @returns {boolean} true am Ende der Animation
@@ -201,6 +212,7 @@ class CharacterBase extends MovableObjects {
   isDeadAnimationFinished() {
     return this.deadFrame >= this.characterImgsDead.length;
   }
+
 
   /** Zeigt das nächste Bild der Todesanimation, das letzte bleibt stehen. */
   playDeadAnimation() {

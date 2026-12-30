@@ -2,6 +2,7 @@
 class Platform extends DrawableObject {
   tiles = [];
 
+
   /**
    * @param {number} x - linke Kante
    * @param {number} y - begehbare Oberkante
@@ -17,6 +18,7 @@ class Platform extends DrawableObject {
     this.tiles = this.createTiles(Math.max(tileCount, 2), style);
   }
 
+
   /**
    * Stellt die Kacheln zusammen: Rand links, Mitte, Rand rechts.
    * @param {number} tileCount - Anzahl der Kacheln
@@ -24,15 +26,18 @@ class Platform extends DrawableObject {
    * @returns {HTMLImageElement[]} Bilder von links nach rechts
    */
   createTiles(tileCount, style) {
-    let folder = `assets/pixart/imgs/platforms/${style}`;
-    let left = this.createImage(`${folder}/left.png`);
-    let middle = this.createImage(`${folder}/middle.png`);
-    let right = this.createImage(`${folder}/right.png`);
-    let tiles = [left];
-    for (let i = 0; i < tileCount - 2; i++) tiles.push(middle);
+    const folder = `assets/pixart/imgs/platforms/${style}`;
+    const left = this.createImage(`${folder}/left.png`);
+    const middle = this.createImage(`${folder}/middle.png`);
+    const right = this.createImage(`${folder}/right.png`);
+    const tiles = [left];
+    for (let i = 0; i < tileCount - 2; i++) {
+      tiles.push(middle);
+    }
     tiles.push(right);
     return tiles;
   }
+
 
   /**
    * Lädt ein Bild im gewählten Grafikstil.
@@ -40,17 +45,18 @@ class Platform extends DrawableObject {
    * @returns {HTMLImageElement} das Bild
    */
   createImage(path) {
-    let img = new Image();
+    const img = new Image();
     img.src = styledAsset(path);
     return img;
   }
+
 
   /**
    * Zeichnet alle Kacheln nebeneinander.
    * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
    */
   draw(ctx) {
-    this.tiles.forEach((tile, i) => {
+    for (const [i, tile] of this.tiles.entries()) {
       ctx.drawImage(
         tile,
         this.positionX + i * PLATFORM_TILE_SIZE,
@@ -58,8 +64,9 @@ class Platform extends DrawableObject {
         PLATFORM_TILE_SIZE,
         PLATFORM_TILE_SIZE
       );
-    });
+    }
   }
+
 
   /**
    * Verteilt Plattformen über den Bereich. Höchstens PLATFORM_MAX_LINKS Lücken sind schmal genug zum
@@ -73,13 +80,14 @@ class Platform extends DrawableObject {
    * @returns {Platform[]} die neuen Plattformen von links nach rechts
    */
   static spawnRandom(amount, minX, maxX, { style, splitGap, maxTiles }) {
-    let range = maxX - minX;
-    let tiles = Platform.createTileCounts(amount, maxTiles, range, splitGap);
-    let gaps = Platform.createGaps(tiles.length - 1, splitGap);
-    let usedSpace = Platform.sum(tiles) * PLATFORM_TILE_SIZE;
-    let slack = Platform.distribute(range - usedSpace - Platform.sum(gaps), gaps);
+    const range = maxX - minX;
+    const tiles = Platform.createTileCounts(amount, maxTiles, range, splitGap);
+    const gaps = Platform.createGaps(tiles.length - 1, splitGap);
+    const usedSpace = Platform.sum(tiles) * PLATFORM_TILE_SIZE;
+    const slack = Platform.distribute(range - usedSpace - Platform.sum(gaps), gaps);
     return Platform.placeInRow(tiles, gaps, minX + slack, style);
   }
+
 
   /**
    * Lost die Breiten aus und verkleinert sie, bis alle Plattformen samt Lücken in den Bereich passen.
@@ -90,12 +98,13 @@ class Platform extends DrawableObject {
    * @returns {number[]} Breiten in Kacheln
    */
   static createTileCounts(amount, maxTiles, range, splitGap) {
-    let tiles = Array.from({ length: amount }, () => Platform.randomInt(PLATFORM_MIN_TILES, maxTiles));
+    const tiles = Array.from({ length: amount }, () => Platform.randomInt(PLATFORM_MIN_TILES, maxTiles));
     while (tiles.length > 0 && Platform.neededSpace(tiles, splitGap) > range) {
       Platform.shrink(tiles);
     }
     return tiles;
   }
+
 
   /**
    * Stellt die Plattformen nebeneinander auf, jede in zufälliger Höhe.
@@ -107,13 +116,14 @@ class Platform extends DrawableObject {
    */
   static placeInRow(tiles, gaps, startX, style) {
     let x = startX;
-    return tiles.map((tileCount, i) => {
-      let y = Platform.randomY([PLATFORM_MIN_Y, PLATFORM_MAX_Y]);
-      let platform = new Platform(Math.round(x), y, tileCount, style);
+    return tiles.map(function (tileCount, i) {
+      const y = Platform.randomY([PLATFORM_MIN_Y, PLATFORM_MAX_Y]);
+      const platform = new Platform(Math.round(x), y, tileCount, style);
       x += tileCount * PLATFORM_TILE_SIZE + (gaps[i] || 0);
       return platform;
     });
   }
+
 
   /**
    * Macht aus breiten Plattformen Treppen: eine niedrige Stufe und eine hohe, die eine Kachel überlappen.
@@ -124,12 +134,13 @@ class Platform extends DrawableObject {
    * @returns {Platform[]} nach x sortiert
    */
   static buildStairs(platforms, share, style) {
-    let wide = platforms.filter(platform => platform.width >= PLATFORM_STAIRS_MIN_TILES * PLATFORM_TILE_SIZE);
-    let chosen = wide.sort(() => Math.random() - RANDOM_SORT_OFFSET).slice(0, Math.ceil(wide.length * share));
-    return platforms.flatMap(platform => {
+    const wide = platforms.filter(platform => platform.width >= PLATFORM_STAIRS_MIN_TILES * PLATFORM_TILE_SIZE);
+    const chosen = wide.sort(() => Math.random() - RANDOM_SORT_OFFSET).slice(0, Math.ceil(wide.length * share));
+    return platforms.flatMap(function (platform) {
       return chosen.includes(platform) ? Platform.createStairs(platform, style) : [platform];
     });
   }
+
 
   /**
    * Ersetzt eine Plattform durch zwei Stufen, aufwärts nach rechts oder nach links.
@@ -138,18 +149,19 @@ class Platform extends DrawableObject {
    * @returns {Platform[]} beide Stufen, nach x sortiert
    */
   static createStairs(platform, style) {
-    let tiles = platform.width / PLATFORM_TILE_SIZE;
-    let lowTiles = Platform.randomInt(2, tiles - 2);
-    let highTiles = tiles - lowTiles + 1;
-    let isAscending = Math.random() < STAIRS_ASCENDING_CHANCE;
-    let secondX = platform.positionX + ((isAscending ? lowTiles : highTiles) - 1) * PLATFORM_TILE_SIZE;
-    let lowX = isAscending ? platform.positionX : secondX;
-    let highX = isAscending ? secondX : platform.positionX;
+    const tiles = platform.width / PLATFORM_TILE_SIZE;
+    const lowTiles = Platform.randomInt(2, tiles - 2);
+    const highTiles = tiles - lowTiles + 1;
+    const isAscending = Math.random() < STAIRS_ASCENDING_CHANCE;
+    const secondX = platform.positionX + ((isAscending ? lowTiles : highTiles) - 1) * PLATFORM_TILE_SIZE;
+    const lowX = isAscending ? platform.positionX : secondX;
+    const highX = isAscending ? secondX : platform.positionX;
     return [
       new Platform(lowX, Platform.randomY(PLATFORM_STEP_LOW_Y), lowTiles, style),
       new Platform(highX, Platform.randomY(PLATFORM_STEP_HIGH_Y), highTiles, style)
-    ].sort((a, b) => a.positionX - b.positionX);
+    ].sort((platformA, platformB) => platformA.positionX - platformB.positionX);
   }
+
 
   /**
    * @param {number[]} range - [kleinstes, größtes] y
@@ -159,29 +171,32 @@ class Platform extends DrawableObject {
     return Platform.randomInt(range[0] / PIXEL_SIZE, range[1] / PIXEL_SIZE) * PIXEL_SIZE;
   }
 
+
   /**
    * @param {number[]} tiles - Breiten in Kacheln
    * @param {number} splitGap - Breite der Trennungen
    * @returns {number} Platz in px bei kleinstmöglichen Lücken
    */
   static neededSpace(tiles, splitGap) {
-    let gapCount = Math.max(tiles.length - 1, 0);
-    let links = Math.min(PLATFORM_MAX_LINKS, gapCount);
+    const gapCount = Math.max(tiles.length - 1, 0);
+    const links = Math.min(PLATFORM_MAX_LINKS, gapCount);
     return Platform.sum(tiles) * PLATFORM_TILE_SIZE + links * PLATFORM_LINK_GAP_MIN + (gapCount - links) * splitGap;
   }
+
 
   /**
    * Macht die breiteste Plattform eine Kachel schmaler. Sind alle schon minimal, fällt eine Plattform weg.
    * @param {number[]} tiles - Kacheln pro Plattform
    */
   static shrink(tiles) {
-    let widest = tiles.indexOf(Math.max(...tiles));
+    const widest = tiles.indexOf(Math.max(...tiles));
     if (tiles[widest] > PLATFORM_MIN_TILES) {
       tiles[widest]--;
     } else {
       tiles.pop();
     }
   }
+
 
   /**
    * Mindestlücken: zufällig gewählte schmale Verbindungen, sonst breite Trennungen.
@@ -190,11 +205,14 @@ class Platform extends DrawableObject {
    * @returns {number[]} Lücken in px
    */
   static createGaps(count, splitGap) {
-    let gaps = Array(count).fill(splitGap);
-    let indices = [...gaps.keys()].sort(() => Math.random() - RANDOM_SORT_OFFSET).slice(0, PLATFORM_MAX_LINKS);
-    indices.forEach(i => (gaps[i] = PLATFORM_LINK_GAP_MIN));
+    const gaps = Array(count).fill(splitGap);
+    const indices = [...gaps.keys()].sort(() => Math.random() - RANDOM_SORT_OFFSET).slice(0, PLATFORM_MAX_LINKS);
+    for (const i of indices) {
+      gaps[i] = PLATFORM_LINK_GAP_MIN;
+    }
     return gaps;
   }
+
 
   /**
    * Verteilt den freien Platz zufällig: Verbindungen höchstens bis PLATFORM_LINK_GAP_MAX, der Rest geht
@@ -204,13 +222,16 @@ class Platform extends DrawableObject {
    * @returns {number} Abstand vor der ersten Plattform
    */
   static distribute(free, gaps) {
-    let rest = Platform.widenLinks(free, gaps);
-    let splits = gaps.map((gap, i) => (gap > PLATFORM_LINK_GAP_MAX ? i : -1)).filter(i => i >= 0);
-    let [startWeight, endWeight, ...splitWeights] = Array.from({ length: splits.length + 2 }, () => Math.random());
-    let total = Platform.sum([startWeight, endWeight, ...splitWeights]) || 1;
-    splits.forEach((gapIndex, i) => (gaps[gapIndex] += (rest * splitWeights[i]) / total));
+    const rest = Platform.widenLinks(free, gaps);
+    const splits = gaps.map((gap, i) => (gap > PLATFORM_LINK_GAP_MAX ? i : -1)).filter(i => i >= 0);
+    const [startWeight, endWeight, ...splitWeights] = Array.from({ length: splits.length + 2 }, () => Math.random());
+    const total = Platform.sum([startWeight, endWeight, ...splitWeights]) || 1;
+    for (const [i, gapIndex] of splits.entries()) {
+      gaps[gapIndex] += (rest * splitWeights[i]) / total;
+    }
     return (rest * startWeight) / total;
   }
+
 
   /**
    * Verbreitert die schmalen Verbindungen zufällig, höchstens bis PLATFORM_LINK_GAP_MAX.
@@ -220,14 +241,15 @@ class Platform extends DrawableObject {
    */
   static widenLinks(free, gaps) {
     let rest = free;
-    gaps.forEach((gap, i) => {
-      if (gap !== PLATFORM_LINK_GAP_MIN) return;
-      let extra = Math.min(rest, Math.random() * (PLATFORM_LINK_GAP_MAX - PLATFORM_LINK_GAP_MIN));
+    for (const [i, gap] of gaps.entries()) {
+      if (gap !== PLATFORM_LINK_GAP_MIN) continue;
+      const extra = Math.min(rest, Math.random() * (PLATFORM_LINK_GAP_MAX - PLATFORM_LINK_GAP_MIN));
       gaps[i] += extra;
       rest -= extra;
-    });
+    }
     return rest;
   }
+
 
   /**
    * Summiert Zahlen.
@@ -237,6 +259,7 @@ class Platform extends DrawableObject {
   static sum(values) {
     return values.reduce((a, b) => a + b, 0);
   }
+
 
   /**
    * Wählt eine zufällige ganze Zahl, beide Grenzen eingeschlossen.

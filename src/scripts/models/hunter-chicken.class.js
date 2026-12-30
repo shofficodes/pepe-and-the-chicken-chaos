@@ -43,6 +43,7 @@ class HunterChicken extends Chicken {
   nextThrowTime = 0;
   throwCooldown;
 
+
   /**
    * Die Felder dieser Klasse werden erst nach super() gesetzt, darum werden ihre Bilder hier geladen.
    * @param {number} x - Startposition
@@ -56,6 +57,7 @@ class HunterChicken extends Chicken {
     this.throwCooldown = HUNTER_THROW_COOLDOWN / speedFactor;
   }
 
+
   /** Ein Bewegungsschritt: läuft wie das Huhn, bleibt in Wurfreichweite aber stehen und wirft. */
   updateMovement() {
     if (this.isTakingHit || this.isDefeated()) return;
@@ -67,6 +69,7 @@ class HunterChicken extends Chicken {
       this.moveLeft();
     }
   }
+
 
   /** Laufen wie das Huhn, aber in Wurfreichweite bleibt der Jäger stehen und wirft */
   animate() {
@@ -83,16 +86,18 @@ class HunterChicken extends Chicken {
     setStoppableInterval(() => this.updateAnimation(), ANIMATION_INTERVAL);
   }
 
+
   /**
    * Prüft, ob der Jäger ein Ei werfen darf: Pepe lebt, ist nah genug und die Pause ist vorbei.
    * @returns {boolean} true, wenn er werfen darf
    */
   canStartThrow() {
     if (!this.world || this.isThrowing || this.world.isWon || !this.world.canEnemiesAttack()) return false;
-    let character = this.world.character;
+    const character = this.world.character;
     if (character.isDead() || new Date().getTime() < this.nextThrowTime) return false;
     return Math.abs(this.getCharacterCenterX() - this.getCenterX()) <= HUNTER_THROW_RANGE;
   }
+
 
   /** Dreht sich zu Pepe und holt aus (otherDirection = true: schaut nach rechts) */
   startThrow() {
@@ -101,6 +106,7 @@ class HunterChicken extends Chicken {
     this.hasReleasedEgg = false;
     this.onceFrame = 0;
   }
+
 
   /** Zeigt das nächste Bild. Beim Werfen lässt er das Ei im passenden Bild los. */
   updateAnimation() {
@@ -113,15 +119,17 @@ class HunterChicken extends Chicken {
     }
   }
 
+
   /** Ei startet vorne auf Flügelhöhe und zielt auf Pepes aktuelle Mitte */
   releaseEgg() {
     this.hasReleasedEgg = true;
-    let x = this.otherDirection
+    const x = this.otherDirection
       ? this.positionX + this.width - HUNTER_WING_INSET
       : this.positionX + HUNTER_WING_INSET - HUNTER_EGG_SIZE;
-    let y = this.positionY + HUNTER_WING_OFFSET_Y;
+    const y = this.positionY + HUNTER_WING_OFFSET_Y;
     this.world.eggs.push(new Egg(x, y, this.getCharacterCenterX(), HUNTER_EGG_DAMAGE, HUNTER_EGG_SIZE));
   }
+
 
   /** Beendet den Wurf und legt den Zeitpunkt des nächsten fest. */
   finishThrow() {
@@ -129,11 +137,13 @@ class HunterChicken extends Chicken {
     this.nextThrowTime = new Date().getTime() + this.throwCooldown + Math.random() * HUNTER_THROW_COOLDOWN_RANDOM;
   }
 
+
   /** Treffer während des Ausholens: Wurf fällt aus, die Pause beginnt trotzdem */
   cancelThrow() {
     this.finishThrow();
     this.onceFrame = 0;
   }
+
 
   /**
    * Liefert die Mitte des Jägers.
@@ -143,12 +153,13 @@ class HunterChicken extends Chicken {
     return this.positionX + this.width / 2;
   }
 
+
   /**
    * Liefert die Mitte des Characters.
    * @returns {number} x in px
    */
   getCharacterCenterX() {
-    let character = this.world.character;
+    const character = this.world.character;
     return character.positionX + character.width / 2;
   }
 }

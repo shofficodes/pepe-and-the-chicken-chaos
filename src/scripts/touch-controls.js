@@ -9,26 +9,28 @@ const TOUCH_ACTIONS = {
   mute: toggleMute
 };
 
+
 /**
  * Hängt an jeden Touch-Button die Touch-Events und schaltet das Kontextmenü (langes Drücken) ab.
  */
 function initTouchControls() {
-  document.querySelectorAll('#touchControls .touch-btn').forEach(button => {
-    button.addEventListener('touchstart', e => pressTouchButton(e, button), { passive: false });
-    button.addEventListener('touchend', e => releaseTouchButton(e, button), { passive: false });
-    button.addEventListener('touchcancel', e => releaseTouchButton(e, button), { passive: false });
-    button.addEventListener('contextmenu', e => e.preventDefault());
-  });
+  for (const button of document.querySelectorAll('#touchControls .touch-btn')) {
+    button.addEventListener('touchstart', event => pressTouchButton(event, button), { passive: false });
+    button.addEventListener('touchend', event => releaseTouchButton(event, button), { passive: false });
+    button.addEventListener('touchcancel', event => releaseTouchButton(event, button), { passive: false });
+    button.addEventListener('contextmenu', event => event.preventDefault());
+  }
 }
+
 
 /**
  * Finger auf dem Button: Taste gedrückt halten bzw. Pause oder Ton umschalten.
  * @param {TouchEvent} e - die Berührung
  * @param {HTMLButtonElement} button - der Touch-Button
  */
-function pressTouchButton(e, button) {
+function pressTouchButton(event, button) {
   e.preventDefault();
-  let key = button.dataset.key;
+  const key = button.dataset.key;
   if (TOUCH_ACTIONS[key]) {
     TOUCH_ACTIONS[key]();
     return;
@@ -38,16 +40,18 @@ function pressTouchButton(e, button) {
   button.classList.add('is-pressed');
 }
 
+
 /**
  * Finger losgelassen (oder vom System abgebrochen): Taste wieder loslassen.
  * @param {TouchEvent} e - die Berührung
  * @param {HTMLButtonElement} button - der Touch-Button
  */
-function releaseTouchButton(e, button) {
+function releaseTouchButton(event, button) {
   e.preventDefault();
-  let key = button.dataset.key;
+  const key = button.dataset.key;
   if (!TOUCH_ACTIONS[key]) keyboard[key] = false;
   button.classList.remove('is-pressed');
 }
+
 
 window.addEventListener('load', initTouchControls);

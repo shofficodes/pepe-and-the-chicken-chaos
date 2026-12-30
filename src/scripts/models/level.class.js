@@ -15,6 +15,7 @@ class Level {
   /** wird von createLevel gesetzt (Sprung-Physik, Plattform-Lücken) */
   chapterIndex = 0;
 
+
   /**
    * @param {Partial<Level>} settings - Werte für die Felder dieser Klasse (siehe createLevel)
    */

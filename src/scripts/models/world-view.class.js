@@ -28,6 +28,7 @@ class WorldView {
   /** true, solange Figuren und Gegenstände gezeichnet werden, Hintergrund und Anzeigen bekommen keine Kontur */
   hasContours = false;
 
+
   /** Zeichnet das ganze Bild und fordert das nächste an. */
   draw() {
     this.prepareCanvas();
@@ -39,16 +40,18 @@ class WorldView {
     this.animationFrameId = requestAnimationFrame(() => this.draw());
   }
 
+
   /**
    * Leert den Canvas und stellt ihn auf Spiel-Pixel um (Option "Auflösung").
    * Pixel-Art bleibt beim Vergrößern scharf, die anderen Grafikstile werden geglättet.
    */
   prepareCanvas() {
     this.ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
-    this.ctx.imageSmoothingEnabled = currentTextureStyle != 'pixart' || renderScale == 1;
+    this.ctx.imageSmoothingEnabled = currentTextureStyle !== 'pixart' || renderScale === 1;
     this.ctx.imageSmoothingQuality = 'high';
     this.ctx.clearRect(0, 0, getGameCanvasWidth(this.canvas), GAME_HEIGHT);
   }
+
 
   /**
    * Zeichnet alles hinter den Figuren. Wolken verdecken so weder Geier noch Endboss,
@@ -65,23 +68,28 @@ class WorldView {
     if (this.masterCoin) this.addToMap(this.masterCoin);
   }
 
+
   /** Zeichnet die Plattformen, je nach Grafikstil mit Kontur. */
   drawPlatforms() {
-    this.level.platforms.forEach(platform => {
+    for (const platform of this.level.platforms) {
       if (this.contourPainter.isEnabled()) this.contourPainter.drawAroundPlatform(platform);
       platform.draw(this.ctx);
-    });
+    }
   }
+
 
   /** Zeichnet Character, Gegner samt Vorwarnung und alles, was fliegt. */
   drawFigures() {
     this.addToMap(this.character);
     this.addObjectsToMap(this.level.enemies);
-    this.level.enemies.filter(enemy => enemy instanceof Chicken).forEach(chicken => chicken.drawAlert(this.ctx));
+    for (const chicken of this.level.enemies.filter(enemy => enemy instanceof Chicken)) {
+      chicken.drawAlert(this.ctx);
+    }
     this.addObjectsToMap(this.thrownObjects);
     this.addObjectsToMap(this.eggs);
     this.hasContours = false;
   }
+
 
   /** Zeichnet die Anzeigen am oberen Rand, sie bewegen sich nicht mit der Kamera. */
   drawHud() {
@@ -92,22 +100,27 @@ class WorldView {
     this.drawEndbossBar();
   }
 
+
   /** Die Lebensanzeige des Endbosses erscheint erst, wenn der Kampf beginnt. */
   drawEndbossBar() {
-    let endboss = this.level.enemies.find(enemy => enemy instanceof Endboss);
+    const endboss = this.level.enemies.find(enemy => enemy instanceof Endboss);
     if (!endboss || !endboss.isFighting()) return;
     this.endbossBar.setPercentage(endboss.getHealthPercentage());
     this.endbossBar.alignRight(getGameCanvasWidth(this.canvas));
     this.addToMap(this.endbossBar);
   }
 
+
   /**
    * Zeichnet mehrere Objekte.
    * @param {DrawableObject[]} objects - die Objekte
    */
   addObjectsToMap(objects) {
-    objects.forEach(object => this.addToMap(object));
+    for (const object of objects) {
+      this.addToMap(object);
+    }
   }
+
 
   /**
    * Zeichnet ein Objekt, bei otherDirection gespiegelt.
@@ -120,6 +133,7 @@ class WorldView {
     object.drawFrame(this.ctx);
   }
 
+
   /**
    * Zeichnet das Bild eines Objekts, Waffen in der Farbe aus dem Shop.
    * @param {DrawableObject} object - das Objekt
@@ -127,10 +141,11 @@ class WorldView {
   drawImage(object) {
     if (this.hasContours) this.contourPainter.drawAroundObject(object);
     this.ctx.filter = object.filter || 'none';
-    let y = object.positionY + object.getImageDrop();
+    const y = object.positionY + object.getImageDrop();
     this.ctx.drawImage(object.img, object.positionX, y, object.width, object.height);
     this.ctx.filter = 'none';
   }
+
 
   /**
    * Spiegelt die Zeichenfläche waagerecht.
@@ -142,6 +157,7 @@ class WorldView {
     this.ctx.scale(-1, 1);
     object.positionX = object.positionX * -1;
   }
+
 
   /**
    * Nimmt die Spiegelung wieder zurück.

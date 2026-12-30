@@ -73,6 +73,7 @@ class ChickenBase extends MovableObjects {
     bottom: 0
   };
 
+
   /**
    * Erstellt ein Huhn am Boden.
    * @param {number} x - Startposition
@@ -89,6 +90,7 @@ class ChickenBase extends MovableObjects {
     this.animate();
   }
 
+
   /** Lädt die Bilder aller Animationen vor. */
   loadAnimations() {
     this.loadImages(this.chickenImages);
@@ -97,11 +99,13 @@ class ChickenBase extends MovableObjects {
     this.loadImages(this.explodeImages);
   }
 
+
   /** Startet die beiden Intervalle für Bewegung und Animation. */
   animate() {
     setStoppableInterval(() => this.updateMovement(), FRAME_INTERVAL);
     setStoppableInterval(() => this.updateAnimation(), ANIMATION_INTERVAL);
   }
+
 
   /**
    * Liefert die linke Kante der Hitbox.
@@ -111,6 +115,7 @@ class ChickenBase extends MovableObjects {
     return this.positionX + this.offset.left;
   }
 
+
   /**
    * Liefert die rechte Kante der Hitbox.
    * @returns {number} x in px
@@ -118,6 +123,7 @@ class ChickenBase extends MovableObjects {
   getHitboxRight() {
     return this.positionX + this.width - this.offset.right;
   }
+
 
   /**
    * Setzt das Huhn auf eine Plattform: dort läuft es hin und her und dreht an der Kante um.
@@ -131,6 +137,7 @@ class ChickenBase extends MovableObjects {
     this.speedY = 0;
   }
 
+
   /**
    * Prüft, ob das Huhn in der Luft ist. Auf einer Plattform wirkt keine Schwerkraft.
    * @returns {boolean} true in der Luft
@@ -139,6 +146,7 @@ class ChickenBase extends MovableObjects {
     return this.platform ? false : super.isAboveGround();
   }
 
+
   /**
    * Schonfrist nach dem Spawn: Boden-Hühner bleiben stehen, nur Patrouillen laufen weiter in ihrem Revier.
    * @returns {boolean} true während der Schonfrist
@@ -146,6 +154,7 @@ class ChickenBase extends MovableObjects {
   isWaitingForPlayer() {
     return !this.platform && !this.isPatrolling && !this.world.canEnemiesAttack();
   }
+
 
   /** Zeigt die Animation zum aktuellen Zustand (besiegt, getroffen oder in Bewegung). */
   updateAnimation() {
@@ -160,15 +169,17 @@ class ChickenBase extends MovableObjects {
     }
   }
 
+
   /** Steht bei Vorwarnung und Schonfrist still, beim Ansturm laufen die Schritte doppelt so schnell. */
   playWalkAnimation() {
-    if (this.chargeState == 'alert' || this.isWaitingForPlayer()) {
+    if (this.chargeState === 'alert' || this.isWaitingForPlayer()) {
       this.img = this.imageCache[this.chickenImages[0]];
       return;
     }
     this.playAnimation(this.chickenImages);
-    if (this.chargeState == 'charge') this.playAnimation(this.chickenImages);
+    if (this.chargeState === 'charge') this.playAnimation(this.chickenImages);
   }
+
 
   /**
    * Prüft, ob der Character auf das Huhn fällt. Das gilt auch während der Hurt-Animation: So kann er nach dem
@@ -180,6 +191,7 @@ class ChickenBase extends MovableObjects {
     return !this.isDefeated() && character.isFallingOn(this);
   }
 
+
   /**
    * Während Hurt-, Death- und Explosions-Animation verletzt das Huhn nicht.
    * @returns {boolean} true, wenn es nicht verletzt
@@ -188,6 +200,7 @@ class ChickenBase extends MovableObjects {
     return this.isTakingHit || this.isDefeated();
   }
 
+
   /**
    * Prüft, ob das Huhn stirbt oder explodiert.
    * @returns {boolean} true, wenn es besiegt ist
@@ -195,6 +208,7 @@ class ChickenBase extends MovableObjects {
   isDefeated() {
     return this.isDying || this.isExploding;
   }
+
 
   /** Character springt auf das Huhn: 1. Mal Schaden, 2. Mal besiegt */
   stomp() {
@@ -208,6 +222,7 @@ class ChickenBase extends MovableObjects {
     }
   }
 
+
   /** Chili-Treffer: Huhn explodiert */
   hit() {
     if (this.isDefeated()) return;
@@ -217,6 +232,7 @@ class ChickenBase extends MovableObjects {
     this.onceFrame = 0;
   }
 
+
   /** Startet die Todesanimation. */
   die() {
     if (this.isDefeated()) return;
@@ -225,6 +241,7 @@ class ChickenBase extends MovableObjects {
     this.onceFrame = 0;
   }
 
+
   /** Letzter Death-Frame bleibt kurz liegen, danach wird das Huhn entfernt. */
   scheduleRemove() {
     if (this.isRemoveScheduled) return;
@@ -232,13 +249,14 @@ class ChickenBase extends MovableObjects {
     setTimeout(() => (this.hp = 0), CHICKEN_CORPSE_TIME);
   }
 
+
   /**
    * Zeichnet während der Vorwarnung ein "!" über den Kopf (der Kopf ist links im Bild).
    * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
    */
   drawAlert(ctx) {
-    if (this.chargeState != 'alert') return;
-    let { x, y, width, height } = CHICKEN_ALERT_ICON;
+    if (this.chargeState !== 'alert') return;
+    const { x, y, width, height } = CHICKEN_ALERT_ICON;
     ctx.drawImage(this.imageCache[this.alertImage], this.positionX + x, this.positionY + y, width, height);
   }
 }

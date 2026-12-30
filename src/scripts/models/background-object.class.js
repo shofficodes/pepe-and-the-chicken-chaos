@@ -3,6 +3,7 @@ class BackgroundObject extends MovableObjects {
   width = GAME_WIDTH;
   height = GAME_HEIGHT;
 
+
   /**
    * Lädt ein Hintergrundbild und setzt es an seine Position.
    * @param {string} imagePath - Pfad des Bilds

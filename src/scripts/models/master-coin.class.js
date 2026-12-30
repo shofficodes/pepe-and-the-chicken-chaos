@@ -52,6 +52,7 @@ class MasterCoin extends MovableObjects {
   isFinished = false;
   collectFrame = 0;
 
+
   /**
    * Der Mittelpunkt bleibt fest, damit der Coin beim Aufploppen aus der Mitte heraus wächst.
    * @param {number} x - linke Kante bei normaler Größe
@@ -67,19 +68,22 @@ class MasterCoin extends MovableObjects {
     this.animate();
   }
 
+
   /** Dreht den MasterCoin und lässt ihn aufploppen. */
   animate() {
     this.spinIntervalId = setStoppableInterval(() => this.playAnimation(this.spinImages), SECOND / this.animationFps);
     this.popIntervalId = setStoppableInterval(() => this.updatePop(), FRAME_INTERVAL);
   }
 
+
   /** Lässt den Coin von 0 über popScale zurück auf die normale Größe wachsen. */
   updatePop() {
     this.popTime += FRAME_INTERVAL;
-    let progress = Math.min(this.popTime / this.popDuration, 1);
+    const progress = Math.min(this.popTime / this.popDuration, 1);
     this.setSize(this.size * this.getPopScale(progress));
-    if (progress == 1) clearInterval(this.popIntervalId);
+    if (progress === 1) clearInterval(this.popIntervalId);
   }
+
 
   /**
    * Berechnet die Größe beim Aufploppen: bis popPeak wachsen, danach auf normale Größe schrumpfen.
@@ -88,9 +92,10 @@ class MasterCoin extends MovableObjects {
    */
   getPopScale(progress) {
     if (progress < this.popPeak) return (progress / this.popPeak) * this.popScale;
-    let shrinkProgress = (progress - this.popPeak) / (1 - this.popPeak);
+    const shrinkProgress = (progress - this.popPeak) / (1 - this.popPeak);
     return this.popScale - shrinkProgress * (this.popScale - 1);
   }
+
 
   /**
    * Prüft, ob der Character den MasterCoin einsammelt.
@@ -101,6 +106,7 @@ class MasterCoin extends MovableObjects {
     return !this.isCollected && character.isColliding(this);
   }
 
+
   /** Stoppt Drehung und Aufploppen und spielt die Einsammel-Animation einmal ab. */
   collect() {
     this.isCollected = true;
@@ -109,6 +115,7 @@ class MasterCoin extends MovableObjects {
     this.setSize(this.size);
     this.collectIntervalId = setStoppableInterval(() => this.playCollectAnimation(), SECOND / this.collectFps);
   }
+
 
   /** Zeigt das nächste Bild der Einsammel-Animation und beendet sie nach dem letzten. */
   playCollectAnimation() {
@@ -121,6 +128,7 @@ class MasterCoin extends MovableObjects {
     }
   }
 
+
   /**
    * Ändert die Größe, die Mitte bleibt an derselben Stelle.
    * @param {number} size - Größe in px
@@ -132,6 +140,7 @@ class MasterCoin extends MovableObjects {
     this.positionY = this.centerY - size / 2;
   }
 
+
   /**
    * Berechnet die Position: halbe Bildschirmbreite vor dem Character, aber nie näher als BOSS_DISTANCE am Endboss.
    * @param {number} characterX - Position des Characters
@@ -142,6 +151,7 @@ class MasterCoin extends MovableObjects {
     return Math.min(characterX + MasterCoin.SPAWN_DISTANCE, MasterCoin.getMaxX(endbossX));
   }
 
+
   /**
    * Liegt vor dem Character eine Plattform im Bildschirm (und vor dem Endboss), erscheint der MasterCoin oben drauf.
    * @param {number} characterX - Position des Characters
@@ -150,10 +160,10 @@ class MasterCoin extends MovableObjects {
    * @returns {{x: number, y: number} | null} Position über der Plattform oder null, wenn keine passt
    */
   static findPlatformSpot(characterX, endbossX, platforms) {
-    let maxX = MasterCoin.getMaxX(endbossX);
-    let platform = platforms.find(platform => {
-      let distance = platform.positionX + platform.width / 2 - characterX;
-      let isInSight = distance > MasterCoin.PLATFORM_MIN_DISTANCE && distance < MasterCoin.SPAWN_DISTANCE * 2;
+    const maxX = MasterCoin.getMaxX(endbossX);
+    const platform = platforms.find(function (platform) {
+      const distance = platform.positionX + platform.width / 2 - characterX;
+      const isInSight = distance > MasterCoin.PLATFORM_MIN_DISTANCE && distance < MasterCoin.SPAWN_DISTANCE * 2;
       return isInSight && distance + characterX < maxX;
     });
     if (!platform) return null;
@@ -163,6 +173,7 @@ class MasterCoin extends MovableObjects {
     };
   }
 
+
   /**
    * Zufälliger Punkt, an dem der Spawn ausgelöst wird, so dass der Coin immer volle
    * SPAWN_DISTANCE vor dem Character und trotzdem vor dem Endboss landet.
@@ -171,9 +182,10 @@ class MasterCoin extends MovableObjects {
    * @returns {number} x in px
    */
   static randomTriggerX(minX, endbossX) {
-    let maxX = MasterCoin.getMaxX(endbossX) - MasterCoin.SPAWN_DISTANCE;
+    const maxX = MasterCoin.getMaxX(endbossX) - MasterCoin.SPAWN_DISTANCE;
     return minX + Math.random() * (maxX - minX);
   }
+
 
   /**
    * Berechnet, wie weit rechts der MasterCoin höchstens liegen darf.

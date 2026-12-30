@@ -21,6 +21,7 @@ class CoinCounter extends DrawableObject {
   /** Abstand zwischen Text und MasterCoin */
   masterCoinGap = 6;
 
+
   /**
    * Die Schrift wird vorgeladen, sonst zeichnet das Canvas zuerst die Ersatzschrift.
    * @param {number} total - Coins im ganzen Level
@@ -35,9 +36,10 @@ class CoinCounter extends DrawableObject {
     this.height = Coin.HEIGHT;
     this.masterCoinImg = new Image();
     this.masterCoinImg.src = styledAsset('assets/pixart/imgs/coin_complete/spin/coin_1.png');
-    if (document.documentElement.dataset.texture == 'cartoon') this.useCartoonFont();
+    if (document.documentElement.dataset.texture === 'cartoon') this.useCartoonFont();
     document.fonts.load(this.getFont());
   }
+
 
   /** Schrift wie in den Cartoon-Menüs. */
   useCartoonFont() {
@@ -45,6 +47,7 @@ class CoinCounter extends DrawableObject {
     this.fontWeight = 'bold';
     this.fontSize = this.cartoonFontSize;
   }
+
 
   /**
    * Setzt Stärke, Größe und Familie der Schrift zusammen.
@@ -54,6 +57,7 @@ class CoinCounter extends DrawableObject {
     return `${this.fontWeight} ${this.fontSize}px ${this.fontFamily}`;
   }
 
+
   /**
    * Setzt die Anzahl der gesammelten Coins.
    * @param {number} collected - gesammelte Coins
@@ -61,6 +65,7 @@ class CoinCounter extends DrawableObject {
   setCollected(collected) {
     this.collected = collected;
   }
+
 
   /**
    * Legt fest, ob der MasterCoin neben dem Zähler erscheint.
@@ -70,16 +75,18 @@ class CoinCounter extends DrawableObject {
     this.hasMasterCoin = hasMasterCoin;
   }
 
+
   /**
    * Zeichnet "gesammelt/gesamt" neben den Coin und dahinter den MasterCoin.
    * @param {CanvasRenderingContext2D} ctx - Zeichenfläche
    */
   drawText(ctx) {
-    let text = `${this.collected}/${this.total}`;
-    let x = this.positionX + this.width + this.textGap;
-    let textWidth = this.drawOutlinedText(ctx, text, x, this.positionY + this.height / 2);
+    const text = `${this.collected}/${this.total}`;
+    const x = this.positionX + this.width + this.textGap;
+    const textWidth = this.drawOutlinedText(ctx, text, x, this.positionY + this.height / 2);
     this.drawMasterCoin(ctx, x + textWidth + this.masterCoinGap);
   }
+
 
   /**
    * Zeichnet einen Text mit Umrandung.
@@ -99,10 +106,11 @@ class CoinCounter extends DrawableObject {
     ctx.strokeText(text, x, y);
     ctx.fillStyle = this.textColor;
     ctx.fillText(text, x, y);
-    let textWidth = ctx.measureText(text).width;
+    const textWidth = ctx.measureText(text).width;
     ctx.restore();
     return textWidth;
   }
+
 
   /**
    * Zeichnet den MasterCoin, wenn er gesammelt ist (in diesem Durchlauf oder gespeichert).

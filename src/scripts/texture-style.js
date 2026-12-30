@@ -53,39 +53,43 @@ const ALTERNATE_LAYERS = {
 
 let currentTextureStyle = DEFAULT_TEXTURE_STYLE;
 
+
 /**
  * @param {string} path - Pfad wie im Code (assets/pixart/...)
  * @returns {string} derselbe Pfad im gewählten Stil
  */
 function styledAsset(path) {
-  if (typeof path != 'string' || !path.startsWith(TEXTURE_PATH_PREFIX)) return path;
-  let file = path.slice(TEXTURE_PATH_PREFIX.length);
+  if (typeof path !== 'string' || !path.startsWith(TEXTURE_PATH_PREFIX)) return path;
+  const file = path.slice(TEXTURE_PATH_PREFIX.length);
   if (PIXART_FALLBACKS[currentTextureStyle]?.includes(file)) return path;
   return `assets/${currentTextureStyle}/${toPlatformFolder(toChapterBackground(file))}`;
 }
+
 
 /**
  * @param {string} file - Pfad ab dem Stil-Ordner, z. B. imgs/backgrounds/level6/layers/1_sky.png
  * @returns {string} derselbe Pfad mit Kapitel-Ordner, z. B. imgs/backgrounds/hills/layers/1_sky.png (unverändert bei Stilen mit Level-Ordnern)
  */
 function toChapterBackground(file) {
-  let folders = CHAPTER_BACKGROUND_FOLDERS[currentTextureStyle];
+  const folders = CHAPTER_BACKGROUND_FOLDERS[currentTextureStyle];
   if (!folders) return file;
-  return file.replace(/^imgs\/backgrounds\/level(\d+)\//, (match, level) => {
-    let chapterIndex = Math.floor((level - 1) / LEVELS_PER_CHAPTER);
+  return file.replace(/^imgs\/backgrounds\/level(\d+)\//, function (match, level) {
+    const chapterIndex = Math.floor((level - 1) / LEVELS_PER_CHAPTER);
     return `imgs/backgrounds/${folders[chapterIndex]}/`;
   });
 }
+
 
 /**
  * @param {string} file - Pfad ab dem Stil-Ordner, z. B. imgs/platforms/desert/left.png
  * @returns {string} derselbe Pfad mit dem Plattform-Ordner des Stils, z. B. imgs/platforms/reef/left.png
  */
 function toPlatformFolder(file) {
-  let folders = PLATFORM_FOLDERS[currentTextureStyle];
+  const folders = PLATFORM_FOLDERS[currentTextureStyle];
   if (!folders) return file;
   return file.replace(/^imgs\/platforms\/(\w+)\//, (match, folder) => `imgs/platforms/${folders[folder]}/`);
 }
+
 
 /**
  * @param {string} path - Character-Pfad wie im Code (assets/pixart/imgs/character/walk/walk_1.png)
@@ -93,9 +97,10 @@ function toPlatformFolder(file) {
  * @returns {string} derselbe Pfad im Ordner des Skins, z. B. .../character/rosa/walk/walk_1.png (Pepe: unverändert)
  */
 function skinAsset(path, character) {
-  let folder = character.skins?.[currentTextureStyle];
+  const folder = character.skins?.[currentTextureStyle];
   return folder ? path.replace('imgs/character/', `imgs/character/${folder}/`) : path;
 }
+
 
 /**
  * @returns {number} Größenfaktor für Pepe im gewählten Stil (1 = normal)
@@ -104,6 +109,7 @@ function getCharacterScale() {
   return CHARACTER_SCALES[currentTextureStyle] || 1;
 }
 
+
 /**
  * Hintergrund-Ebene für einen Abschnitt: wo nötig (ALTERNATE_LAYERS) in jedem zweiten Abschnitt die zweite Hälfte.
  * @param {string} path - Pfad wie im Code (assets/pixart/...)
@@ -111,13 +117,14 @@ function getCharacterScale() {
  * @returns {string} Pfad im gewählten Stil
  */
 function styledBackgroundLayer(path, segment) {
-  let styled = styledAsset(path);
-  let isOddSegment = Math.abs(segment) % 2 == 1;
-  let folder = styled.slice(0, styled.lastIndexOf('/') + 1);
-  let file = styled.slice(folder.length);
+  const styled = styledAsset(path);
+  const isOddSegment = Math.abs(segment) % 2 === 1;
+  const folder = styled.slice(0, styled.lastIndexOf('/') + 1);
+  const file = styled.slice(folder.length);
   if (!isOddSegment || !ALTERNATE_LAYERS[folder]?.includes(file)) return styled;
   return folder.replace('/layers/', '/layers_2/') + file;
 }
+
 
 /**
  * Merkt sich den Stil und tauscht alle Bilder im HTML aus. Bilder im Spiel werden beim nächsten Levelstart neu geladen,
@@ -127,21 +134,23 @@ function styledBackgroundLayer(path, segment) {
 function applyTextureStyle(style) {
   currentTextureStyle = TEXTURE_STYLES.includes(style) ? style : DEFAULT_TEXTURE_STYLE;
   document.documentElement.dataset.texture = currentTextureStyle;
-  document.querySelectorAll('img:not([data-cartoon-only], #shopItems img)').forEach(img => {
-    let original = toPixartPath(img.getAttribute('src'));
+  for (const img of document.querySelectorAll('img:not([data-cartoon-only], #shopItems img)')) {
+    const original = toPixartPath(img.getAttribute('src'));
     if (original) img.src = styledAsset(original);
-  });
+  }
 }
+
 
 /**
  * @param {string} path - Bildpfad in irgendeinem Stil (auch schon getauschte Pfade aus den Menü-Templates)
  * @returns {string|null} derselbe Pfad unter assets/pixart/, null wenn es kein Stil-Asset ist
  */
 function toPixartPath(path) {
-  let match = path && path.match(/^assets\/([^/]+)\/(.*)$/);
+  const match = path && path.match(/^assets\/([^/]+)\/(.*)$/);
   if (!match || !TEXTURE_STYLES.includes(match[1])) return null;
   return TEXTURE_PATH_PREFIX + match[2];
 }
+
 
 /**
  * Setzt Grafikstil und Sprache aus dem Speicher sofort beim Laden der Seite am html-Element,
@@ -149,10 +158,11 @@ function toPixartPath(path) {
  * bis initMenu() bzw. initImprint() nach dem Laden aller Bilder läuft.
  */
 function applyStoredStyleEarly() {
-  let style = loadSettings().textureStyle;
+  const style = loadSettings().textureStyle;
   document.documentElement.dataset.texture = TEXTURE_STYLES.includes(style) ? style : DEFAULT_TEXTURE_STYLE;
   document.documentElement.lang = loadLanguage() || 'de';
 }
+
 
 /**
  * Der Übergang zwischen Spiel und Impressum (@view-transition in base.css) wird vom Browser abgebrochen,
@@ -163,6 +173,7 @@ function applyStoredStyleEarly() {
 function ignoreSkippedTransition(event) {
   event.viewTransition?.ready.catch(() => {});
 }
+
 
 window.addEventListener('pagereveal', ignoreSkippedTransition);
 window.addEventListener('pageswap', ignoreSkippedTransition);

@@ -2,6 +2,7 @@
 const LEVEL_MENU_ASSETS = 'assets/cartoon/imgs/ui/level_menu/';
 const CHAPTER_ARTS = ['desert', 'hills', 'moon'];
 
+
 /**
  * Kapitel mit Überschrift und seinen Level-Buttons.
  * @param {Object} chapter - Eintrag aus CHAPTERS
@@ -13,7 +14,7 @@ function chapterTemplate(chapter, chapterIndex) {
   for (let level = 1; level <= chapter.levels; level++) {
     buttons += levelButtonTemplate(chapterIndex + 1, level);
   }
-  if (currentTextureStyle == 'cartoon') {
+  if (currentTextureStyle === 'cartoon') {
     return cartoonChapterTemplate(chapter, chapterIndex, buttons);
   }
   return `
@@ -22,6 +23,7 @@ function chapterTemplate(chapter, chapterIndex) {
             <div class="chapter-levels">${buttons}</div>
         </div>`;
 }
+
 
 /**
  * Karte mit Landschaftsbild, Kapitel-Schild und Name, darunter die Level im 2x2-Raster.
@@ -40,6 +42,7 @@ function cartoonChapterTemplate(chapter, chapterIndex, buttons) {
         </div>`;
 }
 
+
 /**
  * Button eines Levels. Spielbar sind Level, die in LEVEL_CONFIGS angelegt und freigeschaltet sind, die anderen
  * sind gesperrt.
@@ -48,10 +51,10 @@ function cartoonChapterTemplate(chapter, chapterIndex, buttons) {
  * @returns {string} HTML
  */
 function levelButtonTemplate(chapterNumber, level) {
-  let levelNumber = getLevelNumber(chapterNumber, level);
-  let levelId = getLevelId(chapterNumber, level);
+  const levelNumber = getLevelNumber(chapterNumber, level);
+  const levelId = getLevelId(chapterNumber, level);
   if (hasLevel(levelNumber) && isLevelUnlocked(levelNumber)) {
-    let current = isCurrentLevel(levelNumber, levelId) ? ' current' : '';
+    const current = isCurrentLevel(levelNumber, levelId) ? ' current' : '';
     return `
             <button class="level-btn${current}" onclick="startGame(${levelNumber})">
                 ${level}
@@ -61,6 +64,7 @@ function levelButtonTemplate(chapterNumber, level) {
   return `<button class="level-btn locked">${level}${levelLockTemplate()}</button>`;
 }
 
+
 /**
  * Prüft, ob es das nächste zu spielende Level ist: das höchste freigeschaltete, solange es noch nicht geschafft
  * ist.
@@ -69,8 +73,9 @@ function levelButtonTemplate(chapterNumber, level) {
  * @returns {boolean} true für das nächste Level
  */
 function isCurrentLevel(levelNumber, levelId) {
-  return levelNumber == getHighestUnlockedLevel() && !isLevelCompleted(levelId);
+  return levelNumber === getHighestUnlockedLevel() && !isLevelCompleted(levelId);
 }
+
 
 /**
  * Zeigt den Fortschritt auf einem Level-Button: Haken für abgeschlossen, MasterCoin oben rechts, wenn er gesammelt ist.
@@ -88,6 +93,7 @@ function levelProgressTemplate(levelId) {
   return html;
 }
 
+
 /**
  * Bild auf einem Level-Button, im Cartoon-Stil mit eigener Grafik.
  * @param {string} className - CSS-Klasse
@@ -97,17 +103,18 @@ function levelProgressTemplate(levelId) {
  * @returns {string} HTML
  */
 function levelBadgeTemplate(className, cartoonFile, file, altKey) {
-  if (currentTextureStyle == 'cartoon') {
+  if (currentTextureStyle === 'cartoon') {
     return `<img class="${className}" data-cartoon-only src="${LEVEL_MENU_ASSETS}badges/${cartoonFile}" alt="${t(altKey)}">`;
   }
   return `<img class="${className}" src="${styledAsset(`assets/pixart/imgs/${file}`)}" alt="${t(altKey)}">`;
 }
+
 
 /**
  * Schloss auf gesperrten Leveln. Gibt es nur im Cartoon-Stil, die anderen zeigen gesperrte Level nur grau.
  * @returns {string} HTML
  */
 function levelLockTemplate() {
-  if (currentTextureStyle != 'cartoon') return '';
+  if (currentTextureStyle !== 'cartoon') return '';
   return `<img class="level-lock" data-cartoon-only src="${LEVEL_MENU_ASSETS}badges/lock.png" alt="${t('locked')}">`;
 }

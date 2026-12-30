@@ -13,6 +13,7 @@ class Chicken extends ChickenMovement {
     this.stopCharge();
   }
 
+
   /**
    * In der Luft nach links, gelandet ist es, sobald die Schwerkraft es wieder auf den Boden gesetzt hat.
    */
@@ -24,6 +25,7 @@ class Chicken extends ChickenMovement {
     this.positionX = Math.max(this.positionX - this.leapSpeedX, this.leapTargetX);
   }
 
+
   /**
    * Springt über das patrouillierende Huhn. Ist kein Landeplatz frei, wartet es; dauert das zu lange,
    * gibt das patrouillierende Huhn auf und läuft vorneweg nach links (so hängt nie ein Huhn fest).
@@ -32,7 +34,7 @@ class Chicken extends ChickenMovement {
    * @param {Cactus[]} cacti - dort landet es nicht
    */
   leapOrWait(patroller, walkers, cacti) {
-    let distance = this.findLeapDistance(patroller.getHitboxLeft(), walkers, cacti, { canCrossCactus: false });
+    const distance = this.findLeapDistance(patroller.getHitboxLeft(), walkers, cacti, { canCrossCactus: false });
     if (distance) {
       this.blockedSince = null;
       this.startLeap(distance);
@@ -41,17 +43,19 @@ class Chicken extends ChickenMovement {
     }
   }
 
+
   /**
    * Zählt die Wartezeit hinter einem Hindernis und beginnt danach wieder von vorn.
    * @returns {boolean} true, wenn das Huhn länger als CHICKEN_PATROL_GIVE_UP keinen Landeplatz gefunden hat
    */
   hasWaitedTooLong() {
-    let now = new Date().getTime();
+    const now = new Date().getTime();
     if (this.blockedSince === null) this.blockedSince = now;
     if (now - this.blockedSince <= CHICKEN_PATROL_GIVE_UP) return false;
     this.blockedSince = null;
     return true;
   }
+
 
   /**
    * Springt über den Kaktus und landet mit gleichem Abstand dahinter (so streift der Bogen ihn nicht).
@@ -61,11 +65,11 @@ class Chicken extends ChickenMovement {
    * @param {Cactus[]} cacti - Kakteen des Levels
    */
   leapOverCactus(ahead, walkers, cacti) {
-    let distance = this.findLeapDistance(ahead.cactus.getHitboxLeft(), walkers, cacti, {
+    const distance = this.findLeapDistance(ahead.cactus.getHitboxLeft(), walkers, cacti, {
       landingGap: Math.max(ahead.gap, CHICKEN_LEAP_MARGIN),
       margin: CHICKEN_CACTUS_LANDING_MARGIN
     });
-    let speedY = distance ? this.findCactusLeapSpeed(distance, ahead) : null;
+    const speedY = distance ? this.findCactusLeapSpeed(distance, ahead) : null;
     if (speedY) {
       this.blockedSince = null;
       this.startLeap(distance, speedY);
@@ -74,6 +78,7 @@ class Chicken extends ChickenMovement {
     }
   }
 
+
   /**
    * Wählt den niedrigsten Sprung, dessen Bogen den Kaktus nicht streift (je weiter der Sprung, desto steiler muss er sein).
    * @param {number} distance - Sprungweite in px
@@ -81,9 +86,9 @@ class Chicken extends ChickenMovement {
    * @returns {number|null} Absprung nach oben, null wenn selbst der höchste Sprung den Kaktus streift
    */
   findCactusLeapSpeed(distance, ahead) {
-    let width = this.getHitboxRight() - this.getHitboxLeft();
-    let overlapEnd = ahead.gap + ahead.cactus.getHitboxRight() - ahead.cactus.getHitboxLeft() + width;
-    let cactusHeight = this.positionY + this.height - ahead.cactus.getHitboxTop();
+    const width = this.getHitboxRight() - this.getHitboxLeft();
+    const overlapEnd = ahead.gap + ahead.cactus.getHitboxRight() - ahead.cactus.getHitboxLeft() + width;
+    const cactusHeight = this.positionY + this.height - ahead.cactus.getHitboxTop();
     let speedY = CHICKEN_CACTUS_LEAP_SPEED_Y;
     while (speedY <= CHICKEN_CACTUS_LEAP_MAX_SPEED_Y) {
       if (this.leapClears(distance, speedY, ahead.gap, overlapEnd, cactusHeight)) return speedY;
@@ -91,6 +96,7 @@ class Chicken extends ChickenMovement {
     }
     return null;
   }
+
 
   /**
    * Rechnet den Sprung Schwerkraft-Schritt für Schritt nach (wie applyGravity, 25 pro Sekunde).
@@ -102,12 +108,12 @@ class Chicken extends ChickenMovement {
    * @returns {boolean} true, wenn es in jedem Schritt über dem Kaktus hoch genug ist
    */
   leapClears(distance, speedY, overlapStart, overlapEnd, cactusHeight) {
-    let steps = (2 * speedY) / this.acceleration;
+    const steps = (2 * speedY) / this.acceleration;
     let height = 0;
     let rise = speedY;
     for (let step = 1; step <= steps; step++) {
-      let nextHeight = height + rise;
-      let isOverCactus = (step / steps) * distance > overlapStart && ((step - 1) / steps) * distance < overlapEnd;
+      const nextHeight = height + rise;
+      const isOverCactus = (step / steps) * distance > overlapStart && ((step - 1) / steps) * distance < overlapEnd;
       if (isOverCactus && Math.min(height, nextHeight) < cactusHeight) return false;
       height = nextHeight;
       rise -= this.acceleration;
@@ -115,18 +121,20 @@ class Chicken extends ChickenMovement {
     return true;
   }
 
+
   /**
    * Patrouillen hinter dem Kaktus belegen den Landeplatz: sie geben auf und laufen nach links weiter.
    * @param {Cactus} cactus - der Kaktus
    * @param {Chicken[]} walkers - alle Boden-Hühner
    */
   stopPatrolsBehind(cactus, walkers) {
-    walkers.forEach(other => {
-      let isBehindCactus = other.getHitboxRight() <= cactus.getHitboxLeft();
-      let isInReach = other.getHitboxLeft() >= this.getHitboxLeft() - CHICKEN_LEAP_MAX_DISTANCE;
+    for (const other of walkers) {
+      const isBehindCactus = other.getHitboxRight() <= cactus.getHitboxLeft();
+      const isInReach = other.getHitboxLeft() >= this.getHitboxLeft() - CHICKEN_LEAP_MAX_DISTANCE;
       if (other.isPatrolling && isBehindCactus && isInReach) other.stopPatrol();
-    });
+    }
   }
+
 
   /**
    * Sucht links hinter dem Hindernis den ersten freien Landeplatz (notfalls hinter mehreren Hühnern).
@@ -140,18 +148,19 @@ class Chicken extends ChickenMovement {
    * @returns {number|null} Sprungweite in px, null wenn bis CHICKEN_LEAP_MAX_DISTANCE nichts frei ist
    */
   findLeapDistance(obstacleLeft, walkers, cacti, options) {
-    let { landingGap, margin, canCrossCactus } = { ...CHICKEN_LEAP_DEFAULTS, ...options };
-    let left = this.getHitboxLeft();
-    let width = this.getHitboxRight() - left;
+    const { landingGap, margin, canCrossCactus } = { ...CHICKEN_LEAP_DEFAULTS, ...options };
+    const left = this.getHitboxLeft();
+    const width = this.getHitboxRight() - left;
     let distance = left - (obstacleLeft - landingGap - width);
     for (; distance <= CHICKEN_LEAP_MAX_DISTANCE; distance += CHICKEN_LEAP_SEARCH_STEP) {
-      let landLeft = left - distance;
+      const landLeft = left - distance;
       if (!canCrossCactus && Cactus.touchesAny(cacti, landLeft, left, CHICKEN_LEAP_MARGIN)) return null;
-      let isFree = this.isLandingFree(landLeft, landLeft + width, walkers, margin);
+      const isFree = this.isLandingFree(landLeft, landLeft + width, walkers, margin);
       if (isFree && !Cactus.touchesAny(cacti, landLeft, landLeft + width, CHICKEN_LEAP_MARGIN)) return distance;
     }
     return null;
   }
+
 
   /**
    * Prüft, ob an einem Landeplatz kein anderes Huhn steht.
@@ -163,9 +172,10 @@ class Chicken extends ChickenMovement {
    */
   isLandingFree(landLeft, landRight, walkers, margin) {
     return walkers.every(
-      other => other == this || other.getHitboxRight() + margin < landLeft || other.getHitboxLeft() > landRight + margin
+      other => other === this || other.getHitboxRight() + margin < landLeft || other.getHitboxLeft() > landRight + margin
     );
   }
+
 
   /**
    * Verteilt Boden-Hühner zufällig, aber mit Mindestabstand CHICKEN_SPAWN_GAP (reicht der Platz nicht, entsprechend enger).
@@ -177,22 +187,24 @@ class Chicken extends ChickenMovement {
    */
   static spawnRandom(amount, minX, maxX, speedFactor = 1) {
     if (amount <= 0) return [];
-    let gap = Math.min(CHICKEN_SPAWN_GAP, (maxX - minX) / amount);
-    let freeSpace = maxX - minX - (amount - 1) * gap;
-    let offsets = Array.from({ length: amount }, () => Math.random() * freeSpace).sort((a, b) => a - b);
-    return offsets.map((offset, i) => {
-      let chicken = new Chicken(minX + offset + i * gap, speedFactor);
+    const gap = Math.min(CHICKEN_SPAWN_GAP, (maxX - minX) / amount);
+    const freeSpace = maxX - minX - (amount - 1) * gap;
+    const offsets = Array.from({ length: amount }, () => Math.random() * freeSpace).sort((a, b) => a - b);
+    return offsets.map(function (offset, i) {
+      const chicken = new Chicken(minX + offset + i * gap, speedFactor);
       chicken.assignRandomRole();
       return chicken;
     });
   }
 
+
   /** Lost aus, ob das Huhn losstürmen kann, patrouilliert oder einfach nur läuft. */
   assignRandomRole() {
-    let role = Math.random();
+    const role = Math.random();
     this.canCharge = role < CHICKEN_CHARGER_SHARE;
     if (!this.canCharge && role < CHICKEN_CHARGER_SHARE + CHICKEN_PATROL_SHARE) this.startPatrol();
   }
+
 
   /**
    * Nach dem Verschieben aus den Kakteen (Cactus.moveOutOfCacti) können Hühner aufeinander stehen:
@@ -201,17 +213,18 @@ class Chicken extends ChickenMovement {
    * @param {Cactus[]} cacti - Kakteen des Levels
    */
   static keepApart(enemies, cacti) {
-    let chickens = enemies
+    const chickens = enemies
       .filter(enemy => enemy instanceof Chicken && !enemy.platform)
-      .sort((a, b) => a.positionX - b.positionX);
+      .sort((chickenA, chickenB) => chickenA.positionX - chickenB.positionX);
     for (let i = 1; i < chickens.length; i++) {
-      let shift = chickens[i - 1].getHitboxRight() + CHICKEN_FOLLOW_GAP - chickens[i].getHitboxLeft();
+      const shift = chickens[i - 1].getHitboxRight() + CHICKEN_FOLLOW_GAP - chickens[i].getHitboxLeft();
       if (shift <= 0) continue;
       chickens[i].positionX += shift;
       chickens[i].patrolHomeX += shift;
       Cactus.moveOutOfCacti([chickens[i]], cacti);
     }
   }
+
 
   /**
    * Je ein Huhn auf zufällig gewählten Plattformen, an zufälliger Stelle.
@@ -221,10 +234,10 @@ class Chicken extends ChickenMovement {
    * @returns {Chicken[]} Instanzen der aufrufenden Klasse (z. B. HunterChicken.spawnOnPlatforms)
    */
   static spawnOnPlatforms(platforms, amount, speedFactor = 1) {
-    let chosen = [...platforms].sort(() => Math.random() - RANDOM_SORT_OFFSET).slice(0, amount);
+    const chosen = [...platforms].sort(() => Math.random() - RANDOM_SORT_OFFSET).slice(0, amount);
     return chosen.map(platform => {
-      let chicken = new this(0, speedFactor);
-      let x = platform.positionX + Math.random() * Math.max(platform.width - chicken.width, 0);
+      const chicken = new this(0, speedFactor);
+      const x = platform.positionX + Math.random() * Math.max(platform.width - chicken.width, 0);
       chicken.placeOnPlatform(platform, x);
       chicken.otherDirection = Math.random() < START_RIGHT_CHANCE;
       return chicken;

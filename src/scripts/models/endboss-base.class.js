@@ -103,6 +103,7 @@ class EndbossBase extends MovableObjects {
   /** Werte des aktuellen Kapitels (ENDBOSS_CHAPTER_SETTINGS), im Finale verstärkt */
   settings;
 
+
   /** Lädt die Bilder aller Animationen vor. */
   loadAnimations() {
     this.loadImages(this.walkImages);
@@ -117,16 +118,18 @@ class EndbossBase extends MovableObjects {
     this.loadImages(this.jumpLandImages);
   }
 
+
   /**
    * Wechselt den Zustand und startet dessen Animation von vorne.
    * @param {string} state - neuer Zustand, z. B. 'alert' oder 'walk'
    */
   setState(state) {
-    if (this.state == state) return;
+    if (this.state === state) return;
     this.state = state;
     this.onceFrame = 0;
     this.currentImage = 0;
   }
+
 
   /**
    * @returns {number} linke Kante der Hitbox
@@ -135,6 +138,7 @@ class EndbossBase extends MovableObjects {
     return this.positionX + this.offset.left;
   }
 
+
   /**
    * @returns {number} linke Grenze des Reviers, weiter läuft der Endboss nicht
    */
@@ -142,27 +146,30 @@ class EndbossBase extends MovableObjects {
     return this.homeX - ENDBOSS_TERRITORY;
   }
 
+
   /**
    * Liefert die Mitte der Hitbox auf der x-Achse.
    * @param {MovableObjects} object - Character oder Endboss
    * @returns {number} x-Position der Hitbox-Mitte
    */
   getCenterX(object) {
-    let hitboxWidth = object.width - object.offset.left - object.offset.right;
+    const hitboxWidth = object.width - object.offset.left - object.offset.right;
     return object.positionX + object.offset.left + hitboxWidth / 2;
   }
+
 
   /**
    * Abstand zwischen der Vorderkante des Endbosses und der Hitbox des Characters (negativ = überlappen).
    * @returns {number} Abstand in Pixeln
    */
   getGapToCharacter() {
-    let character = this.world.character;
-    let characterLeft = character.positionX + character.offset.left;
-    let characterRight = character.positionX + character.width - character.offset.right;
-    let bodyRight = this.positionX + this.width - this.offset.right;
+    const character = this.world.character;
+    const characterLeft = character.positionX + character.offset.left;
+    const characterRight = character.positionX + character.width - character.offset.right;
+    const bodyRight = this.positionX + this.width - this.offset.right;
     return this.otherDirection ? characterLeft - bodyRight : this.getBodyLeft() - characterRight;
   }
+
 
   /**
    * Dreht den Endboss nach rechts oder links. Das Bild wird gespiegelt, deshalb tauschen auch
@@ -170,19 +177,21 @@ class EndbossBase extends MovableObjects {
    * @param {boolean} right - true: schaut nach rechts, false: schaut nach links
    */
   faceRight(right) {
-    if (this.otherDirection == right) return;
-    let { left, right: rightEdge } = this.offset;
+    if (this.otherDirection === right) return;
+    const { left, right: rightEdge } = this.offset;
     this.positionX += left - rightEdge;
     this.offset.left = rightEdge;
     this.offset.right = left;
     this.otherDirection = right;
   }
 
+
   /** Nicht aus dem Revier laufen. */
   stayInTerritory() {
     this.positionX += Math.max(0, this.getTerritoryLeft() - this.getBodyLeft());
     this.positionX -= Math.max(0, this.getBodyLeft() - (this.homeX + ENDBOSS_TERRITORY_BACK));
   }
+
 
   /**
    * Schwerkraft für den Endboss (er steht höher als die anderen Objekte, deshalb eigene Bodenhöhe).
@@ -197,45 +206,50 @@ class EndbossBase extends MovableObjects {
     return true;
   }
 
+
   /**
    * Prüft, ob der Character nah genug ist, dass der Endboss ihn bemerkt.
    * @returns {boolean} true, wenn der Character in Sichtweite ist
    */
   seesCharacter() {
     if (!this.world) return false;
-    let distance = this.positionX + this.offset.left - this.world.character.positionX;
+    const distance = this.positionX + this.offset.left - this.world.character.positionX;
     return distance < ENDBOSS_SIGHT_DISTANCE;
   }
+
 
   /**
    * Prüft, ob der Kampf läuft: sobald er den Character bemerkt hat, bis er wieder ruhig am Startpunkt steht.
    * @returns {boolean} true während des Kampfs
    */
   isFighting() {
-    return this.state != 'idle';
+    return this.state !== 'idle';
   }
+
 
   /**
    * Prüft, ob er gerade nicht getroffen werden kann (auf dem Rückweg, während der Hurt-Animation und im Tod).
    * @returns {boolean} true, wenn Treffer nichts bewirken
    */
   isInvulnerable() {
-    return this.state == 'return' || this.state == 'hurt' || this.state == 'dead';
+    return this.state === 'return' || this.state === 'hurt' || this.state === 'dead';
   }
+
 
   /**
    * Prüft, ob eine Berührung verletzt. In der Luft zählt nur die Landung, nicht die Berührung.
    * @returns {boolean} true, wenn er nicht verletzt
    */
   isHarmless() {
-    let isInAir = this.state == 'jump' && this.jumpPhase == 'air';
+    const isInAir = this.state === 'jump' && this.jumpPhase === 'air';
     return this.isInvulnerable() || isInAir;
   }
+
 
   /**
    * @returns {number} Leben in Prozent für die Statusbar (im Tod 0, obwohl hp erst nach der Animation auf 0 geht)
    */
   getHealthPercentage() {
-    return this.state == 'dead' ? 0 : (this.hp / ENDBOSS_HP) * STATUS_BAR_FULL;
+    return this.state === 'dead' ? 0 : (this.hp / ENDBOSS_HP) * STATUS_BAR_FULL;
   }
 }
