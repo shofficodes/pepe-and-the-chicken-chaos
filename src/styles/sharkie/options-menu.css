@@ -8,6 +8,8 @@ html[data-texture="sharkie"] :is(.optionsMenu, .resetDialog, .shopMenu, .levelMe
 html[data-texture="sharkie"] .guideDialogBox h2,
 html[data-texture="sharkie"] .imprintBox .menuTitle,
 html[data-texture="sharkie"] :is(.optionsMenu, .shopMenu, .levelMenu) .menuSubtitle {
+  padding-bottom: 6px;
+  line-height: 44px;
   color: var(--colorIce);
   -webkit-text-stroke: 3px var(--colorNavy);
   text-shadow: 0 3px var(--colorNavy);

@@ -16,8 +16,9 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .guideDialogBo
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .imprintBox .menuTitle,
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.optionsMenu, .shopMenu, .levelMenu) .menuSubtitle {
   width: 336px;
+  padding-bottom: 14px;
   font-size: 26px;
-  line-height: 50px;
+  line-height: 36px;
   text-align: center;
   color: #fff3bc;
   -webkit-text-stroke: 3px var(--colorBrown);

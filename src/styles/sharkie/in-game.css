@@ -9,6 +9,8 @@ html[data-texture="sharkie"] .pauseScreen h2 {
   color: var(--colorIce);
   -webkit-text-stroke: 4px var(--colorNavy);
   text-shadow: 0 3px var(--colorNavy);
+  padding-bottom: 6px;
+  line-height: 58px;
   background-image: url('../../../assets/sharkie/imgs/ui/main/title-banner.svg');
 }
 
