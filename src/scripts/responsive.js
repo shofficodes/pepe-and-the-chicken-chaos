@@ -141,17 +141,20 @@ function setGameWidth(width) {
 }
 
 
-window.addEventListener('load', function () {
+/**
+ * Fits the game to the window and keeps it fitted. The events are only registered here, because on phones the window
+ * size already changes while loading, before the menu and the canvas exist. Opening and closing the menu toggles the
+ * touch bar, so the game has to be scaled again as well.
+ */
+function initResponsiveGame() {
   fitGameToScreen();
-  /** Only from here on: on phones the window size already changes while loading, before the menu and the canvas exist. */
   window.addEventListener('resize', fitGameToScreen);
   window.addEventListener('orientationchange', fitGameToScreen);
-  /** Opening and closing the menu toggles the touch bar, then the game has to be scaled again. */
   new MutationObserver(fitGameToScreen).observe(document.getElementById('menu'), {
     attributes: true,
     attributeFilter: ['class']
   });
-});
+}
 
 
 /**
@@ -173,6 +176,7 @@ function syncFullscreenToggle() {
 }
 
 
+window.addEventListener('load', initResponsiveGame);
 document.addEventListener('fullscreenchange', function () {
   fitGameToScreen();
   syncFullscreenToggle();
