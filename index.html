@@ -73,6 +73,7 @@
   <script src="src/scripts/script.js"></script>
   <script src="src/scripts/loading-screen.js"></script>
   <script src="src/scripts/end-screens.js"></script>
+  <script src="src/scripts/dialog-focus.js"></script>
   <script src="src/scripts/responsive.js"></script>
   <script src="src/scripts/sound-control.js"></script>
   <script src="src/scripts/touch-controls.js"></script>
@@ -232,7 +233,7 @@
         </section>
 
         <!-- Guide: closes with the X, a click next to the box or Escape -->
-        <div id="guideDialog" class="chapterDialog guideDialog d-none" role="dialog" aria-modal="true" aria-labelledby="guideDialogTitle">
+        <div id="guideDialog" class="chapterDialog guideDialog d-none" role="dialog" aria-modal="true" aria-labelledby="guideDialogTitle" tabindex="-1">
           <div class="chapterDialogBox guideDialogBox">
             <button class="dialogCloseButton" data-action="closeGuideDialog" aria-label="Anleitung schließen" data-i18n-label="closeGuide">X</button>
             <h2 id="guideDialogTitle" data-i18n="guide">Anleitung</h2>
@@ -256,8 +257,8 @@
           </div>
         </div>
 
-        <!-- Reset save state: step 1 explains, step 2 asks for the final confirmation -->
-        <div id="resetDialog" class="chapterDialog resetDialog d-none" role="dialog" aria-modal="true" aria-labelledby="resetDialogTitle">
+        <!-- Reset save state: step 1 explains, step 2 asks for the final confirmation, closes with Escape -->
+        <div id="resetDialog" class="chapterDialog resetDialog d-none" role="dialog" aria-modal="true" aria-labelledby="resetDialogTitle" tabindex="-1">
           <div class="chapterDialogBox resetDialogBox">
             <h2 id="resetDialogTitle" class="resetDialogTitle" data-i18n="resetTitle">Spielstand zurücksetzen?</h2>
             <p id="resetDialogText" class="resetDialogText" data-i18n="resetInfo"></p>
@@ -274,8 +275,8 @@
         <progress id="loadingProgress" class="loadingProgress" max="1" value="0" aria-label="Ladefortschritt" data-i18n-label="loadingProgress"></progress>
       </section>
 
-      <section id="pauseScreen" class="endScreen pauseScreen d-none">
-        <h2 data-i18n="pause">Pause</h2>
+      <section id="pauseScreen" class="endScreen pauseScreen d-none" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" tabindex="-1">
+        <h2 id="pauseTitle" data-i18n="pause">Pause</h2>
         <div class="pauseButtons">
           <button class="retryButton pauseButton nextButton" data-action="continueGame" data-icon="play" data-i18n="continue">Weiter</button>
           <button class="retryButton pauseButton" data-action="retryFromPause" data-icon="retry" data-i18n="retry">Neustart</button>
@@ -283,16 +284,16 @@
         </div>
       </section>
 
-      <section id="gameOverScreen" class="endScreen gameOver d-none">
-        <h2 data-i18n="gameOver">Game Over</h2>
+      <section id="gameOverScreen" class="endScreen gameOver d-none" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle" tabindex="-1">
+        <h2 id="gameOverTitle" data-i18n="gameOver">Game Over</h2>
         <div class="endScreenButtons">
           <button class="retryButton" data-action="backToMenu" data-icon="menu" data-i18n="menu">Menü</button>
           <button class="retryButton" data-action="restartGame" data-icon="retry" data-i18n="retry">Neustart</button>
         </div>
       </section>
 
-      <section id="youWinScreen" class="endScreen youWin d-none">
-        <h2 data-i18n="youWin">Gewonnen!</h2>
+      <section id="youWinScreen" class="endScreen youWin d-none" role="dialog" aria-modal="true" aria-labelledby="youWinTitle" tabindex="-1">
+        <h2 id="youWinTitle" data-i18n="youWin">Gewonnen!</h2>
         <div class="endScreenButtons">
           <button class="retryButton" data-action="backToMenu" data-icon="menu" data-i18n="menu">Menü</button>
           <button class="retryButton" data-action="restartGame" data-icon="retry" data-i18n="retry">Neustart</button>
@@ -321,7 +322,7 @@
         </div>
       </div>
 
-      <div id="chapterDialog" class="chapterDialog chapterCompleteDialog d-none" role="dialog" aria-modal="true" aria-labelledby="chapterDialogTitle">
+      <div id="chapterDialog" class="chapterDialog chapterCompleteDialog d-none" role="dialog" aria-modal="true" aria-labelledby="chapterDialogTitle" tabindex="-1">
         <div class="chapterDialogBox">
           <h2 id="chapterDialogTitle" data-i18n="hooray">Hurra!</h2>
           <p id="chapterDialogText" class="chapterDialogText"></p>

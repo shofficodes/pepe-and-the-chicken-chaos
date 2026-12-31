@@ -65,8 +65,8 @@ function stopGame() {
 /** Restarts the current level. */
 function restartGame() {
   stopGame();
-  document.getElementById('gameOverScreen').classList.add('d-none');
-  document.getElementById('youWinScreen').classList.add('d-none');
+  hideDialog('gameOverScreen');
+  hideDialog('youWinScreen');
   keyboard = new Keyboard();
   soundManager.playMusic();
   init();
@@ -133,7 +133,7 @@ function pauseGame() {
   isPaused = true;
   soundManager.pause();
   releaseAllKeys();
-  document.getElementById('pauseScreen').classList.remove('d-none');
+  showDialog('pauseScreen');
 }
 
 
@@ -141,7 +141,7 @@ function pauseGame() {
 function continueGame() {
   isPaused = false;
   soundManager.resume();
-  document.getElementById('pauseScreen').classList.add('d-none');
+  hideDialog('pauseScreen');
 }
 
 
@@ -165,8 +165,8 @@ function quitGame() {
 
 /** Returns from the game over or you win screen to the main menu. */
 function backToMenu() {
-  document.getElementById('gameOverScreen').classList.add('d-none');
-  document.getElementById('youWinScreen').classList.add('d-none');
+  hideDialog('gameOverScreen');
+  hideDialog('youWinScreen');
   quitGame();
 }
 

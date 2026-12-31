@@ -6,21 +6,25 @@ let resetStep = 1;
 function openResetDialog() {
   resetStep = 1;
   renderResetDialog();
-  document.getElementById('resetDialog').classList.remove('d-none');
+  showDialog('resetDialog');
 }
 
 
 /** Closes the reset dialog. */
 function closeResetDialog() {
-  document.getElementById('resetDialog').classList.add('d-none');
+  hideDialog('resetDialog');
 }
 
 
-/** Moves on to the final confirmation or deletes the save state in the second step. */
+/**
+ * Moves on to the final confirmation or deletes the save state in the second step. The focus leaves the button, so that
+ * pressing Enter twice does not delete anything.
+ */
 function confirmReset() {
   if (resetStep === 1) {
     resetStep = 2;
     renderResetDialog();
+    document.getElementById('resetDialog').focus();
     return;
   }
   resetSaveData();

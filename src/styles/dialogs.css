@@ -40,6 +40,11 @@
   display: none;
 }
 
+/* the open dialog has the focus itself, only its buttons show a focus ring */
+:is(.chapterDialog, .endScreen):focus {
+  outline: none;
+}
+
 .chapterDialogBox {
   display: flex;
   flex-direction: column;

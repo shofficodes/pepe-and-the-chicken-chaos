@@ -123,18 +123,14 @@ function renderLevelMenu() {
 
 /** Opens the guide. */
 function openGuideDialog() {
-  document.getElementById('guideDialog').classList.remove('d-none');
+  showDialog('guideDialog');
 }
 
 
 /** Closes the guide. */
 function closeGuideDialog() {
-  document.getElementById('guideDialog').classList.add('d-none');
+  hideDialog('guideDialog');
 }
 
 
-/** Escape closes the guide (there is no pause in the menu that uses the key). */
-window.addEventListener('keydown', function (event) {
-  if (event.key === 'Escape') closeGuideDialog();
-});
 window.addEventListener('load', initMenu);

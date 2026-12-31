@@ -8,7 +8,7 @@ const BONUS_COUNT_STEP = 2;
 function gameOver() {
   if (isScreenVisible('gameOverScreen')) return;
   soundManager.playAfter('gameOver', 'dead');
-  document.getElementById('gameOverScreen').classList.remove('d-none');
+  showDialog('gameOverScreen');
 }
 
 
@@ -31,7 +31,7 @@ function youWin(isFirstWin = false) {
 
 /** Shows the you win screen. */
 function showYouWinScreen() {
-  document.getElementById('youWinScreen').classList.remove('d-none');
+  showDialog('youWinScreen');
 }
 
 
@@ -43,7 +43,7 @@ function showChapterDialog(chapterIndex) {
   const chapter = CHAPTERS[chapterIndex];
   document.getElementById('chapterDialogText').textContent =
     `${t('chapter')} ${chapterIndex + 1}: ${t(chapter.titleKey)} ${t('chapterCompleted')}`;
-  document.getElementById('chapterDialog').classList.remove('d-none');
+  showDialog('chapterDialog');
   showChapterBonus(chapterIndex);
 }
 
@@ -83,6 +83,6 @@ function countUpBonus(element, target) {
 
 /** Closes the chapter dialog and shows the you win screen. */
 function closeChapterDialog() {
-  document.getElementById('chapterDialog').classList.add('d-none');
+  hideDialog('chapterDialog');
   showYouWinScreen();
 }
