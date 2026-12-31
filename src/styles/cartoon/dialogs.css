@@ -84,8 +84,8 @@ html[data-texture="cartoon"] .guideDialogBox kbd {
 
 html[data-texture="cartoon"] .guideTips {
   margin: 1em 0 0;
-  padding: 0.52em 0 0;
-  font-size: 0.82em;
+  padding: 0.46em 0 0;
+  font-size: 0.93em;
   line-height: 1.25;
   text-align: left;
   color: inherit;
@@ -95,15 +95,15 @@ html[data-texture="cartoon"] .guideTips {
 html[data-texture="cartoon"] .guideTips li {
   display: flex;
   align-items: center;
-  gap: 0.8em;
-  min-height: 2.34em;
+  gap: 0.7em;
+  min-height: 2.06em;
 }
 
 html[data-texture="cartoon"] .guideTips li::before {
   content: '';
   flex: none;
-  width: 2.4em;
-  height: 2.15em;
+  width: 2.12em;
+  height: 1.9em;
   background: center / contain no-repeat url('../../../assets/cartoon/imgs/ui/instructions/art/chicken.png');
 }
 

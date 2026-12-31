@@ -139,7 +139,7 @@ html[data-texture="cartoon"] .shopMenu .shopBuyButton {
   width: 17.5cqw;
   height: 5cqw;
   padding: 0 0 0.2cqw;
-  font-size: 2cqw;
+  font-size: 2.25cqw;
   color: #684566;
   background: url('../../../assets/cartoon/imgs/ui/shop_menu/buttons/locked.png') -2.01cqw -1.82cqw / 21.51cqw 8.32cqw no-repeat;
   border: none;
@@ -147,6 +147,7 @@ html[data-texture="cartoon"] .shopMenu .shopBuyButton {
 }
 
 html[data-texture="cartoon"] .shopMenu .shopOwned {
+  gap: 0.3cqw;
   color: white;
   text-shadow: 0 0.15cqw #43610c;
   background-image: url('../../../assets/cartoon/imgs/ui/shop_menu/buttons/equipped.png');
@@ -235,9 +236,14 @@ html[data-texture="cartoon"] .shopMenu .shopBuyButton img {
   height: 3cqw;
 }
 
-html[data-texture="cartoon"] .shopMenu :is(.shopOwned, .shopLocked) img {
+html[data-texture="cartoon"] .shopMenu .shopLocked img {
   width: 3.3cqw;
   height: 3.3cqw;
+}
+
+html[data-texture="cartoon"] .shopMenu .shopOwned img {
+  width: 2.4cqw;
+  height: 2.4cqw;
 }
 
 /* ---------- Media queries ---------- */

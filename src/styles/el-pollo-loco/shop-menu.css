@@ -82,7 +82,7 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) :is(.shopOwned
   justify-content: center;
   gap: 5px;
   box-sizing: border-box;
-  width: 132px;
+  width: 138px;
   height: 38px;
   padding: 0;
   font-size: 18px;
@@ -114,15 +114,19 @@ html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopItem:has(
 }
 
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopOwned {
-  font-size: 13px;
+  font-size: 16px;
   color: #fff6cf;
   background: #21643b;
   border-color: #153a20;
 }
 
+/* check mark in the corner of the image, there is no space left next to the text */
 html:is([data-texture="el_pollo_loco"], [data-texture="sharkie"]) .shopOwned:not(.shopUnlocked)::before {
   content: "";
-  width: 17px;
-  height: 17px;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 26px;
+  height: 26px;
   background: url('../../../assets/el_pollo_loco/imgs/ui/shop/check.svg') center / contain no-repeat;
 }

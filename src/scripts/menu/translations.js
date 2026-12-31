@@ -28,7 +28,7 @@ const TRANSLATIONS = {
     weapons: 'Waffen',
     buy: 'Kaufen',
     equipped: 'Ausgerüstet',
-    unlocked: 'Freigeschaltet',
+    unlocked: 'Gekauft',
     select: 'Auswählen',
     music: 'Musik',
     sounds: 'Soundeffekte',
